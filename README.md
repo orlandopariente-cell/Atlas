@@ -1,0 +1,60 @@
+# Atlas interativo
+
+Um globo que se desenrola num mapa-múndi, feito para aprender geografia e geopolítica brincando.
+Página única (HTML + D3 em canvas), sem servidor e sem etapa de build para rodar.
+
+## O que tem
+
+- **Globo ⇄ Mapa** com transição animada e três projeções (Natural Earth, Equiretangular e Mercator)
+- **Fichas** de 177 países e dos 27 estados do Brasil, com bandeira, capital, área, idiomas, moeda, vizinhos
+- **Régua** de distâncias pelo caminho mais curto (círculo máximo)
+- **Camadas**: estilos de mapa (Atlas, Natural, Noite, Minimal), bandeiras, linhas notáveis, círculos de distorção, blocos (OTAN, UE, BRICS, Mercosul…)
+- **Quiz** por nome ou por bandeira, por continente ou pelos estados do Brasil
+- **Contos**: histórias reais narradas no mapa, com câmera, setas, linha do tempo e fotos de época
+  - Canudos: a cidade de Belo Monte (1893–1897)
+
+## Rodar no seu computador
+
+Os dados são carregados por `fetch`, então abra por um servidor local (não direto pelo arquivo):
+
+```bash
+python3 -m http.server 8000
+# abra http://localhost:8000
+```
+
+## Estrutura
+
+| Arquivo | O que é |
+|---|---|
+| `index.html` | O app inteiro (estilos, lógica e desenho) |
+| `stories.js` | Os contos. O formato de cada capítulo está explicado no topo do arquivo |
+| `countries.json` | Países (110m) com propriedades em português |
+| `countries50.json` | Contornos mais detalhados (50m), carregados ao aproximar |
+| `states.json` | Estados do Brasil |
+| `flags.png`, `flags.json`, `flags/` | Bandeiras: sprite pequeno para o mapa e PNGs grandes para fichas e quiz |
+| `img/` | Fotos históricas usadas nos contos |
+| `build/` | Scripts que geram os dados acima |
+
+## Regenerar os dados
+
+```bash
+cd build
+npm install
+node build.js          # countries.json (países, 110m)
+node caps_pt.js        # capitais em português
+node flags_build.js    # flags.png + flags.json (usa Playwright)
+node flags_big.js      # flags/*.png
+```
+
+- `countries50.json`: contornos 50m de `world-atlas/countries-50m.json`, indexados pelo mesmo `id` de `countries.json`.
+- `states.json`: contornos de `brazil-states.geojson` (click_that_hood) simplificados com mapshaper (6%) e com a orientação dos anéis invertida para o D3; depois `node states_build.js` acrescenta capital, região, população, área e vizinhos.
+- `img/`: fotos do Wikimedia Commons reduzidas com `python3 img_prep.py origem.jpg destino.jpg`.
+
+## Créditos
+
+- Contornos: [Natural Earth](https://www.naturalearthdata.com/) via [world-atlas](https://github.com/topojson/world-atlas) (domínio público)
+- Dados dos países: [mledoze/countries](https://github.com/mledoze/countries) (ODbL)
+- Estados do Brasil: [click_that_hood](https://github.com/codeforgermany/click_that_hood)
+- Bandeiras: [flag-icons](https://github.com/lipis/flag-icons) (MIT)
+- Fotos dos contos: Wikimedia Commons, domínio público (autoria indicada em cada foto)
+- Biblioteca: [D3](https://d3js.org/)
