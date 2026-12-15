@@ -13,7 +13,7 @@ const TL = { k: 'd', n: 'Linha de Tordesilhas (aprox.)', arrow: false, at: .12, 
 window.STORIES = [
 /* Tordesilhas: a linha do tratado aparece em vários capítulos com a mesma definição (TL), assim ela fica na tela entre eles. */
 {
- id: 'tordesilhas', group: 'Brasil', y0: 1494, scale: 'lin',
+ id: 'tordesilhas', cover: 'img/capas/cantino.jpg', thumb: 'img/capas/cantino-p.jpg', group: 'Brasil', y0: 1494, scale: 'lin',
  title: 'Tordesilhas: o mundo dividido ao meio',
  period: '1479–1750',
  place: 'Oceano Atlântico',
@@ -156,11 +156,10 @@ window.STORIES = [
  ]
 },
 {
- id: 'canudos', group: 'Brasil', y0: 1893,
+ id: 'canudos', cover: 'img/capas/canudos.jpg', thumb: 'img/capas/canudos-p.jpg', group: 'Brasil', y0: 1893,
  title: 'Canudos: a cidade de Belo Monte',
  period: '1893–1897',
  place: 'Sertão da Bahia',
- cover: 'img/capas/canudos.jpg', thumb: 'img/capas/canudos-p.jpg',
  lead: 'Uma comunidade religiosa de sertanejos pobres cresceu até virar uma das maiores cidades da Bahia. A República mandou quatro expedições militares para destruí-la.',
  legend: { s: 'Conselheiro e os sertanejos', r: 'Tropas da República', w: 'Rio', m: 'Trajeto' },
  sources: 'Euclides da Cunha, _Os Sertões_ (1902); José Calasans, estudos sobre Canudos; Walnice Nogueira Galvão, _No calor da hora_; Robert M. Levine, _O sertão prometido_. Números de população e de mortos são estimativas e variam entre os autores. Fotos: Flávio de Barros, fotógrafo do Exército em 1897, e outros autores, em domínio público no Wikimedia Commons.',
@@ -307,13 +306,13 @@ window.STORIES = [
    at: [lon, lat] do alfinete e centro da miniatura; zoom: escala da miniatura; route: linhas opcionais */
 window.STORIES_SOON = [
  /* Brasil */
- { id: 'bandeirantes', group: 'Brasil', y0: 1650, title: 'Bandeiras: o Brasil anda para oeste', period: 'séculos XVII e XVIII', place: 'Interior do Brasil', at: [-46.6, -23.5], zoom: 420, route: [[[-46.6, -23.5], [-50, -19], [-54, -16], [-56.1, -15.6]], [[-46.6, -23.5], [-44.5, -20.5], [-43.5, -20.4]]],
+ { id: 'bandeirantes', cover: 'img/capas/bandeirantes.jpg', thumb: 'img/capas/bandeirantes-p.jpg', group: 'Brasil', y0: 1650, title: 'Bandeiras: o Brasil anda para oeste', period: 'séculos XVII e XVIII', place: 'Interior do Brasil', at: [-46.6, -23.5], zoom: 420, route: [[[-46.6, -23.5], [-50, -19], [-54, -16], [-56.1, -15.6]], [[-46.6, -23.5], [-44.5, -20.5], [-43.5, -20.4]]],
    lead: 'Expedições que saíam de São Paulo atrás de indígenas para escravizar, ouro e pedras empurraram a fronteira muito além da linha de Tordesilhas.' },
- { id: 'inconfidencia', group: 'Brasil', y0: 1789, title: 'Inconfidência Mineira', period: '1789–1792', place: 'Minas Gerais', at: [-43.5, -20.4], zoom: 1500, route: [[[-43.5, -20.4], [-43.2, -22.9]]],
+ { id: 'inconfidencia', cover: 'img/capas/inconfidencia.jpg', thumb: 'img/capas/inconfidencia-p.jpg', group: 'Brasil', y0: 1789, title: 'Inconfidência Mineira', period: '1789–1792', place: 'Minas Gerais', at: [-43.5, -20.4], zoom: 1500, route: [[[-43.5, -20.4], [-43.2, -22.9]]],
    lead: 'Em Vila Rica, uma conspiração contra os impostos sobre o ouro foi denunciada antes de começar. Tiradentes foi enforcado no Rio de Janeiro.' },
- { id: 'farroupilha', group: 'Brasil', y0: 1835, title: 'Revolução Farroupilha', period: '1835–1845', place: 'Rio Grande do Sul', at: [-51.2, -30.0], zoom: 1300,
+ { id: 'farroupilha', cover: 'img/capas/farroupilha.jpg', thumb: 'img/capas/farroupilha-p.jpg', group: 'Brasil', y0: 1835, title: 'Revolução Farroupilha', period: '1835–1845', place: 'Rio Grande do Sul', at: [-51.2, -30.0], zoom: 1300,
    lead: 'Estancieiros gaúchos se rebelaram contra o Império, proclamaram a República Rio-Grandense e resistiram por dez anos.' },
- { id: 'paraguai', group: 'Brasil', y0: 1864, title: 'Guerra do Paraguai', period: '1864–1870', place: 'Bacia do Prata', at: [-57.6, -25.3], zoom: 900,
+ { id: 'paraguai', cover: 'img/capas/paraguai.jpg', thumb: 'img/capas/paraguai-p.jpg', group: 'Brasil', y0: 1864, title: 'Guerra do Paraguai', period: '1864–1870', place: 'Bacia do Prata', at: [-57.6, -25.3], zoom: 900,
    lead: 'A maior guerra da história da América do Sul colocou Brasil, Argentina e Uruguai contra o Paraguai de Solano López.' },
  { id: 'brasilia', group: 'Brasil', y0: 1956, title: 'Brasília: uma capital no meio do mapa', period: '1956–1960', place: 'Planalto Central', at: [-47.9, -15.8], zoom: 700, route: [[[-43.2, -22.9], [-47.9, -15.8]]],
    lead: 'Como e por que o Brasil levou a capital do litoral para o cerrado, numa cidade erguida em poucos anos.' },
@@ -322,7 +321,7 @@ window.STORIES_SOON = [
    lead: 'No meio da floresta, à beira do Guaporé, Portugal ergueu a maior fortaleza que construiu no Brasil para vigiar a fronteira com as terras espanholas.' },
  { id: 'rondon', group: 'Rondônia', y0: 1907, title: 'Rondon e a linha do telégrafo', period: '1907–1915', place: 'De Cuiabá a Porto Velho', at: [-61.0, -12.0], zoom: 700, route: [[[-56.1, -15.6], [-58.0, -14.0], [-60.15, -12.74], [-61.19, -11.67], [-61.95, -10.88], [-63.03, -9.91], [-63.9, -8.76]]],
    lead: 'A comissão chefiada por Cândido Rondon abriu caminho e estendeu fios de telégrafo pela floresta, fez contato com povos indígenas e acabou dando nome ao estado.' },
- { id: 'mamore', group: 'Rondônia', y0: 1907, title: 'Madeira-Mamoré, a ferrovia do diabo', period: '1907–1912', place: 'De Porto Velho a Guajará-Mirim', at: [-64.6, -9.8], zoom: 1100, route: [[[-63.9, -8.76], [-64.4, -9.3], [-65.0, -9.6], [-65.35, -10.3], [-65.34, -10.78]]],
+ { id: 'mamore', cover: 'img/capas/mamore.jpg', thumb: 'img/capas/mamore-p.jpg', group: 'Rondônia', y0: 1907, title: 'Madeira-Mamoré, a ferrovia do diabo', period: '1907–1912', place: 'De Porto Velho a Guajará-Mirim', at: [-64.6, -9.8], zoom: 1100, route: [[[-63.9, -8.76], [-64.4, -9.3], [-65.0, -9.6], [-65.35, -10.3], [-65.34, -10.78]]],
    lead: 'Trabalhadores de dezenas de países abriram 366 km de trilhos para escoar a borracha da Bolívia, contornando as cachoeiras do rio Madeira. Milhares morreram de malária no caminho.' },
  { id: 'borracha', group: 'Rondônia', y0: 1942, title: 'Os Soldados da Borracha', period: '1942–1945', place: 'Do Nordeste à Amazônia', at: [-52, -5], zoom: 330, route: [[[-38.5, -3.7], [-48.5, -1.45], [-60.0, -3.1], [-63.9, -8.76]]],
    lead: 'Na Segunda Guerra, os Aliados precisavam de borracha. Dezenas de milhares de nordestinos foram levados para os seringais, e muitos nunca voltaram.' },

@@ -4,8 +4,8 @@ Cada linha de FOCO: id -> (cx, cy) ponto de interesse em fração da imagem, par
 import sys, os
 from PIL import Image
 FOCO = {
- 'canudos': (.68, .5), 'cantino': (.33, .45), 'farroupilha': (.5, .5), 'paraguai': (.5, .5),
- 'inconfidencia': (.5, .35), 'bandeirantes': (.5, .3), 'mamore': (.5, .5), 'rondon': (.5, .3),
+ 'canudos': (.68, .5), 'cantino': (.27, .55), 'farroupilha': (.42, .5), 'paraguai': (.55, .55),
+ 'inconfidencia': (.42, .3), 'bandeirantes': (.35, .25), 'mamore': (.5, .5), 'rondon': (.5, .3),
  'napoleao': (.5, .5), 'africa': (.5, .4), 'muro': (.5, .5), 'brasilia': (.5, .5), 'forte': (.5, .5),
  'borracha': (.5, .4), 'magalhaes': (.5, .35), 'seda': (.5, .5),
 }
