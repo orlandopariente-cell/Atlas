@@ -6,12 +6,13 @@ Página única (HTML + D3 em canvas), sem servidor e sem etapa de build para rod
 ## O que tem
 
 - **Globo ⇄ Mapa** com transição animada e três projeções (Natural Earth, Equiretangular e Mercator)
-- **Fichas** de 177 países e dos 27 estados do Brasil, com bandeira, capital, área, idiomas, moeda, vizinhos
+- **Fichas** de 177 países e dos 27 estados do Brasil (todos com bandeira), com capital, área, idiomas, moeda, vizinhos
 - **Régua** de distâncias pelo caminho mais curto (círculo máximo)
 - **Camadas**: estilos de mapa (Atlas, Natural, Noite, Minimal), bandeiras, linhas notáveis, círculos de distorção, blocos (OTAN, UE, BRICS, Mercosul…)
 - **Quiz** por nome ou por bandeira, por continente ou pelos estados do Brasil
 - **Contos**: histórias reais narradas no mapa, com câmera, setas, linha do tempo e fotos de época
   - Canudos: a cidade de Belo Monte (1893–1897)
+  - Em breve: Tordesilhas, Bandeiras, Inconfidência Mineira, Farroupilha, Guerra do Paraguai, Brasília
 
 ## Rodar no seu computador
 
@@ -44,6 +45,7 @@ node build.js          # countries.json (países, 110m)
 node caps_pt.js        # capitais em português
 node flags_build.js    # flags.png + flags.json (usa Playwright)
 node flags_big.js      # flags/*.png
+node flags_states.js <pasta>  # bandeiras dos estados (pasta flags/uf do pacote flags-brasil)
 ```
 
 - `countries50.json`: contornos 50m de `world-atlas/countries-50m.json`, indexados pelo mesmo `id` de `countries.json`.
@@ -55,6 +57,7 @@ node flags_big.js      # flags/*.png
 - Contornos: [Natural Earth](https://www.naturalearthdata.com/) via [world-atlas](https://github.com/topojson/world-atlas) (domínio público)
 - Dados dos países: [mledoze/countries](https://github.com/mledoze/countries) (ODbL)
 - Estados do Brasil: [click_that_hood](https://github.com/codeforgermany/click_that_hood)
-- Bandeiras: [flag-icons](https://github.com/lipis/flag-icons) (MIT)
+- Bandeiras dos países: [flag-icons](https://github.com/lipis/flag-icons) (MIT)
+- Bandeiras dos estados: [flags-brasil](https://github.com/StrategicProjects/flags-brasil) (MIT), imagens do Wikimedia Commons em domínio público
 - Fotos dos contos: Wikimedia Commons, domínio público (autoria indicada em cada foto)
 - Biblioteca: [D3](https://d3js.org/)

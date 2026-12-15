@@ -14,6 +14,7 @@ window.STORIES = [
  title: 'Canudos: a cidade de Belo Monte',
  period: '1893–1897',
  place: 'Sertão da Bahia',
+ cover: 'img/canudos/village.jpg',
  lead: 'Uma comunidade religiosa de sertanejos pobres cresceu até virar uma das maiores cidades da Bahia. A República mandou quatro expedições militares para destruí-la.',
  legend: { s: 'Conselheiro e os sertanejos', r: 'Tropas da República', w: 'Rio', m: 'Trajeto' },
  sources: 'Euclides da Cunha, _Os Sertões_ (1902); José Calasans, estudos sobre Canudos; Walnice Nogueira Galvão, _No calor da hora_; Robert M. Levine, _O sertão prometido_. Números de população e de mortos são estimativas e variam entre os autores. Fotos: Flávio de Barros, fotógrafo do Exército em 1897, e outros autores, em domínio público no Wikimedia Commons.',
@@ -96,7 +97,7 @@ window.STORIES = [
    'Na serra do Cambaio, em janeiro de 1897, os sertanejos conheciam cada pedra e cada trilha da caatinga. Atacaram de surpresa e a expedição, sem munição e sem comida, teve de voltar.'
   ],
   cam: [-39.4, -10.45, 38], hl: ['BA'],
-  lines: [{ k: 'r', n: '2ª expedição: cerca de 550 soldados', p: [[-39.63, -10.98], [-39.33, -10.44], [-39.24, -10.15]] }],
+  lines: [{ k: 'r', n: '2ª expedição: cerca de 550 soldados', at: .22, p: [[-39.63, -10.98], [-39.33, -10.44], [-39.24, -10.15]] }],
   marks: [{ p: [-39.63, -10.98], n: 'Queimadas (fim da ferrovia)', k: 'city', at: 'r' }, { p: [-39.33, -10.44], n: 'Monte Santo', k: 'city', at: 'r' }, { p: [-39.24, -10.15], n: 'Serra do Cambaio (aprox.)', k: 'battle', at: 'r' }, { p: [-39.15, -9.95], n: 'Canudos', k: 'star', at: 'r' }]
  },
  {
@@ -153,4 +154,21 @@ window.STORIES = [
  }
  ]
 }
+];
+
+/* Próximos contos: aparecem na lista como "Em breve", com uma miniatura do mapa.
+   at: [lon, lat] do alfinete e centro da miniatura; zoom: escala da miniatura; route: linhas opcionais */
+window.STORIES_SOON = [
+ { id: 'tordesilhas', title: 'Tordesilhas: o mundo dividido ao meio', period: '1494', place: 'Oceano Atlântico', at: [-46.6, -5], zoom: 230, route: [[[-46.6, 12], [-46.6, -35]]],
+   lead: 'Portugal e Espanha traçaram uma linha no meio do Atlântico para dividir as terras que ainda iam descobrir. O Brasil nasceu do lado português dessa linha.' },
+ { id: 'bandeirantes', title: 'Bandeiras: o Brasil anda para oeste', period: 'séculos XVII e XVIII', place: 'Interior do Brasil', at: [-46.6, -23.5], zoom: 420, route: [[[-46.6, -23.5], [-50, -19], [-54, -16], [-56.1, -15.6]], [[-46.6, -23.5], [-44.5, -20.5], [-43.5, -20.4]]],
+   lead: 'Expedições que saíam de São Paulo atrás de indígenas para escravizar, ouro e pedras empurraram a fronteira muito além da linha de Tordesilhas.' },
+ { id: 'inconfidencia', title: 'Inconfidência Mineira', period: '1789–1792', place: 'Minas Gerais', at: [-43.5, -20.4], zoom: 1500, route: [[[-43.5, -20.4], [-43.2, -22.9]]],
+   lead: 'Em Vila Rica, uma conspiração contra os impostos sobre o ouro foi denunciada antes de começar. Tiradentes foi enforcado no Rio de Janeiro.' },
+ { id: 'farroupilha', title: 'Revolução Farroupilha', period: '1835–1845', place: 'Rio Grande do Sul', at: [-51.2, -30.0], zoom: 1300,
+   lead: 'Estancieiros gaúchos se rebelaram contra o Império, proclamaram a República Rio-Grandense e resistiram por dez anos.' },
+ { id: 'paraguai', title: 'Guerra do Paraguai', period: '1864–1870', place: 'Bacia do Prata', at: [-57.6, -25.3], zoom: 900,
+   lead: 'A maior guerra da história da América do Sul colocou Brasil, Argentina e Uruguai contra o Paraguai de Solano López.' },
+ { id: 'brasilia', title: 'Brasília: uma capital no meio do mapa', period: '1956–1960', place: 'Planalto Central', at: [-47.9, -15.8], zoom: 700, route: [[[-43.2, -22.9], [-47.9, -15.8]]],
+   lead: 'Como e por que o Brasil levou a capital do litoral para o cerrado, numa cidade erguida em poucos anos.' }
 ];
