@@ -11,3 +11,6 @@ Recortes feitos com `build/capas.py` a partir de imagens do Wikimedia Commons.
 | Revolução Farroupilha | Carga de cavalaria | Guilherme Litran, fim do século XIX | Domínio público |
 | Guerra do Paraguai | Batalha do Avaí | Pedro Américo, 1872–1877 (Museu Nacional de Belas Artes) | Domínio público |
 | Madeira-Mamoré | Construção da Estrada de Ferro Madeira-Mamoré | Fotografia publicada em 24 de maio de 1913 | Domínio público |
+| Rondon | Cândido Mariano da Silva Rondon | Fotografia, c. 1910 | Domínio público |
+| Napoleão na Rússia | Carte figurative des pertes successives en hommes de l'Armée Française dans la campagne de Russie | Charles Joseph Minard, 1869 | Domínio público |
+| A partilha da África | The Rhodes Colossus | Edward Linley Sambourne, revista _Punch_, 1892 | Domínio público |

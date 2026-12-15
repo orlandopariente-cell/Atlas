@@ -319,7 +319,7 @@ window.STORIES_SOON = [
  /* Rondônia */
  { id: 'forte', group: 'Rondônia', y0: 1776, title: 'O Real Forte Príncipe da Beira', period: '1776–1783', place: 'Rio Guaporé, Costa Marques', at: [-64.42, -12.43], zoom: 1300, route: [[[-60.0, -15.0], [-62.5, -13.5], [-64.42, -12.43], [-65.3, -11.4]]],
    lead: 'No meio da floresta, à beira do Guaporé, Portugal ergueu a maior fortaleza que construiu no Brasil para vigiar a fronteira com as terras espanholas.' },
- { id: 'rondon', group: 'Rondônia', y0: 1907, title: 'Rondon e a linha do telégrafo', period: '1907–1915', place: 'De Cuiabá a Porto Velho', at: [-61.0, -12.0], zoom: 700, route: [[[-56.1, -15.6], [-58.0, -14.0], [-60.15, -12.74], [-61.19, -11.67], [-61.95, -10.88], [-63.03, -9.91], [-63.9, -8.76]]],
+ { id: 'rondon', cover: 'img/capas/rondon.jpg', thumb: 'img/capas/rondon-p.jpg', group: 'Rondônia', y0: 1907, title: 'Rondon e a linha do telégrafo', period: '1907–1915', place: 'De Cuiabá a Porto Velho', at: [-61.0, -12.0], zoom: 700, route: [[[-56.1, -15.6], [-58.0, -14.0], [-60.15, -12.74], [-61.19, -11.67], [-61.95, -10.88], [-63.03, -9.91], [-63.9, -8.76]]],
    lead: 'A comissão chefiada por Cândido Rondon abriu caminho e estendeu fios de telégrafo pela floresta, fez contato com povos indígenas e acabou dando nome ao estado.' },
  { id: 'mamore', cover: 'img/capas/mamore.jpg', thumb: 'img/capas/mamore-p.jpg', group: 'Rondônia', y0: 1907, title: 'Madeira-Mamoré, a ferrovia do diabo', period: '1907–1912', place: 'De Porto Velho a Guajará-Mirim', at: [-64.6, -9.8], zoom: 1100, route: [[[-63.9, -8.76], [-64.4, -9.3], [-65.0, -9.6], [-65.35, -10.3], [-65.34, -10.78]]],
    lead: 'Trabalhadores de dezenas de países abriram 366 km de trilhos para escoar a borracha da Bolívia, contornando as cachoeiras do rio Madeira. Milhares morreram de malária no caminho.' },
@@ -334,9 +334,9 @@ window.STORIES_SOON = [
    lead: 'Por mais de mil anos, caravanas levaram seda, especiarias, papel, religiões e doenças entre a China e a Europa. Marco Polo foi um de muitos viajantes.' },
  { id: 'magalhaes', group: 'Mundo', y0: 1519, title: 'A primeira volta ao mundo', period: '1519–1522', place: 'Todos os oceanos', at: [-60, -20], zoom: 120, route: [[[-6.35, 36.78], [-25, 10], [-43.2, -22.9], [-67.5, -49.3], [-70.9, -53.5], [-90, -40]], [[150, 13], [123.9, 10.3], [127.4, 0.8], [100, -15], [18.5, -36], [-10, 10], [-6.35, 36.78]]],
    lead: 'Fernão de Magalhães partiu da Espanha com cinco navios e 239 homens. Três anos depois, um único navio voltou, com 18 sobreviventes: a Terra era redonda, e enorme.' },
- { id: 'napoleao', group: 'Mundo', y0: 1812, title: 'Napoleão na Rússia', period: '1812', place: 'Do rio Neman a Moscou', at: [30, 55], zoom: 650, route: [[[23.9, 54.9], [25.3, 54.7], [30.2, 55.2], [32.05, 54.78], [35.9, 55.5], [37.62, 55.75]]],
+ { id: 'napoleao', cover: 'img/capas/napoleao.jpg', thumb: 'img/capas/napoleao-p.jpg', group: 'Mundo', y0: 1812, title: 'Napoleão na Rússia', period: '1812', place: 'Do rio Neman a Moscou', at: [30, 55], zoom: 650, route: [[[23.9, 54.9], [25.3, 54.7], [30.2, 55.2], [32.05, 54.78], [35.9, 55.5], [37.62, 55.75]]],
    lead: 'Mais de 400 mil soldados entraram na Rússia; poucos milhares voltaram. Um famoso gráfico de 1869 conta essa tragédia numa única imagem.' },
- { id: 'africa', group: 'Mundo', y0: 1884, title: 'A partilha da África', period: '1884–1914', place: 'África', at: [20, 2], zoom: 160,
+ { id: 'africa', cover: 'img/capas/africa.jpg', thumb: 'img/capas/africa-p.jpg', group: 'Mundo', y0: 1884, title: 'A partilha da África', period: '1884–1914', place: 'África', at: [20, 2], zoom: 160,
    lead: 'Reunidas em Berlim, potências europeias dividiram um continente inteiro entre si, riscando fronteiras sem nenhum africano à mesa.' },
  { id: 'muro', group: 'Mundo', y0: 1961, title: 'O Muro de Berlim', period: '1961–1989', place: 'Berlim', at: [13.38, 52.52], zoom: 2200,
    lead: 'Durante 28 anos, um muro cortou uma cidade ao meio e virou o símbolo da Guerra Fria. Em 9 de novembro de 1989, multidões o derrubaram.' }
