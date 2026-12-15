@@ -91,7 +91,7 @@ window.STORIES = [
   ],
   img: [{ f: 'img/tordesilhas/cantino.jpg', c: 'O planisfério de Cantino (1502), o mapa mais antigo que sobrou com a linha de Tordesilhas desenhada: ela corta o Atlântico de cima a baixo e passa pela ponta do Brasil. Foi contrabandeado de Lisboa para a Itália.', a: 'Autor português desconhecido, 1502 · Biblioteca Estense, Módena · domínio público, via Wikimedia Commons' }],
   cam: [-48.6, -11, 2.6],
-  zones: [{ poly: [[-50, 6], [-46, 6], [-46, -35], [-50, -35]], n: 'Faixa das estimativas (46° a 50° O)', lab: [-48.3, 12.5] }],
+  zones: [{ poly: [[-50, 6], [-46, 6], [-46, -35], [-50, -35]], n: 'Faixa das estimativas (46° a 50° O)', lab: [-48.3, 8.5] }],
   lines: [TL],
   marks: [{ p: [-48.48, -1.45], n: 'Belém', k: 'city', at: 'r' }, { p: [-48.78, -28.48], n: 'Laguna', k: 'city', at: 'r' }]
  },

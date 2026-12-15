@@ -953,7 +953,7 @@ function storyList(){
 }
 function figHTML(st){
  const im=st.img||[];if(!im.length)return '';const k=clamp(ST.im||0,0,im.length-1),x=im[k];
- return `<figure class="fig"><button class="ph0" data-lb="${k}" aria-label="Ampliar foto"><img src="${esc(x.f)}" alt="${esc(x.c.replace(/_/g,''))}" loading="lazy"></button>
+ return `<figure class="fig"><button class="ph0" data-lb="${k}" aria-label="Ampliar foto"><img src="${esc(x.f)}" alt="${esc(x.c.replace(/_/g,''))}" loading="lazy" onerror="this.closest('figure').remove()"></button>
  <figcaption>${rich(x.c)}<small>${rich(x.a)}</small></figcaption>
  ${im.length>1?`<div class="th">${im.map((y,j)=>`<button data-im="${j}" class="${j===k?'on':''}" aria-label="Foto ${j+1}"><img src="${esc(y.f)}" alt="" loading="lazy"></button>`).join('')}</div>`:''}</figure>`;
 }
