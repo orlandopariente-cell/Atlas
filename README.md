@@ -10,7 +10,7 @@ Página única (HTML + D3 em canvas), sem servidor e sem etapa de build para rod
 - **Régua** de distâncias pelo caminho mais curto (círculo máximo)
 - **Camadas**: estilos de mapa (Atlas, Natural, Noite, Minimal), bandeiras, linhas notáveis, círculos de distorção, blocos (OTAN, UE, BRICS, Mercosul…)
 - **Quiz** por nome ou por bandeira, por continente ou pelos estados do Brasil
-- **Contos**: histórias reais narradas no mapa, com câmera, setas, linha do tempo e fotos de época
+- **Contos**: histórias reais narradas no mapa, com câmera, setas, linha do tempo e fotos de época. Prontos: Tratado de Tordesilhas e Guerra de Canudos. A lista é agrupada (Brasil, Rondônia, Mundo) e mostra os próximos como "Em breve"
   - Canudos: a cidade de Belo Monte (1893–1897)
   - Em breve: Tordesilhas, Bandeiras, Inconfidência Mineira, Farroupilha, Guerra do Paraguai, Brasília
 
@@ -33,7 +33,7 @@ python3 -m http.server 8000
 | `countries50.json` | Contornos mais detalhados (50m), carregados ao aproximar |
 | `states.json` | Estados do Brasil |
 | `flags.png`, `flags.json`, `flags/` | Bandeiras: sprite pequeno para o mapa e PNGs grandes para fichas e quiz |
-| `img/` | Fotos históricas usadas nos contos |
+| `img/` | Imagens históricas usadas nos contos; `img/capas/` tem as capas e miniaturas da lista |
 | `build/` | Scripts que geram os dados acima |
 
 ## Regenerar os dados
@@ -59,5 +59,6 @@ node flags_states.js <pasta>  # bandeiras dos estados (pasta flags/uf do pacote 
 - Estados do Brasil: [click_that_hood](https://github.com/codeforgermany/click_that_hood)
 - Bandeiras dos países: [flag-icons](https://github.com/lipis/flag-icons) (MIT)
 - Bandeiras dos estados: [flags-brasil](https://github.com/StrategicProjects/flags-brasil) (MIT), imagens do Wikimedia Commons em domínio público
-- Fotos dos contos: Wikimedia Commons, domínio público (autoria indicada em cada foto)
+- Imagens dos contos e das capas: Wikimedia Commons, domínio público ou licença livre (autoria indicada em cada imagem e em `img/capas/CREDITOS.md`)
+- Capas: `python3 -I build/capas.py <pasta_com_originais> img/capas` recorta capa (820×315) e miniatura (128×96)
 - Biblioteca: [D3](https://d3js.org/)

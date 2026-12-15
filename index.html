@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atlas interativo</title>
-<meta name="claude:search" content="Atlas interativo em português: um globo no espaço que se desenrola num mapa-múndi com transição animada. Fichas e bandeiras de países e dos estados do Brasil, e contos históricos narrados no mapa com câmera, alfinetes, setas, linha do tempo e fotos de época, como a Guerra de Canudos; outros contos vêm em breve. Tem régua de distâncias, blocos como OTAN e BRICS, estilos de mapa e quizzes de países, estados e bandeiras.">
+<meta name="claude:search" content="Atlas interativo em português: um globo no espaço que se desenrola num mapa-múndi com transição animada. Fichas e bandeiras de países e dos estados do Brasil, e contos históricos narrados no mapa com câmera, alfinetes, setas, linha do tempo e imagens de época: o Tratado de Tordesilhas e a Guerra de Canudos já estão prontos, e outros do Brasil, de Rondônia e do mundo vêm em breve. Tem régua de distâncias, blocos como OTAN e BRICS, estilos de mapa e quizzes de países, estados e bandeiras.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -116,14 +116,18 @@ blockquote cite{display:block;margin-top:8px;font-style:normal;color:var(--muted
 .stnav .btn:disabled{opacity:.35;cursor:default}
 .stnav .cnt{font-size:13px;color:var(--muted);white-space:nowrap;padding:0 4px}
 .prev{border-radius:16px;overflow:hidden;background:var(--soft);margin:4px 0 14px}
-.prev .pim{display:block;width:100%;height:190px;object-fit:cover;background:#cfd9e2}
-.prev .pv{padding:14px 16px 16px}.prev h3{margin:2px 0 6px;font-size:22px}.prev p{font-size:15px;line-height:1.5;margin:0 0 12px}
+.prev .pim{display:block;width:100%;height:178px;object-fit:cover;background:#cfd9e2}
+.prev .pv{padding:12px 16px 14px}.prev h3{margin:2px 0 6px;font-size:20px}.prev p{font-size:14.5px;line-height:1.5;margin:0 0 12px}
 .prev .meta{font-size:13px;color:var(--muted)}
 .soonb{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:10px;background:var(--line);color:var(--muted);font:600 14px Inter,sans-serif}
-.sitem{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid var(--line);background:none;color:var(--ink);border-radius:14px;padding:8px;margin:0 0 8px;cursor:pointer;font:inherit}
-.sitem:hover{border-color:var(--accent)}.sitem.on{border-color:var(--accent);box-shadow:0 0 0 2px rgba(255,90,54,.25)}
-.sitem img{width:64px;height:44px;border-radius:9px;object-fit:cover;flex:none;background:#cfd9e2}
-.sitem b{display:block;font:600 15.5px/1.2 Outfit,Inter,sans-serif}.sitem small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.sgrp{margin:0 0 6px}.sgrp summary{display:flex;align-items:baseline;gap:8px;cursor:pointer;font:600 16px Outfit,Inter,sans-serif;padding:8px 2px;list-style:none}.sgrp summary::-webkit-details-marker{display:none}
+.sgrp summary:before{content:'▸';color:var(--muted);transition:transform .2s;display:inline-block}.sgrp[open] summary:before{transform:rotate(90deg)}
+.sgrp summary span{font:500 12px Inter,sans-serif;color:var(--muted);margin-left:auto}
+.sitem{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid transparent;background:none;color:var(--ink);border-radius:10px;padding:5px 8px 5px 5px;margin:0 0 2px;cursor:pointer;font:inherit}
+.sitem:hover{background:var(--soft)}.sitem.on{border-color:var(--accent);box-shadow:0 0 0 2px rgba(255,90,54,.25)}
+.sitem img{width:46px;height:34px;border-radius:7px;object-fit:cover;flex:none;background:#cfd9e2}
+.sitem b{display:block;font:600 14.5px/1.2 Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sitem small{display:block;font-size:12px;color:var(--muted);margin-top:1px}
+.sitem .ok{font-style:normal;font-size:11px;font-weight:600;color:#fff;background:var(--accent);border-radius:999px;padding:3px 8px;flex:none}
 .sitem .tx{flex:1;min-width:0}.sitem em{font-style:normal;font-size:11.5px;font-weight:600;color:var(--muted);background:var(--soft);border-radius:999px;padding:3px 8px;flex:none}
 .sitem.off b{color:var(--muted)}
 .story{display:block;width:100%;text-align:left;border:1px solid var(--line);background:none;color:var(--ink);border-radius:14px;padding:14px;margin:10px 0;cursor:pointer;font:inherit}
@@ -164,7 +168,7 @@ blockquote cite{display:block;margin-top:8px;font-style:normal;color:var(--muted
 .track button.ie span{color:#cfdbe6}
 .track button span{max-width:110px;overflow:hidden;text-overflow:ellipsis}
 #tl .track button:not(.on):not(.ie) span{display:none}
-#tl .track button:not(.on):hover span{display:block;position:absolute;top:26px;background:#0b1520;border-radius:6px;padding:2px 7px;color:#fff;z-index:2}
+#tl .track button:not(.on):not(.ie):hover span{display:block;position:absolute;top:26px;background:#0b1520;border-radius:6px;padding:2px 7px;color:#fff;z-index:2}
 @media(max-width:760px){
  header{flex-wrap:wrap;gap:8px;padding-bottom:8px}h1{font-size:20px;flex:1}
  .hrow{order:3;width:100%;flex:none;overflow-x:auto;scrollbar-width:none}.hrow .grow{display:none}#q{width:170px;flex:none}
@@ -470,7 +474,7 @@ function drawMeasure(){
 
 /* ---------- stories: drawing ---------- */
 const ST={s:null,i:0,t0:Infinity,e:1,prev:null,prevT:0,keep:new Set()};
-const LCOL={s:'#ff5a36',r:'#1f3b57',w:'#2a7fc4',m:'#ffffff'};
+const LCOL={s:'#ff5a36',r:'#1f3b57',w:'#2a7fc4',m:'#ffffff',d:'#d62f1f'};
 const storyStep=()=>ST.s?ST.s.steps[ST.i]:null;
 const rich=t=>esc(t).replace(/_(.+?)_/g,'<i>$1</i>');
 function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -554,6 +558,9 @@ function drawTown(z,e=1){
  if(burn){ctx.fillStyle='rgba(60,60,60,.16)';for(let i=0;i<n;i+=9){const h=L.houses[i],xy=G(h.x,h.y);if(!xy||h.f>=.22)continue;for(let j=1;j<4;j++){ctx.beginPath();ctx.arc(xy[0]+j*hl*.6,xy[1]-j*hd*2.6,hd*(1.2+j*.7),0,7);ctx.fill()}}}
  ctx.restore();
 }
+// polygon zone; d3 wants small polygons wound clockwise, so flip the ring if it came out as 'everything but'
+function polyOf(z){if(z._g)return z._g;const ring=z.poly.concat([z.poly[0]]);let g={type:'Polygon',coordinates:[ring]};
+ if(d3.geoArea(g)>2*Math.PI)g={type:'Polygon',coordinates:[ring.slice().reverse()]};return z._g=g}
 // keys let an element that is in two chapters in a row stay on screen during the transition
 const elKey=o=>o._k||(o._k=JSON.stringify(o,(k,v)=>k[0]==='_'?undefined:v));
 function stepEls(st){
@@ -566,17 +573,18 @@ function drawEl(el,e,a){
  if(el.t==='hl'){const f=byId[o];if(!f)return;const fa=clamp((180-S.k)/120,0,1)*.2;
   ctx.beginPath();path(geo(f));if(fa>0){ctx.fillStyle=`rgba(255,90,54,${fa})`;ctx.fill()}ctx.strokeStyle='#ff5a36';ctx.lineWidth=2.2;ctx.stroke();return}
  if(el.t==='z'){const z=o;
-  ctx.beginPath();path(d3.geoCircle().center(z.c).radius(z.r).precision(3)());ctx.fillStyle=z.town?'rgba(214,190,150,.45)':'rgba(255,90,54,.2)';ctx.fill();
+  ctx.beginPath();path(z.poly?polyOf(z):d3.geoCircle().center(z.c).radius(z.r).precision(3)());ctx.fillStyle=z.poly?'rgba(214,47,31,.14)':z.town?'rgba(214,190,150,.45)':'rgba(255,90,54,.2)';ctx.fill();
   ctx.setLineDash([7,6]);ctx.strokeStyle='#ff5a36';ctx.lineWidth=2.2;ctx.stroke();ctx.setLineDash([]);
   if(z.town)drawTown(z,e);
-  const top=[z.c[0],z.c[1]+z.r];if(visible(top)){const xy=pr(top);text(z.n,xy[0],xy[1]-14,14,600)}return}
+  const top=z.poly?(z.lab||d3.geoCentroid(polyOf(z))):[z.c[0],z.c[1]+z.r];if(z.n&&visible(top)){const xy=pr(top);text(z.n,xy[0],xy[1]-14,14,600)}return}
  if(el.t==='l'){const l=o;
   const lp=clamp((e-(l.d||0))/.5,0,1);if(lp<=0)return;
   const d=dens(l),n=Math.max(2,Math.ceil(lp*(d.length-1))+1),pts=d.slice(0,n),col=LCOL[l.k]||'#fff';
   ctx.beginPath();path({type:'LineString',coordinates:pts});
   if(l.k==='w'){ctx.strokeStyle='rgba(255,255,255,.7)';ctx.lineWidth=6;ctx.stroke();ctx.strokeStyle=col;ctx.lineWidth=3;ctx.stroke()}
+  else if(l.k==='d'){ctx.strokeStyle='rgba(255,255,255,.85)';ctx.lineWidth=7;ctx.stroke();ctx.strokeStyle=col;ctx.lineWidth=3.5;ctx.setLineDash([12,7]);ctx.stroke();ctx.setLineDash([])}
   else{ctx.strokeStyle=l.k==='m'?LCOL.r:'#fff';ctx.lineWidth=7.5;ctx.stroke();ctx.strokeStyle=col;ctx.lineWidth=4.5;if(l.k==='m')ctx.setLineDash([9,8]);ctx.stroke();ctx.setLineDash([])}
-  if(l.arrow!==false&&l.k!=='w'){const tip=pts[pts.length-1];if(visible(tip)){const a2=pr(tip);let b=null;for(let j=pts.length-2;j>=0;j--){const q=pr(pts[j]);if(Math.hypot(q[0]-a2[0],q[1]-a2[1])>8){b=q;break}}if(b)arrowHead(a2,Math.atan2(a2[1]-b[1],a2[0]-b[0]),l.k==='m'?LCOL.r:col)}}
+  if(l.arrow!==false&&l.k!=='w'&&l.k!=='d'){const tip=pts[pts.length-1];if(visible(tip)){const a2=pr(tip);let b=null;for(let j=pts.length-2;j>=0;j--){const q=pr(pts[j]);if(Math.hypot(q[0]-a2[0],q[1]-a2[1])>8){b=q;break}}if(b)arrowHead(a2,Math.atan2(a2[1]-b[1],a2[0]-b[0]),l.k==='m'?LCOL.r:col)}}
   if(lp>.6&&l.n){const m=l.np||d[Math.floor(d.length*(l.at??.5))];if(visible(m)){const xy=pr(m);text(l.n,xy[0],xy[1]-16,13,600)}}
   return}
  if(el.t==='m'&&visible(o.p)){const xy=pr(o.p);if(xy)drawMark(o,xy,e)}
@@ -807,7 +815,7 @@ function trackLayout(){
  const st=s.steps,iI=st.findIndex(x=>x.kind==='intro'),iE=st.findIndex(x=>x.kind==='epi');
  const xI=pad,xE=w-pad,a0=iI>=0?pad+Math.min(110,w*.14):pad,a1=iE>=0?w-pad-Math.min(110,w*.14):w-pad;
  const T=st.filter(x=>!x.kind&&x.tt!=null),tEnd=Math.max(...T.map(x=>[].concat(x.tt).pop()))+.35;
- const u=t=>-Math.log(tEnd-t),t0=Math.min(...T.map(x=>[].concat(x.tt)[0])),U0=u(t0),U1=u(tEnd-.35);
+ const u=s.scale==='lin'?(t=>t):(t=>-Math.log(tEnd-t)),t0=Math.min(...T.map(x=>[].concat(x.tt)[0])),U0=u(t0),U1=u(tEnd-.35);
  const raw=t=>a0+(u(t)-U0)/(U1-U0)*(a1-a0);
  const xs=st.map(x=>x.kind==='intro'?xI:x.kind==='epi'?xE:raw([].concat(x.tt)[0]));
  // keep dots at least `g` px apart, then squeeze back into the axis
@@ -833,7 +841,9 @@ function updTrack(){
  s.steps.forEach((x,j)=>{if(x.kind)return;const y=Math.floor([].concat(x.tt)[0]),px=L.xs[j];if(y===lastY||px-lastX<30)return;html+=`<span class="tk" style="left:${px}px">${y}</span>`;lastX=px;lastY=y});
  $('#tks').innerHTML=html;
 }
-$('#track').addEventListener('click',e=>{const b=e.target.closest('button');if(b)goStep(+b.dataset.sj)});
+$('#track').addEventListener('click',e=>{let b=e.target.closest('button');
+ if(!b){let d=1e9;for(const x of $('#track').querySelectorAll('button')){const r=x.getBoundingClientRect(),k=Math.abs(r.x+r.width/2-e.clientX);if(k<d&&k<24){d=k;b=x}}}
+ if(b)goStep(+b.dataset.sj)});
 $('#tlPrev').onclick=()=>goStep(ST.i-1);$('#tlNext').onclick=()=>goStep(ST.i+1);
 addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(F.length&&STORIES.some(x=>x.id===id)&&(!ST.s||ST.s.id!==id))openStory(id)});
 document.addEventListener('keydown',e=>{
@@ -916,6 +926,7 @@ function quizBox(){
 const thumbC={};
 function mapThumb(x){
  if(thumbC[x.id])return thumbC[x.id];if(!F.length)return '';
+ const c0=x.steps&&x.steps[0].cam;if(!x.at&&c0)x={...x,at:[c0[0],c0[1]],zoom:x.zoom||180*c0[2]};if(!x.at)return '';
  const w=440,h=240,c=document.createElement('canvas');c.width=w*2;c.height=h*2;const g=c.getContext('2d');g.scale(2,2);
  const p=d3.geoOrthographic().rotate([-x.at[0],-x.at[1]]).scale(x.zoom||420).translate([w/2,h/2]).clipAngle(90),gp=d3.geoPath(p,g);
  g.fillStyle='#b4d2e6';g.fillRect(0,0,w,h);
@@ -927,16 +938,18 @@ function mapThumb(x){
  return thumbC[x.id]=c.toDataURL('image/jpeg',.85);
 }
 const SOON=window.STORIES_SOON||[];
+const GROUPS=['Brasil','Rondônia','Mundo'];
 function storyList(){
  const all=[...STORIES.map(x=>({...x,ok:true})),...SOON];
  const sel=all.find(x=>x.id===ST.pick)||all[0];
- const im=x=>x.cover||mapThumb(x);
- return `<h2>Contos</h2><p class="sub">Histórias reais contadas no mapa: a câmera viaja sozinha, com setas, fotos e uma linha do tempo.</p>
- <div class="prev"><img class="pim" src="${esc(im(sel))}" alt=""><div class="pv"><p class="meta">${esc(sel.place)} · ${esc(sel.period)}${sel.ok?` · ${sel.steps.length} capítulos`:''}</p>
+ const cov=x=>x.cover||mapThumb(x),th=x=>x.thumb||x.cover||mapThumb(x);
+ const groups=[...new Set([...GROUPS,...all.map(x=>x.group||'Outros')])].map(g=>[g,all.filter(x=>(x.group||'Outros')===g).sort((a,b)=>(a.y0??0)-(b.y0??0))]).filter(g=>g[1].length);
+ return `<h2>Contos</h2><p class="sub">Histórias reais contadas no mapa, com câmera, setas, fotos e linha do tempo.</p>
+ <div class="prev"><img class="pim" src="${esc(cov(sel))}" alt=""><div class="pv"><p class="meta">${esc(sel.group||'')} · ${esc(sel.place)} · ${esc(sel.period)}${sel.ok?` · ${sel.steps.length} capítulos`:''}</p>
  <h3>${esc(sel.title)}</h3><p>${esc(sel.lead)}</p>
  ${sel.ok?`<button class="btn" data-story="${esc(sel.id)}">Iniciar conto <svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>`:`<span class="soonb">Em breve</span>`}</div></div>
- <h3>Escolha um conto</h3>
- ${all.map(x=>`<button class="sitem${x===sel?' on':''}${x.ok?'':' off'}" data-pick="${esc(x.id)}"><img src="${esc(im(x))}" alt=""><span class="tx"><b>${esc(x.title)}</b><small>${esc(x.period)} · ${esc(x.place)}</small></span>${x.ok?'':'<em>Em breve</em>'}</button>`).join('')}`;
+ ${groups.map(([g,xs])=>`<details class="sgrp" ${ST.closed&&ST.closed[g]?'':'open'} data-g="${esc(g)}"><summary>${esc(g)}<span>${xs.filter(x=>x.ok).length} de ${xs.length} prontos</span></summary>
+ ${xs.map(x=>`<button class="sitem${x===sel?' on':''}${x.ok?'':' off'}" data-pick="${esc(x.id)}"><img src="${esc(th(x))}" alt="" loading="lazy"><span class="tx"><b>${esc(x.title)}</b><small>${esc(x.period)}</small></span>${x.ok?'<i class="ok">Pronto</i>':'<em>Em breve</em>'}</button>`).join('')}</details>`).join('')}`;
 }
 function figHTML(st){
  const im=st.img||[];if(!im.length)return '';const k=clamp(ST.im||0,0,im.length-1),x=im[k];
@@ -957,7 +970,7 @@ function storyBox(){
  ${st.p.map(x=>`<p>${rich(x)}</p>`).join('')}
  ${st.q?`<blockquote>“${esc(st.q.t)}”<cite>${rich(st.q.a)}</cite></blockquote>`:''}
  ${st.box?`<div class="note"><b>${esc(st.box.t)}</b><br>${esc(st.box.p)}</div>`:''}
- ${kinds.length?`<div class="keys">${kinds.map(k=>`<span><i style="background:${k==='m'?`repeating-linear-gradient(90deg,${LCOL.r} 0 6px,transparent 6px 10px)`:LCOL[k]}"></i>${esc(s.legend[k]||'')}</span>`).join('')}</div>`:''}
+ ${kinds.length?`<div class="keys">${kinds.filter(k=>s.legend[k]).map(k=>`<span><i style="background:${k==='m'||k==='d'?`repeating-linear-gradient(90deg,${k==='d'?LCOL.d:LCOL.r} 0 6px,transparent 6px 10px)`:LCOL[k]}"></i>${esc(s.legend[k]||'')}</span>`).join('')}</div>`:''}
  <div class="mdots">${s.steps.map((x,j)=>`<button data-sj="${j}" class="${j===ST.i?'on':''}" title="${esc(x.y)}: ${esc(x.t)}">${j+1}</button>`).join('')}</div>
  ${last?`<p class="src"><b>Para ir além:</b> ${rich(s.sources)}</p>`:''}
  <button class="lk" data-st="exit">Sair do conto</button></div>
@@ -973,7 +986,7 @@ function intro(){
 }
 function panel(){
  if(F.length&&W)setup();
- {const pw=S.mode==='story'?'460px':'370px',el=$('#panel');if(el.style.getPropertyValue('--pw')!==pw){el.style.setProperty('--pw',pw);if(W)requestAnimationFrame(resize)}}
+ {const pw=S.mode==='story'?'540px':'400px',el=$('#panel');if(el.style.getPropertyValue('--pw')!==pw){el.style.setProperty('--pw',pw);if(W)requestAnimationFrame(resize)}}
  $('#panel').style.display=S.panel?'':'none';
  $('#show').style.display=!S.panel&&(S.mode!=='explore'||S.sel)?'block':'none';
  let h='';
@@ -987,6 +1000,7 @@ function panel(){
  if(ST.s)updTrack();
 }
 function showPanel(){const was=S.panel;S.panel=true;panel();if(!was)resize()}
+pc.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.sgrp')){ST.closed=ST.closed||{};ST.closed[d.dataset.g]=!d.open}},true);
 pc.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.go)select(byId[d.go]);
@@ -1076,7 +1090,7 @@ function resize(){
  const r=stage.getBoundingClientRect();
  const old=W?sc(B.key):0;W=r.width;H=r.height;DPR=Math.min(2,devicePixelRatio||1);
  cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
- const wide=W>760,side=wide&&S.panel&&!S.pf?Math.min((S.mode==='story'?460:370)+12,W*.45):0;
+ const wide=W>760,side=wide&&S.panel&&!S.pf?Math.min((S.mode==='story'?540:400)+12,W*.46):0;
  WU=W-side;HU=!wide&&S.panel?H*.52:H;
  CX=WU/2;CY=HU/2+(wide?0:6);
  $('#tl').style.right=(side?side+16:16)+'px';

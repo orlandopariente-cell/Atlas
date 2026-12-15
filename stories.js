@@ -8,13 +8,159 @@
    kind: 'intro' | 'epi' (ficam fora do eixo do tempo); tt: ano decimal ou [início, fim] para posicionar na linha do tempo
    img: [{f: 'img/arquivo.jpg', c: 'legenda', a: 'crédito'}]
    Em textos, _assim_ vira itálico. */
+const TL = { k: 'd', n: 'Linha de Tordesilhas (aprox.)', arrow: false, at: .12, p: [[-48.6, 10], [-48.6, -36]] };
+
 window.STORIES = [
+/* Tordesilhas: a linha do tratado aparece em vários capítulos com a mesma definição (TL), assim ela fica na tela entre eles. */
 {
- id: 'canudos',
+ id: 'tordesilhas', group: 'Brasil', y0: 1494, scale: 'lin',
+ title: 'Tordesilhas: o mundo dividido ao meio',
+ period: '1479–1750',
+ place: 'Oceano Atlântico',
+ lead: 'Antes de qualquer europeu pisar no Brasil, Portugal e Castela já tinham riscado uma linha no mapa para dividir entre si as terras que ainda iam descobrir.',
+ legend: { s: 'Portugal', r: 'Castela (Espanha)', d: 'Linha divisória', m: 'Trajeto' },
+ sources: 'Texto do Tratado de Tordesilhas (1494), Arquivo Nacional da Torre do Tombo e Archivo General de Indias; Jaime Cortesão, _História dos Descobrimentos Portugueses_; Boris Fausto, _História do Brasil_. A posição exata da linha nunca foi medida na época: os mapas de hoje usam estimativas, que variam alguns graus.',
+ steps: [
+ {
+  kind: 'intro', y: '1494', t: 'Uma linha no meio do oceano',
+  p: [
+   'Em 1494, numa cidadezinha de Castela chamada Tordesilhas, os reis de Portugal e de Castela assinaram um acordo curioso: dividir o mundo em duas metades. Tudo o que ficasse a leste de uma linha imaginária no Atlântico seria de Portugal; tudo a oeste, de Castela.',
+   'Ninguém sabia direito o que havia do outro lado do oceano. O Brasil ainda não tinha sido visto por nenhum europeu, e já estava, em parte, prometido a Portugal.'
+  ],
+  cam: [-30, 12, 1.15], hl: ['PRT', 'ESP'],
+  lines: [TL],
+  marks: [{ p: [-5.0, 41.52], n: 'Tordesilhas', k: 'star', at: 'r' }]
+ },
+ {
+  tt: 1479, y: '1479', t: 'Dois reinos de olho no mar',
+  p: [
+   'No século XV, Portugal era a maior potência naval da Europa. Seus navegadores desciam a costa da África, ilha por ilha, cabo por cabo, atrás de ouro, escravizados e de um caminho por mar até as especiarias da Índia.',
+   'Castela, o reino vizinho, também queria sua parte. Depois de uma guerra, os dois assinaram em 1479 o Tratado de Alcáçovas: as Canárias ficavam com Castela, e o mar ao sul delas, com Portugal. Em 1488, Bartolomeu Dias dobrou o extremo sul da África.'
+  ],
+  cam: [-6, 3, 1.18], hl: ['PRT', 'ESP'],
+  zones: [{ poly: [[-19, 29.6], [-13, 29.6], [-13, 27.3], [-19, 27.3]], n: 'Canárias', lab: [-15.5, 29.4] }],
+  lines: [
+   { k: 's', n: 'Navegações portuguesas pela costa da África', at: .22, p: [[-9.14, 38.72], [-16.9, 32.6], [-17.5, 21], [-23.5, 15], [-17.5, 9], [-1.2, 4.9], [9.5, 2], [12, -6], [13, -16], [15.5, -27], [18.5, -34.4]] },
+   { k: 'm', n: 'Alcáçovas: ao sul, Portugal', arrow: false, np: [-47, 27.3], p: [[-60, 27.3], [-13.5, 27.3]] }
+  ],
+  marks: [{ p: [-9.14, 38.72], n: 'Lisboa', k: 'cap', at: 'l' }, { p: [18.47, -34.36], n: 'Cabo da Boa Esperança (1488)', k: 'city', at: 'r' }]
+ },
+ {
+  tt: 1492.6, y: '1492–1493', t: 'Colombo volta pelo caminho errado',
+  p: [
+   'Em 1492, Cristóvão Colombo, um genovês a serviço dos reis de Castela, partiu para o oeste tentando chegar à Ásia. Em 12 de outubro desembarcou numa ilha das Bahamas: tinha chegado a um continente que os europeus não conheciam.',
+   'Na volta, uma tempestade o empurrou para Lisboa. O rei português, Dom João II, recebeu Colombo e disse que as terras eram dele, pelo Tratado de Alcáçovas, já que ficavam ao sul das Canárias. Começava a briga.'
+  ],
+  cam: [-42, 26, 1.55], hl: ['PRT', 'ESP'],
+  lines: [
+   { k: 'r', n: 'Ida, 1492', at: .55, p: [[-6.89, 37.23], [-17.24, 28.09], [-45, 26.5], [-74.5, 24.05]] },
+   { k: 'r', n: 'Volta, 1493', at: .45, d: .25, p: [[-72, 19.9], [-50, 32], [-25.2, 37.0], [-9.14, 38.72]] }
+  ],
+  marks: [{ p: [-6.89, 37.23], n: 'Palos', k: 'city', at: 'b' }, { p: [-74.5, 24.05], n: 'Bahamas, 12 out. 1492', k: 'star', at: 'b' }, { p: [-9.14, 38.72], n: 'Lisboa', k: 'cap', at: 'l' }]
+ },
+ {
+  tt: 1493.35, y: '1493', t: 'O papa risca a primeira linha',
+  p: [
+   'Castela correu ao papa Alexandre VI, que era espanhol. Em maio de 1493 ele publicou a bula _Inter caetera_: as terras a oeste de uma linha traçada cem léguas além dos Açores e de Cabo Verde seriam de Castela.',
+   'Para Portugal, era um desastre: a linha passava tão perto da África que deixava aos portugueses só o caminho do sul. Dom João II não aceitou e chamou Castela para negociar diretamente.'
+  ],
+  cam: [-30, 15, 1.5], hl: ['PRT', 'ESP'],
+  lines: [{ k: 'm', n: 'Bula de 1493: 100 léguas (aprox.)', arrow: false, at: .3, p: [[-38, 60], [-38, -50]] }],
+  marks: [{ p: [12.45, 41.9], n: 'Roma', k: 'church', at: 'r' }, { p: [-27.5, 38.6], n: 'Açores', k: 'city', at: 'r' }, { p: [-23.6, 15.1], n: 'Cabo Verde', k: 'city', at: 'r' }]
+ },
+ {
+  tt: 1494.43, y: '7 jun. 1494', t: 'O Tratado de Tordesilhas',
+  p: [
+   'Em 7 de junho de 1494, em Tordesilhas, os enviados dos dois reinos chegaram a um acordo. A linha andou para oeste: em vez de cem, ficaria a 370 léguas de Cabo Verde. O resto continuava igual: a leste, Portugal; a oeste, Castela.',
+   'Essas 270 léguas a mais parecem pouco, mas foram decisivas: foi por causa delas que um pedaço da América do Sul, que ninguém em Lisboa tinha visto, ficou do lado português.'
+  ],
+  q: { t: 'Que se trace e assinale pelo dito mar Oceano uma raia ou linha direita de polo a polo (...) a trezentas e setenta léguas das ilhas de Cabo Verde, para a parte do poente.', a: 'Tratado de Tordesilhas, 1494 (tradução livre)' },
+  cam: [-32, 8, 1.45], hl: ['PRT', 'ESP'],
+  lines: [
+   { k: 'm', n: 'Bula de 1493: 100 léguas (aprox.)', arrow: false, at: .3, p: [[-38, 60], [-38, -50]] },
+   { k: 'm', n: '+270 léguas', p: [[-38.5, 14], [-48, 14]], d: .3 },
+   TL
+  ],
+  marks: [{ p: [-5.0, 41.52], n: 'Tordesilhas', k: 'star', at: 'r' }, { p: [-23.6, 15.1], n: 'Cabo Verde', k: 'city', at: 'r' }]
+ },
+ {
+  tt: 1494.6, y: '1494–1495', t: 'Onde fica a linha?',
+  p: [
+   'Havia um problema: ninguém sabia onde a linha ficava de verdade. Cada reino media a légua de um jeito, o tratado não dizia de qual ilha de Cabo Verde contar, e não existia forma confiável de medir a longitude no mar.',
+   'O próprio tratado previa que, em dez meses, os dois reinos mandariam navios com pilotos e astrônomos para marcar a linha. Isso nunca aconteceu. Hoje, as estimativas a colocam em algum ponto entre 46° e 50° oeste. Os livros escolares costumam desenhá-la passando perto de Belém, no Pará, e de Laguna, em Santa Catarina.'
+  ],
+  img: [{ f: 'img/tordesilhas/cantino.jpg', c: 'O planisfério de Cantino (1502), o mapa mais antigo que sobrou com a linha de Tordesilhas desenhada: ela corta o Atlântico de cima a baixo e passa pela ponta do Brasil. Foi contrabandeado de Lisboa para a Itália.', a: 'Autor português desconhecido, 1502 · Biblioteca Estense, Módena · domínio público, via Wikimedia Commons' }],
+  cam: [-48.6, -11, 2.6],
+  zones: [{ poly: [[-50, 6], [-46, 6], [-46, -35], [-50, -35]], n: 'Faixa das estimativas (46° a 50° O)', lab: [-48.3, 12.5] }],
+  lines: [TL],
+  marks: [{ p: [-48.48, -1.45], n: 'Belém', k: 'city', at: 'r' }, { p: [-48.78, -28.48], n: 'Laguna', k: 'city', at: 'r' }]
+ },
+ {
+  tt: 1500.3, y: '22 abr. 1500', t: 'Cabral chega do lado certo',
+  p: [
+   'Em março de 1500, a frota de Pedro Álvares Cabral saiu de Lisboa rumo à Índia. Para pegar bons ventos, afastou-se muito da África, para oeste. Em 22 de abril, avistou terra: um monte que batizou de Pascoal, no sul da Bahia de hoje.',
+   'A terra ficava a leste da linha. Era de Portugal pelo tratado assinado seis anos antes. Depois de alguns dias, a frota seguiu viagem para a Índia, contornando a África.'
+  ],
+  cam: [-22, -8, 1.25], hl: ['PRT'],
+  lines: [
+   { k: 's', n: 'Frota de Cabral', at: .35, p: [[-9.14, 38.72], [-15.5, 28], [-24, 15], [-30, -2], [-39.0, -16.4]] },
+   { k: 's', d: .35, p: [[-39.0, -16.4], [-20, -30], [18.5, -36], [40, -15], [55, 5], [75.78, 11.25]] },
+   TL
+  ],
+  marks: [{ p: [-39.0, -16.4], n: 'Porto Seguro, 22 abr. 1500', k: 'star', at: 'l' }, { p: [-9.14, 38.72], n: 'Lisboa', k: 'cap', at: 'r' }, { p: [75.78, 11.25], n: 'Calicute (Índia)', k: 'city', at: 'r' }]
+ },
+ {
+  tt: 1529.3, y: '1529', t: 'E do outro lado do mundo?',
+  p: [
+   'Uma linha de polo a polo dá a volta na Terra. Do outro lado do planeta, ela caía na Ásia, perto das ilhas Molucas, as ilhas das especiarias, que os dois reinos queriam.',
+   'Depois da viagem de Fernão de Magalhães, que chegou às Molucas a serviço de Castela, a briga voltou. Em 1529, no Tratado de Saragoça, Castela vendeu a Portugal sua pretensão sobre as Molucas e uma nova linha foi traçada no Pacífico. Mesmo assim, a Espanha ocupou as Filipinas, do lado português.'
+  ],
+  cam: [138, 5, 1.6],
+  lines: [{ k: 'd', n: 'Linha de Saragoça, 1529 (aprox.)', arrow: false, at: .35, p: [[144.5, 50], [144.5, -45]] }],
+  marks: [{ p: [127.38, 0.79], n: 'Molucas', k: 'star', at: 'l' }, { p: [120.98, 14.6], n: 'Filipinas (espanholas)', k: 'city', at: 'l' }]
+ },
+ {
+  tt: [1555, 1654], y: '1555–1654', t: 'Quem ficou de fora',
+  p: [
+   'O tratado só valia para Portugal e Castela. França, Inglaterra e Holanda nunca o aceitaram. O rei Francisco I da França teria dito que gostaria de ver a cláusula do testamento de Adão que o excluía da partilha do mundo.',
+   'Os franceses tentaram se instalar no Rio de Janeiro e no Maranhão, e os holandeses dominaram boa parte do Nordeste por mais de vinte anos. Todos acabaram expulsos pelos portugueses.'
+  ],
+  cam: [-42, -13, 3.2], hl: ['BRA'],
+  lines: [TL],
+  marks: [{ p: [-44.3, -2.53], n: 'São Luís: França Equinocial (1612–1615)', k: 'battle', at: 'r' }, { p: [-34.88, -8.05], n: 'Recife: domínio holandês (1630–1654)', k: 'battle', at: 'l' }, { p: [-43.17, -22.91], n: 'Rio: França Antártica (1555–1567)', k: 'battle', at: 'r' }]
+ },
+ {
+  tt: [1580, 1750], y: '1580–1750', t: 'A linha anda para oeste',
+  p: [
+   'De 1580 a 1640, o mesmo rei governou Portugal e Espanha, na chamada União Ibérica, e a linha perdeu importância. Bandeirantes saídos de São Paulo avançaram para o interior atrás de indígenas para escravizar, ouro e pedras, e povoados portugueses surgiram muito a oeste da linha.',
+   'Em 1750, o Tratado de Madri substituiu o de Tordesilhas. O diplomata brasileiro Alexandre de Gusmão defendeu um princípio: a terra fica com quem a ocupa. As fronteiras do Brasil passaram a se parecer com as de hoje.'
+  ],
+  cam: [-53, -14, 2.4], hl: ['BRA'],
+  lines: [
+   TL,
+   { k: 's', n: 'Bandeiras (ilustrativo)', at: .55, p: [[-46.63, -23.55], [-50.5, -20.5], [-54.5, -17.5], [-56.1, -15.6]] },
+   { k: 's', d: .2, p: [[-46.63, -23.55], [-48.5, -19.5], [-50.1, -15.9]] }
+  ],
+  marks: [{ p: [-46.63, -23.55], n: 'São Paulo', k: 'city', at: 'r' }, { p: [-56.1, -15.6], n: 'Cuiabá (1719)', k: 'city', at: 'l' }, { p: [-50.14, -15.93], n: 'Vila Boa de Goiás (1727)', k: 'city', at: 'r' }]
+ },
+ {
+  kind: 'epi', y: 'hoje', t: 'O que sobrou da linha',
+  p: [
+   'Pelas estimativas mais usadas, só cerca de um terço do Brasil atual fica a leste da linha de Tordesilhas. Hoje ela cruzaria estados como Pará, Tocantins, Goiás, Minas Gerais, São Paulo, Paraná e Santa Catarina.',
+   'A linha nunca foi demarcada no chão, mas deixou uma marca maior: a ideia de que fronteiras podem ser decididas num papel, longe de quem mora nas terras divididas. Os povos indígenas que viviam dos dois lados nunca foram consultados.'
+  ],
+  cam: [-50, -15, 2.5], hl: ['BRA'],
+  lines: [TL],
+  marks: [{ p: [-47.88, -15.79], n: 'Brasília', k: 'cap', at: 'r' }]
+ }
+ ]
+},
+{
+ id: 'canudos', group: 'Brasil', y0: 1893,
  title: 'Canudos: a cidade de Belo Monte',
  period: '1893–1897',
  place: 'Sertão da Bahia',
- cover: 'img/canudos/village.jpg',
+ cover: 'img/capas/canudos.jpg', thumb: 'img/capas/canudos-p.jpg',
  lead: 'Uma comunidade religiosa de sertanejos pobres cresceu até virar uma das maiores cidades da Bahia. A República mandou quatro expedições militares para destruí-la.',
  legend: { s: 'Conselheiro e os sertanejos', r: 'Tropas da República', w: 'Rio', m: 'Trajeto' },
  sources: 'Euclides da Cunha, _Os Sertões_ (1902); José Calasans, estudos sobre Canudos; Walnice Nogueira Galvão, _No calor da hora_; Robert M. Levine, _O sertão prometido_. Números de população e de mortos são estimativas e variam entre os autores. Fotos: Flávio de Barros, fotógrafo do Exército em 1897, e outros autores, em domínio público no Wikimedia Commons.',
@@ -107,6 +253,7 @@ window.STORIES = [
    'Em 3 de março de 1897 ele lançou um ataque direto contra a cidade. Nas ruelas, os soldados se perderam e foram atacados de todos os lados. Moreira César foi ferido de morte; a tropa fugiu e deixou para trás armas e munição, que acabaram nas mãos dos sertanejos.',
    'A derrota causou choque no país. No Rio, multidões depredaram jornais monarquistas, acusados de apoiar Canudos.'
   ],
+  img: [{ f: 'img/canudos/combate.jpg', c: 'A morte do capitão Salomão da Rocha, defendendo um canhão na retirada da terceira expedição. Gravura publicada no Rio de Janeiro em 1897, pelo lado do governo: os sertanejos aparecem como _fanáticos_.', a: 'Angelo Agostini, revista _Don Quixote_ nº 82, 1897 · domínio público, via Wikimedia Commons' }],
   cam: [-39.26, -10.2, 48], hl: ['BA'],
   lines: [{ k: 'r', n: '3ª expedição: cerca de 1.300 soldados', p: [[-39.33, -10.44], [-39.3, -10.2], [-39.17, -9.98]] }],
   marks: [{ p: [-39.33, -10.44], n: 'Monte Santo', k: 'city', at: 'r' }, { p: [-39.15, -9.95], n: 'Canudos: derrota da 3ª expedição', k: 'battle', at: 'r' }]
@@ -159,16 +306,39 @@ window.STORIES = [
 /* Próximos contos: aparecem na lista como "Em breve", com uma miniatura do mapa.
    at: [lon, lat] do alfinete e centro da miniatura; zoom: escala da miniatura; route: linhas opcionais */
 window.STORIES_SOON = [
- { id: 'tordesilhas', title: 'Tordesilhas: o mundo dividido ao meio', period: '1494', place: 'Oceano Atlântico', at: [-46.6, -5], zoom: 230, route: [[[-46.6, 12], [-46.6, -35]]],
-   lead: 'Portugal e Espanha traçaram uma linha no meio do Atlântico para dividir as terras que ainda iam descobrir. O Brasil nasceu do lado português dessa linha.' },
- { id: 'bandeirantes', title: 'Bandeiras: o Brasil anda para oeste', period: 'séculos XVII e XVIII', place: 'Interior do Brasil', at: [-46.6, -23.5], zoom: 420, route: [[[-46.6, -23.5], [-50, -19], [-54, -16], [-56.1, -15.6]], [[-46.6, -23.5], [-44.5, -20.5], [-43.5, -20.4]]],
+ /* Brasil */
+ { id: 'bandeirantes', group: 'Brasil', y0: 1650, title: 'Bandeiras: o Brasil anda para oeste', period: 'séculos XVII e XVIII', place: 'Interior do Brasil', at: [-46.6, -23.5], zoom: 420, route: [[[-46.6, -23.5], [-50, -19], [-54, -16], [-56.1, -15.6]], [[-46.6, -23.5], [-44.5, -20.5], [-43.5, -20.4]]],
    lead: 'Expedições que saíam de São Paulo atrás de indígenas para escravizar, ouro e pedras empurraram a fronteira muito além da linha de Tordesilhas.' },
- { id: 'inconfidencia', title: 'Inconfidência Mineira', period: '1789–1792', place: 'Minas Gerais', at: [-43.5, -20.4], zoom: 1500, route: [[[-43.5, -20.4], [-43.2, -22.9]]],
+ { id: 'inconfidencia', group: 'Brasil', y0: 1789, title: 'Inconfidência Mineira', period: '1789–1792', place: 'Minas Gerais', at: [-43.5, -20.4], zoom: 1500, route: [[[-43.5, -20.4], [-43.2, -22.9]]],
    lead: 'Em Vila Rica, uma conspiração contra os impostos sobre o ouro foi denunciada antes de começar. Tiradentes foi enforcado no Rio de Janeiro.' },
- { id: 'farroupilha', title: 'Revolução Farroupilha', period: '1835–1845', place: 'Rio Grande do Sul', at: [-51.2, -30.0], zoom: 1300,
+ { id: 'farroupilha', group: 'Brasil', y0: 1835, title: 'Revolução Farroupilha', period: '1835–1845', place: 'Rio Grande do Sul', at: [-51.2, -30.0], zoom: 1300,
    lead: 'Estancieiros gaúchos se rebelaram contra o Império, proclamaram a República Rio-Grandense e resistiram por dez anos.' },
- { id: 'paraguai', title: 'Guerra do Paraguai', period: '1864–1870', place: 'Bacia do Prata', at: [-57.6, -25.3], zoom: 900,
+ { id: 'paraguai', group: 'Brasil', y0: 1864, title: 'Guerra do Paraguai', period: '1864–1870', place: 'Bacia do Prata', at: [-57.6, -25.3], zoom: 900,
    lead: 'A maior guerra da história da América do Sul colocou Brasil, Argentina e Uruguai contra o Paraguai de Solano López.' },
- { id: 'brasilia', title: 'Brasília: uma capital no meio do mapa', period: '1956–1960', place: 'Planalto Central', at: [-47.9, -15.8], zoom: 700, route: [[[-43.2, -22.9], [-47.9, -15.8]]],
-   lead: 'Como e por que o Brasil levou a capital do litoral para o cerrado, numa cidade erguida em poucos anos.' }
+ { id: 'brasilia', group: 'Brasil', y0: 1956, title: 'Brasília: uma capital no meio do mapa', period: '1956–1960', place: 'Planalto Central', at: [-47.9, -15.8], zoom: 700, route: [[[-43.2, -22.9], [-47.9, -15.8]]],
+   lead: 'Como e por que o Brasil levou a capital do litoral para o cerrado, numa cidade erguida em poucos anos.' },
+ /* Rondônia */
+ { id: 'forte', group: 'Rondônia', y0: 1776, title: 'O Real Forte Príncipe da Beira', period: '1776–1783', place: 'Rio Guaporé, Costa Marques', at: [-64.42, -12.43], zoom: 1300, route: [[[-60.0, -15.0], [-62.5, -13.5], [-64.42, -12.43], [-65.3, -11.4]]],
+   lead: 'No meio da floresta, à beira do Guaporé, Portugal ergueu a maior fortaleza que construiu no Brasil para vigiar a fronteira com as terras espanholas.' },
+ { id: 'rondon', group: 'Rondônia', y0: 1907, title: 'Rondon e a linha do telégrafo', period: '1907–1915', place: 'De Cuiabá a Porto Velho', at: [-61.0, -12.0], zoom: 700, route: [[[-56.1, -15.6], [-58.0, -14.0], [-60.15, -12.74], [-61.19, -11.67], [-61.95, -10.88], [-63.03, -9.91], [-63.9, -8.76]]],
+   lead: 'A comissão chefiada por Cândido Rondon abriu caminho e estendeu fios de telégrafo pela floresta, fez contato com povos indígenas e acabou dando nome ao estado.' },
+ { id: 'mamore', group: 'Rondônia', y0: 1907, title: 'Madeira-Mamoré, a ferrovia do diabo', period: '1907–1912', place: 'De Porto Velho a Guajará-Mirim', at: [-64.6, -9.8], zoom: 1100, route: [[[-63.9, -8.76], [-64.4, -9.3], [-65.0, -9.6], [-65.35, -10.3], [-65.34, -10.78]]],
+   lead: 'Trabalhadores de dezenas de países abriram 366 km de trilhos para escoar a borracha da Bolívia, contornando as cachoeiras do rio Madeira. Milhares morreram de malária no caminho.' },
+ { id: 'borracha', group: 'Rondônia', y0: 1942, title: 'Os Soldados da Borracha', period: '1942–1945', place: 'Do Nordeste à Amazônia', at: [-52, -5], zoom: 330, route: [[[-38.5, -3.7], [-48.5, -1.45], [-60.0, -3.1], [-63.9, -8.76]]],
+   lead: 'Na Segunda Guerra, os Aliados precisavam de borracha. Dezenas de milhares de nordestinos foram levados para os seringais, e muitos nunca voltaram.' },
+ { id: 'estado', group: 'Rondônia', y0: 1943, title: 'Do Território do Guaporé ao estado', period: '1943–1982', place: 'Rondônia', at: [-62.8, -10.9], zoom: 1000, thumb: 'flags/RO.png',
+   lead: 'Criado em 1943 como Território Federal do Guaporé, rebatizado de Rondônia em 1956, virou estado em 1981 e ganhou seu primeiro governo em 1982.' },
+ { id: 'br364', group: 'Rondônia', y0: 1968, title: 'A BR-364 e a corrida para Rondônia', period: '1960–1990', place: 'BR-364', at: [-61.5, -11.5], zoom: 650, route: [[[-56.1, -15.6], [-59.0, -13.5], [-60.15, -12.74], [-61.44, -11.43], [-61.95, -10.88], [-63.03, -9.91], [-63.9, -8.76]]],
+   lead: 'A estrada que liga Cuiabá a Porto Velho trouxe centenas de milhares de migrantes do Sul e do Sudeste em busca de terra. Cidades surgiram em poucos anos, e a floresta recuou.' },
+ /* Mundo */
+ { id: 'seda', group: 'Mundo', y0: -130, title: 'A Rota da Seda', period: 'séc. II a.C. a séc. XV', place: 'Da China ao Mediterrâneo', at: [65, 38], zoom: 180, route: [[[108.94, 34.34], [94.66, 40.14], [75.99, 39.47], [66.97, 39.65], [59.6, 36.3], [44.36, 33.31], [36.3, 33.5], [28.98, 41.01]]],
+   lead: 'Por mais de mil anos, caravanas levaram seda, especiarias, papel, religiões e doenças entre a China e a Europa. Marco Polo foi um de muitos viajantes.' },
+ { id: 'magalhaes', group: 'Mundo', y0: 1519, title: 'A primeira volta ao mundo', period: '1519–1522', place: 'Todos os oceanos', at: [-60, -20], zoom: 120, route: [[[-6.35, 36.78], [-25, 10], [-43.2, -22.9], [-67.5, -49.3], [-70.9, -53.5], [-90, -40]], [[150, 13], [123.9, 10.3], [127.4, 0.8], [100, -15], [18.5, -36], [-10, 10], [-6.35, 36.78]]],
+   lead: 'Fernão de Magalhães partiu da Espanha com cinco navios e 239 homens. Três anos depois, um único navio voltou, com 18 sobreviventes: a Terra era redonda, e enorme.' },
+ { id: 'napoleao', group: 'Mundo', y0: 1812, title: 'Napoleão na Rússia', period: '1812', place: 'Do rio Neman a Moscou', at: [30, 55], zoom: 650, route: [[[23.9, 54.9], [25.3, 54.7], [30.2, 55.2], [32.05, 54.78], [35.9, 55.5], [37.62, 55.75]]],
+   lead: 'Mais de 400 mil soldados entraram na Rússia; poucos milhares voltaram. Um famoso gráfico de 1869 conta essa tragédia numa única imagem.' },
+ { id: 'africa', group: 'Mundo', y0: 1884, title: 'A partilha da África', period: '1884–1914', place: 'África', at: [20, 2], zoom: 160,
+   lead: 'Reunidas em Berlim, potências europeias dividiram um continente inteiro entre si, riscando fronteiras sem nenhum africano à mesa.' },
+ { id: 'muro', group: 'Mundo', y0: 1961, title: 'O Muro de Berlim', period: '1961–1989', place: 'Berlim', at: [13.38, 52.52], zoom: 2200,
+   lead: 'Durante 28 anos, um muro cortou uma cidade ao meio e virou o símbolo da Guerra Fria. Em 9 de novembro de 1989, multidões o derrubaram.' }
 ];
