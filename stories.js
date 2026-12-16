@@ -9,11 +9,27 @@
    img: [{f: 'img/arquivo.jpg', c: 'legenda', a: 'crédito'}]
    ask (no conto): pergunta central; box: {t, p} caixa "Para entender"; quiz (no epílogo): [{q, o:[3 opções], a: índice da certa, e: explicação}]
    Em textos, [[termo|explicação]] vira glossário de toque. Regras de escrita: GUIA-DOS-CONTOS.md
-   Em textos, _assim_ vira itálico. */
+   Em textos, _assim_ vira itálico.
+   Modo filme (opcional): beats: [{t: trecho narrado, np: 1 começa parágrafo, cam, at: [lon,lat] onde o texto aparece, s: lado 'r'|'l'|'t'|'b'|'tr'|'tl'|'br'|'bl',
+     img: {i: índice em img, at, s}}, {q: 1} citação, {box: 1} caixa, {ask: 1} pergunta]. Com beats, os parágrafos (p) saem dos próprios beats.
+   Nos elementos (hl, zones, lines, marks): b = beat em que aparece, out = beat em que sai, c: 1 = só no modo filme.
+   hl aceita {id, k: 's'|'r'|'o'} (cor de Portugal, Castela ou outros); zones aceitam k (cor) e ol: 0 (sem contorno); img aceita fr (moldura: quadro|foto|doc|mapa|figurinha) e tl (título curto). */
 const TL = { k: 'd', n: 'Linha de Tordesilhas (aprox.)', arrow: false, at: .12, p: [[-48.6, 10], [-48.6, -36]] };
+// ajudas para o modo filme: um paralelo (linha leste-oeste) e um retângulo que segue os paralelos
+const par = (lat, a, b, n = 24) => Array.from({ length: n + 1 }, (_, i) => [a + (b - a) * i / n, lat]);
+const rect = (a, b, lat0, lat1) => [...par(lat1, a, b), ...par(lat0, b, a)];
+const sides = (lon, b) => [
+ { poly: rect(lon, lon + 62, -52, 58), k: 's', ol: 0, n: 'Leste: Portugal', lab: [lon + 16, 30], c: 1, b },
+ { poly: rect(lon - 62, lon, -52, 58), k: 'r', ol: 0, n: 'Oeste: Castela', lab: [lon - 16, 30], c: 1, b }
+];
+// a parte da América do Sul que ficou a leste da linha (contorno simplificado do litoral)
+const ZPT = b => ({ poly: [[-48.6, -0.5], [-47, -0.6], [-44.5, -2.3], [-41.5, -2.9], [-38.5, -3.7], [-35.3, -5.2], [-34.8, -7.5], [-35.3, -9.5], [-37.3, -11.6], [-38.9, -13.6], [-39.1, -17.6], [-40.2, -20.3], [-41.1, -22.2], [-43.2, -23.0], [-44.7, -23.4], [-46.4, -24.0], [-48.0, -25.6], [-48.6, -26.3]], k: 's', n: 'O lado português', lab: [-43, -9], c: 1, b });
+const HISP = b => ['ARG', 'BOL', 'CHL', 'COL', 'ECU', 'PRY', 'PER', 'URY', 'VEN'].map(id => ({ id, k: 'r', b }));
+const PT = b => ({ id: 'PRT', k: 's', b }), CA = b => ({ id: 'ESP', k: 'r', b });
 
 window.STORIES = [
-/* Tordesilhas: a linha do tratado aparece em vários capítulos com a mesma definição (TL), assim ela fica na tela entre eles. */
+/* Tordesilhas: a linha do tratado aparece em vários capítulos com a mesma definição (TL), assim ela fica na tela entre eles.
+   Este conto tem roteiro para o modo filme (beats): cada beat é um trecho narrado, com câmera, âncora e elementos. */
 {
  id: 'tordesilhas', cover: 'img/capas/cantino.jpg', thumb: 'img/capas/cantino-p.jpg', group: 'Brasil', y0: 1494, scale: 'lin',
  title: 'Tordesilhas: o mundo dividido ao meio',
@@ -26,155 +42,237 @@ window.STORIES = [
  steps: [
  {
   kind: 'intro', y: '1494', t: 'Uma linha no meio do oceano',
-  p: [
-   'Olhe um mapa da América do Sul: quase todos os países falam espanhol. O Brasil, sozinho, fala português. A explicação começa com uma linha que ninguém nunca viu no chão.',
-   'Em 1494, dois reinos da Europa, Portugal e Castela, fizeram um acordo para dividir entre si as terras que seus navegadores ainda iam encontrar do outro lado do oceano. Riscaram uma linha imaginária no meio do Atlântico, de polo a polo: o que ficasse a leste seria de Portugal; o que ficasse a oeste, de Castela.',
-   'Nenhum dos dois reis tinha visto essas terras. E os milhões de pessoas que já viviam nelas nunca souberam do acordo.'
+  beats: [
+   { t: 'Olhe um mapa da América do Sul: quase todos os países falam espanhol.', cam: [-60, -20, 1.9], at: [-66, -30], s: 'l' },
+   { t: 'O Brasil, sozinho, fala português.', at: [-52, -10], s: 'r' },
+   { t: 'A explicação começa com uma linha que ninguém nunca viu no chão.', at: [-48.6, -22], s: 'r' },
+   { np: 1, t: 'Em 1494, dois reinos da Europa, Portugal e Castela, fizeram um acordo para dividir entre si as terras que seus navegadores ainda iam encontrar do outro lado do oceano.', cam: [-28, 22, 1.2], at: [-5.0, 41.52], s: 'tr' },
+   { t: 'Riscaram uma linha imaginária no meio do Atlântico, de polo a polo: o que ficasse a leste seria de Portugal; o que ficasse a oeste, de Castela.', at: [-48.6, 5], s: 'b' },
+   { np: 1, t: 'Nenhum dos dois reis tinha visto essas terras.', cam: [-68, 2, 1.35], at: [-60, 5] },
+   { t: 'E os milhões de pessoas que já viviam nelas nunca souberam do acordo.', at: [-72, -13.5], s: 'l' },
+   { ask: 1 }
   ],
-  cam: [-30, 12, 1.15], hl: ['PRT', 'ESP'],
-  lines: [TL],
-  marks: [{ p: [-5.0, 41.52], n: 'Tordesilhas', k: 'star', at: 'r' }]
+  cam: [-30, 12, 1.15], hl: [...HISP(0), { id: 'BRA', k: 's', b: 1, c: 1 }, PT(3), CA(3)],
+  zones: sides(-48.6, 4),
+  lines: [{ ...TL, b: 2 }],
+  marks: [{ p: [-5.0, 41.52], n: 'Tordesilhas', k: 'star', at: 'r', b: 3 },
+   { p: [-99.13, 19.43], n: 'Astecas', k: 'city', at: 'r', c: 1, b: 6 }, { p: [-71.97, -13.53], n: 'Incas', k: 'city', at: 'l', c: 1, b: 6 },
+   { p: [-72.3, 19.0], n: 'Taínos', k: 'city', at: 'r', c: 1, b: 6 }, { p: [-40.5, -14], n: 'Tupis', k: 'city', at: 'r', c: 1, b: 6 }, { p: [-55, -25.3], n: 'Guaranis', k: 'city', at: 'r', c: 1, b: 6 }]
  },
  {
   tt: 1479, y: '1479', t: 'Dois vizinhos de olho no mar',
-  p: [
-   'No século XV, a Europa queria [[especiarias|temperos como pimenta, cravo, canela e noz-moscada, vindos da Ásia]]. Elas davam sabor, ajudavam a conservar a comida e serviam de remédio, por isso valiam quase como ouro. Mas chegavam por terra, passando pelas mãos de muitos mercadores, e cada um cobrava a sua parte.',
-   'Portugal, um reino pequeno virado para o mar, apostou num caminho por água até a Ásia. Durante décadas, seus navios desceram a costa da África, cabo por cabo. Em 1488, Bartolomeu Dias chegou à ponta sul do continente.',
-   'Castela, o vizinho maior, também queria o mar. Depois de uma guerra, os dois assinaram em 1479 o Tratado de Alcáçovas: as ilhas Canárias ficavam com Castela, e o mar ao sul delas, com Portugal. Parecia resolvido.'
+  beats: [
+   { t: 'No século XV, a Europa queria [[especiarias|temperos como pimenta, cravo, canela e noz-moscada, vindos da Ásia]].', cam: [72, 20, 1.3], at: [100, 6], s: 'b' },
+   { t: 'Elas davam sabor, ajudavam a conservar a comida e serviam de remédio, por isso valiam quase como ouro.' },
+   { t: 'Mas chegavam por terra, passando pelas mãos de muitos mercadores, e cada um cobrava a sua parte.', at: [36, 26], s: 'l' },
+   { np: 1, t: 'Portugal, um reino pequeno virado para o mar, apostou num caminho por água até a Ásia.', cam: [-6, 3, 1.18], at: [-9.14, 38.72], s: 'l' },
+   { t: 'Durante décadas, seus navios desceram a costa da África, cabo por cabo.', at: [-17.5, 12], s: 'l' },
+   { t: 'Em 1488, Bartolomeu Dias chegou à ponta sul do continente.', at: [18.47, -34.36], s: 'r' },
+   { np: 1, t: 'Castela, o vizinho maior, também queria o mar.', cam: [-12, 30, 2.1], at: [-3.7, 40.4], s: 'r' },
+   { t: 'Depois de uma guerra, os dois assinaram em 1479 o Tratado de Alcáçovas: as ilhas Canárias ficavam com Castela, e o mar ao sul delas, com Portugal.', at: [-15.5, 28.4], s: 'l' },
+   { t: 'Parecia resolvido.' },
+   { box: 1, at: [-3.7, 40.4], s: 'r' }
   ],
   box: { t: 'Castela e Espanha', p: 'Castela era o maior reino da Península Ibérica, ao lado de Portugal. Em 1469, a futura rainha Isabel de Castela casou com Fernando, herdeiro do reino de Aragão. A união dos dois reinos deu origem à Espanha. Por isso, neste conto, Castela é praticamente a Espanha.' },
-  cam: [-6, 3, 1.18], hl: ['PRT', 'ESP'],
-  zones: [{ poly: [[-19, 29.6], [-13, 29.6], [-13, 27.3], [-19, 27.3]], n: 'Canárias', lab: [-15.5, 29.4] }],
+  cam: [-6, 3, 1.18], hl: [PT(3), CA(6)],
+  zones: [{ poly: [[-19, 29.6], [-13, 29.6], [-13, 27.3], [-19, 27.3]], n: 'Canárias', lab: [-15.5, 29.4], b: 7 }],
   lines: [
-   { k: 's', n: 'Navegações portuguesas', at: .5, p: [[-9.14, 38.72], [-16.9, 32.6], [-17.5, 21], [-23.5, 15], [-17.5, 9], [-1.2, 4.9], [9.5, 2], [12, -6], [13, -16], [15.5, -27], [18.5, -34.4]] },
-   { k: 'm', n: 'Alcáçovas: ao sul, Portugal', arrow: false, np: [-47, 27.3], p: [[-60, 27.3], [-13.5, 27.3]] }
+   { k: 'm', n: 'Rota das especiarias', at: .45, c: 1, b: 2, p: [[127.4, 0.8], [102.25, 2.19], [80, 6], [75.78, 11.25], [60, 13], [45, 12.8], [40, 16.5], [34.5, 27.5], [31.2, 30.0], [29.9, 31.2], [20, 34.5], [12.33, 45.44]] },
+   { k: 's', n: 'Navegações portuguesas', at: .5, b: 4, p: [[-9.14, 38.72], [-16.9, 32.6], [-17.5, 21], [-23.5, 15], [-17.5, 9], [-1.2, 4.9], [9.5, 2], [12, -6], [13, -16], [15.5, -27], [18.5, -34.4]] },
+   { k: 'm', n: 'Alcáçovas: ao sul, Portugal', arrow: false, np: [-47, 27.3], b: 7, p: par(27.3, -60, -13.5) }
   ],
-  marks: [{ p: [-9.14, 38.72], n: 'Lisboa', k: 'cap', at: 'l' }, { p: [18.47, -34.36], n: 'Bartolomeu Dias, 1488', k: 'city', at: 'l' }]
+  marks: [{ p: [127.4, 0.8], n: 'Molucas: cravo e noz-moscada', k: 'star', at: 'l', c: 1, b: 0 }, { p: [75.78, 11.25], n: 'Índia: pimenta', k: 'city', at: 'l', c: 1, b: 0 },
+   { p: [12.33, 45.44], n: 'Veneza', k: 'city', at: 'r', c: 1, b: 2 }, { p: [29.9, 31.2], n: 'Alexandria', k: 'city', at: 'b', c: 1, b: 2 },
+   { p: [-9.14, 38.72], n: 'Lisboa', k: 'cap', at: 'l', b: 3 }, { p: [18.47, -34.36], n: 'Bartolomeu Dias, 1488', k: 'city', at: 'l', b: 5 }]
  },
  {
   tt: 1492.6, y: '1492–1493', t: 'Colombo volta pelo caminho errado',
-  p: [
-   'Cristóvão Colombo, um navegador italiano, tinha uma ideia ousada: chegar à Ásia navegando sempre para oeste. Que a Terra era redonda, os sábios da época já sabiam. O erro de Colombo foi achar que ela era bem menor, e a Ásia, bem mais perto. Portugal recusou o plano. Os reis de Castela aceitaram.',
-   'Ele saiu do porto de Palos em agosto de 1492. Em 12 de outubro, chegou a uma ilha das Bahamas, onde vivia o povo taíno. Achou que estava na Ásia. Na verdade, tinha chegado a um continente que os europeus não conheciam: a América.',
-   'Na volta, uma tempestade empurrou seu navio para Lisboa. O rei de Portugal, Dom João II, recebeu Colombo e disse que as novas terras eram suas, por causa de Alcáçovas. Castela discordou. Quem ia decidir?'
+  beats: [
+   { t: 'Cristóvão Colombo, um navegador italiano, tinha uma ideia ousada: chegar à Ásia navegando sempre para oeste.', cam: [-34, 30, 1.6], at: [-6.89, 37.23], s: 'tr' },
+   { t: 'Que a Terra era redonda, os sábios da época já sabiam.' },
+   { t: 'O erro de Colombo foi achar que ela era bem menor, e a Ásia, bem mais perto.', at: [-62, 28], s: 't' },
+   { t: 'Portugal recusou o plano. Os reis de Castela aceitaram.', at: [-6, 40], s: 'r' },
+   { np: 1, t: 'Ele saiu do porto de Palos em agosto de 1492.', cam: [-42, 26, 1.55], at: [-6.89, 37.23], s: 'r' },
+   { t: 'Em 12 de outubro, chegou a uma ilha das Bahamas, onde vivia o povo taíno.', at: [-74.5, 24.05], s: 'b', img: { i: 0, at: [-76, 26], s: 'tl' } },
+   { t: 'Achou que estava na Ásia. Na verdade, tinha chegado a um continente que os europeus não conheciam: a América.', cam: [-62, 14, 1.15], at: [-90, 2], s: 'l' },
+   { np: 1, t: 'Na volta, uma tempestade empurrou seu navio para Lisboa.', cam: [-42, 30, 1.55], at: [-9.14, 38.72], s: 'r' },
+   { t: 'O rei de Portugal, Dom João II, recebeu Colombo e disse que as novas terras eram suas, por causa de Alcáçovas.', at: [-40, 27.3], s: 'b' },
+   { t: 'Castela discordou. Quem ia decidir?', at: [-4, 40], s: 'r' }
   ],
-  cam: [-42, 26, 1.55], hl: ['PRT', 'ESP'],
+  cam: [-42, 26, 1.55], hl: [PT(0), CA(0)],
   lines: [
-   { k: 'r', n: 'Ida, 1492', at: .55, p: [[-6.89, 37.23], [-17.24, 28.09], [-45, 26.5], [-74.5, 24.05]] },
-   { k: 'r', n: 'Volta, 1493', at: .45, d: .25, p: [[-72, 19.9], [-50, 32], [-25.2, 37.0], [-9.14, 38.72]] }
+   { k: 'm', n: 'O plano: a Ásia pelo oeste', at: .6, c: 1, b: 0, out: 4, p: [[-6.89, 37.23], [-17.24, 28.09], [-58, 28]] },
+   { k: 'r', n: 'Ida, 1492', at: .55, b: 4, p: [[-6.89, 37.23], [-17.24, 28.09], [-45, 26.5], [-74.5, 24.05]] },
+   { k: 'r', n: 'Volta, 1493', at: .45, b: 7, p: [[-72, 19.9], [-50, 32], [-25.2, 37.0], [-9.14, 38.72]] },
+   { k: 'm', n: 'Alcáçovas: ao sul, Portugal', arrow: false, np: [-47, 27.3], c: 1, b: 8, p: par(27.3, -80, -13.5) }
   ],
-  marks: [{ p: [-6.89, 37.23], n: 'Palos', k: 'city', at: 'b' }, { p: [-74.5, 24.05], n: 'Bahamas, 12 out. 1492', k: 'star', at: 'b' }, { p: [-9.14, 38.72], n: 'Lisboa', k: 'cap', at: 'l' }],
-  img: [{ f: 'img/tordesilhas/colombo.jpg', c: 'A chegada de Colombo à América, numa pintura de 1862, quase 370 anos depois. Ele está ajoelhado, de vermelho, erguendo a bandeira dos reis de Castela. À esquerda, os taínos observam escondidos. Ninguém sabe ao certo como era o rosto dele: não há nenhum retrato confirmado feito em vida.', a: 'Dióscoro Puebla, _Primer desembarco de Cristóbal Colón en América_, 1862 · Museo del Prado, Madri · domínio público, via Wikimedia Commons' }]
+  marks: [{ p: [-6.89, 37.23], n: 'Palos', k: 'city', at: 'b', b: 0 }, { p: [-62, 28], n: 'Japão, nas contas de Colombo', k: 'city', at: 'b', c: 1, b: 2, out: 7 },
+   { p: [-74.5, 24.05], n: 'Bahamas, 12 out. 1492', k: 'star', at: 'b', b: 5 }, { p: [-9.14, 38.72], n: 'Lisboa', k: 'cap', at: 'l', b: 7 }],
+  img: [{ f: 'img/tordesilhas/colombo.jpg', fr: 'quadro', tl: 'Colombo chega à América', c: 'A chegada de Colombo à América, numa pintura de 1862, quase 370 anos depois. Ele está ajoelhado, de vermelho, erguendo a bandeira dos reis de Castela. À esquerda, os taínos observam escondidos. Ninguém sabe ao certo como era o rosto dele: não há nenhum retrato confirmado feito em vida.', a: 'Dióscoro Puebla, _Primer desembarco de Cristóbal Colón en América_, 1862 · Museo del Prado, Madri · domínio público, via Wikimedia Commons' }]
  },
  {
   tt: 1493.35, y: '1493', t: 'O papa risca a primeira linha',
-  p: [
-   'Na Europa daquela época, quase todos os reinos eram católicos, e o papa, chefe da Igreja em Roma, era visto como uma autoridade acima dos reis. Castela correu até ele. O papa Alexandre VI, nascido no reino de Valência, hoje parte da Espanha, ficou do lado de Castela.',
-   'Em maio de 1493, ele publicou uma [[bula|documento oficial assinado pelo papa]] chamada _Inter caetera_. Ela traçava uma linha de norte a sul, a cem [[léguas|antiga medida de distância; uma légua dava uns 6 km]] (cerca de 600 km) a oeste das ilhas dos Açores e de Cabo Verde. O que fosse encontrado além dela seria de Castela.',
-   'Para Portugal, era um desastre: a linha passava tão perto da África que tirava dos portugueses quase todo o oceano. Dom João II não aceitou. Mas, em vez de guerra, propôs negociar direto com Castela.'
+  beats: [
+   { t: 'Na Europa daquela época, quase todos os reinos eram católicos, e o papa, chefe da Igreja em Roma, era visto como uma autoridade acima dos reis.', cam: [4, 41, 3.2], at: [12.45, 41.9], s: 'b' },
+   { t: 'Castela correu até ele.', at: [-3.7, 40.4], s: 'l' },
+   { t: 'O papa Alexandre VI, nascido no reino de Valência, hoje parte da Espanha, ficou do lado de Castela.', at: [-0.38, 39.47], s: 'bl', img: { i: 0, at: [12.45, 41.9], s: 'tr' } },
+   { np: 1, t: 'Em maio de 1493, ele publicou uma [[bula|documento oficial assinado pelo papa]] chamada _Inter caetera_.', cam: [-30, 15, 1.5], at: [12.45, 41.9], s: 'r' },
+   { t: 'Ela traçava uma linha de norte a sul, a cem [[léguas|antiga medida de distância; uma légua dava uns 6 km]] (cerca de 600 km) a oeste das ilhas dos Açores e de Cabo Verde.', at: [-38, 25], s: 'l' },
+   { t: 'O que fosse encontrado além dela seria de Castela.', at: [-70, 10], s: 'b' },
+   { np: 1, t: 'Para Portugal, era um desastre: a linha passava tão perto da África que tirava dos portugueses quase todo o oceano.', at: [-20, 5], s: 'r' },
+   { t: 'Dom João II não aceitou. Mas, em vez de guerra, propôs negociar direto com Castela.', at: [-9.14, 38.72], s: 'r' }
   ],
-  img: [{ f: 'img/tordesilhas/alexandre.jpg', c: 'O papa Alexandre VI, num retrato do século XVI. No alto está escrito, em latim, "Alexandre VI, Sumo Pontífice", o título do chefe da Igreja.', a: "Cristofano dell'Altissimo, século XVI · domínio público, via Wikimedia Commons" }],
-  cam: [-30, 15, 1.5], hl: ['PRT', 'ESP'],
-  lines: [{ k: 'm', n: 'Bula de 1493: 100 léguas (aprox.)', arrow: false, at: .3, p: [[-38, 60], [-38, -50]] }],
-  marks: [{ p: [12.45, 41.9], n: 'Roma', k: 'church', at: 'r' }, { p: [-27.5, 38.6], n: 'Açores', k: 'city', at: 'r' }, { p: [-23.6, 15.1], n: 'Cabo Verde', k: 'city', at: 'r' }]
+  img: [{ f: 'img/tordesilhas/alexandre.jpg', fr: 'quadro', tl: 'O papa Alexandre VI', c: 'O papa Alexandre VI, num retrato do século XVI. No alto está escrito, em latim, "Alexandre VI, Sumo Pontífice", o título do chefe da Igreja.', a: "Cristofano dell'Altissimo, século XVI · domínio público, via Wikimedia Commons" }],
+  cam: [-30, 15, 1.5], hl: [PT(0), CA(1)],
+  zones: [{ poly: rect(-100, -38, -50, 60), k: 'r', ol: 0, n: 'Para Castela', lab: [-62, 32], c: 1, b: 5 }, { poly: rect(-38, 15, -50, 60), k: 's', ol: 0, n: 'Para Portugal', lab: [-26, 48], c: 1, b: 6 }],
+  lines: [{ k: 'r', c: 1, b: 1, p: [[-3.7, 40.4], [3, 41.4], [12.2, 41.9]] },
+   { k: 'm', n: 'Bula de 1493: 100 léguas (aprox.)', arrow: false, at: .3, b: 4, p: [[-38, 60], [-38, -50]] }],
+  marks: [{ p: [12.45, 41.9], n: 'Roma', k: 'church', at: 'r', b: 0 }, { p: [-0.38, 39.47], n: 'Valência', k: 'city', at: 'b', c: 1, b: 2 },
+   { p: [-27.5, 38.6], n: 'Açores', k: 'city', at: 'r', b: 4 }, { p: [-23.6, 15.1], n: 'Cabo Verde', k: 'city', at: 'r', b: 4 }]
  },
  {
   tt: 1494.43, y: '7 jun. 1494', t: 'O Tratado de Tordesilhas',
-  p: [
-   'Em 7 de junho de 1494, na cidade castelhana de Tordesilhas, representantes dos dois reinos assinaram o acordo. A linha andou para oeste: em vez de cem, ficaria a 370 léguas de Cabo Verde, uns 2 mil km, quase a distância entre São Paulo e Recife. A regra continuava: a leste, Portugal; a oeste, Castela.',
-   'Por que Portugal insistiu tanto nas 270 léguas a mais? Para chegar ao sul da África, seus navios faziam uma grande curva para oeste no meio do Atlântico, atrás de ventos favoráveis. Com a linha perto demais, esse caminho ficava ameaçado.',
-   'Alguns historiadores suspeitam que Portugal já sabia de terras a oeste. Não há prova. Mas foi graças a essas léguas que um pedaço da América do Sul ficou do lado português.'
+  beats: [
+   { t: 'Em 7 de junho de 1494, na cidade castelhana de Tordesilhas, representantes dos dois reinos assinaram o acordo.', cam: [-6, 40.5, 4.2], at: [-5.0, 41.52], s: 'bl', img: { i: 0, at: [-5.0, 41.52], s: 'r' } },
+   { t: 'A linha andou para oeste: em vez de cem, ficaria a 370 léguas de Cabo Verde, uns 2 mil km, quase a distância entre São Paulo e Recife.', cam: [-32, 8, 1.45], at: [-43, 14], s: 't' },
+   { t: 'A regra continuava: a leste, Portugal; a oeste, Castela.', at: [-48.6, -20], s: 'r' },
+   { q: 1, at: [-36, 30], s: 't' },
+   { np: 1, t: 'Por que Portugal insistiu tanto nas 270 léguas a mais?', at: [-43, 14], s: 't' },
+   { t: 'Para chegar ao sul da África, seus navios faziam uma grande curva para oeste no meio do Atlântico, atrás de ventos favoráveis.', cam: [-14, -6, 1.3], at: [-32, -22], s: 'l' },
+   { t: 'Com a linha perto demais, esse caminho ficava ameaçado.', at: [-38, -10], s: 'l' },
+   { np: 1, t: 'Alguns historiadores suspeitam que Portugal já sabia de terras a oeste. Não há prova.', cam: [-42, -10, 2.3], at: [-48.6, 2], s: 'l' },
+   { t: 'Mas foi graças a essas léguas que um pedaço da América do Sul ficou do lado português.', at: [-38, -12], s: 'r' }
   ],
-  img: [{ f: 'img/tordesilhas/tratado.jpg', c: 'A primeira página do tratado, escrita à mão em castelhano. No alto, ela começa com "En el nombre de Dios todo poderoso" (em nome de Deus todo-poderoso). No meio, em letras maiores, aparecem os reis de Castela: "Don Fernando y doña Ysabel".', a: 'Manuscrito de 1494, exemplar da Biblioteca Nacional de Portugal, Lisboa · foto de Joserebelo · domínio público, via Wikimedia Commons' }],
+  img: [{ f: 'img/tordesilhas/tratado.jpg', fr: 'doc', tl: 'O tratado, 1494', c: 'A primeira página do tratado, escrita à mão em castelhano. No alto, ela começa com "En el nombre de Dios todo poderoso" (em nome de Deus todo-poderoso). No meio, em letras maiores, aparecem os reis de Castela: "Don Fernando y doña Ysabel".', a: 'Manuscrito de 1494, exemplar da Biblioteca Nacional de Portugal, Lisboa · foto de Joserebelo · domínio público, via Wikimedia Commons' }],
   q: { t: 'Que se trace e assinale pelo dito mar Oceano uma raia ou linha direita de polo a polo (...) a trezentas e setenta léguas das ilhas de Cabo Verde, para a parte do poente.', a: 'Tratado de Tordesilhas, 1494 (tradução livre)' },
-  cam: [-32, 8, 1.45], hl: ['PRT', 'ESP'],
+  cam: [-32, 8, 1.45], hl: [PT(0), CA(0)],
+  zones: [...sides(-48.6, 2), ZPT(8)],
   lines: [
-   { k: 'm', n: 'Bula de 1493: 100 léguas (aprox.)', arrow: false, at: .3, p: [[-38, 60], [-38, -50]] },
-   { k: 'm', n: '+270 léguas', p: [[-38.5, 14], [-48, 14]], d: .3 },
-   TL
+   { k: 'm', n: 'Bula de 1493: 100 léguas (aprox.)', arrow: false, at: .3, b: 1, p: [[-38, 60], [-38, -50]] },
+   { k: 'm', n: '+270 léguas', p: [[-38.5, 14], [-48, 14]], d: .3, b: 1 },
+   { ...TL, b: 1 },
+   { k: 's', n: 'A volta do mar, atrás dos ventos', at: .55, c: 1, b: 5, p: [[-9.14, 38.72], [-15.5, 28], [-23.5, 15], [-25, 5], [-30, -8], [-32, -22], [-25, -33], [-5, -38], [18.5, -34.6]] }
   ],
-  marks: [{ p: [-5.0, 41.52], n: 'Tordesilhas', k: 'star', at: 'r' }, { p: [-23.6, 15.1], n: 'Cabo Verde', k: 'city', at: 'r' }]
+  marks: [{ p: [-5.0, 41.52], n: 'Tordesilhas', k: 'star', at: 'r', b: 0 }, { p: [-23.6, 15.1], n: 'Cabo Verde', k: 'city', at: 'r', b: 1 }]
  },
  {
   tt: 1494.6, y: '1494–1495', t: 'Onde fica a linha?',
-  p: [
-   'O tratado tinha um defeito: ninguém sabia onde a linha ficava de verdade. Ele não dizia de qual das ilhas de Cabo Verde começar a contar, e cada reino media a légua de um jeito.',
-   'Pior: não havia como medir a [[longitude|a posição de um lugar na direção leste-oeste]] no mar. Pela altura do Sol, um piloto sabia o quanto estava ao norte ou ao sul. Mas, para saber o quanto tinha andado para leste ou oeste, precisaria de um relógio muito preciso, que só seria inventado no século XVIII.',
-   'O tratado previa uma expedição de pilotos e astrônomos para marcar a linha. Ela nunca saiu. Hoje, as estimativas a colocam entre 46° e 50° oeste, e os livros costumam desenhá-la passando perto de Belém, no Pará, e de Laguna, em Santa Catarina.'
+  beats: [
+   { t: 'O tratado tinha um defeito: ninguém sabia onde a linha ficava de verdade.', cam: [-34, 6, 1.5], at: [-48.6, 4], s: 'l', img: { i: 0, at: [-20, 8], s: 'r' } },
+   { t: 'Ele não dizia de qual das ilhas de Cabo Verde começar a contar, e cada reino media a légua de um jeito.', cam: [-24, 16, 11], at: [-24, 14.6], s: 'b' },
+   { np: 1, t: 'Pior: não havia como medir a [[longitude|a posição de um lugar na direção leste-oeste]] no mar.', cam: [-32, 10, 1.45], at: [-32, 3], s: 'b' },
+   { t: 'Pela altura do Sol, um piloto sabia o quanto estava ao norte ou ao sul.', at: [-22, 22], s: 't' },
+   { t: 'Mas, para saber o quanto tinha andado para leste ou oeste, precisaria de um relógio muito preciso, que só seria inventado no século XVIII.', at: [-32, 3], s: 'b' },
+   { np: 1, t: 'O tratado previa uma expedição de pilotos e astrônomos para marcar a linha. Ela nunca saiu.', at: [-48.6, 4], s: 'l' },
+   { t: 'Hoje, as estimativas a colocam entre 46° e 50° oeste, e os livros costumam desenhá-la passando perto de Belém, no Pará, e de Laguna, em Santa Catarina.', cam: [-48.6, -11, 2.6], at: [-44, -15], s: 'r', img: { i: 0, at: [-30, -24], s: 'r' } }
   ],
-  img: [{ f: 'img/tordesilhas/cantino.jpg', c: 'O planisfério de Cantino (1502), o mapa mais antigo que sobrou com a linha de Tordesilhas. Repare na linha vertical que corta o Atlântico e passa pela ponta do Brasil. O mapa foi levado escondido de Lisboa para a Itália.', a: 'Autor português desconhecido, 1502 · Biblioteca Estense, Módena · domínio público, via Wikimedia Commons' }],
+  img: [{ f: 'img/tordesilhas/cantino.jpg', fr: 'mapa', tl: 'Mapa de Cantino, 1502', c: 'O planisfério de Cantino (1502), o mapa mais antigo que sobrou com a linha de Tordesilhas. Repare na linha vertical que corta o Atlântico e passa pela ponta do Brasil. O mapa foi levado escondido de Lisboa para a Itália.', a: 'Autor português desconhecido, 1502 · Biblioteca Estense, Módena · domínio público, via Wikimedia Commons' }],
   cam: [-48.6, -11, 2.6],
-  zones: [{ poly: [[-50, 6], [-46, 6], [-46, -35], [-50, -35]], n: 'Faixa das estimativas (46° a 50° O)', lab: [-48.3, 8.5] }],
-  lines: [TL],
-  marks: [{ p: [-48.48, -1.45], n: 'Belém', k: 'city', at: 'r' }, { p: [-48.78, -28.48], n: 'Laguna', k: 'city', at: 'r' }]
+  zones: [{ poly: [[-50, 6], [-46, 6], [-46, -35], [-50, -35]], n: 'Faixa das estimativas (46° a 50° O)', lab: [-48.3, 8.5], b: 6 }],
+  lines: [TL,
+   { k: 'w', n: 'Norte-sul: o Sol mostrava', arrow: false, np: [-36, 15], c: 1, b: 3, p: par(15, -44, -16) },
+   { k: 'm', n: 'Leste-oeste: sem como medir', np: [-32, 6], c: 1, b: 4, p: [[-20, 8], [-44, 8]] }],
+  marks: [{ p: [-25.17, 17.07], n: 'Santo Antão', k: 'city', at: 'r', c: 1, b: 1, out: 2 }, { p: [-22.8, 16.1], n: 'Boa Vista', k: 'city', at: 'r', c: 1, b: 1, out: 2 },
+   { p: [-48.48, -1.45], n: 'Belém', k: 'city', at: 'r', b: 6 }, { p: [-48.78, -28.48], n: 'Laguna', k: 'city', at: 'r', b: 6 }]
  },
  {
   tt: 1500.3, y: '22 abr. 1500', t: 'Cabral chega do lado certo',
-  p: [
-   'Seis anos depois do tratado, em março de 1500, 13 navios saíram de Lisboa rumo à Índia, sob o comando de um nobre português, Pedro Álvares Cabral. Como de costume, a frota fez a grande curva para oeste no Atlântico. Em 22 de abril, os marinheiros avistaram um monte, que chamaram de Pascoal, no sul da atual Bahia.',
-   'Ali viviam os tupiniquins, que vieram até a praia ver os estrangeiros. O escrivão da frota, Pero Vaz de Caminha, contou tudo numa carta ao novo rei de Portugal, Dom Manuel.',
-   'A terra ficava a leste da linha: pelo tratado, era de Portugal. Dez dias depois, a frota seguiu para a Índia, contornando a África. A terra nova parecia só uma parada no caminho.'
+  beats: [
+   { t: 'Seis anos depois do tratado, em março de 1500, 13 navios saíram de Lisboa rumo à Índia, sob o comando de um nobre português, Pedro Álvares Cabral.', cam: [-20, 14, 1.35], at: [-9.14, 38.72], s: 'r' },
+   { t: 'Como de costume, a frota fez a grande curva para oeste no Atlântico.', at: [-28, 2], s: 'l' },
+   { t: 'Em 22 de abril, os marinheiros avistaram um monte, que chamaram de Pascoal, no sul da atual Bahia.', cam: [-39.5, -16, 6], at: [-39.0, -16.4], s: 'r' },
+   { np: 1, t: 'Ali viviam os tupiniquins, que vieram até a praia ver os estrangeiros.', at: [-39.2, -16.1], s: 'l' },
+   { t: 'O escrivão da frota, Pero Vaz de Caminha, contou tudo numa carta ao novo rei de Portugal, Dom Manuel.', at: [-39.0, -16.4], s: 'r' },
+   { q: 1, at: [-39.0, -16.4], s: 'r' },
+   { np: 1, t: 'A terra ficava a leste da linha: pelo tratado, era de Portugal.', cam: [-44, -12, 2.3], at: [-38, -10], s: 'r' },
+   { t: 'Dez dias depois, a frota seguiu para a Índia, contornando a África.', cam: [22, -8, 1.12], at: [18.5, -36], s: 'b' },
+   { t: 'A terra nova parecia só uma parada no caminho.', at: [75.78, 11.25], s: 'l' }
   ],
   q: { t: 'Águas são muitas, infindas. E em tal maneira é graciosa que, querendo-a aproveitar, dar-se-á nela tudo.', a: 'Pero Vaz de Caminha, carta ao rei Dom Manuel, 1º de maio de 1500' },
-  cam: [-22, -8, 1.25], hl: ['PRT'],
+  cam: [-22, -8, 1.25], hl: [PT(0)],
+  zones: [ZPT(6)],
   lines: [
-   { k: 's', n: 'Frota de Cabral', at: .35, p: [[-9.14, 38.72], [-15.5, 28], [-24, 15], [-30, -2], [-39.0, -16.4]] },
-   { k: 's', d: .35, p: [[-39.0, -16.4], [-20, -30], [18.5, -36], [40, -15], [55, 5], [75.78, 11.25]] },
+   { k: 's', n: 'Frota de Cabral', at: .35, b: 1, p: [[-9.14, 38.72], [-15.5, 28], [-24, 15], [-30, -2], [-39.0, -16.4]] },
+   { k: 's', b: 7, p: [[-39.0, -16.4], [-20, -30], [18.5, -36], [40, -15], [55, 5], [75.78, 11.25]] },
    TL
   ],
-  marks: [{ p: [-39.0, -16.4], n: 'Monte Pascoal, 22 abr. 1500', k: 'star', at: 'l' }, { p: [-9.14, 38.72], n: 'Lisboa', k: 'cap', at: 'r' }, { p: [75.78, 11.25], n: 'Calicute (Índia)', k: 'city', at: 'r' }]
+  marks: [{ p: [-39.0, -16.4], n: 'Monte Pascoal, 22 abr. 1500', k: 'star', at: 'l', b: 2 }, { p: [-9.14, 38.72], n: 'Lisboa', k: 'cap', at: 'r', b: 0 }, { p: [75.78, 11.25], n: 'Calicute (Índia)', k: 'city', at: 'r', b: 7 }]
  },
  {
   tt: 1529.3, y: '1529', t: 'E do outro lado do mundo?',
-  p: [
-   'Uma linha de polo a polo dá a volta inteira na Terra. Então, do outro lado do planeta, onde ela passava? Bem perto das ilhas Molucas, as ilhas das especiarias, o grande prêmio que os dois reinos disputavam.',
-   'Em 1521, a expedição de Fernão de Magalhães, um navegador português a serviço de Castela, chegou às Molucas pelo outro lado, depois de atravessar o oceano Pacífico. Os dois reinos disseram que as ilhas eram suas.',
-   'Em 1529, no Tratado de Saragoça, Castela vendeu a Portugal seus direitos sobre as Molucas por 350 mil [[ducados|moedas de ouro usadas na Europa da época]], e uma segunda linha foi traçada no Pacífico. Mesmo assim, anos depois, a Espanha ocupou as Filipinas, que ficavam do lado português.'
+  beats: [
+   { t: 'Uma linha de polo a polo dá a volta inteira na Terra.', cam: [-20, 8, 1.05], at: [-48.6, 20], s: 'l' },
+   { t: 'Então, do outro lado do planeta, onde ela passava?', cam: [150, 5, 1.05], at: [131.4, 20], s: 'r' },
+   { t: 'Bem perto das ilhas Molucas, as ilhas das especiarias, o grande prêmio que os dois reinos disputavam.', cam: [128, 2, 2.4], at: [127.38, 0.79], s: 'l' },
+   { np: 1, t: 'Em 1521, a expedição de Fernão de Magalhães, um navegador português a serviço de Castela, chegou às Molucas pelo outro lado, depois de atravessar o oceano Pacífico.', cam: [-150, -8, 1.02], at: [-130, -8], s: 'b' },
+   { t: 'Os dois reinos disseram que as ilhas eram suas.', cam: [128, 2, 2.4], at: [127.38, 0.79], s: 'r' },
+   { np: 1, t: 'Em 1529, no Tratado de Saragoça, Castela vendeu a Portugal seus direitos sobre as Molucas por 350 mil [[ducados|moedas de ouro usadas na Europa da época]], e uma segunda linha foi traçada no Pacífico.', cam: [138, 5, 1.6], at: [144.5, 20], s: 'r' },
+   { t: 'Mesmo assim, anos depois, a Espanha ocupou as Filipinas, que ficavam do lado português.', at: [120.98, 14.6], s: 'l' }
   ],
   cam: [138, 5, 1.6],
-  lines: [{ k: 'd', n: 'Linha de Saragoça, 1529 (aprox.)', arrow: false, at: .35, p: [[144.5, 50], [144.5, -45]] }],
-  marks: [{ p: [127.38, 0.79], n: 'Molucas', k: 'star', at: 'l' }, { p: [120.98, 14.6], n: 'Filipinas (espanholas)', k: 'city', at: 'l' }]
+  lines: [
+   { k: 'd', n: 'A mesma linha, do outro lado', arrow: false, np: [131.4, 28], c: 1, b: 0, p: [[-48.6, 80], [-48.6, -80], [131.4, -80], [131.4, 80], [-48.6, 80]] },
+   { k: 'r', n: 'Magalhães, 1519–1521', np: [-118, -13], c: 1, b: 3, p: [[-6.35, 36.78], [-15.4, 28.1], [-25, 5], [-35, -8], [-43.2, -22.9], [-58, -38], [-67.7, -49.3], [-70.9, -53.2], [-75.5, -52.6], [-80, -40], [-95, -25], [-120, -12], [-150, 0], [-175, 10], [144.8, 13.4], [125.6, 10.0], [123.9, 10.3], [127.4, 0.8]] },
+   { k: 'd', n: 'Linha de Saragoça, 1529 (aprox.)', arrow: false, at: .35, b: 5, p: [[144.5, 50], [144.5, -45]] }
+  ],
+  marks: [{ p: [127.38, 0.79], n: 'Molucas', k: 'star', at: 'l', b: 2 }, { p: [120.98, 14.6], n: 'Filipinas (espanholas)', k: 'city', at: 'l', b: 6 }]
  },
  {
   tt: [1555, 1654], y: '1555–1654', t: 'Quem ficou de fora',
-  p: [
-   'O tratado só valia para quem o assinou. França, Inglaterra e Holanda nunca o aceitaram. O rei da França, Francisco I, teria perguntado onde estava a cláusula do testamento de Adão que o deixava fora da partilha do mundo.',
-   'Os franceses tentaram se fixar no Rio de Janeiro e no Maranhão. Os holandeses, atraídos pelo açúcar, dominaram boa parte do Nordeste a partir de Recife por 24 anos. Todos acabaram expulsos, por tropas que reuniam portugueses, indígenas e africanos.',
-   'E houve quem nunca foi perguntado: os povos indígenas, que viviam naquelas terras havia milhares de anos. Para eles, a linha não significava nada, até o dia em que os colonos chegaram.'
+  beats: [
+   { t: 'O tratado só valia para quem o assinou. França, Inglaterra e Holanda nunca o aceitaram.', cam: [-8, 40, 2.6], at: [2.4, 47], s: 'r' },
+   { t: 'O rei da França, Francisco I, teria perguntado onde estava a cláusula do testamento de Adão que o deixava fora da partilha do mundo.', at: [2.35, 48.85], s: 'r' },
+   { np: 1, t: 'Os franceses tentaram se fixar no Rio de Janeiro e no Maranhão.', cam: [-42, -13, 3.2], at: [-43.17, -22.91], s: 'r' },
+   { t: 'Os holandeses, atraídos pelo açúcar, dominaram boa parte do Nordeste a partir de Recife por 24 anos.', at: [-34.88, -8.05], s: 'r' },
+   { t: 'Todos acabaram expulsos, por tropas que reuniam portugueses, indígenas e africanos.', at: [-36, -12], s: 'r' },
+   { np: 1, t: 'E houve quem nunca foi perguntado: os povos indígenas, que viviam naquelas terras havia milhares de anos.', cam: [-52, -12, 2.2], at: [-55, -8], s: 'l' },
+   { t: 'Para eles, a linha não significava nada, até o dia em que os colonos chegaram.', at: [-48.6, -18], s: 'r' }
   ],
-  cam: [-42, -13, 3.2], hl: ['BRA'],
+  cam: [-42, -13, 3.2], hl: [{ id: 'FRA', k: 'o', c: 1, b: 0 }, { id: 'GBR', k: 'o', c: 1, b: 0 }, { id: 'NLD', k: 'o', c: 1, b: 0 }, { id: 'BRA', b: 2 }],
+  zones: [{ poly: [[-37.0, -10.6], [-36.4, -10.4], [-35.3, -9.4], [-34.8, -7.5], [-35.2, -5.4], [-36.5, -5.1], [-38.5, -3.7], [-41.5, -2.9], [-44.3, -2.5], [-44.6, -3.6], [-42, -6], [-39, -8.5], [-37.8, -10.2]], k: 'o', n: 'Nordeste holandês (aprox.)', lab: [-42.5, -4.4], c: 1, b: 3 }],
   lines: [TL],
-  marks: [{ p: [-44.3, -2.53], n: 'São Luís: França Equinocial (1612–1615)', k: 'battle', at: 'r' }, { p: [-34.88, -8.05], n: 'Recife: domínio holandês (1630–1654)', k: 'battle', at: 'l' }, { p: [-43.17, -22.91], n: 'Rio: França Antártica (1555–1567)', k: 'battle', at: 'r' }]
+  marks: [{ p: [2.35, 48.85], n: 'Paris', k: 'cap', at: 'r', c: 1, b: 0 },
+   { p: [-44.3, -2.53], n: 'São Luís: França Equinocial (1612–1615)', k: 'battle', at: 'r', b: 2 }, { p: [-34.88, -8.05], n: 'Recife: domínio holandês (1630–1654)', k: 'battle', at: 'l', b: 3 }, { p: [-43.17, -22.91], n: 'Rio: França Antártica (1555–1567)', k: 'battle', at: 'r', b: 2 }]
  },
  {
   tt: [1580, 1750], y: '1580–1750', t: 'A linha anda para oeste',
-  p: [
-   'Em 1580, o rei de Portugal morreu sem deixar herdeiro, e o rei da Espanha, Filipe II, herdou também a coroa portuguesa. Durante 60 anos, na chamada União Ibérica, os dois reinos tiveram o mesmo rei, e a linha quase perdeu o sentido.',
-   'Desde então, e por mais de um século, os [[bandeirantes|grupos armados que saíam de São Paulo para explorar o interior]] avançaram para oeste. Caçavam indígenas para escravizar e procuravam ouro e pedras preciosas. Atrás deles surgiram vilas como Cuiabá e Vila Boa de Goiás, muito além da linha.',
-   'Em 1750, o Tratado de Madri substituiu o de Tordesilhas. O diplomata Alexandre de Gusmão, nascido em Santos, defendeu uma regra simples: a terra fica com quem a ocupa. Com ela, o Brasil ganhou um contorno parecido com o de hoje.'
+  beats: [
+   { t: 'Em 1580, o rei de Portugal morreu sem deixar herdeiro, e o rei da Espanha, Filipe II, herdou também a coroa portuguesa.', cam: [-5, 40, 4.2], at: [-3.7, 40.4], s: 'r' },
+   { t: 'Durante 60 anos, na chamada União Ibérica, os dois reinos tiveram o mesmo rei, e a linha quase perdeu o sentido.', at: [-8, 39.5], s: 'b' },
+   { np: 1, t: 'Desde então, e por mais de um século, os [[bandeirantes|grupos armados que saíam de São Paulo para explorar o interior]] avançaram para oeste.', cam: [-53, -16, 2.4], at: [-46.63, -23.55], s: 'b', img: { i: 0, at: [-44, -21], s: 'r' } },
+   { t: 'Caçavam indígenas para escravizar e procuravam ouro e pedras preciosas.', at: [-52, -19], s: 'l' },
+   { t: 'Atrás deles surgiram vilas como Cuiabá e Vila Boa de Goiás, muito além da linha.', at: [-56.1, -15.6], s: 'l' },
+   { np: 1, t: 'Em 1750, o Tratado de Madri substituiu o de Tordesilhas.', cam: [-55, -14, 2.0], at: [-62, -8], s: 'l' },
+   { t: 'O diplomata Alexandre de Gusmão, nascido em Santos, defendeu uma regra simples: a terra fica com quem a ocupa.', at: [-46.33, -23.96], s: 'b' },
+   { t: 'Com ela, o Brasil ganhou um contorno parecido com o de hoje.', at: [-62, -8], s: 'l' }
   ],
-  img: [{ f: 'img/tordesilhas/bandeirantes.jpg', c: 'O bandeirante Domingos Jorge Velho (à frente), numa pintura feita em 1903, mais de 200 anos depois. Repare nas armas: pistola, faca, espada e espingarda. As bandeiras eram expedições de guerra, não só de exploração.', a: 'Benedito Calixto, _Domingos Jorge Velho e o loco-tenente Antônio Fernandes de Abreu_, 1903 · Museu Paulista · domínio público, via Wikimedia Commons' }],
-  cam: [-53, -14, 2.4], hl: ['BRA'],
+  img: [{ f: 'img/tordesilhas/bandeirantes.jpg', fr: 'quadro', tl: 'Bandeirantes (pintura de 1903)', c: 'O bandeirante Domingos Jorge Velho (à frente), numa pintura feita em 1903, mais de 200 anos depois. Repare nas armas: pistola, faca, espada e espingarda. As bandeiras eram expedições de guerra, não só de exploração.', a: 'Benedito Calixto, _Domingos Jorge Velho e o loco-tenente Antônio Fernandes de Abreu_, 1903 · Museu Paulista · domínio público, via Wikimedia Commons' }],
+  cam: [-53, -14, 2.4], hl: [{ id: 'PRT', k: 'o', c: 1, b: 0 }, { id: 'ESP', k: 'o', c: 1, b: 0 }, { id: 'BRA', b: 5 }],
   lines: [
    TL,
-   { k: 's', n: 'Bandeiras (ilustrativo)', at: .55, p: [[-46.63, -23.55], [-50.5, -20.5], [-54.5, -17.5], [-56.1, -15.6]] },
-   { k: 's', d: .2, p: [[-46.63, -23.55], [-48.5, -19.5], [-50.1, -15.9]] }
+   { k: 's', n: 'Bandeiras (ilustrativo)', at: .55, b: 3, p: [[-46.63, -23.55], [-50.5, -20.5], [-54.5, -17.5], [-56.1, -15.6]] },
+   { k: 's', d: .2, b: 3, p: [[-46.63, -23.55], [-48.5, -19.5], [-50.1, -15.9]] }
   ],
-  marks: [{ p: [-46.63, -23.55], n: 'São Paulo', k: 'city', at: 'r' }, { p: [-56.1, -15.6], n: 'Cuiabá (1719)', k: 'city', at: 'l' }, { p: [-50.14, -15.93], n: 'Vila Boa de Goiás (1727)', k: 'city', at: 'r' }]
+  marks: [{ p: [-3.7, 40.4], n: 'Madri: um só rei', k: 'cap', at: 'r', c: 1, b: 0 }, { p: [-46.63, -23.55], n: 'São Paulo', k: 'city', at: 'r', b: 2 }, { p: [-56.1, -15.6], n: 'Cuiabá (1719)', k: 'city', at: 'l', b: 4 }, { p: [-50.14, -15.93], n: 'Vila Boa de Goiás (1727)', k: 'city', at: 'r', b: 4 }]
  },
  {
   kind: 'epi', y: 'hoje', t: 'O que sobrou da linha',
-  p: [
-   'Agora dá para responder. O Brasil fala português porque a linha de Tordesilhas pôs a ponta leste da América do Sul do lado de Portugal, e foi ali que os portugueses chegaram e se instalaram. As terras a oeste foram colonizadas pela Espanha, e por isso os vizinhos falam espanhol.',
-   'Mas o Brasil de hoje é muito maior que a parte portuguesa do tratado: pelas estimativas mais usadas, só cerca de um terço dele fica a leste da linha. O resto foi ocupado depois, muitas vezes à força, e reconhecido no Tratado de Madri.',
-   'A linha nunca foi marcada no chão. Mesmo assim, deixou uma ideia que dura até hoje: a de que fronteiras podem ser decididas num papel, longe de quem vive nas terras divididas.'
+  beats: [
+   { ask: 1 },
+   { t: 'Agora dá para responder. O Brasil fala português porque a linha de Tordesilhas pôs a ponta leste da América do Sul do lado de Portugal, e foi ali que os portugueses chegaram e se instalaram.', cam: [-56, -18, 1.9], at: [-38, -12], s: 'r' },
+   { t: 'As terras a oeste foram colonizadas pela Espanha, e por isso os vizinhos falam espanhol.', at: [-66, -28], s: 'l' },
+   { np: 1, t: 'Mas o Brasil de hoje é muito maior que a parte portuguesa do tratado: pelas estimativas mais usadas, só cerca de um terço dele fica a leste da linha.', at: [-55, -8], s: 'l' },
+   { t: 'O resto foi ocupado depois, muitas vezes à força, e reconhecido no Tratado de Madri.', at: [-58, -12], s: 'l' },
+   { np: 1, t: 'A linha nunca foi marcada no chão.', cam: [-34, 6, 1.12], at: [-48.6, 4], s: 'r' },
+   { t: 'Mesmo assim, deixou uma ideia que dura até hoje: a de que fronteiras podem ser decididas num papel, longe de quem vive nas terras divididas.', at: [-30, 10], s: 'r' }
   ],
   quiz: [
    { q: 'O que o Tratado de Tordesilhas dividia?', o: ['As terras da Europa entre Portugal e Castela', 'As terras já encontradas e as que ainda seriam encontradas fora da Europa', 'A fronteira entre o Brasil e a Argentina'], a: 1, e: 'A linha dividia o mundo fora da Europa: a leste, para Portugal; a oeste, para Castela. Quase tudo ainda era desconhecido pelos europeus.' },
    { q: 'Por que ninguém sabia exatamente por onde a linha passava?', o: ['Não havia jeito confiável de medir a longitude no mar', 'O papa escondeu o mapa original', 'A linha mudava de lugar todo ano'], a: 0, e: 'Sem relógios precisos, não dava para medir a posição leste-oeste no mar. E o tratado nem dizia de qual ilha de Cabo Verde contar as léguas.' },
    { q: 'Por que o Brasil atual é muito maior do que o lado português da linha?', o: ['Portugal comprou as terras da Espanha em 1494', 'A linha foi apagada pelo papa em 1500', 'Os colonos ocuparam o interior, e o Tratado de Madri aceitou que a terra fica com quem a ocupa'], a: 2, e: 'Bandeirantes e colonos avançaram muito além da linha. Em 1750, o Tratado de Madri reconheceu essa ocupação.' }
   ],
-  cam: [-50, -15, 2.5], hl: ['BRA'],
+  cam: [-50, -15, 2.5], hl: [{ id: 'BRA', k: 's', b: 1 }, ...HISP(2)],
+  zones: [ZPT(3)],
   lines: [TL]
  }
  ]

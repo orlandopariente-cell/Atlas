@@ -65,6 +65,21 @@ Os princípios de multimídia de Richard Mayer se aplicam direto ao Atlas:
 - **A legenda diz o que olhar** e quando a imagem foi feita. Muitas pinturas famosas foram feitas séculos depois do fato: diga isso, porque é uma recriação, não uma fotografia ("pintada em 1860, 360 anos depois").
 - **Preferência por domínio público** (obras antigas, quase sempre o caso em história), com crédito completo. O repositório do projeto é público.
 
+### O modo filme
+
+No modo filme ("Assistir"), o conto vira um vídeo narrado: a câmera viaja, as setas e os destaques aparecem no momento em que a narração fala deles, e o texto surge em janelas perto do lugar onde a coisa acontece. É o princípio da contiguidade levado ao tempo: o leitor ouve e vê ao mesmo tempo, no mesmo lugar.
+
+Para escrever o roteiro (`beats`):
+
+- **Um beat por mudança visual.** Cada beat é uma ou duas frases do texto. Crie um beat novo só quando algo muda na tela: a câmera vai para outro lugar, um elemento aparece, a imagem surge. Frases seguidas sem mudança ficam no mesmo beat.
+- **O elemento aparece quando é dito.** Se o texto fala "Castela correu até ele", a seta de Castela até Roma aparece nesse beat (`b`), não antes.
+- **Saia de cena quando atrapalhar.** Um elemento que só servia para um momento (o plano de Colombo, por exemplo) sai com `out`, para não poluir o mapa.
+- **Elementos só do filme (`c: 1`)** podem ilustrar o que o modo leitura só conta em palavras: a rota das especiarias, os povos que já viviam na América, os dois lados da linha.
+- **Âncora do texto (`at`)** perto do lugar citado, com o lado (`s`) que não cobre o que importa. A imagem tem sua própria âncora.
+- **Moldura conforme o tipo:** `quadro` para pinturas, `foto` para fotografias, `doc` para documentos e manuscritos, `mapa` para mapas antigos, `figurinha` para ilustrações. O título curto (`tl`) vai na moldura; a legenda longa aparece no "?".
+- **O texto é um só.** Num conto com roteiro, os parágrafos do modo leitura são montados a partir dos beats (`np: 1` começa um parágrafo novo). Nunca escreva o texto duas vezes.
+- **Teste no celular e no computador**, trecho por trecho: nenhuma janela pode cobrir o ponto de que o texto fala.
+
 ## 7. Gente de verdade, vários lados
 
 - **Mostre quem viveu a história, não só quem mandou.** Indígenas, africanos escravizados, soldados, gente comum. Diga quem nunca foi consultado.
@@ -121,6 +136,7 @@ Os princípios de multimídia de Richard Mayer se aplicam direto ao Atlas:
 - [ ] Nada no mapa sem explicação no texto.
 - [ ] Uma imagem por capítulo onde houver uma boa, com legenda que diz o que olhar e quando foi feita.
 - [ ] Rótulos com até 4 palavras, sem sobreposição no celular e no computador.
+- [ ] Roteiro do modo filme: cada elemento aparece no beat em que é citado, e nenhuma janela cobre o lugar de que o texto fala.
 
 **Final e rigor**
 - [ ] `quiz` com 3 perguntas sobre ideias e causas, cada uma com explicação.
@@ -139,6 +155,9 @@ Os princípios de multimídia de Richard Mayer se aplicam direto ao Atlas:
 | `img: [{f, c, a}]` | capítulo | Imagem, legenda (o que olhar) e crédito |
 | `quiz: [{q, o: [..], a, e}]` | epílogo | Pergunta, opções, índice da certa (0, 1 ou 2) e explicação |
 | `[[termo\|explicação]]` | qualquer texto | Glossário de toque |
+| `beats: [{t, np, cam, at, s, img}]` | capítulo | Roteiro do modo filme; `{q: 1}`, `{box: 1}` e `{ask: 1}` mostram a citação, a caixa e a pergunta |
+| `b`, `out`, `c: 1` | elementos do mapa | Beat em que aparece, beat em que sai, só no modo filme |
+| `img: [{f, c, a, fr, tl}]` | capítulo | `fr`: moldura (quadro, foto, doc, mapa, figurinha); `tl`: título curto |
 
 Os campos de mapa (`cam`, `hl`, `zones`, `lines`, `marks`) estão descritos no começo de `stories.js`.
 
