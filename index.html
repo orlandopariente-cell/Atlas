@@ -117,10 +117,19 @@ blockquote cite{display:block;margin-top:8px;font-style:normal;color:var(--muted
 .sthead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px}
 .sthead .ttl{flex:1 1 100%;font-size:13px;color:var(--muted);margin-bottom:2px}
 .chip{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;background:var(--soft);color:var(--ink);font:600 12.5px Inter,sans-serif}
+.chip .sm{display:none}@media (max-width:760px){.chip .lg{display:none}.chip .sm{display:inline}}
 .chip.yr{background:var(--accent);color:#fff}
 .ttsb{margin-left:auto;display:inline-flex;gap:6px}
 .tb{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px 0 9px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 12.5px Inter,sans-serif;cursor:pointer}
 .tb .i{width:15px;height:15px}.tb .sm{display:none}@media (max-width:760px){.tb .lg{display:none}.tb .sm{display:inline}.ttsb{gap:4px}.tb{padding:0 9px 0 7px}}.tb:hover{border-color:var(--accent)}.tb.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.tb.rt{padding:0 10px;font-variant-numeric:tabular-nums}.tb.rt.open{border-color:var(--accent);color:var(--accent)}
+.ttsset{margin:-2px 0 12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--soft);font:13px/1.45 Inter,sans-serif}
+.ttsset[hidden]{display:none}.ttsset b{display:block;font:600 12px Inter,sans-serif;color:var(--muted);margin:0 0 6px;text-transform:uppercase;letter-spacing:.04em}
+.ttsset .rts{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.ttsset .rts button{height:30px;min-width:52px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 12.5px Inter,sans-serif;cursor:pointer}
+@media (max-width:760px){.ttsset .rts{flex-wrap:nowrap;gap:4px}.ttsset .rts button{flex:1 1 0;min-width:0;padding:0 2px;font-size:12px}}
+.ttsset .rts button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.ttsset select{width:100%;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:500 13px Inter,sans-serif;padding:0 8px}
+.ttsset p{margin:8px 0 0;color:var(--muted);font-size:12.5px}
 .st [data-pi]{transition:background .3s,box-shadow .3s;border-radius:8px}
 .st p.rd,.st h2.rd{background:rgba(255,90,54,.09);box-shadow:0 0 0 6px rgba(255,90,54,.09)}
 .st .pent.rd,.st blockquote.rd,.st .ask.rd{box-shadow:0 0 0 2px var(--accent)}
@@ -333,7 +342,7 @@ let S={view:'globe',proj:'natural',lon:45,tilt:8,k:1,my:0,mode:'explore',pts:[],
 try{Object.assign(S,JSON.parse(localStorage.getItem('atlas-v1')||'{}'))}catch(e){}
 const hot=window.claude?.hot?.data;if(hot&&hot.S)Object.assign(S,hot.S);
 S.sel=null;if(!STYLES[S.style])S.style='atlas';
-const save=()=>{try{localStorage.setItem('atlas-v1',JSON.stringify({view:S.view,proj:S.proj,lon:S.lon,tilt:S.tilt,k:S.k,my:S.my,mode:S.mode,pts:S.pts,labels:S.labels,states:S.states,flags:S.flags,story:S.story,lines:S.lines,tissot:S.tissot,bloc:S.bloc,style:S.style,pf:S.pf,ttsAuto:S.ttsAuto}))}catch(e){}};
+const save=()=>{try{localStorage.setItem('atlas-v1',JSON.stringify({view:S.view,proj:S.proj,lon:S.lon,tilt:S.tilt,k:S.k,my:S.my,mode:S.mode,pts:S.pts,labels:S.labels,states:S.states,flags:S.flags,story:S.story,lines:S.lines,tissot:S.tissot,bloc:S.bloc,style:S.style,pf:S.pf,ttsAuto:S.ttsAuto,ttsRate:S.ttsRate,ttsVoice:S.ttsVoice}))}catch(e){}};
 window.claude?.hot?.snapshot?.(()=>({S:{...S,sel:null}}));
 
 let F=[],SF=[],byId={},hover=null,L50=null,spin=!reduce&&S.pts.length===0&&S.mode!=='story';
@@ -968,11 +977,12 @@ function storyList(){
  ${xs.map(x=>`<button class="sitem${x===sel?' on':''}${x.ok?'':' off'}" data-pick="${esc(x.id)}"><img src="${esc(th(x))}" alt="" loading="lazy"><span class="tx"><b>${esc(x.title)}</b><small>${esc(x.period)}</small></span>${x.ok?'<i class="ok">Pronto</i>':'<em>Em breve</em>'}</button>`).join('')}</details>`).join('')}`;
 }
 /* ---------- leitura em voz alta (Web Speech API, voz do próprio aparelho) ---------- */
-const TTS={ok:typeof speechSynthesis!=='undefined'&&typeof SpeechSynthesisUtterance!=='undefined',state:'idle',q:[],k:0,u:null};
+const TTS={ok:typeof speechSynthesis!=='undefined'&&typeof SpeechSynthesisUtterance!=='undefined',state:'idle',q:[],k:0,u:null,set:false};
+const RATES=[.75,1,1.25,1.5,1.75,2],fmtR=r=>String(r).replace('.',',')+'×';
 const IC_PLAY='<svg class="i" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/></svg>',IC_PAUSE='<svg class="i" viewBox="0 0 24 24"><path d="M7 5h3v14H7zM14 5h3v14h-3z" fill="currentColor" stroke="none"/></svg>',IC_AUTO='<svg class="i" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>';
 function ttsButtons(){
  if(!TTS.ok)return '';const p=TTS.state==='play';
- return `<span class="ttsb"><button class="tb${p?' on':''}" data-tts="play" aria-label="${p?'Pausar leitura':'Ouvir capítulo'}">${p?IC_PAUSE:IC_PLAY}<span>${p?'Pausar':TTS.state==='pause'?'Continuar':'Ouvir'}</span></button><button class="tb${S.ttsAuto?' on':''}" data-tts="auto" aria-pressed="${!!S.ttsAuto}" title="Ler cada capítulo assim que ele abrir">${IC_AUTO}<span class="lg">Automático</span><span class="sm">Auto</span></button></span>`;
+ return `<span class="ttsb"><button class="tb${p?' on':''}" data-tts="play" aria-label="${p?'Pausar leitura':'Ouvir capítulo'}">${p?IC_PAUSE:IC_PLAY}<span>${p?'Pausar':TTS.state==='pause'?'Continuar':'Ouvir'}</span></button><button class="tb${S.ttsAuto?' on':''}" data-tts="auto" aria-pressed="${!!S.ttsAuto}" title="Ler cada capítulo assim que ele abrir">${IC_AUTO}<span class="lg">Automático</span><span class="sm">Auto</span></button><button class="tb rt${TTS.set?' open':''}" data-tts="set" aria-expanded="${TTS.set}" title="Velocidade e voz">${fmtR(S.ttsRate||1)}</button></span>`;
 }
 function ttsUI(){
  const b=pc.querySelector('.ttsb');if(b)b.outerHTML=ttsButtons();
@@ -1002,13 +1012,29 @@ function ttsChunks(st){
  return out;
 }
 let ttsVoice=null;
-function pickVoice(){if(!TTS.ok)return;const v=speechSynthesis.getVoices(),br=v.filter(x=>/^pt[-_]BR/i.test(x.lang));
- ttsVoice=br.find(x=>/natural|neural|online|google|luciana|francisca|thalita/i.test(x.name))||br[0]||v.find(x=>/^pt/i.test(x.lang))||null}
+const HQ=/natural|neural|online|premium|enhanced|melhorad|aprimorad|wavenet|studio/i;
+function vScore(x){let n=0;if(/^pt[-_]BR/i.test(x.lang))n+=100;else if(/^pt/i.test(x.lang))n+=50;else return -1;
+ if(HQ.test(x.name))n+=40;else if(/google/i.test(x.name))n+=25;if(x.localService===false)n+=5;
+ if(/eddy|flo\b|grandma|grandpa|vov[óô]|reed|rocko|sandy|shelley|bad news|bells|bubbles|jester|organ|trinoids|whisper|zarvox|albert|boing|cellos|wobble/i.test(x.name))n-=60;return n}
+function ttsVoices(){return TTS.ok?speechSynthesis.getVoices().filter(x=>vScore(x)>=0).sort((a,b)=>vScore(b)-vScore(a)):[]}
+function vName(x){let t=x.name.replace(/^Microsoft\s+/i,'').replace(/\s*[-–]\s*Portugu\w+\s*\((Brasil|Brazil|Portugal)\)/i,'').replace(/\s*\(Portugu\w+.*?\)/i,'').replace(/\s*Online\s*\(Natural\)/i,'').trim();
+ if(/^pt[-_]PT/i.test(x.lang))t+=' (Portugal)';if(HQ.test(x.name))t+=' · natural';return t}
+function pickVoice(){if(!TTS.ok)return;const v=ttsVoices();ttsVoice=(S.ttsVoice&&v.find(x=>x.voiceURI===S.ttsVoice))||v[0]||null;
+ if(TTS.set&&!(document.activeElement&&document.activeElement.matches('[data-ttsv]')))ttsSetUI()}
+function ttsSetHTML(){
+ if(!TTS.ok||!TTS.set)return '<div class="ttsset" hidden></div>';
+ const r=S.ttsRate||1,v=ttsVoices(),hq=v.some(x=>HQ.test(x.name)),ua=navigator.userAgent;
+ const tip=hq?'':/iPhone|iPad|Macintosh/.test(ua)&&!/Android/.test(ua)?'Dica: para uma voz bem melhor, baixe a voz “Luciana (Melhorada)” em Ajustes › Acessibilidade › Conteúdo Falado › Vozes › Português (Brasil).':/Windows/.test(ua)&&!/Edg\//.test(ua)?'Dica: no Windows, abra o atlas no navegador Edge. Ele traz vozes naturais (Francisca e Antônio), muito menos robóticas.':/Android/.test(ua)?'Dica: no Android, a voz vem do app “Serviços de Voz do Google”. Em Configurações › Acessibilidade › Saída de conversão de texto em voz dá para baixar uma voz de melhor qualidade.':'';
+ return `<div class="ttsset"><b>Velocidade</b><div class="rts">${RATES.map(x=>`<button type="button" class="${x===r?'on':''}" data-tts="r:${x}">${fmtR(x)}</button>`).join('')}</div>
+ <b>Voz</b>${v.length?`<select data-ttsv aria-label="Voz da leitura">${v.map(x=>`<option value="${esc(x.voiceURI)}"${ttsVoice&&x.voiceURI===ttsVoice.voiceURI?' selected':''}>${esc(vName(x))}</option>`).join('')}</select>`:'<p>Este aparelho não tem voz em português instalada.</p>'}${tip?`<p>${tip}</p>`:''}</div>`}
+function ttsSetUI(){const ss=pc.querySelector('.ttsset');if(ss)ss.outerHTML=ttsSetHTML()}
+function ttsRestart(){if(TTS.state==='play'){TTS.u=null;speechSynthesis.cancel();ttsSpeak()}}
+function ttsSample(){if(TTS.state==='play')return ttsRestart();speechSynthesis.cancel();const u=new SpeechSynthesisUtterance('Olá! É assim que eu vou ler as histórias.');u.lang='pt-BR';if(ttsVoice)u.voice=ttsVoice;u.rate=S.ttsRate||1;speechSynthesis.speak(u)}
 if(TTS.ok){pickVoice();if(speechSynthesis.addEventListener)speechSynthesis.addEventListener('voiceschanged',pickVoice)}
 function ttsSpeak(){
  if(TTS.state!=='play')return;
  const c=TTS.q[TTS.k];if(!c){TTS.state='idle';TTS.k=0;ttsUI();return}
- const u=new SpeechSynthesisUtterance(c.t);u.lang='pt-BR';if(ttsVoice)u.voice=ttsVoice;u.rate=1;
+ const u=new SpeechSynthesisUtterance(c.t);u.lang='pt-BR';if(ttsVoice)u.voice=ttsVoice;u.rate=S.ttsRate||1;
  u.onend=()=>{if(TTS.u!==u)return;TTS.k++;ttsUI();ttsSpeak()};
  u.onerror=e=>{if(TTS.u!==u||e.error==='interrupted'||e.error==='canceled')return;TTS.k++;ttsSpeak()};
  TTS.u=u;speechSynthesis.speak(u);
@@ -1040,7 +1066,7 @@ function storyBox(){
  if(!ST.s)return storyList();
  const s=ST.s,st=storyStep(),n=s.steps.length,last=ST.i===n-1;
  const kinds=[...new Set((st.lines||[]).map(l=>l.k))];
- return `<div class="st"><div class="sthead"><span class="ttl">${esc(s.title)}</span><span class="chip">Capítulo ${ST.i+1} de ${n}</span><span class="chip yr">${esc(st.y)}</span>${ttsButtons()}</div>
+ return `<div class="st"><div class="sthead"><span class="ttl">${esc(s.title)}</span><span class="chip"><span class="lg">Capítulo&nbsp;</span>${ST.i+1}<span class="lg">&nbsp;de&nbsp;</span><span class="sm">/</span>${n}</span><span class="chip yr">${esc(st.y)}</span>${ttsButtons()}</div>${ttsSetHTML()}
  <h2 data-pi="t">${esc(st.t)}</h2>
  ${s.ask&&st.kind==='epi'?`<div class="ask back" data-pi="ask"><small>Voltando à pergunta</small>${esc(s.ask)}</div>`:''}
  ${figHTML(st)}
@@ -1081,6 +1107,7 @@ function panel(){
 }
 function showPanel(){const was=S.panel;S.panel=true;panel();if(!was)resize()}
 pc.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.sgrp')){ST.closed=ST.closed||{};ST.closed[d.dataset.g]=!d.open}},true);
+pc.addEventListener('change',e=>{const t=e.target;if(t.matches&&t.matches('[data-ttsv]')){S.ttsVoice=t.value;save();pickVoice();ttsSample()}});
 pc.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.go)select(byId[d.go]);
@@ -1099,7 +1126,7 @@ pc.addEventListener('click',e=>{
  else if(d.pick!==undefined){ST.pick=d.pick;panel()}
  else if(d.st==='exit')closeStory();
  else if(d.sj!==undefined)goStep(+d.sj);
- else if(d.tts){if(d.tts==='auto'){S.ttsAuto=!S.ttsAuto;save();if(S.ttsAuto&&TTS.state!=='play')ttsPlay();ttsUI()}else ttsToggle()}
+ else if(d.tts){if(d.tts==='set'){TTS.set=!TTS.set;ttsUI();ttsSetUI()}else if(d.tts.startsWith('r:')){S.ttsRate=+d.tts.slice(2);save();ttsUI();ttsSetUI();ttsRestart()}else if(d.tts==='auto'){S.ttsAuto=!S.ttsAuto;save();if(S.ttsAuto&&TTS.state!=='play')ttsPlay();ttsUI()}else ttsToggle()}
  else if(d.gl!==undefined){const o=b.classList.toggle('open');b.setAttribute('aria-expanded',o)}
  else if(d.qz!==undefined){if(d.qz==='reset')ST.qa={};else{const[i,j]=d.qz.split(':').map(Number);ST.qa[i]=j}const y=pc.scrollTop;panel();pc.scrollTop=y}
  else if(d.im!==undefined){ST.im=+d.im;panel()}
