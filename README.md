@@ -11,8 +11,8 @@ Página única (HTML + D3 em canvas), sem servidor e sem etapa de build para rod
 - **Camadas**: estilos de mapa (Atlas, Natural, Noite, Minimal), bandeiras, linhas notáveis, círculos de distorção, blocos (OTAN, UE, BRICS, Mercosul…)
 - **Quiz** por nome ou por bandeira, por continente ou pelos estados do Brasil
 - **Contos**: histórias reais narradas no mapa, com câmera, setas, linha do tempo e fotos de época. Prontos: Tratado de Tordesilhas e Guerra de Canudos. A lista é agrupada (Brasil, Rondônia, Mundo) e mostra os próximos como "Em breve"
-  - Canudos: a cidade de Belo Monte (1893–1897)
-  - Em breve: Tordesilhas, Bandeiras, Inconfidência Mineira, Farroupilha, Guerra do Paraguai, Brasília
+  - Cada conto parte de uma pergunta central, explica termos com um glossário de toque e termina com "Teste sua memória"
+  - Todos seguem o [Guia de escrita dos contos](GUIA-DOS-CONTOS.md), escrito para um leitor que não sabe nada do assunto
 
 ## Rodar no seu computador
 
@@ -29,6 +29,7 @@ python3 -m http.server 8000
 |---|---|
 | `index.html` | O app inteiro (estilos, lógica e desenho) |
 | `stories.js` | Os contos. O formato de cada capítulo está explicado no topo do arquivo |
+| `GUIA-DOS-CONTOS.md` | O método para escrever e revisar os contos, com lista de verificação |
 | `countries.json` | Países (110m) com propriedades em português |
 | `countries50.json` | Contornos mais detalhados (50m), carregados ao aproximar |
 | `states.json` | Estados do Brasil |

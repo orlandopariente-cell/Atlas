@@ -1,0 +1,151 @@
+# Guia de escrita dos contos
+
+Este guia é o método fixo para escrever e revisar todos os contos do Atlas. Ele junta o que a pesquisa sobre aprendizagem e o jornalismo narrativo sabem sobre fazer alguém ler até o fim e lembrar depois. As fontes estão no final.
+
+Antes de publicar um conto, passe pela [lista de verificação](#lista-de-verificação).
+
+---
+
+## 1. Para quem escrevemos: o leitor leigo
+
+**Regra principal: o leitor não sabe nada.** Não conhece o período, os personagens, os lugares, as palavras da época nem "o que todo mundo aprendeu na escola". Pense num adolescente curioso de 14 anos ou num adulto que nunca estudou o assunto. Ele é inteligente, mas chegou agora.
+
+Na prática:
+
+- **Apresente antes de usar.** Ninguém entra em cena sem uma apresentação de poucas palavras: "Dom João II, o rei de Portugal", "Castela, o reino que depois daria origem à Espanha". Um nome solto é um nome esquecido.
+- **Toda palavra difícil é explicada na hora.** Use a explicação dentro da frase ("uma bula, documento oficial do papa") ou o glossário de toque (`[[bula|documento oficial assinado pelo papa]]`, veja a seção 9). Se dá para trocar por uma palavra comum, troque.
+- **Diga o que as pessoas da época sabiam e o que não sabiam.** Muito do que parece estranho no passado só faz sentido quando o leitor entende os limites da época: não havia como medir a longitude, ninguém na Europa sabia que existia um continente no caminho da Ásia.
+- **Explique o porquê das coisas que parecem óbvias.** Por que as especiarias valiam tanto? Por que o papa mandava nos reis? Uma frase de contexto resolve.
+- **Números em escala humana.** "370 léguas, mais ou menos 2 mil km, quase a distância de São Paulo a Recife." Um número sem comparação não diz nada.
+- **Poucas datas, e relativas.** O leitor não guarda uma fila de anos. Prefira "seis anos depois" e "na mesma época". O ano exato fica na pílula do capítulo e na linha do tempo.
+- **Contexto curto vai para a caixa "Para entender".** Quando a explicação for maior que uma frase e interromper a ação, ela vai para a caixa do capítulo (campo `box`), com no máximo 50 palavras.
+
+## 2. Todo conto começa com uma pergunta
+
+A curiosidade surge quando a pessoa sabe *um pouco* e percebe que falta uma peça (teoria da lacuna de informação, de Loewenstein). Perguntas feitas *antes* da leitura também ajudam a lembrar o conteúdo depois (efeito das pré-perguntas).
+
+- Cada conto tem uma **pergunta central** (campo `ask`), curta, concreta e ligada ao mundo do leitor. Exemplo: *"Por que o Brasil fala português, se quase todos os vizinhos falam espanhol?"*
+- A pergunta aparece no capítulo de abertura e é **respondida no epílogo**, de forma explícita.
+- Evite perguntas que o leitor não tem como querer saber ("Qual foi a importância do Tratado de Alcáçovas?"). Boas perguntas partem de algo que ele já vê: o mapa, a língua, uma cidade, uma notícia.
+
+## 3. A estrutura: os quatro Cs
+
+O psicólogo Daniel Willingham mostra que a memória trata histórias de um jeito privilegiado, desde que elas tenham quatro ingredientes:
+
+1. **Causalidade.** Cada capítulo nasce do anterior. O conector certo é "por isso", "então", "mas"; nunca "e depois". Se dá para trocar dois capítulos de lugar sem perder nada, falta causa.
+2. **Conflito.** Alguém quer algo e algo impede. Diga cedo quem quer o quê.
+3. **Complicações.** A tentativa de resolver o problema cria um problema novo. É isso que puxa o leitor para o próximo capítulo.
+4. **Personagem.** Gente concreta, com nome, motivo e escolha. Grupos também servem ("os sertanejos de Canudos"), desde que o leitor saiba o que eles queriam.
+
+O arco de um conto: **situação → conflito → complicações → virada → consequências → hoje**.
+
+## 4. Anatomia de um capítulo
+
+- **Título que provoca**, não que rotula. "Colombo volta pelo caminho errado" é melhor que "A viagem de Colombo".
+- **Primeira frase com algo acontecendo**: uma pessoa, um lugar, uma ação. A explicação vem depois da cena, não antes.
+- **De 90 a 150 palavras**, em 2 ou 3 parágrafos curtos. Capítulos curtos, avançados pelo próprio leitor, ensinam melhor que um bloco longo (princípio da segmentação, de Mayer).
+- **Uma ideia nova por capítulo.** Se tem duas, são dois capítulos.
+- **Última frase com gancho**: uma pergunta, uma ameaça, um "mas". O leitor tem que querer apertar "Próximo capítulo".
+- **No máximo uma citação de época**, curta, quando ela disser algo que nós não diríamos melhor.
+
+## 5. Detalhe concreto, sim; detalhe sedutor, não
+
+Um detalhe concreto (um preço, uma frase dita, um número de navios) faz a cena existir. Mas a pesquisa sobre *detalhes sedutores* mostra que curiosidades interessantes e **fora do assunto** atrapalham o aprendizado: o leitor gasta atenção com elas e as confunde com o principal.
+
+Teste de cada detalhe: **ele ajuda a entender a ideia do capítulo?** Se não ajuda, sai, por mais divertido que seja.
+
+## 6. O mapa conta junto com o texto
+
+Os princípios de multimídia de Richard Mayer se aplicam direto ao Atlas:
+
+- **Contiguidade:** tudo o que o texto cita pela primeira vez aparece no mapa *naquele* capítulo, com o mesmo nome. E o contrário: nada no mapa que o texto não explique.
+- **Sinalização:** um destaque novo por capítulo. O que já foi visto pode continuar na tela, mas o novo é o que se move ou acende.
+- **Coerência:** rótulos curtos (até 4 palavras, mais a data se precisar). A explicação fica no texto.
+- **Imagens que informam:** uma foto ou gravura de época só entra se mostra algo que o texto discute. A legenda diz o que olhar nela.
+
+## 7. Gente de verdade, vários lados
+
+- **Mostre quem viveu a história, não só quem mandou.** Indígenas, africanos escravizados, soldados, gente comum. Diga quem nunca foi consultado.
+- **Separe fato de dúvida.** "Teria dito", "os historiadores discordam", "a hipótese mais aceita é". Nunca invente diálogo, pensamento ou cena.
+- **Sem heróis nem vilões prontos.** Mostre o que cada lado queria e deixe o leitor julgar. Adjetivos de opinião ("heroico", "cruel") ficam de fora; os fatos mostram.
+- **Cuidado com a palavra "descobrir".** Para os europeus as terras eram novas; para os povos que viviam nelas, não. Diga isso ao menos uma vez.
+
+## 8. O final: responder, ligar ao hoje, lembrar
+
+- O **epílogo** responde à pergunta central em linguagem direta e mostra o que daquela história ainda está no mundo hoje.
+- Depois do epílogo vem **"Teste sua memória"** (campo `quiz`): 3 perguntas de múltipla escolha, com 3 opções e uma explicação curta da resposta. Tentar lembrar fixa o conteúdo muito mais do que reler (efeito do teste, de Roediger e Karpicke).
+- As perguntas cobram **as ideias principais e as causas**, não datas ou nomes decorados.
+- As opções erradas são enganos plausíveis, não piadas.
+
+## 9. Linguagem
+
+- Frases curtas, voz ativa, verbos concretos. Uma ideia por frase.
+- Português do Brasil, registro de boa revista de divulgação: claro, nunca infantil.
+- Sem jargão acadêmico ("contexto sociopolítico", "dinâmicas de poder").
+- Números até dez por extenso; acima, em algarismos. Datas como "7 de junho de 1494".
+- Títulos de obras em itálico com `_assim_`.
+- Glossário de toque: `[[termo|explicação curta]]` mostra a palavra sublinhada; ao tocar, a explicação aparece ao lado. Use para termos que o leitor pode já saber (assim não interrompe quem sabe) e explique direto no texto o que é essencial.
+
+## 10. Rigor
+
+- Toda afirmação tem que poder ser conferida nas fontes do conto (campo `sources`).
+- Quando houver incerteza (posição da linha, números de mortos, frases atribuídas), diga que há incerteza.
+- Imagens só de domínio público ou licença livre, com crédito completo e registradas em `img/capas/CREDITOS.md` ou na legenda.
+
+---
+
+## Lista de verificação
+
+**Leitor leigo**
+- [ ] Todo personagem é apresentado na primeira vez que aparece.
+- [ ] Toda palavra de época ou técnica é explicada no texto ou no glossário de toque.
+- [ ] Todo número importante tem uma comparação do dia a dia.
+- [ ] Um leitor sem nenhuma base entende cada capítulo sem ter estudado o assunto.
+
+**História**
+- [ ] O conto tem uma pergunta central (`ask`), respondida no epílogo.
+- [ ] Dá para dizer quem quer o quê e o que impede, no primeiro terço.
+- [ ] Cada capítulo é causa ou consequência do anterior.
+- [ ] Cada capítulo termina com gancho (menos o epílogo).
+- [ ] Pelo menos um capítulo mostra quem sofreu as consequências sem ter decidido nada.
+
+**Capítulo**
+- [ ] De 90 a 150 palavras, uma ideia nova.
+- [ ] Primeira frase com ação ou cena.
+- [ ] Nenhum detalhe que não ajuda a ideia do capítulo.
+
+**Mapa**
+- [ ] Tudo o que o texto cita pela primeira vez está no mapa, com o mesmo nome.
+- [ ] Nada no mapa sem explicação no texto.
+- [ ] Rótulos com até 4 palavras, sem sobreposição no celular e no computador.
+
+**Final e rigor**
+- [ ] `quiz` com 3 perguntas sobre ideias e causas, cada uma com explicação.
+- [ ] Incertezas marcadas como incertezas; nenhuma cena ou fala inventada.
+- [ ] Fontes listadas; imagens com crédito e licença livre.
+
+---
+
+## Campos de um conto (resumo técnico)
+
+| Campo | Onde | Para quê |
+|---|---|---|
+| `ask` | conto | Pergunta central, mostrada na abertura e retomada no epílogo |
+| `box: {t, p}` | capítulo | Caixa "Para entender", até 50 palavras |
+| `q: {t, a}` | capítulo | Citação de época com autoria |
+| `img: [{f, c, a}]` | capítulo | Imagem, legenda (o que olhar) e crédito |
+| `quiz: [{q, o: [..], a, e}]` | epílogo | Pergunta, opções, índice da certa (0, 1 ou 2) e explicação |
+| `[[termo\|explicação]]` | qualquer texto | Glossário de toque |
+
+Os campos de mapa (`cam`, `hl`, `zones`, `lines`, `marks`) estão descritos no começo de `stories.js`.
+
+## Fontes do método
+
+- Daniel T. Willingham, "Ask the Cognitive Scientist: The Privileged Status of Story", _American Educator_, verão de 2004 (aft.org). Os quatro Cs: causalidade, conflito, complicações, personagem.
+- George Loewenstein, "The Psychology of Curiosity: A Review and Reinterpretation", _Psychological Bulletin_, 1994. A teoria da lacuna de informação.
+- Shana Carpenter e colegas, estudos sobre pré-perguntas (por exemplo, Carpenter e Toftness, 2017, com um vídeo sobre a história da Ilha de Páscoa), e a meta-análise sobre pré-perguntas publicada em _Educational Psychology Review_, 2023.
+- Henry L. Roediger III e Jeffrey D. Karpicke, "Test-Enhanced Learning", _Psychological Science_, 2006. O efeito do teste.
+- Richard E. Mayer, _Multimedia Learning_ e "Research-Based Principles for Designing Multimedia Instruction": coerência, sinalização, contiguidade, segmentação.
+- Pesquisa sobre detalhes sedutores: Garner e colegas (1989); meta-análises de Rey (2012) e de Sundararajan e Adesope (2020).
+- Sam Wineburg, _Historical Thinking and Other Unnatural Acts_, 2001: fonte, contexto e comparação de versões.
+- Jack Hart, _Storycraft: The Complete Guide to Writing Narrative Nonfiction_, 2011: protagonista, complicação, resolução; alternância entre cena e resumo.

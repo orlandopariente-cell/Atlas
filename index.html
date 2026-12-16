@@ -74,6 +74,15 @@ dt{color:var(--muted)}dd{margin:0}
 .tags button:hover{border-color:var(--accent)}
 .tag.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .note{border-left:3px solid var(--accent);padding:6px 0 6px 12px;margin:14px 0;font-size:15px}
+.gl{all:unset;cursor:help;border-bottom:1.5px dotted var(--accent);font:inherit;color:inherit}.gl:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+.gx{display:none;background:var(--soft);border-radius:6px;padding:1px 6px;margin-left:4px;font-size:.88em;color:var(--ink);box-decoration-break:clone;-webkit-box-decoration-break:clone}.gl.open+.gx{display:inline}
+.pent{background:var(--soft);border-radius:12px;padding:10px 14px;margin:14px 0;font-size:14.5px;line-height:1.5}.pent b{display:block;font:600 12px Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin-bottom:3px}
+.ask{border:1.5px solid var(--accent);border-radius:14px;padding:12px 16px;margin:16px 0;font:600 18px/1.35 Outfit,Inter,sans-serif}.ask small{display:block;font:600 11.5px Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin-bottom:4px}.ask.back{margin:0 0 14px;font-size:16px}
+.squiz{border-top:1px solid var(--line);margin-top:20px;padding-top:6px}.squiz h3{margin:10px 0 2px}.squiz .sub{margin:0 0 10px}
+.qz{margin:0 0 16px}.qq{margin:0 0 8px}
+.qo{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:9px 12px;margin:0 0 6px;font:inherit;font-size:14.5px;cursor:pointer}
+.qo:hover:not(:disabled){border-color:var(--accent)}.qo:disabled{cursor:default}.qo.ok{border-color:#2e9e5b;background:rgba(46,158,91,.12)}.qo.no{border-color:#d62f1f;background:rgba(214,47,31,.1)}.qo.dim{opacity:.5}
+.qe{font-size:14px;margin:4px 0 0;color:var(--ink)}.qsc{font-weight:600}
 .big{font:600 38px/1.05 Outfit,Inter,sans-serif;margin:8px 0 2px}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .btn{border:0;border-radius:12px;min-height:44px;padding:0 18px;font:600 15px Inter,sans-serif;cursor:pointer;background:var(--accent);color:#fff;display:inline-flex;align-items:center;gap:8px}
@@ -110,7 +119,7 @@ blockquote cite{display:block;margin-top:8px;font-style:normal;color:var(--muted
 .chip{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;background:var(--soft);color:var(--ink);font:600 12.5px Inter,sans-serif}
 .chip.yr{background:var(--accent);color:#fff}
 .st h2{font-size:29px;margin:0 0 14px}
-.stnav{position:sticky;bottom:0;margin:18px -20px -18px;padding:12px 20px 14px;background:var(--panel);border-top:1px solid var(--line);display:flex;gap:8px;align-items:center;z-index:1}
+.stnav{box-shadow:0 40px 0 0 var(--panel);position:sticky;bottom:0;margin:18px -20px -18px;padding:12px 20px 14px;background:var(--panel);border-top:1px solid var(--line);display:flex;gap:8px;align-items:center;z-index:1}
 .stnav .btn{flex:1;justify-content:center}
 .stnav .btn.alt{flex:0 0 auto}
 .stnav .btn:disabled{opacity:.35;cursor:default}
@@ -476,7 +485,7 @@ function drawMeasure(){
 const ST={s:null,i:0,t0:Infinity,e:1,prev:null,prevT:0,keep:new Set()};
 const LCOL={s:'#ff5a36',r:'#1f3b57',w:'#2a7fc4',m:'#ffffff',d:'#d62f1f'};
 const storyStep=()=>ST.s?ST.s.steps[ST.i]:null;
-const rich=t=>esc(t).replace(/_(.+?)_/g,'<i>$1</i>');
+const rich=t=>esc(t).replace(/_(.+?)_/g,'<i>$1</i>').replace(/\[\[(.+?)\|(.+?)\]\]/g,(m,a,b)=>`<button type="button" class="gl" data-gl aria-expanded="false">${a}</button><span class="gx" role="note">${b}</span>`);
 function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function dens(l){if(l._d)return l._d;const out=[];for(let i=1;i<l.p.length;i++){const f=d3.geoInterpolate(l.p[i-1],l.p[i]);for(let j=i>1?1:0;j<=16;j++)out.push(f(j/16))}return l._d=out}
 function arrowHead(a,ang,col){
@@ -794,7 +803,7 @@ function openStory(id,i=0){
  const s=STORIES.find(x=>x.id===id);if(!s)return;
  try{history.replaceState(null,'','#'+id)}catch(e){}
  if(S.mode!=='story'){S.mode='story';Q.on=false}
- ST.s=s;ST.fresh=true;ST.prev=null;ST.keep=new Set();ST.e=0;ST.t0=Infinity;shadeC_reset();miniKey='';if(!S.states)S.states=true;ui();buildTrack();goStep(i);
+ ST.s=s;ST.qa={};ST.fresh=true;ST.prev=null;ST.keep=new Set();ST.e=0;ST.t0=Infinity;shadeC_reset();miniKey='';if(!S.states)S.states=true;ui();buildTrack();goStep(i);
 }
 function goStep(i){
  const s=ST.s;if(!s)return;const was=ST.fresh?null:storyStep();ST.fresh=false;ST.i=clamp(i,0,s.steps.length-1);const st=storyStep();
@@ -951,6 +960,14 @@ function storyList(){
  ${groups.map(([g,xs])=>`<details class="sgrp" ${ST.closed&&ST.closed[g]?'':'open'} data-g="${esc(g)}"><summary>${esc(g)}<span>${xs.filter(x=>x.ok).length} de ${xs.length} prontos</span></summary>
  ${xs.map(x=>`<button class="sitem${x===sel?' on':''}${x.ok?'':' off'}" data-pick="${esc(x.id)}"><img src="${esc(th(x))}" alt="" loading="lazy"><span class="tx"><b>${esc(x.title)}</b><small>${esc(x.period)}</small></span>${x.ok?'<i class="ok">Pronto</i>':'<em>Em breve</em>'}</button>`).join('')}</details>`).join('')}`;
 }
+function quizHTML(qz){
+ const qa=ST.qa||{},ok=qz.filter((x,i)=>qa[i]===x.a).length,done=qz.every((x,i)=>qa[i]!==undefined);
+ return `<section class="squiz"><h3>Teste sua memória</h3><p class="sub">Tentar lembrar fixa a história melhor do que reler.</p>
+ ${qz.map((x,i)=>{const r=qa[i];return `<div class="qz"><p class="qq"><b>${i+1}.</b> ${rich(x.q)}</p>
+ ${x.o.map((o,j)=>`<button class="qo${r===undefined?'':j===x.a?' ok':j===r?' no':' dim'}" data-qz="${i}:${j}" ${r===undefined?'':'disabled'}>${rich(o)}</button>`).join('')}
+ ${r===undefined?'':`<p class="qe"><b>${r===x.a?'Isso mesmo.':'Não foi bem assim.'}</b> ${rich(x.e)}</p>`}</div>`}).join('')}
+ ${done?`<p class="qsc">Você acertou ${ok} de ${qz.length}.${ok<qz.length?' <button class="lk" data-qz="reset">Tentar de novo</button>':''}</p>`:''}</section>`;
+}
 function figHTML(st){
  const im=st.img||[];if(!im.length)return '';const k=clamp(ST.im||0,0,im.length-1),x=im[k];
  return `<figure class="fig"><button class="ph0" data-lb="${k}" aria-label="Ampliar foto"><img src="${esc(x.f)}" alt="${esc(x.c.replace(/_/g,''))}" loading="lazy" onerror="this.closest('figure').remove()"></button>
@@ -966,10 +983,13 @@ function storyBox(){
  const kinds=[...new Set((st.lines||[]).map(l=>l.k))];
  return `<div class="st"><div class="sthead"><span class="ttl">${esc(s.title)}</span><span class="chip">Capítulo ${ST.i+1} de ${n}</span><span class="chip yr">${esc(st.y)}</span></div>
  <h2>${esc(st.t)}</h2>
+ ${s.ask&&st.kind==='epi'?`<div class="ask back"><small>Voltando à pergunta</small>${esc(s.ask)}</div>`:''}
  ${figHTML(st)}
  ${st.p.map(x=>`<p>${rich(x)}</p>`).join('')}
  ${st.q?`<blockquote>“${esc(st.q.t)}”<cite>${rich(st.q.a)}</cite></blockquote>`:''}
- ${st.box?`<div class="note"><b>${esc(st.box.t)}</b><br>${esc(st.box.p)}</div>`:''}
+ ${st.box?`<div class="pent"><b>${esc(st.box.t||'Para entender')}</b>${rich(st.box.p)}</div>`:''}
+ ${s.ask&&st.kind==='intro'?`<div class="ask"><small>A pergunta deste conto</small>${esc(s.ask)}</div>`:''}
+ ${st.quiz?quizHTML(st.quiz):''}
  ${kinds.length?`<div class="keys">${kinds.filter(k=>s.legend[k]).map(k=>`<span><i style="background:${k==='m'||k==='d'?`repeating-linear-gradient(90deg,${k==='d'?LCOL.d:LCOL.r} 0 6px,transparent 6px 10px)`:LCOL[k]}"></i>${esc(s.legend[k]||'')}</span>`).join('')}</div>`:''}
  <div class="mdots">${s.steps.map((x,j)=>`<button data-sj="${j}" class="${j===ST.i?'on':''}" title="${esc(x.y)}: ${esc(x.t)}">${j+1}</button>`).join('')}</div>
  ${last?`<p class="src"><b>Para ir além:</b> ${rich(s.sources)}</p>`:''}
@@ -1019,6 +1039,8 @@ pc.addEventListener('click',e=>{
  else if(d.pick!==undefined){ST.pick=d.pick;panel()}
  else if(d.st==='exit')closeStory();
  else if(d.sj!==undefined)goStep(+d.sj);
+ else if(d.gl!==undefined){const o=b.classList.toggle('open');b.setAttribute('aria-expanded',o)}
+ else if(d.qz!==undefined){if(d.qz==='reset')ST.qa={};else{const[i,j]=d.qz.split(':').map(Number);ST.qa[i]=j}const y=pc.scrollTop;panel();pc.scrollTop=y}
  else if(d.im!==undefined){ST.im=+d.im;panel()}
  else if(d.lb!==undefined){const st=storyStep();if(st&&st.img)openLb(st.img[+d.lb])}
 });
@@ -1094,6 +1116,7 @@ function resize(){
  WU=W-side;HU=!wide&&S.panel?H*.52:H;
  CX=WU/2;CY=HU/2+(wide?0:6);
  $('#tl').style.right=(side?side+16:16)+'px';
+ where.style.left=wide?(WU/2)+'px':'';where.style.maxWidth=wide?(WU-32)+'px':'';
  if(B.key!=='globe'&&old>1){myB=clampMy(myB*sc(B.key)/old);S.my=myB}
  placePanel();if(ST.s)updTrack();
  req();

@@ -7,6 +7,8 @@
    zones também aceitam town: 1 (casinhas) ou 2 (cidade incendiada); lines aceitam at (0..1, posição do rótulo) ou np:[lon,lat]
    kind: 'intro' | 'epi' (ficam fora do eixo do tempo); tt: ano decimal ou [início, fim] para posicionar na linha do tempo
    img: [{f: 'img/arquivo.jpg', c: 'legenda', a: 'crédito'}]
+   ask (no conto): pergunta central; box: {t, p} caixa "Para entender"; quiz (no epílogo): [{q, o:[3 opções], a: índice da certa, e: explicação}]
+   Em textos, [[termo|explicação]] vira glossário de toque. Regras de escrita: GUIA-DOS-CONTOS.md
    Em textos, _assim_ vira itálico. */
 const TL = { k: 'd', n: 'Linha de Tordesilhas (aprox.)', arrow: false, at: .12, p: [[-48.6, 10], [-48.6, -36]] };
 
@@ -17,39 +19,44 @@ window.STORIES = [
  title: 'Tordesilhas: o mundo dividido ao meio',
  period: '1479–1750',
  place: 'Oceano Atlântico',
- lead: 'Antes de qualquer europeu pisar no Brasil, Portugal e Castela já tinham riscado uma linha no mapa para dividir entre si as terras que ainda iam descobrir.',
+ lead: 'Por que o Brasil fala português, e quase todos os vizinhos, espanhol? A resposta começa em 1494, quando dois reis europeus riscaram uma linha no meio do oceano para dividir terras que nunca tinham visto.',
+ ask: 'Por que o Brasil fala português, se quase todos os vizinhos falam espanhol?',
  legend: { s: 'Portugal', r: 'Castela (Espanha)', d: 'Linha divisória', m: 'Trajeto' },
- sources: 'Texto do Tratado de Tordesilhas (1494), Arquivo Nacional da Torre do Tombo e Archivo General de Indias; Jaime Cortesão, _História dos Descobrimentos Portugueses_; Boris Fausto, _História do Brasil_. A posição exata da linha nunca foi medida na época: os mapas de hoje usam estimativas, que variam alguns graus.',
+ sources: 'Texto do Tratado de Tordesilhas (1494), Arquivo Nacional da Torre do Tombo e Archivo General de Indias; carta de Pero Vaz de Caminha (1500); Jaime Cortesão, _História dos Descobrimentos Portugueses_; Boris Fausto, _História do Brasil_. A posição exata da linha nunca foi medida na época: os mapas de hoje usam estimativas, que variam alguns graus.',
  steps: [
  {
   kind: 'intro', y: '1494', t: 'Uma linha no meio do oceano',
   p: [
-   'Em 1494, numa cidadezinha de Castela chamada Tordesilhas, os reis de Portugal e de Castela assinaram um acordo curioso: dividir o mundo em duas metades. Tudo o que ficasse a leste de uma linha imaginária no Atlântico seria de Portugal; tudo a oeste, de Castela.',
-   'Ninguém sabia direito o que havia do outro lado do oceano. O Brasil ainda não tinha sido visto por nenhum europeu, e já estava, em parte, prometido a Portugal.'
+   'Olhe um mapa da América do Sul: quase todos os países falam espanhol. O Brasil, sozinho, fala português. A explicação começa com uma linha que ninguém nunca viu no chão.',
+   'Em 1494, dois reinos da Europa, Portugal e Castela, fizeram um acordo para dividir entre si as terras que seus navegadores ainda iam encontrar do outro lado do oceano. Riscaram uma linha imaginária no meio do Atlântico, de polo a polo: o que ficasse a leste seria de Portugal; o que ficasse a oeste, de Castela.',
+   'Nenhum dos dois reis tinha visto essas terras. E os milhões de pessoas que já viviam nelas nunca souberam do acordo.'
   ],
   cam: [-30, 12, 1.15], hl: ['PRT', 'ESP'],
   lines: [TL],
   marks: [{ p: [-5.0, 41.52], n: 'Tordesilhas', k: 'star', at: 'r' }]
  },
  {
-  tt: 1479, y: '1479', t: 'Dois reinos de olho no mar',
+  tt: 1479, y: '1479', t: 'Dois vizinhos de olho no mar',
   p: [
-   'No século XV, Portugal era a maior potência naval da Europa. Seus navegadores desciam a costa da África, ilha por ilha, cabo por cabo, atrás de ouro, escravizados e de um caminho por mar até as especiarias da Índia.',
-   'Castela, o reino vizinho, também queria sua parte. Depois de uma guerra, os dois assinaram em 1479 o Tratado de Alcáçovas: as Canárias ficavam com Castela, e o mar ao sul delas, com Portugal. Em 1488, Bartolomeu Dias dobrou o extremo sul da África.'
+   'No século XV, a Europa queria [[especiarias|temperos como pimenta, cravo, canela e noz-moscada, vindos da Ásia]]. Elas davam sabor, ajudavam a conservar a comida e serviam de remédio, por isso valiam quase como ouro. Mas chegavam por terra, passando pelas mãos de muitos mercadores, e cada um cobrava a sua parte.',
+   'Portugal, um reino pequeno virado para o mar, apostou num caminho por água até a Ásia. Durante décadas, seus navios desceram a costa da África, cabo por cabo. Em 1488, Bartolomeu Dias chegou à ponta sul do continente.',
+   'Castela, o vizinho maior, também queria o mar. Depois de uma guerra, os dois assinaram em 1479 o Tratado de Alcáçovas: as ilhas Canárias ficavam com Castela, e o mar ao sul delas, com Portugal. Parecia resolvido.'
   ],
+  box: { t: 'Castela e Espanha', p: 'Castela era o maior reino da Península Ibérica, ao lado de Portugal. Em 1469, a futura rainha Isabel de Castela casou com Fernando, herdeiro do reino de Aragão. A união dos dois reinos deu origem à Espanha. Por isso, neste conto, Castela é praticamente a Espanha.' },
   cam: [-6, 3, 1.18], hl: ['PRT', 'ESP'],
   zones: [{ poly: [[-19, 29.6], [-13, 29.6], [-13, 27.3], [-19, 27.3]], n: 'Canárias', lab: [-15.5, 29.4] }],
   lines: [
-   { k: 's', n: 'Navegações portuguesas pela costa da África', at: .22, p: [[-9.14, 38.72], [-16.9, 32.6], [-17.5, 21], [-23.5, 15], [-17.5, 9], [-1.2, 4.9], [9.5, 2], [12, -6], [13, -16], [15.5, -27], [18.5, -34.4]] },
+   { k: 's', n: 'Navegações portuguesas', at: .5, p: [[-9.14, 38.72], [-16.9, 32.6], [-17.5, 21], [-23.5, 15], [-17.5, 9], [-1.2, 4.9], [9.5, 2], [12, -6], [13, -16], [15.5, -27], [18.5, -34.4]] },
    { k: 'm', n: 'Alcáçovas: ao sul, Portugal', arrow: false, np: [-47, 27.3], p: [[-60, 27.3], [-13.5, 27.3]] }
   ],
-  marks: [{ p: [-9.14, 38.72], n: 'Lisboa', k: 'cap', at: 'l' }, { p: [18.47, -34.36], n: 'Cabo da Boa Esperança (1488)', k: 'city', at: 'r' }]
+  marks: [{ p: [-9.14, 38.72], n: 'Lisboa', k: 'cap', at: 'l' }, { p: [18.47, -34.36], n: 'Bartolomeu Dias, 1488', k: 'city', at: 'l' }]
  },
  {
   tt: 1492.6, y: '1492–1493', t: 'Colombo volta pelo caminho errado',
   p: [
-   'Em 1492, Cristóvão Colombo, um genovês a serviço dos reis de Castela, partiu para o oeste tentando chegar à Ásia. Em 12 de outubro desembarcou numa ilha das Bahamas: tinha chegado a um continente que os europeus não conheciam.',
-   'Na volta, uma tempestade o empurrou para Lisboa. O rei português, Dom João II, recebeu Colombo e disse que as terras eram dele, pelo Tratado de Alcáçovas, já que ficavam ao sul das Canárias. Começava a briga.'
+   'Cristóvão Colombo, um navegador italiano, tinha uma ideia ousada: chegar à Ásia navegando sempre para oeste. Que a Terra era redonda, os sábios da época já sabiam. O erro de Colombo foi achar que ela era bem menor, e a Ásia, bem mais perto. Portugal recusou o plano. Os reis de Castela aceitaram.',
+   'Ele saiu do porto de Palos em agosto de 1492. Em 12 de outubro, chegou a uma ilha das Bahamas, onde vivia o povo taíno. Achou que estava na Ásia. Na verdade, tinha chegado a um continente que os europeus não conheciam: a América.',
+   'Na volta, uma tempestade empurrou seu navio para Lisboa. O rei de Portugal, Dom João II, recebeu Colombo e disse que as novas terras eram suas, por causa de Alcáçovas. Castela discordou. Quem ia decidir?'
   ],
   cam: [-42, 26, 1.55], hl: ['PRT', 'ESP'],
   lines: [
@@ -61,8 +68,9 @@ window.STORIES = [
  {
   tt: 1493.35, y: '1493', t: 'O papa risca a primeira linha',
   p: [
-   'Castela correu ao papa Alexandre VI, que era espanhol. Em maio de 1493 ele publicou a bula _Inter caetera_: as terras a oeste de uma linha traçada cem léguas além dos Açores e de Cabo Verde seriam de Castela.',
-   'Para Portugal, era um desastre: a linha passava tão perto da África que deixava aos portugueses só o caminho do sul. Dom João II não aceitou e chamou Castela para negociar diretamente.'
+   'Na Europa daquela época, quase todos os reinos eram católicos, e o papa, chefe da Igreja em Roma, era visto como uma autoridade acima dos reis. Castela correu até ele. O papa Alexandre VI, nascido no reino de Valência, hoje parte da Espanha, ficou do lado de Castela.',
+   'Em maio de 1493, ele publicou uma [[bula|documento oficial assinado pelo papa]] chamada _Inter caetera_. Ela traçava uma linha de norte a sul, a cem [[léguas|antiga medida de distância; uma légua dava uns 6 km]] (cerca de 600 km) a oeste das ilhas dos Açores e de Cabo Verde. O que fosse encontrado além dela seria de Castela.',
+   'Para Portugal, era um desastre: a linha passava tão perto da África que tirava dos portugueses quase todo o oceano. Dom João II não aceitou. Mas, em vez de guerra, propôs negociar direto com Castela.'
   ],
   cam: [-30, 15, 1.5], hl: ['PRT', 'ESP'],
   lines: [{ k: 'm', n: 'Bula de 1493: 100 léguas (aprox.)', arrow: false, at: .3, p: [[-38, 60], [-38, -50]] }],
@@ -71,8 +79,9 @@ window.STORIES = [
  {
   tt: 1494.43, y: '7 jun. 1494', t: 'O Tratado de Tordesilhas',
   p: [
-   'Em 7 de junho de 1494, em Tordesilhas, os enviados dos dois reinos chegaram a um acordo. A linha andou para oeste: em vez de cem, ficaria a 370 léguas de Cabo Verde. O resto continuava igual: a leste, Portugal; a oeste, Castela.',
-   'Essas 270 léguas a mais parecem pouco, mas foram decisivas: foi por causa delas que um pedaço da América do Sul, que ninguém em Lisboa tinha visto, ficou do lado português.'
+   'Em 7 de junho de 1494, na cidade castelhana de Tordesilhas, representantes dos dois reinos assinaram o acordo. A linha andou para oeste: em vez de cem, ficaria a 370 léguas de Cabo Verde, uns 2 mil km, quase a distância entre São Paulo e Recife. A regra continuava: a leste, Portugal; a oeste, Castela.',
+   'Por que Portugal insistiu tanto nas 270 léguas a mais? Para chegar ao sul da África, seus navios faziam uma grande curva para oeste no meio do Atlântico, atrás de ventos favoráveis. Com a linha perto demais, esse caminho ficava ameaçado.',
+   'Alguns historiadores suspeitam que Portugal já sabia de terras a oeste. Não há prova. Mas foi graças a essas léguas que um pedaço da América do Sul ficou do lado português.'
   ],
   q: { t: 'Que se trace e assinale pelo dito mar Oceano uma raia ou linha direita de polo a polo (...) a trezentas e setenta léguas das ilhas de Cabo Verde, para a parte do poente.', a: 'Tratado de Tordesilhas, 1494 (tradução livre)' },
   cam: [-32, 8, 1.45], hl: ['PRT', 'ESP'],
@@ -86,10 +95,11 @@ window.STORIES = [
  {
   tt: 1494.6, y: '1494–1495', t: 'Onde fica a linha?',
   p: [
-   'Havia um problema: ninguém sabia onde a linha ficava de verdade. Cada reino media a légua de um jeito, o tratado não dizia de qual ilha de Cabo Verde contar, e não existia forma confiável de medir a longitude no mar.',
-   'O próprio tratado previa que, em dez meses, os dois reinos mandariam navios com pilotos e astrônomos para marcar a linha. Isso nunca aconteceu. Hoje, as estimativas a colocam em algum ponto entre 46° e 50° oeste. Os livros escolares costumam desenhá-la passando perto de Belém, no Pará, e de Laguna, em Santa Catarina.'
+   'O tratado tinha um defeito: ninguém sabia onde a linha ficava de verdade. Ele não dizia de qual das ilhas de Cabo Verde começar a contar, e cada reino media a légua de um jeito.',
+   'Pior: não havia como medir a [[longitude|a posição de um lugar na direção leste-oeste]] no mar. Pela altura do Sol, um piloto sabia o quanto estava ao norte ou ao sul. Mas, para saber o quanto tinha andado para leste ou oeste, precisaria de um relógio muito preciso, que só seria inventado no século XVIII.',
+   'O tratado previa uma expedição de pilotos e astrônomos para marcar a linha. Ela nunca saiu. Hoje, as estimativas a colocam entre 46° e 50° oeste, e os livros costumam desenhá-la passando perto de Belém, no Pará, e de Laguna, em Santa Catarina.'
   ],
-  img: [{ f: 'img/tordesilhas/cantino.jpg', c: 'O planisfério de Cantino (1502), o mapa mais antigo que sobrou com a linha de Tordesilhas desenhada: ela corta o Atlântico de cima a baixo e passa pela ponta do Brasil. Foi contrabandeado de Lisboa para a Itália.', a: 'Autor português desconhecido, 1502 · Biblioteca Estense, Módena · domínio público, via Wikimedia Commons' }],
+  img: [{ f: 'img/tordesilhas/cantino.jpg', c: 'O planisfério de Cantino (1502), o mapa mais antigo que sobrou com a linha de Tordesilhas. Repare na linha vertical que corta o Atlântico e passa pela ponta do Brasil. O mapa foi levado escondido de Lisboa para a Itália.', a: 'Autor português desconhecido, 1502 · Biblioteca Estense, Módena · domínio público, via Wikimedia Commons' }],
   cam: [-48.6, -11, 2.6],
   zones: [{ poly: [[-50, 6], [-46, 6], [-46, -35], [-50, -35]], n: 'Faixa das estimativas (46° a 50° O)', lab: [-48.3, 8.5] }],
   lines: [TL],
@@ -98,22 +108,25 @@ window.STORIES = [
  {
   tt: 1500.3, y: '22 abr. 1500', t: 'Cabral chega do lado certo',
   p: [
-   'Em março de 1500, a frota de Pedro Álvares Cabral saiu de Lisboa rumo à Índia. Para pegar bons ventos, afastou-se muito da África, para oeste. Em 22 de abril, avistou terra: um monte que batizou de Pascoal, no sul da Bahia de hoje.',
-   'A terra ficava a leste da linha. Era de Portugal pelo tratado assinado seis anos antes. Depois de alguns dias, a frota seguiu viagem para a Índia, contornando a África.'
+   'Seis anos depois do tratado, em março de 1500, 13 navios saíram de Lisboa rumo à Índia, sob o comando de um nobre português, Pedro Álvares Cabral. Como de costume, a frota fez a grande curva para oeste no Atlântico. Em 22 de abril, os marinheiros avistaram um monte, que chamaram de Pascoal, no sul da atual Bahia.',
+   'Ali viviam os tupiniquins, que vieram até a praia ver os estrangeiros. O escrivão da frota, Pero Vaz de Caminha, contou tudo numa carta ao novo rei de Portugal, Dom Manuel.',
+   'A terra ficava a leste da linha: pelo tratado, era de Portugal. Dez dias depois, a frota seguiu para a Índia, contornando a África. A terra nova parecia só uma parada no caminho.'
   ],
+  q: { t: 'Águas são muitas, infindas. E em tal maneira é graciosa que, querendo-a aproveitar, dar-se-á nela tudo.', a: 'Pero Vaz de Caminha, carta ao rei Dom Manuel, 1º de maio de 1500' },
   cam: [-22, -8, 1.25], hl: ['PRT'],
   lines: [
    { k: 's', n: 'Frota de Cabral', at: .35, p: [[-9.14, 38.72], [-15.5, 28], [-24, 15], [-30, -2], [-39.0, -16.4]] },
    { k: 's', d: .35, p: [[-39.0, -16.4], [-20, -30], [18.5, -36], [40, -15], [55, 5], [75.78, 11.25]] },
    TL
   ],
-  marks: [{ p: [-39.0, -16.4], n: 'Porto Seguro, 22 abr. 1500', k: 'star', at: 'l' }, { p: [-9.14, 38.72], n: 'Lisboa', k: 'cap', at: 'r' }, { p: [75.78, 11.25], n: 'Calicute (Índia)', k: 'city', at: 'r' }]
+  marks: [{ p: [-39.0, -16.4], n: 'Monte Pascoal, 22 abr. 1500', k: 'star', at: 'l' }, { p: [-9.14, 38.72], n: 'Lisboa', k: 'cap', at: 'r' }, { p: [75.78, 11.25], n: 'Calicute (Índia)', k: 'city', at: 'r' }]
  },
  {
   tt: 1529.3, y: '1529', t: 'E do outro lado do mundo?',
   p: [
-   'Uma linha de polo a polo dá a volta na Terra. Do outro lado do planeta, ela caía na Ásia, perto das ilhas Molucas, as ilhas das especiarias, que os dois reinos queriam.',
-   'Depois da viagem de Fernão de Magalhães, que chegou às Molucas a serviço de Castela, a briga voltou. Em 1529, no Tratado de Saragoça, Castela vendeu a Portugal sua pretensão sobre as Molucas e uma nova linha foi traçada no Pacífico. Mesmo assim, a Espanha ocupou as Filipinas, do lado português.'
+   'Uma linha de polo a polo dá a volta inteira na Terra. Então, do outro lado do planeta, onde ela passava? Bem perto das ilhas Molucas, as ilhas das especiarias, o grande prêmio que os dois reinos disputavam.',
+   'Em 1521, a expedição de Fernão de Magalhães, um navegador português a serviço de Castela, chegou às Molucas pelo outro lado, depois de atravessar o oceano Pacífico. Os dois reinos disseram que as ilhas eram suas.',
+   'Em 1529, no Tratado de Saragoça, Castela vendeu a Portugal seus direitos sobre as Molucas por 350 mil [[ducados|moedas de ouro usadas na Europa da época]], e uma segunda linha foi traçada no Pacífico. Mesmo assim, anos depois, a Espanha ocupou as Filipinas, que ficavam do lado português.'
   ],
   cam: [138, 5, 1.6],
   lines: [{ k: 'd', n: 'Linha de Saragoça, 1529 (aprox.)', arrow: false, at: .35, p: [[144.5, 50], [144.5, -45]] }],
@@ -122,8 +135,9 @@ window.STORIES = [
  {
   tt: [1555, 1654], y: '1555–1654', t: 'Quem ficou de fora',
   p: [
-   'O tratado só valia para Portugal e Castela. França, Inglaterra e Holanda nunca o aceitaram. O rei Francisco I da França teria dito que gostaria de ver a cláusula do testamento de Adão que o excluía da partilha do mundo.',
-   'Os franceses tentaram se instalar no Rio de Janeiro e no Maranhão, e os holandeses dominaram boa parte do Nordeste por mais de vinte anos. Todos acabaram expulsos pelos portugueses.'
+   'O tratado só valia para quem o assinou. França, Inglaterra e Holanda nunca o aceitaram. O rei da França, Francisco I, teria perguntado onde estava a cláusula do testamento de Adão que o deixava fora da partilha do mundo.',
+   'Os franceses tentaram se fixar no Rio de Janeiro e no Maranhão. Os holandeses, atraídos pelo açúcar, dominaram boa parte do Nordeste a partir de Recife por 24 anos. Todos acabaram expulsos, por tropas que reuniam portugueses, indígenas e africanos.',
+   'E houve quem nunca foi perguntado: os povos indígenas, que viviam naquelas terras havia milhares de anos. Para eles, a linha não significava nada, até o dia em que os colonos chegaram.'
   ],
   cam: [-42, -13, 3.2], hl: ['BRA'],
   lines: [TL],
@@ -132,8 +146,9 @@ window.STORIES = [
  {
   tt: [1580, 1750], y: '1580–1750', t: 'A linha anda para oeste',
   p: [
-   'De 1580 a 1640, o mesmo rei governou Portugal e Espanha, na chamada União Ibérica, e a linha perdeu importância. Bandeirantes saídos de São Paulo avançaram para o interior atrás de indígenas para escravizar, ouro e pedras, e povoados portugueses surgiram muito a oeste da linha.',
-   'Em 1750, o Tratado de Madri substituiu o de Tordesilhas. O diplomata brasileiro Alexandre de Gusmão defendeu um princípio: a terra fica com quem a ocupa. As fronteiras do Brasil passaram a se parecer com as de hoje.'
+   'Em 1580, o rei de Portugal morreu sem deixar herdeiro, e o rei da Espanha, Filipe II, herdou também a coroa portuguesa. Durante 60 anos, na chamada União Ibérica, os dois reinos tiveram o mesmo rei, e a linha quase perdeu o sentido.',
+   'Desde então, e por mais de um século, os [[bandeirantes|grupos armados que saíam de São Paulo para explorar o interior]] avançaram para oeste. Caçavam indígenas para escravizar e procuravam ouro e pedras preciosas. Atrás deles surgiram vilas como Cuiabá e Vila Boa de Goiás, muito além da linha.',
+   'Em 1750, o Tratado de Madri substituiu o de Tordesilhas. O diplomata Alexandre de Gusmão, nascido em Santos, defendeu uma regra simples: a terra fica com quem a ocupa. Com ela, o Brasil ganhou um contorno parecido com o de hoje.'
   ],
   cam: [-53, -14, 2.4], hl: ['BRA'],
   lines: [
@@ -146,12 +161,17 @@ window.STORIES = [
  {
   kind: 'epi', y: 'hoje', t: 'O que sobrou da linha',
   p: [
-   'Pelas estimativas mais usadas, só cerca de um terço do Brasil atual fica a leste da linha de Tordesilhas. Hoje ela cruzaria estados como Pará, Tocantins, Goiás, Minas Gerais, São Paulo, Paraná e Santa Catarina.',
-   'A linha nunca foi demarcada no chão, mas deixou uma marca maior: a ideia de que fronteiras podem ser decididas num papel, longe de quem mora nas terras divididas. Os povos indígenas que viviam dos dois lados nunca foram consultados.'
+   'Agora dá para responder. O Brasil fala português porque a linha de Tordesilhas pôs a ponta leste da América do Sul do lado de Portugal, e foi ali que os portugueses chegaram e se instalaram. As terras a oeste foram colonizadas pela Espanha, e por isso os vizinhos falam espanhol.',
+   'Mas o Brasil de hoje é muito maior que a parte portuguesa do tratado: pelas estimativas mais usadas, só cerca de um terço dele fica a leste da linha. O resto foi ocupado depois, muitas vezes à força, e reconhecido no Tratado de Madri.',
+   'A linha nunca foi marcada no chão. Mesmo assim, deixou uma ideia que dura até hoje: a de que fronteiras podem ser decididas num papel, longe de quem vive nas terras divididas.'
+  ],
+  quiz: [
+   { q: 'O que o Tratado de Tordesilhas dividia?', o: ['As terras da Europa entre Portugal e Castela', 'As terras já encontradas e as que ainda seriam encontradas fora da Europa', 'A fronteira entre o Brasil e a Argentina'], a: 1, e: 'A linha dividia o mundo fora da Europa: a leste, para Portugal; a oeste, para Castela. Quase tudo ainda era desconhecido pelos europeus.' },
+   { q: 'Por que ninguém sabia exatamente por onde a linha passava?', o: ['Não havia jeito confiável de medir a longitude no mar', 'O papa escondeu o mapa original', 'A linha mudava de lugar todo ano'], a: 0, e: 'Sem relógios precisos, não dava para medir a posição leste-oeste no mar. E o tratado nem dizia de qual ilha de Cabo Verde contar as léguas.' },
+   { q: 'Por que o Brasil atual é muito maior do que o lado português da linha?', o: ['Portugal comprou as terras da Espanha em 1494', 'A linha foi apagada pelo papa em 1500', 'Os colonos ocuparam o interior, e o Tratado de Madri aceitou que a terra fica com quem a ocupa'], a: 2, e: 'Bandeirantes e colonos avançaram muito além da linha. Em 1750, o Tratado de Madri reconheceu essa ocupação.' }
   ],
   cam: [-50, -15, 2.5], hl: ['BRA'],
-  lines: [TL],
-  marks: [{ p: [-47.88, -15.79], n: 'Brasília', k: 'cap', at: 'r' }]
+  lines: [TL]
  }
  ]
 },
