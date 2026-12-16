@@ -29,7 +29,8 @@ select,input{font:16px Inter,sans-serif;min-height:40px;border-radius:10px;borde
 select option{color:#122033;background:#fff}
 input::placeholder{color:rgba(233,241,248,.6)}
 #q{width:220px}
-#proj[hidden]{display:none}
+#projs[hidden]{display:none}#projs button{font-size:14px;padding:0 12px}
+.hb.ic{padding:0;width:42px;justify-content:center}.hb.ic .i{width:22px;height:22px}
 .hb{display:flex;align-items:center;gap:8px;border:1px solid var(--chipb);background:var(--chip);color:var(--onbar);border-radius:999px;min-height:40px;padding:0 14px;cursor:pointer;font:500 15px Inter,sans-serif;white-space:nowrap;flex:none}
 .hb[aria-expanded=true]{background:var(--onbar);color:#0b1624}
 svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -55,13 +56,24 @@ button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-v
 .scale{display:flex;flex-direction:column;align-items:center;font-size:12px;color:#cfdbe5;line-height:1.1}
 .scale i{display:block;height:6px;border:2px solid #eef4f9;border-top:0;margin-top:2px}
 /* panel */
-aside{position:absolute;top:12px;right:12px;width:min(var(--pw,370px),calc(100% - 24px));max-height:calc(100% - 24px);display:flex;flex-direction:column;background:var(--panel);color:var(--ink);border-radius:18px;box-shadow:0 16px 48px rgba(0,0,0,.45)}
+#wins{position:absolute;top:12px;right:12px;z-index:3;width:min(var(--pw,370px),calc(100% - 24px));max-height:calc(100% - 24px);display:flex;flex-direction:column;gap:10px}
+aside{position:relative;display:flex;flex-direction:column;background:var(--panel);color:var(--ink);border-radius:18px;box-shadow:0 16px 48px rgba(0,0,0,.45);min-height:0;flex:0 1 auto}
+aside[hidden]{display:none}
+#bwin{max-height:48%}#bwin .ph{cursor:default;padding-left:20px}
+#bwin .wtt{flex:1;display:flex;align-items:center;gap:8px;font:600 12px Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}#bwin .wtt i{width:12px;height:12px;border-radius:3px;background:var(--accent)}
+#bc{overflow:auto;padding:0 20px 18px;min-height:0}
+/* coluna: a janela vira uma barra lateral de verdade, à esquerda, de cima a baixo */
+#wins.col{top:0;left:0;right:auto;bottom:0;max-height:none;width:min(var(--pw,370px),calc(100% - 200px));gap:0;background:var(--panel);box-shadow:6px 0 28px rgba(0,0,0,.35)}
+#wins.col aside{border-radius:0;box-shadow:none;background:none}
+#wins.col #panel{flex:1 1 auto}
+#wins.col #bwin{border-top:1px solid var(--line);max-height:50%}
+#dock[aria-pressed=true]{color:var(--accent)}
 .ph{display:flex;align-items:center;gap:6px;padding:6px 6px 0 14px;min-height:40px;cursor:grab;touch-action:none;flex:none}
 .ph.drag{cursor:grabbing}
 .grip{width:36px;height:5px;border-radius:3px;background:var(--line);margin:0 auto}
 .ph button{width:40px;height:40px;border:0;background:none;color:var(--muted);border-radius:10px;cursor:pointer;display:grid;place-items:center;flex:none}
 .ph button:hover{background:var(--soft)}
-#pc{overflow:auto;padding:0 20px 18px;flex:1}
+#pc{overflow:auto;padding:0 20px 18px;flex:1;min-height:0}
 aside h2{font:600 30px/1.08 Outfit,Inter,sans-serif;margin:0 0 4px}
 aside h3{font:600 17px/1.2 Outfit,Inter,sans-serif;margin:18px 0 8px}
 aside p{margin:6px 0}
@@ -72,7 +84,40 @@ dt{color:var(--muted)}dd{margin:0}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
 .tags button,.tag{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:none;color:var(--ink);border-radius:999px;padding:4px 11px;font:500 14px Inter,sans-serif;cursor:pointer;min-height:34px}
 .tags button:hover{border-color:var(--accent)}
-.tag.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.tag.on,.tags button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+/* menu inicial */
+.menu{display:flex;flex-direction:column;gap:8px;margin:14px 0 8px}
+.mi{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:16px;padding:12px 12px 12px 14px;cursor:pointer;transition:border-color .15s,background .15s}
+.mi:hover{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 6%,var(--panel))}
+.mi .mic{flex:none;width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:var(--accent);color:#fff}
+.mi .mic.b{background:#2a7fc4}.mi .mic.g{background:#2e9e5b}.mi .mic .i{width:25px;height:25px}
+.mi .mt{flex:1}.mi .mt b{display:block;font:600 17px/1.25 Outfit,Inter,sans-serif}.mi .mt small{display:block;color:var(--muted);font-size:13.5px;line-height:1.35;margin-top:2px}
+.mi .nbad{flex:none;min-width:26px;height:26px;border-radius:13px;background:var(--accent);color:#fff;font:700 13px/26px Inter,sans-serif;text-align:center;padding:0 8px}
+.mi>.i{color:var(--muted);width:18px;height:18px}
+.lk.back{display:inline-flex;align-items:center;gap:2px;text-decoration:none;min-height:34px;margin:-6px 0 2px -4px;font-weight:600;color:var(--muted)}.lk.back:hover{color:var(--accent)}.lk.back .i{width:18px;height:18px}
+.sw.opt{background:var(--soft);border-radius:12px;padding:6px 14px;margin:12px 0}
+/* quiz: opções antes de começar */
+.qset{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:14px 14px 6px;margin:14px 0 16px}
+.qs{display:flex;align-items:center;gap:10px;margin:2px 0 10px;font:600 15px Inter,sans-serif}
+.qs i{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--panel);font:700 12px/24px Inter,sans-serif;text-align:center;font-style:normal}
+.qopts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.qopts.two{display:grid;grid-template-columns:1fr 1fr}
+.qopt{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);border-radius:12px;padding:10px 12px;cursor:pointer;text-align:left;font:500 14.5px Inter,sans-serif}
+.qopt b{display:block;font-weight:600;font-size:15px}.qopt small{display:block;color:var(--muted);font-size:12.5px;line-height:1.3}
+.qopt:hover{border-color:var(--accent)}.qopt .i{width:24px;height:24px;color:var(--muted)}
+.qopt.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--panel))}.qopt.on .i{color:var(--accent)}
+.qopt.sm{padding:6px 14px;border-radius:999px;min-height:36px}.qopt.sm.on{background:var(--accent);color:#fff}
+.qset .hint{margin:-6px 0 10px}
+.btn.wide{width:100%;justify-content:center}
+.qtop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px}.qtop h2{margin:0}
+.qchip{font:600 12.5px Inter,sans-serif;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--muted)}
+.qtop .lk{min-height:30px}
+.qstat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0 6px}
+.qstat span{background:var(--soft);border-radius:12px;padding:8px 10px;font-size:12.5px;color:var(--muted);text-align:center}.qstat b{display:block;font:600 22px/1.1 Outfit,Inter,sans-serif;color:var(--ink)}
+/* demonstração */
+.dmt{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0 4px}.dmt th{text-align:left;font:600 12px Inter,sans-serif;color:var(--muted);padding:4px 6px;border-bottom:1px solid var(--line)}
+.dmt td{padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}.dmt td b{color:var(--accent)}.dmt small{color:var(--muted)}
+.dmd{display:flex;gap:6px;margin:16px 0 0}.dmd button{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:var(--line);cursor:pointer}.dmd button.on{background:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 30%,transparent)}
+.dkey{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 0 0;font-size:13.5px;color:var(--muted)}.dkey span{display:flex;align-items:center;gap:6px}.dkey i{width:14px;height:14px;border-radius:4px;flex:none}
 .note{border-left:3px solid var(--accent);padding:6px 0 6px 12px;margin:14px 0;font-size:15px}
 .gl{all:unset;cursor:help;border-bottom:1.5px dotted var(--accent);font:inherit;color:inherit}.gl:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
 .gx{display:none;background:var(--soft);border-radius:6px;padding:1px 6px;margin-left:4px;font-size:.88em;color:var(--ink);box-decoration-break:clone;-webkit-box-decoration-break:clone}.nw{white-space:nowrap}.nw:has(.gl.open)+.gx{display:inline}
@@ -156,7 +201,7 @@ blockquote cite{display:block;margin-top:8px;font-style:normal;color:var(--muted
 .prev .ph{position:relative;height:clamp(190px,34vh,320px);overflow:hidden;background:#0e1a28;display:flex;justify-content:center;align-items:center}
 .prev .ph .bg{position:absolute;inset:-90px;background-size:cover;background-position:center;filter:blur(22px) brightness(.5) saturate(1.2)}
 .prev .ph img{position:relative;display:block;max-height:100%;max-width:100%;width:auto;height:auto;box-shadow:0 0 40px rgba(0,0,0,.5)}
-.pact{display:flex;gap:10px;flex-wrap:wrap}.pact .btn .i{width:20px;height:20px}.btn.big{min-height:50px;padding:0 22px;font-size:16px;box-shadow:0 8px 20px rgba(255,90,54,.3)}
+.pact{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}.pact .btn{min-height:50px}.pact .btn .i{width:20px;height:20px}.btn.big{min-height:50px;padding:0 22px;font-size:16px;box-shadow:0 8px 20px rgba(255,90,54,.3)}
 .slw.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
 .slw.two .slp{position:sticky;top:0;z-index:1}.slw.two .prev{margin-top:0}.slw.two .ph{height:clamp(220px,40vh,380px)}
 .prev .ph .pst{position:absolute;left:12px;top:12px;font:600 11.5px Inter,sans-serif;letter-spacing:.03em;color:#fff;background:rgba(8,16,27,.7);backdrop-filter:blur(6px);border-radius:999px;padding:4px 10px}
@@ -215,7 +260,10 @@ blockquote cite{display:block;margin-top:8px;font-style:normal;color:var(--muted
 @media(max-width:760px){
  header{flex-wrap:wrap;gap:8px;padding-bottom:8px}h1{font-size:20px;flex:1}
  .hrow{order:3;width:100%;flex:none;overflow-x:auto;scrollbar-width:none}.hrow .grow{display:none}#q{width:170px;flex:none}
- aside{top:auto;bottom:0;right:0;left:0!important;width:auto;max-height:48%;border-radius:18px 18px 0 0}
+ #wins{top:auto!important;bottom:0;right:0!important;left:0!important;width:auto!important;max-height:48%!important;gap:0;background:var(--panel);border-radius:18px 18px 0 0;overflow:hidden;box-shadow:0 -10px 30px rgba(0,0,0,.35)}
+ #wins aside{border-radius:0;box-shadow:none;background:none}
+ #bwin{border-top:1px solid var(--line);max-height:50%}
+ #projs button{font-size:13.5px;padding:0 10px}
  #show{top:auto;bottom:16px}
  .rail{bottom:auto;top:12px;left:12px}
  #mini{display:none!important}
@@ -226,7 +274,7 @@ blockquote cite{display:block;margin-top:8px;font-style:normal;color:var(--muted
 /* modo filme */
 #cine{position:absolute;inset:0;z-index:4;pointer-events:none;display:none;color-scheme:light;overflow:hidden}
 body.cine #cine{display:block}
-body.cine #panel,body.cine #show,body.cine #where{display:none!important}
+body.cine #wins,body.cine #show,body.cine #where{display:none!important}
 #cLead{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 #cLead line{stroke:#fff;stroke-width:1.8;stroke-dasharray:1 5;stroke-linecap:round}
 #cLead circle{fill:#fff;stroke:#ff5a36;stroke-width:3}
@@ -281,6 +329,12 @@ body.cine #panel,body.cine #show,body.cine #where{display:none!important}
 #cBar>button:hover{background:rgba(255,255,255,.18)}#cBar>button:focus-visible{outline:2px solid #fff}
 #cBar>.pp{background:var(--accent);height:46px;width:46px;padding:0}#cBar>.pp:hover{background:#ff7350}
 #cBar .i{width:18px;height:18px}
+/* pausado: os elementos laranja do player ficam azuis */
+#cBar.paused>.pp{background:#3d86d6;animation:ppPulse 1.8s ease-in-out infinite}#cBar.paused>.pp:hover{background:#5a9be0}
+@keyframes ppPulse{0%,100%{box-shadow:0 0 0 0 rgba(61,134,214,.6)}50%{box-shadow:0 0 0 8px rgba(61,134,214,0)}}
+#cBar.paused .cdots button.d{background:rgba(61,134,214,.8)}#cBar.paused .cdots button.on{background:#3d86d6;box-shadow:0 0 0 3px rgba(61,134,214,.35)}
+#cine.paused #cTxt{border-left-color:#3d86d6}
+body.cine.cpaused .track .ln i,body.cine.cpaused .track button.done i,body.cine.cpaused .track button.on i{background:#3d86d6;border-color:#3d86d6}body.cine.cpaused .track button.on i{border-color:#fff;box-shadow:0 0 0 4px rgba(61,134,214,.35)}
 .cdots{display:flex;gap:5px;padding:0 8px;flex-wrap:nowrap;overflow:hidden}
 .cdots button{all:unset;width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.28);cursor:pointer;flex:none}
 .cdots button.d{background:rgba(255,90,54,.75)}.cdots button.on{background:var(--accent);box-shadow:0 0 0 3px rgba(255,90,54,.35)}
@@ -304,23 +358,19 @@ body.cine #panel,body.cine #show,body.cine #where{display:none!important}
 </head>
 <body>
 <header>
+ <button class="hb ic" id="menuBtn" aria-expanded="false" aria-controls="wins" aria-label="Menu" title="Menu"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
  <h1>Atlas interativo</h1>
  <div class="hrow">
   <div class="seg" role="group" aria-label="Formato">
    <button id="vGlobe" aria-pressed="true">Globo</button><button id="vMap" aria-pressed="false">Mapa</button>
   </div>
-  <select id="proj" aria-label="Projeção do mapa" hidden>
-   <option value="natural">Natural Earth</option>
-   <option value="equirect">Equiretangular</option>
-   <option value="mercator">Mercator</option>
-  </select>
+  <div class="seg" id="projs" role="group" aria-label="Projeção do mapa" hidden>
+   <button data-proj="natural" aria-pressed="false">Natural Earth</button><button data-proj="equirect" aria-pressed="false">Equiretangular</button><button data-proj="mercator" aria-pressed="false">Mercator</button>
+  </div>
   <div class="grow"></div>
   <input id="q" list="names" placeholder="Buscar país ou estado" autocomplete="off" aria-label="Buscar país ou estado">
   <datalist id="names"></datalist>
-  <div class="seg" role="group" aria-label="Atividades">
-   <button id="mQuiz" aria-pressed="false">Quiz</button><button id="mStory" aria-pressed="false">Contos</button>
-  </div>
-  <button class="hb" id="layersBtn" aria-expanded="false" aria-controls="layers"><svg class="i" viewBox="0 0 24 24"><path d="M12 3 2.5 8 12 13l9.5-5z"/><path d="m2.5 12.5 9.5 5 9.5-5"/><path d="m2.5 16.5 9.5 5 9.5-5"/></svg>Camadas</button>
+  <button class="hb" id="layersBtn" aria-expanded="false" aria-controls="layers"><svg class="i" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.1" fill="currentColor"/><circle cx="10" cy="7.5" r="1.1" fill="currentColor"/><circle cx="14.6" cy="7.5" r="1.1" fill="currentColor"/></svg>Aparência</button>
  </div>
 </header>
 <div class="stage" id="stage">
@@ -342,16 +392,24 @@ body.cine #panel,body.cine #show,body.cine #where{display:none!important}
   <div class="track" id="track"></div>
   <button id="tlNext" aria-label="Próximo capítulo"><svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
  </div>
+ <div id="wins">
  <aside id="panel">
   <div class="ph" id="ph"><div class="grip" aria-hidden="true"></div>
-   <button id="dock" aria-label="Encaixar o painel à direita" title="Encaixar à direita" style="display:none"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg></button>
-   <button id="hide" aria-label="Fechar painel" title="Fechar"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+   <button id="dock" aria-pressed="true" aria-label="Coluna à esquerda" title="Coluna à esquerda" style="display:none"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M10 4v16"/><path d="M5.5 8h2M5.5 11h2" /></svg></button>
+   <button id="hide" aria-label="Fechar a janela" title="Fechar"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
   <div id="pc"></div>
  </aside>
+ <aside id="bwin" hidden aria-label="Bloco em destaque">
+  <div class="ph"><span class="wtt"><i></i>Bloco em destaque</span>
+   <button id="bhide" aria-label="Remover o destaque e fechar" title="Remover o destaque"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div id="bc"></div>
+ </aside>
+ </div>
  <button class="btn" id="show">Mostrar painel</button>
  <div id="cine" aria-live="polite"><svg id="cLead" aria-hidden="true"></svg><div id="cHead"></div><div id="cImg" class="cc" hidden></div><div id="cTxt" class="cc" hidden></div><div id="cEnd" hidden></div><div id="cSet" class="cc" hidden></div><div id="cBar" role="toolbar" aria-label="Controles do conto"></div></div>
- <div id="layers" role="dialog" aria-label="Camadas">
+ <div id="layers" role="dialog" aria-label="Aparência">
   <h3>Estilo do mapa</h3>
   <div class="styles" id="styles"></div>
   <p class="hint" id="styNote" style="display:none;margin:6px 0 0">Durante um conto o mapa fica no estilo Minimal, para destacar a história. Sua escolha volta ao sair.</p>
@@ -439,7 +497,7 @@ const landOf=(f,st)=>{
 let S={view:'globe',proj:'natural',lon:45,tilt:8,k:1,my:0,mode:'explore',pts:[],labels:true,states:true,flags:false,lines:false,tissot:false,bloc:'',style:'atlas',story:null,pf:null,sel:null,panel:true};
 try{Object.assign(S,JSON.parse(localStorage.getItem('atlas-v1')||'{}'))}catch(e){}
 const hot=window.claude?.hot?.data;if(hot&&hot.S)Object.assign(S,hot.S);
-S.sel=null;if(!STYLES[S.style])S.style='atlas';
+S.sel=null;S.states=false;if(!STYLES[S.style])S.style='atlas'; // os estados do Brasil começam desligados
 const save=()=>{try{localStorage.setItem('atlas-v1',JSON.stringify({view:S.view,proj:S.proj,lon:S.lon,tilt:S.tilt,k:S.k,my:S.my,mode:S.mode,pts:S.pts,labels:S.labels,states:S.states,flags:S.flags,story:S.story,lines:S.lines,tissot:S.tissot,bloc:S.bloc,style:S.style,pf:S.pf,ttsAuto:S.ttsAuto,ttsRate:S.ttsRate,ttsVoice:S.ttsVoice}))}catch(e){}};
 window.claude?.hot?.snapshot?.(()=>({S:{...S,sel:null}}));
 
@@ -529,7 +587,8 @@ function draw(){
  let cull=null;
  if(S.k>2){const c=viewCenter();if(c)cull={c,vr:Math.min(Math.PI,Math.hypot(W,H)/2/R*1.5)}}
  VIS=f=>!cull||d3.geoDistance(cull.c,f.bc)<cull.vr+f.br;
- const fillOf=f=>{let c=landOf(f,st);if(bl)c=bl.has(f.properties.kind?'BRA':f.properties.id)?'#ff5a36':st.off;if(Q.on&&Q.state!=='ask'&&f===Q.target)c='#ff5a36';return c};
+ const dh=S.mode==='demo'?demoHl():null;
+ const fillOf=f=>{let c=landOf(f,st);if(dh){const id=f.properties.kind?'BRA':f.properties.id;c=dh[id]||st.off}if(bl)c=bl.has(f.properties.kind?'BRA':f.properties.id)?'#ff5a36':st.off;if(Q.on&&Q.state!=='ask'&&f===Q.target)c='#ff5a36';return c};
  for(const f of F){if(!VIS(f))continue;ctx.beginPath();path(geo(f));ctx.fillStyle=fillOf(f);ctx.fill();ctx.strokeStyle=st.border;ctx.lineWidth=.6;ctx.stroke()}
  if(S.states)for(const f of SF){if(!VIS(f))continue;ctx.beginPath();path(f);ctx.fillStyle=fillOf(f);ctx.fill();ctx.strokeStyle=st.sborder;ctx.lineWidth=.8;ctx.stroke()}
  const outline=(f,col,w)=>{if(!f)return;ctx.beginPath();path(geo(f));ctx.strokeStyle=col;ctx.lineWidth=w;ctx.stroke()};
@@ -540,10 +599,11 @@ function draw(){
  if(S.lines)drawLines();
  if(S.labels&&!Q.on)drawLabels(R);
  if(S.mode==='story')drawStory();
+ if(S.mode==='demo')drawDemo();
  // globe shading
  if(G>.01){const g2=ctx.createRadialGradient(CX-R*.35,CY-R*.4,R*.05,CX,CY,R);g2.addColorStop(0,`rgba(255,255,255,${.13*G})`);g2.addColorStop(.6,'rgba(255,255,255,0)');g2.addColorStop(1,`rgba(0,10,25,${.42*G})`);ctx.fillStyle=g2;ctx.beginPath();path({type:'Sphere'});ctx.fill()}
  ctx.beginPath();path({type:'Sphere'});ctx.strokeStyle='rgba(160,210,255,.35)';ctx.lineWidth=1;ctx.stroke();
- if(S.mode!=='story')drawMeasure();
+ if(S.mode!=='story'&&S.mode!=='demo')drawMeasure();
  if(S.mode==='story'&&ST.s){const v=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*.35,W/2,H/2,Math.hypot(W,H)*.62);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.38)');ctx.fillStyle=v;ctx.fillRect(0,0,W,H)}
  drawMini();
 }
@@ -592,6 +652,74 @@ function drawMeasure(){
   for(let i=1;i<P.length;i++){const m=d3.geoInterpolate(P[i-1],P[i])(.5);if(visible(m)){const xy=pr(m);if(xy)text(nf.format(km(P[i-1],P[i]))+' km',xy[0],xy[1]-12,14,600)}}
  }
  P.forEach((p,i)=>{if(!visible(p))return;const xy=pr(p);if(!xy)return;ctx.beginPath();ctx.arc(xy[0],xy[1],7,0,7);ctx.fillStyle='#ff5a36';ctx.fill();ctx.lineWidth=2.5;ctx.strokeStyle='#fff';ctx.stroke();text(String(i+1),xy[0],xy[1]+18,13,700)});
+}
+
+/* ---------- demonstração: a distorção do mapa ----------
+   Rotas aéreas reais (o arco de círculo máximo, caminho mais curto) e tamanhos, primeiro no globo, depois no Mercator. */
+const AIR=[{n:'Nova York → Tóquio',a:[-73.78,40.64,'Nova York'],b:[139.78,35.55,'Tóquio']},{n:'Londres → Los Angeles',a:[-0.45,51.47,'Londres'],b:[-118.41,33.94,'Los Angeles']}];
+const DMC={GRL:'#2a7fc4',AF:'#ff5a36',BRA:'#8a4fb0'};
+const mkm=a=>nf1.format(a/1e6).replace(/,0$/,'');
+function areas(){const af=F.filter(f=>f.properties.reg==='África').reduce((t,f)=>t+(f.properties.area||0),0),ar=id=>byId[id]?byId[id].properties.area:0;return {af,grl:ar('GRL'),bra:ar('BRA')}}
+const DEMO=[
+ {t:'A Terra é uma bola',view:'globe',cam:[-40,22,1],p:()=>['Todo mapa plano tenta desenhar uma bola numa folha de papel. É como achatar a casca de uma laranja na mesa: para ela ficar lisa, alguma parte tem de esticar ou rasgar.','Esta demonstração mostra o que estica, com duas coisas fáceis de medir: o caminho dos aviões e o tamanho dos países.']},
+ {t:'O caminho mais curto',view:'globe',cam:[-105,60,1],routes:1,p:()=>['Um avião de longa distância voa pelo caminho mais curto entre duas cidades. No globo, esse caminho parece uma linha reta.','De Nova York a Tóquio, o avião sobe até o norte do Canadá e passa pelo Alasca. De Londres a Los Angeles, passa perto da Groenlândia e atravessa o Canadá. Parece uma volta, mas é o atalho.']},
+ {t:'O mesmo voo, no mapa',view:'mercator',cam:[-110,38,1],routes:1,straight:1,p:()=>['Agora a Terra foi desenrolada no mapa de <b>Mercator</b>, o mais usado na internet e nos aplicativos de mapa. As mesmas rotas viraram curvas.','A linha reta tracejada parece o caminho mais curto, mas não é: na Terra de verdade ela é mais longa.']},
+ {t:'Os tamanhos também mudam',view:'mercator',cam:[-25,28,1.15],hl:1,p:()=>{const a=areas();return [`No Mercator, a <b>Groenlândia</b> parece maior que o Brasil e não muito menor que a <b>África</b>. Na verdade, a África tem cerca de ${mkm(a.af)} milhões de km², ${nf.format(a.af/a.grl)} vezes mais que a Groenlândia (${mkm(a.grl)} milhões).`,`O <b>Brasil</b>, com ${mkm(a.bra)} milhões de km², é ${nf.format(a.bra/a.grl)} vezes maior que a Groenlândia, mas aqui parece menor que ela.`]}},
+ {t:'Círculos do mesmo tamanho',view:'mercator',cam:[0,15,1],tissot:1,p:()=>['Cada círculo laranja tem o mesmo tamanho de verdade: cerca de 556 quilômetros de raio.','Perto da linha do Equador, o Mercator quase não distorce. Quanto mais perto dos polos, mais ele incha os círculos. Por isso a Groenlândia, o norte do Canadá e a Rússia parecem enormes.']},
+ {t:'De volta ao globo',view:'globe',cam:[-35,30,1],tissot:1,routes:1,p:()=>['No globo, os círculos voltam a ter o mesmo tamanho, e as rotas voltam a parecer retas. Só o globo mostra a Terra sem distorção.','Cada mapa plano escolhe o que sacrificar. O Mercator conserva as formas e os ângulos, por isso servia aos navegadores, mas estica as áreas. O Natural Earth distorce um pouco de tudo para nada ficar exagerado.','Experimente: clique em <b>Mapa</b> na barra de cima e troque entre Natural Earth, Equiretangular e Mercator para ver os círculos mudarem.']}
+];
+const DM={i:0,tissot:false};
+function demoStart(){DM.tissot=S.tissot;spin=false;demoGo(0)}
+function demoEnd(){S.tissot=DM.tissot;ui()}
+function demoGo(i){
+ if(S.mode!=='demo')return;DM.i=clamp(i,0,DEMO.length-1);const d=DEMO[DM.i];
+ S.tissot=!!d.tissot;ui();panel();pc.scrollTop=0;req();
+ if(!F.length)return;
+ if(!resting()){clearTimeout(DM.tm);DM.tm=setTimeout(()=>demoGo(DM.i),250);return}
+ const fly=()=>{if(S.mode==='demo'&&DEMO[DM.i]===d)camTo(d.cam[0],d.cam[1],d.cam[2]*(W>760?1:.8),()=>{if(S.mode==='demo')panel()})};
+ if(B.key!==d.view)switchTo(d.view,fly);else fly();
+}
+function demoHl(){const d=DEMO[DM.i];if(!d.hl)return null;const o={GRL:DMC.GRL,BRA:DMC.BRA};for(const f of F)if(f.properties.reg==='África')o[f.properties.id]=DMC.AF;return o}
+// a linha reta do mapa só existe com o mapa parado (no globo não há "reta do mapa")
+const flatNow=()=>G<.001&&resting();
+function demoTable(){
+ if(!flatNow())return `<p class="hint">Calculando as distâncias…</p>`;
+ return `<table class="dmt"><tr><th>Voo</th><th>Rota do avião</th><th>Reta do mapa</th></tr>${AIR.map(r=>{const g=km(r.a,r.b),st=straightKm(r.a,r.b);
+  return `<tr><td>${esc(r.n)}</td><td><b>${nf.format(g)} km</b></td><td>${st?`${nf.format(st)} km<br><small>${nf.format((st/g-1)*100)}% mais longa</small>`:'–'}</td></tr>`}).join('')}</table>`;
+}
+function demoBox(){
+ const d=DEMO[DM.i],n=DEMO.length,last=DM.i===n-1;
+ return `${backBtn()}<p class="kick">Demonstração · ${DM.i+1} de ${n}</p><h2>${esc(d.t)}</h2>${d.p().map(x=>`<p>${x}</p>`).join('')}
+ ${d.straight?demoTable():''}
+ ${d.hl?`<div class="dkey"><span><i style="background:${DMC.AF}"></i>África</span><span><i style="background:${DMC.GRL}"></i>Groenlândia</span><span><i style="background:${DMC.BRA}"></i>Brasil</span></div>`:''}
+ ${d.routes?`<div class="dkey"><span><i style="background:#ff5a36;height:4px"></i>Rota do avião (a mais curta)</span>${d.straight?`<span><i style="background:repeating-linear-gradient(90deg,#fff 0 5px,transparent 5px 9px);height:3px;box-shadow:0 0 0 1px rgba(0,0,0,.25)"></i>Reta do mapa</span>`:''}</div>`:''}
+ <div class="dmd">${DEMO.map((x,j)=>`<button data-dj="${j}" class="${j===DM.i?'on':''}" aria-label="Passo ${j+1}: ${esc(x.t)}"></button>`).join('')}</div>
+ <div class="stnav"><button class="btn alt" data-dm="prev" ${DM.i?'':'disabled'} aria-label="Passo anterior"><svg class="i" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg> Anterior</button>${last?`<button class="btn" data-menu="home">Voltar ao menu</button>`:`<button class="btn" data-dm="next">Próximo <svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>`}</div>`;
+}
+function plane(x,y,ang){
+ const R=13;ctx.save();ctx.translate(x,y);ctx.shadowColor='rgba(0,0,0,.35)';ctx.shadowBlur=6;ctx.shadowOffsetY=2;
+ ctx.beginPath();ctx.arc(0,0,R,0,7);ctx.fillStyle='#fff';ctx.fill();ctx.shadowColor='transparent';ctx.lineWidth=2.5;ctx.strokeStyle='#ff5a36';ctx.stroke();
+ ctx.rotate(ang);ctx.fillStyle='#122033';ctx.beginPath();
+ for(const [a,b] of [[9,0],[7,-1.3],[2,-1.3],[-2.5,-8],[-5,-8],[-2.5,-1.3],[-6,-1.3],[-8,-4.2],[-9.5,-4.2],[-8.5,0],[-9.5,4.2],[-8,4.2],[-6,1.3],[-2.5,1.3],[-5,8],[-2.5,8],[2,1.3],[7,1.3]])ctx.lineTo(a,b);
+ ctx.closePath();ctx.fill();ctx.restore();
+}
+function drawDemo(){
+ const d=DEMO[DM.i];
+ if(d.hl){const a=areas(),lab=(p,t1,t2)=>{if(!visible(p))return;const q=pr(p);if(!q)return;text(t1,q[0],q[1]-9,16,700);text(t2,q[0],q[1]+10,13,600)};
+  lab([-41,74],'Groenlândia',mkm(a.grl)+' mi km²');lab([20,6],'África',mkm(a.af)+' mi km²');lab([-52,-9],'Brasil',mkm(a.bra)+' mi km²')}
+ if(!d.routes)return;
+ const now=performance.now();ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+ AIR.forEach((r,k)=>{
+  if(d.straight&&flatNow()){const pa=pr(r.a),pb=pr(r.b);if(pa&&pb){ctx.setLineDash([8,7]);ctx.beginPath();ctx.moveTo(pa[0],pa[1]);ctx.lineTo(pb[0],pb[1]);ctx.strokeStyle='rgba(18,32,51,.55)';ctx.lineWidth=5;ctx.stroke();ctx.strokeStyle='#fff';ctx.lineWidth=2.5;ctx.stroke();ctx.setLineDash([])}}
+  ctx.beginPath();path({type:'LineString',coordinates:[r.a.slice(0,2),r.b.slice(0,2)]});ctx.strokeStyle='#fff';ctx.lineWidth=7;ctx.stroke();ctx.strokeStyle='#ff5a36';ctx.lineWidth=4;ctx.stroke();
+  const f=d3.geoInterpolate(r.a.slice(0,2),r.b.slice(0,2));
+  const m=f(.5);if(visible(m)){const q=pr(m);if(q)text(nf.format(km(r.a,r.b))+' km',q[0],q[1]-20,13,700)}
+  // o avião percorre a rota sem parar
+  const u=((now/9000)+k*.5+.15)%1,p0=f(u),p1=f(Math.min(1,u+.01));
+  if(visible(p0)&&visible(p1)){const q0=pr(p0),q1=pr(p1);if(q0&&q1&&Math.hypot(q1[0]-q0[0],q1[1]-q0[1])<80)plane(q0[0],q0[1],Math.atan2(q1[1]-q0[1],q1[0]-q0[0]))}
+  for(const c of [r.a,r.b])if(visible(c)){const q=pr(c);if(!q)continue;ctx.beginPath();ctx.arc(q[0],q[1],6,0,7);ctx.fillStyle='#ff5a36';ctx.fill();ctx.lineWidth=2.5;ctx.strokeStyle='#fff';ctx.stroke();text(c[2],q[0],q[1]+17,13,700)}
+ });
+ ctx.restore();
 }
 
 /* ---------- stories: drawing ---------- */
@@ -820,15 +948,15 @@ function frame(now){
  if(spin&&!anim){S.lon+=.06}
  if(ST.s&&ST.e<1&&ST.t0<now)ST.e=reduce?1:Math.min(1,(now-ST.t0)/1900);
  if(F.length){draw();updateWhere(now);if(CIN.on){cineLayout();if(now-CIN.last<2100||now<(CIN.htEnd||0)+80)req()}}
- if(anim||spin||(ST.s&&ST.e<1))req();
+ if(anim||spin||(ST.s&&ST.e<1)||(S.mode==='demo'&&DEMO[DM.i].routes))req();
  else if(F.length)setTimeout(()=>{whereT=0;updateWhere(performance.now())},130);
 }
 const vRaw=key=>RAWS[key];
 const clampMy=(v,k=S.k,key=B.key)=>{if(key==='globe')return 0;const ym=k*sc(key)*Math.abs(RAWS[key](0,Math.PI/2)[1]),lim=Math.max(0,ym-HU*.46);return clamp(v,-lim,lim)};
 const myFor=(key,lat,k=S.k)=>key==='globe'?0:k*sc(key)*vRaw(key)(0,clamp(lat*RAD,-LIM,LIM))[1];
-function switchTo(key){
+function switchTo(key,done){
  if(!F.length||!resting())return;
- const cur=B.key;if(cur===key)return;
+ const cur=B.key;if(cur===key){done&&done();return}
  spin=false;
  const lat=cur==='globe'?-S.tilt:viewCenter()[1];
  if(key==='globe')S.tilt=clamp(-lat,-70,70);
@@ -836,7 +964,7 @@ function switchTo(key){
  A={key:cur};B={key:key};
  myB=clampMy(myFor(key,lat),S.k,key);
  T=0;
- run(cur==='globe'||key==='globe'?1700:1000,e=>{T=e},()=>{T=1;A=B;S.view=key==='globe'?'globe':'map';if(key!=='globe')S.proj=key;S.my=myB;save();ui()});
+ run(cur==='globe'||key==='globe'?1700:1000,e=>{T=e},()=>{T=1;A=B;S.view=key==='globe'?'globe':'map';if(key!=='globe')S.proj=key;S.my=myB;save();ui();if(S.mode==='demo')panel();done&&done()});
  S.view=key==='globe'?'globe':'map';if(key!=='globe')S.proj=key;ui();
 }
 function setView(lon,lat,k){
@@ -923,13 +1051,13 @@ function showTip(f,x,y){
 
 /* ---------- clicks by mode ---------- */
 function click(x,y){
- if(S.mode==='story')return;
+ if(S.mode==='story'||S.mode==='demo')return;
  if(S.mode==='measure'){const ll=unproj(x,y);if(!ll)return;const f=hit(x,y);S.pts.push([ll[0],ll[1],f?(f.properties.kind?f.properties.pt+', Brasil':f.properties.pt):ocean(ll)]);save();showPanel();req();return}
  const f=hit(x,y);
- if(S.mode==='quiz'){quizClick(f);return}
+ if(S.mode==='quiz'){if(Q.started)quizClick(f);return}
  S.sel=f;if(f)showPanel();else panel();req();
 }
-function select(f){if(!f)return;if(S.mode==='quiz'||S.mode==='story')setMode('explore');if(f.properties.kind&&!S.states){S.states=true;ui()}S.sel=f;showPanel();flyTo(f);req()}
+function select(f){if(!f)return;if(S.mode==='quiz'||S.mode==='story'||S.mode==='demo')setMode('explore');if(f.properties.kind&&!S.states){S.states=true;ui()}S.sel=f;showPanel();flyTo(f);req()}
 
 /* ---------- quiz ---------- */
 function quizPool(){
@@ -957,7 +1085,7 @@ function openStory(id,i=0){
  const s=STORIES.find(x=>x.id===id);if(!s)return;
  try{history.replaceState(null,'','#'+id)}catch(e){}
  if(S.mode!=='story'){S.mode='story';Q.on=false}
- ST.s=s;ST.qa={};ST.fresh=true;ST.prev=null;ST.keep=new Set();ST.e=0;ST.t0=Infinity;shadeC_reset();miniKey='';if(!S.states)S.states=true;ui();buildTrack();goStep(i);
+ ST.s=s;ST.qa={};ST.fresh=true;ST.prev=null;ST.keep=new Set();ST.e=0;ST.t0=Infinity;shadeC_reset();miniKey='';if(ST.st0==null)ST.st0=S.states;S.states=true;ui();buildTrack();goStep(i);
 }
 function goStep(i){
  const s=ST.s;if(!s)return;const was=ST.fresh?null:storyStep();ST.fresh=false;ST.i=clamp(i,0,s.steps.length-1);const st=storyStep();
@@ -969,7 +1097,8 @@ function goStep(i){
  if(S.ttsAuto&&!cineOK(s))setTimeout(()=>{if(ST.s&&storyStep()===st)ttsPlay()},450);
  if(st.cam)camTo(st.cam[0],st.cam[1],st.cam[2],start);else start();
 }
-function closeStory(){shadeC_reset();miniKey='';try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}ST.s=null;S.story=null;save();ui();panel();pc.scrollTop=0;req();if(S.k>12&&resting()){const c=viewCenter();camTo(c[0],c[1],5)}}
+const statesBack=()=>{if(ST.st0!=null){S.states=ST.st0;ST.st0=null}};
+function closeStory(){shadeC_reset();miniKey='';try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}ST.s=null;S.story=null;statesBack();save();ui();panel();pc.scrollTop=0;req();if(S.k>12&&resting()){const c=viewCenter();camTo(c[0],c[1],5)}}
 // timeline: intro and epilogue sit apart; the chapters in between are spaced by time (log scale toward the end, so months near the climax still breathe)
 function buildTrack(){
  const s=ST.s;
@@ -1042,7 +1171,8 @@ function card(f){
  return `<div class="head">${flagHTML(p.id,56)}<h2>${esc(p.pt)}</h2></div><p class="sub">${esc(p.off&&p.off!==p.pt?p.off:p.en)}</p>
  <dl>${rows.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>
  ${p.note?`<p class="note">${esc(p.note)}</p>`:''}
- ${blocs.length?`<h3>Blocos e alianças</h3><div class="tags">${blocs.map(k=>`<button data-bloc="${k}">${k}</button>`).join('')}</div>`:''}
+ ${p.id==='BRA'?statesSw():''}
+ ${blocs.length?`<h3>Blocos e alianças</h3><div class="tags">${blocs.map(k=>`<button data-bloc="${k}" class="${S.bloc===k?'on':''}" aria-pressed="${S.bloc===k}" title="${S.bloc===k?'Tirar o destaque':'Destacar no mapa'}">${k}</button>`).join('')}</div>`:''}
  ${nb.length?`<h3>Faz fronteira com</h3><div class="tags">${nb.map(chip).join('')}</div>`:''}
  <div class="row"><button class="btn alt" data-fly="1">Centralizar</button></div>`;
 }
@@ -1055,15 +1185,18 @@ function stateCard(f){
   ['Densidade',`${nf1.format(p.pop*1e6/p.area)} hab./km²`],['Quem nasce lá',p.gent]];
  return `<div class="head">${flagHTML(p.id,56)}<h2>${esc(p.pt)}</h2></div><p class="sub">${p.id==='DF'?'Distrito Federal do Brasil':'Estado do Brasil'}</p>
  <dl>${rows.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>
+ ${statesSw()}
  ${nb.length?`<h3>Faz divisa com</h3><div class="tags">${nb.map(chip).join('')}</div>`:''}
  <div class="row"><button class="btn alt" data-fly="1">Centralizar</button><button class="btn alt" data-go="BRA">${flagHTML('BRA',20)}Ver o Brasil</button></div>`;
 }
+const statesSw=()=>`<label class="sw opt"><span>Mostrar os estados<small>As 27 unidades: 26 estados e o Distrito Federal</small></span><input type="checkbox" data-states ${S.states?'checked':''}></label>`;
+const IC_X='<svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+// janela do bloco: fica embaixo da janela principal
 function blocBox(){
- if(!S.bloc||Q.on)return '';
  const b=BLOCS[S.bloc],mem=[...b.set].map(id=>({id,n:byId[id]?byId[id].properties.pt:XN[id]})).sort((a,c)=>a.n.localeCompare(c.n,'pt'));
- return `<div class="legend"><i></i>${esc(S.bloc)} · fundado em ${b.y} · ${mem.length} membros</div><p style="font-size:15px">${esc(b.d)}</p>
+ return `<h2>${esc(S.bloc)}</h2><p class="sub">Fundado em ${b.y} · ${mem.length} membros, em laranja no mapa</p><p style="font-size:15px">${esc(b.d)}</p>
  <div class="tags">${mem.map(m=>byId[m.id]?`<button data-go="${m.id}">${flagHTML(m.id,20)}${esc(m.n)}</button>`:`<span class="tag">${flagHTML(m.id,20)}${esc(m.n)}</span>`).join('')}</div>
- <div class="row" style="margin-top:6px"><button class="lk" data-bloc="">Remover destaque</button></div><hr style="border:0;border-top:1px solid var(--line);margin:10px 0 16px">`;
+ <div class="row"><button class="btn" data-bloc="">${IC_X}Remover destaque</button></div>`;
 }
 function measureBox(){
  const P=S.pts;let tot=0,segs=[],str=0,strOk=G<.001&&resting()&&P.length>1;
@@ -1077,21 +1210,36 @@ function measureBox(){
  <div class="row">${P.length?`<button class="btn alt" data-act="undo">Desfazer</button><button class="btn alt" data-act="clear">Limpar</button>`:''}</div>
  <h3>Exemplos</h3><div class="tags">${EXAMPLES.map((x,i)=>`<button data-ex="${i}">${esc(x.n)}</button>`).join('')}</div>`;
 }
+const QREG=[['','Mundo'],['África','África'],['Américas','Américas'],['Ásia','Ásia'],['Europa','Europa'],['Oceania','Oceania'],['BR','Estados do Brasil']];
+const IC_PIN='<svg class="i" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>',
+ IC_FLAG='<svg class="i" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4.5h12.5l-2.5 4 2.5 4H5"/></svg>';
+const backBtn=()=>`<button class="lk back" data-menu="home"><svg class="i" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>Menu</button>`;
 function quizBox(){
- const t=Q.target?Q.target.properties:null,regs=['','África','Américas','Ásia','Europa','Oceania','BR'];
+ const regN=(QREG.find(r=>r[0]===Q.scope)||QREG[0])[1],kindN=Q.kind==='flag'?'Pela bandeira':'Pelo nome';
+ // antes de começar: as opções do jogo e o botão de iniciar
+ if(!Q.started){
+  const n=quizPool().length,br=Q.scope==='BR';
+  return `${backBtn()}<h2>Quiz: encontre o país</h2><p class="sub">O atlas mostra um nome ou uma bandeira, e você clica no lugar certo do mapa. Durante o jogo, os nomes do mapa ficam escondidos.</p>
+ <div class="qset"><div class="qs"><i>1</i>Como vai ser a pergunta?</div>
+ <div class="qopts two"><button class="qopt${Q.kind==='name'?' on':''}" data-qk="name" aria-pressed="${Q.kind==='name'}">${IC_PIN}<span><b>Pelo nome</b><small>“Onde fica ${br?'a Bahia':'o Peru'}?”</small></span></button><button class="qopt${Q.kind==='flag'?' on':''}" data-qk="flag" aria-pressed="${Q.kind==='flag'}">${IC_FLAG}<span><b>Pela bandeira</b><small>“De ${br?'que estado':'que país'} é esta bandeira?”</small></span></button></div>
+ <div class="qs"><i>2</i>Em que parte do mundo?</div>
+ <div class="qopts">${QREG.map(([v,l])=>`<button class="qopt sm${Q.scope===v?' on':''}" data-scope="${v}" aria-pressed="${Q.scope===v}">${l}</button>`).join('')}</div>
+ <p class="hint">${n} ${br?'estados':'países'} no sorteio${Q.best?` · seu recorde: ${Q.best} acertos seguidos`:''}</p></div>
+ <button class="btn big wide" data-act="start">${IC_PLAY}Iniciar o quiz</button>`;
+ }
+ const t=Q.target?Q.target.properties:null;
  const flagMode=Q.kind==='flag';
  let msg='';
  if(Q.state==='right')msg=`<p class="note"><b>Acertou!</b> ${flagMode?`Essa é a bandeira de <b>${esc(t.pt)}</b>, que`:esc(t.pt)} fica ${t.kind?'na região '+esc(t.reg):'em '+esc(t.sub||t.reg)}${t.cap?`; a capital é ${esc(t.cap)}`:''}.</p>`;
  if(Q.state==='wrong')msg=`<p class="note">Você clicou em <b>${esc(Q.bad.properties.pt)}</b>. ${flagMode?`A bandeira é de <b>${esc(t.pt)}</b>, destacado no mapa`:`${esc(t.pt)} está destacado no mapa`}, a ${nf.format(km(Q.bad.lp,Q.target.lp))} km dali. Volta daqui a algumas perguntas.</p>`;
  const prompt=flagMode?(Q.state==='ask'?`<p class="hint" style="margin-top:14px">${Q.scope==='BR'?'De que estado é esta bandeira? Clique nele no mapa.':'De que país é esta bandeira? Clique nele no mapa.'}</p>${flagHTML(t.id,180).replace('class="fl"','class="fl flagq"')}`:`<p class="hint" style="margin-top:14px">Esta bandeira</p>${flagHTML(t.id,120)}<p class="big">${esc(t.pt)}</p>`)
   :`<p class="hint" style="margin-top:14px">Onde fica</p><p class="big">${esc(t?t.pt:'')}</p>`;
- return `<h2>Quiz</h2><p class="sub">Os nomes do mapa ficam escondidos. Clique de novo em Quiz para sair.</p>
- <div class="tags"><button class="tag${Q.kind==='name'?' on':''}" data-qk="name">Pelo nome</button><button class="tag${Q.kind==='flag'?' on':''}" data-qk="flag">Pela bandeira</button></div>
- <div class="tags">${regs.map(r=>`<button class="tag${Q.scope===r?' on':''}" data-scope="${r}">${r==='BR'?'Estados do Brasil':r||'Mundo'}</button>`).join('')}</div>
+ return `${backBtn()}<div class="qtop"><h2>Quiz</h2><span class="qchip">${kindN} · ${esc(regN)}</span></div>
  ${t?prompt:''}${msg}
  <div class="row">${Q.state==='ask'?`<button class="btn alt" data-act="hint">Dica</button><button class="btn alt" data-act="skip">Pular</button>`:`<button class="btn" data-act="next">Próximo</button>`}</div>
  <p id="qh" class="hint"></p>
- <dl><dt>Acertos</dt><dd>${Q.score} de ${Q.tries}${Q.tries?` (${nf.format(Q.score/Q.tries*100)}%)`:''}</dd><dt>Sequência</dt><dd>${Q.streak} (recorde ${Q.best})</dd></dl>`;
+ <div class="qstat"><span><b>${Q.score}<small style="font-size:14px;color:var(--muted)">/${Q.tries}</small></b>acertos</span><span><b>${Q.streak}</b>seguidos</span><span><b>${Q.best}</b>recorde</span></div>
+ <button class="lk" data-act="setup">Encerrar e mudar as opções</button>`;
 }
 // thumbnails for the story list: the cover photo, or a small rendered map around the story's place
 const thumbC={};
@@ -1117,7 +1265,7 @@ function storyList(){
  const groups=[...new Set([...GROUPS,...all.map(x=>x.group||'Outros')])].map(g=>[g,all.filter(x=>(x.group||'Outros')===g).sort((a,b)=>(a.y0??0)-(b.y0??0))]).filter(g=>g[1].length);
  const film=sel.ok&&cineOK(sel);
  const acts=!sel.ok?`<span class="soonb">Em breve</span>`:film?`<button class="btn big" data-story="${esc(sel.id)}" data-cine="1">${IC_FILM}Assistir o conto</button><button class="btn alt" data-story="${esc(sel.id)}">${IC_BOOK}Ler o conto</button>`:`<button class="btn" data-story="${esc(sel.id)}">${IC_BOOK}Ler o conto</button>`;
- return `<h2>Contos</h2><p class="sub">Histórias reais contadas no mapa, com câmera, setas, fotos e linha do tempo.</p>
+ return `${backBtn()}<h2>Contos</h2><p class="sub">Histórias reais contadas no mapa, com câmera, setas, fotos e linha do tempo.</p>
  <div class="slw${listWide()?' two':''}"><div class="slp"><div class="prev"><div class="ph"><i class="bg" style="background-image:url('${esc(cov(sel))}')"></i><img class="pim" src="${esc(cov(sel))}" alt=""><span class="pst">${esc(sel.group||'Conto')}</span></div><div class="pv"><p class="meta"><span>${esc(sel.place)}</span><span>${esc(sel.period)}</span>${sel.ok?`<span>${sel.steps.length} capítulos</span>`:''}</p>
  <h3>${esc(sel.title)}</h3><p>${esc(sel.lead)}</p><div class="pact">${acts}</div></div></div></div>
  <div class="sll">${groups.map(([g,xs])=>`<details class="sgrp" ${ST.closed&&ST.closed[g]?'':'open'} data-g="${esc(g)}"><summary>${esc(g)}<span>${xs.filter(x=>x.ok).length} de ${xs.length} prontos</span></summary>
@@ -1185,12 +1333,12 @@ function ttsSpeak(){
  if(TTS.state!=='play')return;
  const c=TTS.q[TTS.k];if(!c){TTS.state='idle';TTS.k=0;ttsUI();return}
  const u=new SpeechSynthesisUtterance(c.t);u.lang='pt-BR';if(ttsVoice)u.voice=ttsVoice;u.rate=S.ttsRate||1;
- u.onend=()=>{if(TTS.u!==u)return;TTS.k++;ttsUI();ttsSpeak()};
+ u.onend=()=>{if(TTS.u!==u)return;TTS.k++;const nx=TTS.q[TTS.k];if(TTS.hold&&nx&&nx.pi!==c.pi){TTS.hold=false;TTS.held=true;ttsPause();return}ttsUI();ttsSpeak()};
  u.onerror=e=>{if(TTS.u!==u||e.error==='interrupted'||e.error==='canceled')return;TTS.k++;ttsSpeak()};
  TTS.u=u;speechSynthesis.speak(u);
 }
 // pausar = parar e lembrar a frase; continuar = recomeçar dela (o pause() nativo falha no Android)
-function ttsPlay(){if(!TTS.ok||!ST.s)return;if(TTS.state!=='pause'){TTS.q=ttsChunks(storyStep());TTS.k=0}TTS.state='play';TTS.u=null;speechSynthesis.cancel();ttsUI();ttsSpeak()}
+function ttsPlay(){if(!TTS.ok||!ST.s)return;TTS.hold=TTS.held=false;if(TTS.state!=='pause'){TTS.q=ttsChunks(storyStep());TTS.k=0}TTS.state='play';TTS.u=null;speechSynthesis.cancel();ttsUI();ttsSpeak()}
 function ttsPause(){TTS.state='pause';TTS.u=null;if(TTS.ok)speechSynthesis.cancel();ttsUI()}
 function ttsStop(){if(TTS.state==='idle')return;TTS.state='idle';TTS.k=0;TTS.u=null;if(TTS.ok)speechSynthesis.cancel();ttsUI()}
 function ttsToggle(){TTS.state==='play'?ttsPause():ttsPlay()}
@@ -1204,7 +1352,7 @@ const IC_BK='<svg class="i" viewBox="0 0 24 24"><path d="M6.5 6v12"/><path d="M1
  IC_FW='<svg class="i" viewBox="0 0 24 24"><path d="M17.5 6v12"/><path d="M6 6.5l8.5 5.5L6 17.5z" fill="currentColor" stroke="none"/></svg>',
  IC_BOOK='<svg class="i" viewBox="0 0 24 24"><path d="M3 5.5c2.5-1 5.5-1 9 1v13c-3.5-2-6.5-2-9-1zM21 5.5c-2.5-1-5.5-1-9 1v13c3.5-2 6.5-2 9-1z"/></svg>',
  IC_FILM='<svg class="i" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="M10 8.8v6.4l5.4-3.2z" fill="currentColor" stroke="none"/></svg>';
-const cTxt=$('#cTxt'),cImg=$('#cImg'),cHead=$('#cHead'),cBar=$('#cBar'),cEnd=$('#cEnd'),cLead=$('#cLead'),cSet=$('#cSet');
+const cine=$('#cine'),cTxt=$('#cTxt'),cImg=$('#cImg'),cHead=$('#cHead'),cBar=$('#cBar'),cEnd=$('#cEnd'),cLead=$('#cLead'),cSet=$('#cSet');
 const sentences=t=>(speakable(t).match(/[^.!?…]+[.!?…]+["”»)]*\s*|[^.!?…]+$/g)||[]).map(x=>x.trim()).filter(Boolean);
 const replay=el=>{el.classList.remove('in');void el.offsetWidth;el.classList.add('in')};
 function cineTxt(st,b){
@@ -1223,6 +1371,7 @@ function cineHead(){
 }
 function cineBar(){
  const st=storyStep();if(!st)return;const L=cineList(st);
+ cBar.classList.toggle('paused',!CIN.play);cine.classList.toggle('paused',!CIN.play&&!CIN.done);document.body.classList.toggle('cpaused',!CIN.play&&!CIN.done);
  cBar.innerHTML=`<button data-c="prev" aria-label="Trecho anterior" title="Voltar (←)">${IC_BK}</button><button data-c="pp" class="pp" aria-label="${CIN.play?'Pausar':'Continuar'}" title="Pausar ou continuar (espaço)">${CIN.play?IC_PAUSE:IC_PLAY}</button><button data-c="next" aria-label="Próximo trecho" title="Avançar (→)">${IC_FW}</button>
  <span class="cdots">${L.slice(1).map((b,j)=>`<button data-cb="${j+1}" class="${j+1<CIN.k?'d':j+1===CIN.k?'on':''}" aria-label="Trecho ${j+1}"></button>`).join('')}</span>
  <button data-c="head" class="cch" title="${esc(st.t)}">${ST.i+1}/${ST.s.steps.length}</button><button data-c="set" aria-expanded="${!!CIN.set}" title="Velocidade e voz">${fmtR(S.ttsRate||1)}<span class="lg"> · voz</span></button><button data-c="read" title="Ler o texto do capítulo">${IC_BOOK}<span class="lg">Ler</span></button>`;
@@ -1302,7 +1451,8 @@ function cineLayout(){
 function cineSay(){
  clearTimeout(CIN.tm);clearTimeout(CIN.wd);if(!CIN.play||!CIN.on)return;
  const st=storyStep(),b=cineList(st)[CIN.k],ch=sentences(cineTxt(st,b).s);
- if(CIN.c>=ch.length){CIN.tm=setTimeout(cineNext,b.title?300:700);return}
+ const hold=()=>{CIN.hold=false;CIN.held=true;cinePause()};
+ if(CIN.c>=ch.length){if(CIN.hold)return hold();CIN.tm=setTimeout(()=>CIN.hold?hold():cineNext(),b.title?300:700);return}
  const t=ch[CIN.c],rate=S.ttsRate||1,ms=Math.max(1500,t.split(/\s+/).length*400/rate),go=()=>{CIN.c++;cineSay()};
  if(!TTS.ok||CIN.mute){CIN.tm=setTimeout(go,ms);return}
  const u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';if(ttsVoice)u.voice=ttsVoice;u.rate=rate;let on=false;
@@ -1315,7 +1465,7 @@ function cineSay(){
 }
 function cineBeat(r){
  const st=storyStep();if(!st)return;const L=cineList(st);r=clamp(r,0,L.length-1);
- cineHush();const now=performance.now();
+ cineHush();CIN.hold=CIN.held=false;const now=performance.now();
  for(let j=0;j<L.length;j++){if(j>r)CIN.bt[j]=null;else if(j<r&&CIN.bt[j]==null)CIN.bt[j]=-1e9}
  if(r===0&&CIN.k>0)cineHead();
  CIN.bt[r]=now;CIN.last=now;CIN.k=r;CIN.c=0;CIN.done=false;cEnd.hidden=true;
@@ -1329,7 +1479,7 @@ function cineEnter(){CIN.bt=[];CIN.cam=null;CIN.img=undefined;cineHead();cineBea
 function cineTitleAgain(){if(CIN.on)cineHead()}
 function cineNext(){const st=storyStep();if(!st)return;if(CIN.k<cineList(st).length-1)cineBeat(CIN.k+1);else if(ST.i<ST.s.steps.length-1)goStep(ST.i+1);else cineFinish()}
 function cinePrev(){if(CIN.k>0)cineBeat(CIN.k-1);else if(ST.i>0)goStep(ST.i-1);else cineBeat(0)}
-function cinePlay(){if(CIN.done)return cineAgain();CIN.play=true;cineBar();cineSay()}
+function cinePlay(){if(CIN.done)return cineAgain();CIN.hold=CIN.held=false;CIN.play=true;cineBar();cineSay()}
 function cinePause(){CIN.play=false;cineHush();cineBar()}
 function cineAgain(){CIN.play=true;cEnd.hidden=true;if(ST.i===0)cineEnter();else goStep(0)}
 function cineFinish(){
@@ -1341,14 +1491,16 @@ function cineStart(){
  document.body.classList.add('cine');resize();cineEnter();
 }
 function cineExit(quiet){
- if(!CIN.on)return;cinePause();CIN.on=false;CIN.set=false;cSet.hidden=true;clearTimeout(CIN.ht);CIN.htEnd=0;cHead.classList.remove('show');CIN.done=false;cEnd.hidden=true;document.body.classList.remove('cine');resize();
+ if(!CIN.on)return;cinePause();CIN.on=false;document.body.classList.remove('cpaused');CIN.set=false;cSet.hidden=true;clearTimeout(CIN.ht);CIN.htEnd=0;cHead.classList.remove('show');CIN.done=false;cEnd.hidden=true;document.body.classList.remove('cine');resize();
  if(!quiet&&ST.s){showPanel();pc.scrollTop=0;const st=storyStep();if(st&&st.cam)camTo(st.cam[0],st.cam[1],st.cam[2])}
  req();
 }
-const cine=$('#cine');
 cine.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.gl!==undefined){const o=b.classList.toggle('open');b.setAttribute('aria-expanded',o);req();return}
+ if(d.gl!==undefined){const o=b.classList.toggle('open');b.setAttribute('aria-expanded',o);
+  // termo aberto: o conto pausa quando termina a janela de texto; fechar o termo faz o conto continuar
+  if(o){if(CIN.play)CIN.hold=true}else if(!cTxt.querySelector('.gl.open')){CIN.hold=false;if(CIN.held){CIN.held=false;cinePlay()}}
+  req();return}
  if(d.cb){cineBeat(+d.cb);return}
  if(d.c==='pp')CIN.play?cinePause():cinePlay();
  else if(d.c==='prev')cinePrev();
@@ -1408,25 +1560,38 @@ function storyBox(){
  <div class="stnav"><button class="btn alt" data-st="prev" ${ST.i===0?'disabled':''} aria-label="Capítulo anterior"><svg class="i" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg> Anterior</button>
  ${last?`<button class="btn" data-st="exit">Voltar aos contos</button>`:`<button class="btn" data-st="next">Próximo capítulo <svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>`}</div>`;
 }
+const IC_CHEV='<svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>',
+ IC_GLOBE='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>',
+ IC_TARGET='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>';
+// a janela inicial é um menu
 function intro(){
- return `<h2>Explore o mundo</h2><p class="sub">Arraste para girar, use a roda ou o gesto de pinça para aproximar e clique num país ou estado para ver a ficha.</p>
- <p>Troque entre <b>Globo</b> e <b>Mapa</b> para ver a Terra se desenrolar. Em <b>Camadas</b> você muda o estilo do mapa, liga bandeiras e destaca blocos como OTAN e BRICS.</p>
- <h3>Contos</h3>${STORIES.map(x=>`<button class="story" data-story="${esc(x.id)}"><b>${esc(x.title)}</b><span>${esc(x.place)} · ${esc(x.period)} · ${x.steps.length} capítulos</span></button>`).join('')}
+ const n=STORIES.length;
+ return `<h2>Atlas interativo</h2><p class="sub">Escolha uma atividade, ou gire o globo e clique num país para ver a ficha dele.</p>
+ <nav class="menu" aria-label="Atividades">
+ <button class="mi" data-menu="story"><span class="mic">${IC_BOOK}</span><span class="mt"><b>Contos históricos</b><small>Histórias reais narradas no mapa, com câmera, setas e imagens de época</small></span><span class="nbad" title="${n} contos prontos">${n}</span>${IC_CHEV}</button>
+ <button class="mi" data-menu="demo"><span class="mic b">${IC_GLOBE}</span><span class="mt"><b>Demonstração: a distorção do mapa</b><small>Por que o mapa plano estica a Terra, e o globo não</small></span>${IC_CHEV}</button>
+ <button class="mi" data-menu="quiz"><span class="mic g">${IC_TARGET}</span><span class="mt"><b>Quiz: encontre o país</b><small>Pelo nome ou pela bandeira, no mundo ou no Brasil</small></span>${IC_CHEV}</button>
+ </nav>
+ <p class="hint">Arraste para girar, use a roda ou a pinça para aproximar. Em <b>Aparência</b> você muda o estilo do mapa e liga bandeiras, nomes e linhas.</p>
  <h3>Para começar</h3><div class="tags">${['UKR','TWN','UNK','PSE','KAZ','BA'].map(id=>byId[id]).filter(Boolean).map(chip).join('')}</div>
  ${S.tissot?`<p class="note">Círculos de Tissot: cada um tem raio de 5° (cerca de 556 km) na superfície real. No globo todos parecem iguais; no mapa, a projeção os estica.</p>`:''}`;
 }
 function panel(){
  if(F.length&&W)setup();
- {const pw=pwFor()+'px',el=$('#panel');if(el.style.getPropertyValue('--pw')!==pw){el.style.setProperty('--pw',pw);if(W)requestAnimationFrame(resize)}}
- $('#panel').style.display=S.panel?'':'none';
+ {const pw=pwFor()+'px';if(wins.style.getPropertyValue('--pw')!==pw){wins.style.setProperty('--pw',pw);if(W)requestAnimationFrame(resize)}}
+ wins.style.display=S.panel?'':'none';
  $('#show').style.display=!S.panel&&(S.mode!=='explore'||S.sel)?'block':'none';
  let h='';
- if(S.mode==='measure')h=blocBox()+measureBox();
+ if(S.mode==='measure')h=measureBox();
  else if(S.mode==='quiz')h=quizBox();
  else if(S.mode==='story')h=storyBox();
- else if(S.sel)h=blocBox()+(S.sel.properties.kind?stateCard(S.sel):card(S.sel));
- else h=blocBox()+intro();
+ else if(S.mode==='demo')h=demoBox();
+ else if(S.sel)h=S.sel.properties.kind?stateCard(S.sel):card(S.sel);
+ else h=intro();
  pc.innerHTML=h;
+ const bo=!!(S.bloc&&BLOCS[S.bloc]&&S.panel&&(S.mode==='explore'||S.mode==='measure'));
+ if(bo){const y=bwin.hidden?0:bc.scrollTop;bc.innerHTML=blocBox();bc.scrollTop=y}bwin.hidden=!bo;
+ menuBtn.setAttribute('aria-expanded',menuOpen());
  if(CIN.on&&!(S.mode==='story'&&ST.s))cineExit(true);
  if(TTS.state!=='idle'&&!(S.mode==='story'&&ST.s))ttsStop();else ttsUI();
  $('#tl').style.display=S.mode==='story'&&ST.s?'flex':'none';
@@ -1434,19 +1599,25 @@ function panel(){
 }
 function showPanel(){const was=S.panel;S.panel=true;panel();if(!was)resize()}
 pc.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.sgrp')){ST.closed=ST.closed||{};ST.closed[d.dataset.g]=!d.open}},true);
-pc.addEventListener('change',e=>{const t=e.target;if(t.matches&&t.matches('[data-ttsv]')){S.ttsVoice=t.value;save();pickVoice();ttsSample()}});
+pc.addEventListener('change',e=>{const t=e.target;if(t.matches&&t.matches('[data-ttsv]')){S.ttsVoice=t.value;save();pickVoice();ttsSample()}
+ else if(t.matches&&t.matches('[data-states]')){S.states=t.checked;save();ui();if(!S.states&&S.sel&&S.sel.properties.kind)S.sel=byId.BRA;const y=pc.scrollTop;panel();pc.scrollTop=y;req()}});
 pc.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.go)select(byId[d.go]);
- else if(d.bloc!==undefined){setBloc(d.bloc)}
+ if(d.menu){if(d.menu==='home')goMenu();else setMode(d.menu)}
+ else if(d.dm){demoGo(DM.i+(d.dm==='next'?1:-1))}
+ else if(d.dj!==undefined)demoGo(+d.dj);
+ else if(d.go)select(byId[d.go]);
+ else if(d.bloc!==undefined){const y=pc.scrollTop;setBloc(d.bloc&&d.bloc===S.bloc?'':d.bloc);pc.scrollTop=y}
  else if(d.fly&&S.sel)flyTo(S.sel);
  else if(d.ex){const ex=EXAMPLES[+d.ex];S.pts=ex.p.map(p=>[...p]);save();panel();req();const m=d3.geoInterpolate(S.pts[0],S.pts[S.pts.length-1])(.5);camTo(m[0],m[1],1,()=>panel())}
  else if(d.act==='undo'){S.pts.pop();save();panel();req()}
  else if(d.act==='clear'){S.pts=[];save();panel();req()}
  else if(d.act==='next'||d.act==='skip'){if(d.act==='skip')Q.queue.push({f:Q.target,at:Q.n+4});quizNext()}
  else if(d.act==='hint'){const t=Q.target.properties;$('#qh').textContent=t.kind?`Fica na região ${t.reg} e faz divisa com ${t.nb.length} estado${t.nb.length>1?'s':''}.`:`Fica em ${t.sub||t.reg}${t.nb.length?`, faz fronteira com ${t.nb.length} país${t.nb.length>1?'es':''}`:', sem fronteiras terrestres'}.`}
- else if(d.scope!==undefined){Q.scope=d.scope;Q.queue=[];if(d.scope==='BR'&&!S.states){S.states=true;ui()}quizNext()}
- else if(d.qk){Q.kind=d.qk;Q.queue=[];quizNext()}
+ else if(d.scope!==undefined){Q.scope=d.scope;const y=pc.scrollTop;panel();pc.scrollTop=y}
+ else if(d.qk){Q.kind=d.qk;const y=pc.scrollTop;panel();pc.scrollTop=y}
+ else if(d.act==='start')quizStart();
+ else if(d.act==='setup'){Q.started=false;Q.on=false;Q.target=null;Q.bad=null;Q.state='ask';panel();pc.scrollTop=0;req()}
  else if(d.story){openStory(d.story);pc.scrollTop=0;if(d.cine)cineStart()}
  else if(d.st==='next')goStep(ST.i+1);
  else if(d.st==='prev')goStep(ST.i-1);
@@ -1454,28 +1625,41 @@ pc.addEventListener('click',e=>{
  else if(d.st==='exit')closeStory();
  else if(d.sj!==undefined)goStep(+d.sj);
  else if(d.tts){if(d.tts==='cine')cineStart();else if(d.tts==='set'){TTS.set=!TTS.set;ttsUI();ttsSetUI()}else if(d.tts.startsWith('r:')){S.ttsRate=+d.tts.slice(2);save();ttsUI();ttsSetUI();ttsRestart()}else if(d.tts==='auto'){S.ttsAuto=!S.ttsAuto;save();if(S.ttsAuto&&TTS.state!=='play')ttsPlay();ttsUI()}else ttsToggle()}
- else if(d.gl!==undefined){const o=b.classList.toggle('open');b.setAttribute('aria-expanded',o)}
+ else if(d.gl!==undefined){const o=b.classList.toggle('open');b.setAttribute('aria-expanded',o);
+  // termo aberto durante a leitura em voz alta: pausa ao fim do parágrafo; ao fechar, continua
+  if(o){if(TTS.state==='play')TTS.hold=true}else if(!pc.querySelector('.gl.open')){TTS.hold=false;if(TTS.held){TTS.held=false;ttsPlay()}}}
  else if(d.qz!==undefined){if(d.qz==='reset')ST.qa={};else{const[i,j]=d.qz.split(':').map(Number);ST.qa[i]=j}const y=pc.scrollTop;panel();pc.scrollTop=y}
  else if(d.im!==undefined){ST.im=+d.im;panel()}
  else if(d.lb!==undefined){const st=storyStep();if(st&&st.img)openLb(st.img[+d.lb])}
 });
 
 /* ---------- panel: close, drag, dock ---------- */
-const pnl=$('#panel'),ph=$('#ph');
-$('#hide').onclick=()=>{if(S.mode==='story'&&ST.s){closeStory();return}S.panel=false;if(S.mode==='explore')S.sel=null;panel();resize();req()};
+const wins=$('#wins'),bwin=$('#bwin'),bc=$('#bc'),menuBtn=$('#menuBtn'),ph=$('#ph');
+const menuOpen=()=>!!(S.panel&&S.mode==='explore'&&!S.sel);
+// fechar a janela principal também tira o destaque do bloco
+$('#hide').onclick=()=>{if(S.mode==='story'&&ST.s){closeStory();return}
+ if(S.mode==='story'||S.mode==='quiz'||S.mode==='demo'){toggleMode(S.mode);return}
+ S.panel=false;S.bloc='';if(S.mode==='explore')S.sel=null;ui();panel();resize();req();save()};
+$('#bhide').onclick=()=>setBloc('');
+bc.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.bloc!==undefined)setBloc('');else if(b.dataset.go)select(byId[b.dataset.go])});
+// menu: abre e fecha; abrir sai do conto, do quiz ou da demonstração
+function goMenu(){if(S.mode!=='explore')setMode('explore');S.sel=null;S.panel=true;ui();panel();pc.scrollTop=0;resize();req();save()}
+menuBtn.onclick=()=>{if(menuOpen()){S.panel=false;S.bloc='';ui();panel();resize();req();save()}else goMenu()};
 $('#show').onclick=()=>showPanel();
+// sem posição livre (S.pf), a janela é uma coluna à esquerda, de cima a baixo; arrastar pelo topo solta a janela
 function placePanel(){
- const wide=W>760;$('#dock').style.display=S.pf&&wide?'grid':'none';
- if(S.pf&&wide){const r=pnl.getBoundingClientRect();const x=clamp(S.pf[0],8,W-Math.min(r.width,W)-8),y=clamp(S.pf[1],8,Math.max(8,H-80));pnl.style.left=x+'px';pnl.style.top=y+'px';pnl.style.right='auto';
-  const tl=$('#tl'),low=tl.style.display==='flex'?tl.offsetHeight+28:16;pnl.style.maxHeight=Math.max(220,H-y-low)+'px'}
- else{pnl.style.left='';pnl.style.top='';pnl.style.right='';pnl.style.maxHeight=''}
+ const wide=W>760,col=wide&&!S.pf,dk=$('#dock');wins.classList.toggle('col',col);
+ dk.style.display=wide?'grid':'none';dk.setAttribute('aria-pressed',col);dk.title=col?'Soltar a janela':'Coluna à esquerda';dk.setAttribute('aria-label',dk.title);
+ if(S.pf&&wide){const r=wins.getBoundingClientRect();const x=clamp(S.pf[0],8,W-Math.min(r.width,W)-8),y=clamp(S.pf[1],8,Math.max(8,H-80));wins.style.left=x+'px';wins.style.top=y+'px';wins.style.right='auto';
+  const tl=$('#tl'),low=tl.style.display==='flex'?tl.offsetHeight+28:16;wins.style.maxHeight=Math.max(220,H-y-low)+'px'}
+ else{wins.style.left='';wins.style.top='';wins.style.right='';wins.style.maxHeight=''}
 }
 let pd=null;
-ph.addEventListener('pointerdown',e=>{if(W<=760||e.target.closest('button'))return;const r=pnl.getBoundingClientRect(),sr=$('#stage').getBoundingClientRect();pd={dx:e.clientX-r.left,dy:e.clientY-r.top,sr};ph.setPointerCapture(e.pointerId);ph.classList.add('drag')});
+ph.addEventListener('pointerdown',e=>{if(W<=760||e.target.closest('button'))return;const r=wins.getBoundingClientRect(),sr=$('#stage').getBoundingClientRect();pd={dx:e.clientX-r.left,dy:e.clientY-r.top,sr};ph.setPointerCapture(e.pointerId);ph.classList.add('drag')});
 ph.addEventListener('pointermove',e=>{if(!pd)return;S.pf=[e.clientX-pd.sr.left-pd.dx,e.clientY-pd.sr.top-pd.dy];placePanel()});
 ph.addEventListener('pointerup',()=>{if(!pd)return;pd=null;ph.classList.remove('drag');save();resize()});
 ph.addEventListener('dblclick',()=>{S.pf=null;save();placePanel();resize()});
-$('#dock').onclick=()=>{S.pf=null;save();placePanel();resize()};
+$('#dock').onclick=()=>{S.pf=S.pf?null:[Math.max(8,W-wins.offsetWidth-12),12];save();placePanel();resize()};
 
 /* ---------- layers ---------- */
 const lay=$('#layers'),lb=$('#layersBtn');
@@ -1486,36 +1670,50 @@ $('#styles').innerHTML=Object.entries(STYLES).map(([k,v])=>{const l=typeof v.lan
 $('#styles').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.style=b.dataset.style;miniKey='';save();ui();req()};
 $('#blocs').innerHTML=['',...Object.keys(BLOCS)].map(k=>`<button class="tag" data-bl="${k}">${k||'Nenhum'}</button>`).join('');
 $('#blocs').onclick=e=>{const b=e.target.closest('button');if(b)setBloc(b.dataset.bl)};
-function setBloc(k){S.bloc=k;save();ui();if(k&&S.mode==='explore')showPanel();else panel();req()}
+function setBloc(k){S.bloc=k;save();ui();if(k&&(S.mode==='explore'||S.mode==='measure'))showPanel();else panel();req()}
 for(const [id,key,fn] of [['tStates','states'],['tLabels','labels'],['tFlags','flags'],['tLines','lines'],['tTissot','tissot',()=>panel()]])
  $('#'+id).onchange=e=>{S[key]=e.target.checked;save();fn&&fn();req()};
 
 /* ---------- modes & toolbar ---------- */
+// sair do modo atual: conto, quiz ou demonstração
+function leaveMode(){
+ if(S.mode==='story'){if(CIN.on)cineExit(true);if(TTS.state!=='idle')ttsStop();ST.s=null;S.story=null;statesBack();shadeC_reset();miniKey='';try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+ if(S.mode==='demo')demoEnd();
+ Q.on=false;Q.started=false;Q.target=null;cv.classList.remove('pick');
+}
 function setMode(m){
- if(m!=='story'&&S.mode==='story')ST.s=null;
- S.mode=m;Q.on=m==='quiz';if(Q.on&&!Q.target)quizNext();
+ if(m!==S.mode)leaveMode();
+ S.mode=m;if(m==='quiz'){Q.state='ask';Q.bad=null}
  cv.classList.toggle('pick',m==='measure');S.panel=true;ui();panel();pc.scrollTop=0;resize();req();save();
+ if(m==='demo')demoStart();
 }
 function toggleMode(m){
- if(S.mode===m){S.mode='explore';Q.on=false;if(m==='story'){ST.s=null;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}cv.classList.remove('pick');S.panel=false;S.sel=null;ui();panel();resize();req();save()}
+ if(S.mode===m){leaveMode();S.mode='explore';S.panel=false;S.sel=null;S.bloc='';ui();panel();resize();req();save()}
  else setMode(m);
+}
+// ao começar, a câmera vai para a região escolhida
+const QCAM={'':null,'África':[20,3,1.6],'Américas':[-80,8,1.15],'Ásia':[92,30,1.45],'Europa':[15,52,3.2],'Oceania':[150,-22,2.2],BR:[-52,-14,3.2]};
+function quizStart(){
+ Q.started=true;Q.on=true;Q.score=Q.tries=Q.streak=0;Q.queue=[];Q.target=null;Q.n=0;
+ if(Q.scope==='BR'&&!S.states){S.states=true;ui()}spin=false;quizNext();pc.scrollTop=0;
+ const c=QCAM[Q.scope];if(c&&resting())camTo(c[0],c[1],c[2]*(W>760?1:.75));
 }
 function ui(){
  $('#vGlobe').setAttribute('aria-pressed',S.view==='globe');$('#vMap').setAttribute('aria-pressed',S.view==='map');
- $('#proj').value=S.proj;$('#proj').hidden=S.view!=='map';
- for(const [id,m] of [['mExplore','explore'],['mMeasure','measure'],['mQuiz','quiz'],['mStory','story']])$('#'+id).setAttribute('aria-pressed',S.mode===m);
+ $('#projs').hidden=S.view!=='map';$('#projs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.proj===S.proj));
+ for(const [id,m] of [['mExplore','explore'],['mMeasure','measure']])$('#'+id).setAttribute('aria-pressed',S.mode===m);
  $('#tStates').checked=S.states;$('#tLabels').checked=S.labels;$('#tFlags').checked=S.flags;$('#tLines').checked=S.lines;$('#tTissot').checked=S.tissot;
  $('#styles').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.style===S.style));$('#styNote').style.display=ST.s?'block':'none';
  $('#blocs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.bl===S.bloc));
  if(S.mode==='measure'&&!anim&&F.length)panel();
 }
-$('#vGlobe').onclick=()=>switchTo('globe');
+// o botão Globo também faz o globo voltar a girar (fora dos contos e da demonstração)
+const spinAgain=()=>{if(!reduce&&S.mode!=='story'&&S.mode!=='demo'){spin=true;req()}};
+$('#vGlobe').onclick=()=>{if(B.key==='globe'){if(resting())spinAgain()}else switchTo('globe',spinAgain)};
 $('#vMap').onclick=()=>switchTo(S.proj);
-$('#proj').onchange=e=>{S.proj=e.target.value;if(B.key!=='globe')switchTo(S.proj);else save()};
+$('#projs').onclick=e=>{const b=e.target.closest('[data-proj]');if(!b||!resting())return;S.proj=b.dataset.proj;switchTo(S.proj);save();ui()};
 $('#mExplore').onclick=()=>{if(S.mode!=='explore')setMode('explore')};
 $('#mMeasure').onclick=()=>toggleMode('measure');
-$('#mQuiz').onclick=()=>toggleMode('quiz');
-$('#mStory').onclick=()=>toggleMode('story');
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
 function search(){const v=norm($('#q').value);if(!v)return;const all=F.concat(SF);const f=all.find(f=>norm(f.properties.pt)===v)||all.find(f=>norm(f.properties.pt).startsWith(v))||F.find(f=>norm(f.properties.en).startsWith(v));if(f){select(f);$('#q').value='';$('#q').blur()}}
 $('#q').addEventListener('change',search);
@@ -1530,12 +1728,14 @@ function resize(){
  const r=stage.getBoundingClientRect();
  const old=W?sc(B.key):0;W=r.width;H=r.height;DPR=Math.min(2,devicePixelRatio||1);
  cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
- const wide=W>760,side=wide&&S.panel&&!S.pf&&!CIN.on?Math.min(pwFor()+12,W*.5):0;
- if(wide)$('#panel').style.setProperty('--pw',pwFor()+'px');
+ const wide=W>760,side=wide&&S.panel&&!S.pf&&!CIN.on?Math.min(pwFor(),W-200):0;
+ if(wide)wins.style.setProperty('--pw',pwFor()+'px');
  WU=W-side;HU=!wide&&CIN.on?H*.6:!wide&&S.panel?H*.52:H;
- CX=WU/2;CY=HU/2+(wide?0:6);
- $('#tl').style.right=(side?side+16:16)+'px';
- where.style.left=wide?(WU/2)+'px':'';where.style.maxWidth=wide?(WU-32)+'px':'';
+ // a coluna fica à esquerda: o mapa ocupa o resto, à direita
+ CX=side+WU/2;CY=HU/2+(wide?0:6);
+ $('#tl').style.right='16px';$('#tl').style.left=(wide?side+190:16)+'px';
+ $('.rail').style.left=wide?(side+16)+'px':'';mini.style.left=wide?(side+78)+'px':'';
+ where.style.left=wide?(side+WU/2)+'px':'';where.style.maxWidth=wide?(WU-32)+'px':'';
  if(B.key!=='globe'&&old>1){myB=clampMy(myB*sc(B.key)/old);S.my=myB}
  placePanel();if(ST.s)updTrack();
  req();
@@ -1567,7 +1767,7 @@ async function load(){
  const deep=STORIES.find(x=>x.id===location.hash.slice(1));
  if(deep){S.mode='story';S.story={id:deep.id,i:deep.id===S.story?.id?S.story.i:0}}
  const resume=S.mode==='story'&&S.story;
- if(S.mode==='quiz')S.mode='explore';
+ if(S.mode==='quiz'||S.mode==='demo')S.mode='explore';
  if(S.mode==='explore'&&!S.bloc)S.panel=true;
  Q.on=false;cv.classList.toggle('pick',S.mode==='measure');ui();panel();resize();
  if(resume){spin=false;openStory(S.story.id,S.story.i)}

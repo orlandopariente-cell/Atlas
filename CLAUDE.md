@@ -42,7 +42,14 @@ O dono do projeto não programa. O Claude faz o trabalho criativo e técnico; o 
 
 - **Globo e mapa:**
   - `S` guarda o estado (zoom `S.k`, modo, camadas) e é salvo no `localStorage`;
-  - `camTo(lon, lat, k)` move a câmera com animação.
+  - `camTo(lon, lat, k)` move a câmera com animação; `switchTo(chave, depois)` troca entre globo e projeções;
+  - os estados do Brasil começam desligados (a ficha do Brasil tem o botão "Mostrar os estados").
+- **Menu e janelas:**
+  - a janela inicial é um menu (`intro()`): Contos, Demonstração e Quiz; o botão ☰ da barra abre e fecha o menu (`goMenu`);
+  - modos (`S.mode`): `explore`, `measure`, `quiz`, `story`, `demo`; `setMode`, `toggleMode` e `leaveMode`;
+  - as janelas ficam em `#wins`: a principal (`#panel`) e a do bloco (`#bwin`, embaixo). Sem posição livre (`S.pf`), viram uma coluna à esquerda (`placePanel`); o mapa ocupa o resto (`CX` desloca o centro);
+  - quiz: primeiro as opções e o botão "Iniciar" (`Q.started`), depois o jogo;
+  - demonstração da distorção: `DEMO` (passos), `demoGo(i)`, `drawDemo` (rotas aéreas com avião e a reta do mapa).
 - **Contos:**
   - `ST` guarda o conto aberto (`ST.s`) e o capítulo atual (`ST.i`); `goStep(i)` troca de capítulo;
   - cada capítulo tem `cam`, `hl`, `zones`, `lines`, `marks`, `img`, `q`, `box` e `quiz`.
@@ -52,6 +59,7 @@ O dono do projeto não programa. O Claude faz o trabalho criativo e técnico; o 
   - funções principais: `cineStart`, `cineBeat(r)`, `cineNext`, `cineLayout` (onde pôr as janelas, desviando dos rótulos, alfinetes e linhas que estão na tela) e `cineSay` (narração frase por frase pela Web Speech API);
   - o título do capítulo aparece centralizado no alto e some devagar (`cineHead`);
   - o botão "1× · voz" abre a velocidade e a voz (`#cSet`).
+  - abrir um termo do glossário pausa o conto ao fim da janela de texto (`CIN.hold`); fechar o termo continua. Pausado, o player fica azul.
 - **Para testes:** o app expõe `window.__atlas = {ST, CIN, cineList, storyStep}`.
 
 ## Rodar e testar
