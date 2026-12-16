@@ -1,4 +1,4 @@
-"""Capas (820x315) e miniaturas (128x96) da lista de contos.
+"""Capas (imagem inteira, até 960x640, sem recorte) e miniaturas (128x96, recortadas) da lista de contos.
 Uso: python3 -I build/capas.py <pasta_dos_originais> <pasta_img_capas>
 Cada linha de FOCO: id -> (cx, cy) ponto de interesse em fração da imagem, para o recorte."""
 import sys, os
@@ -22,6 +22,7 @@ for f in sorted(os.listdir(src)):
     try: im = Image.open(os.path.join(src, f)).convert('RGB')
     except Exception: continue
     cx, cy = FOCO[i]
-    crop(im, 820 / 315, cx, cy).resize((820, 315), Image.LANCZOS).save(os.path.join(out, i + '.jpg'), quality=80, optimize=True, progressive=True)
+    full = im.copy(); full.thumbnail((960, 640), Image.LANCZOS)
+    full.save(os.path.join(out, i + '.jpg'), quality=80, optimize=True, progressive=True)
     crop(im, 4 / 3, cx, cy).resize((128, 96), Image.LANCZOS).save(os.path.join(out, i + '-p.jpg'), quality=82, optimize=True)
     print(i, im.size)

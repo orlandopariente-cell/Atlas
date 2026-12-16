@@ -77,13 +77,24 @@ Depois de mudar um roteiro (`beats`), **inspecione as capturas** de todos os tre
 
 ## Pendências
 
-1. **Imagens que faltam** (o Wikimedia bloqueava downloads na nuvem com erro 429):
-   - rode `tools/baixar-imagens.sh` e confira cada imagem em `img/_novas/`;
-   - **Cabral** (desembarque em Porto Seguro, pintura de Oscar Pereira da Silva): Tordesilhas, capítulo 7, moldura `quadro`;
-   - **Primeira Missa no Brasil** (Victor Meirelles, 1860): alternativa para o capítulo 7, mostra os tupiniquins;
-   - **Batalha dos Guararapes** (Victor Meirelles, 1879): Tordesilhas, capítulo 9 (holandeses);
-   - **Ortelius, Maris Pacifici (1589)**: Tordesilhas, capítulo 8 (Molucas e Pacífico), moldura `mapa`;
-   - Canudos: um retrato ou desenho de época de Antônio Conselheiro para o capítulo 2, se houver um em domínio público.
+1. **Imagens que faltam.** Na nuvem, o Wikimedia bloqueava os downloads com erro 429.
+   - Rode `tools/baixar-imagens.sh` e **olhe cada imagem** em `img/_novas/` antes de usar. Reduza com `build/img_prep.py`, escreva a legenda pelo guia (o que olhar e quando foi feita) e ponha no roteiro (`beats`, com `img: {i, at, s}`), com moldura (`fr`) e título curto (`tl`).
+   - **Tordesilhas:**
+     - Cabral: desembarque em Porto Seguro, pintura de Oscar Pereira da Silva. Capítulo 7, moldura `quadro`.
+     - Primeira Missa no Brasil (Victor Meirelles, 1860): alternativa para o capítulo 7, mostra os tupiniquins.
+     - Batalha dos Guararapes (Victor Meirelles): capítulo 9, os holandeses.
+     - Ortelius, Maris Pacifici (1589): capítulo 8, as Molucas e o Pacífico, moldura `mapa`.
+   - **Canudos** (o usuário pediu mais imagens neste conto):
+     - desenho de Antônio Conselheiro da _Revista Illustrada_ (1897): capítulo 2;
+     - major Febrônio de Brito: capítulo 7;
+     - o canhão "Matadeira" e o alto comando da 4ª expedição: capítulo 9;
+     - jagunço preso e prisão de jagunços pela cavalaria: capítulo 10;
+     - chegada das tropas a Salvador: epílogo.
+   - **Procurar no Commons:**
+     - retrato do coronel Moreira César (capítulo 8);
+     - _Proclamação da República_, de Benedito Calixto (1893) (capítulo 3);
+     - foto da seca de 1877–1879 ("flagelados da seca") (capítulo 3);
+     - retrato de Euclides da Cunha (epílogo).
 2. **Próximos contos:** estão em `STORIES_SOON`. Cada um precisa de texto pelo guia, roteiro `beats`, imagens e quiz.
 3. **Ideias do usuário ainda não feitas:**
    - mapa de satélite (Blue Marble), adiado por enquanto;

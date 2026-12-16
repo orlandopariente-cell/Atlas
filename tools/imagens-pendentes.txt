@@ -1,5 +1,17 @@
-# nome  URL do original no Wikimedia Commons  (todas em domínio público; conferir a página da obra antes de usar)
+# nome  URL  (Wikimedia Commons; obras antigas, em domínio público. Confira a página e OLHE cada imagem antes de usar)
+# Special:FilePath com ?width= devolve a imagem já reduzida. Onde diz "procurar", o nome do arquivo precisa ser conferido no Commons.
+#
+# --- Tordesilhas ---
 cabral https://upload.wikimedia.org/wikipedia/commons/7/7d/Desembarque_de_Pedro_%C3%81lvares_Cabral_em_Porto_Seguro_em_1500.jpg
 missa https://upload.wikimedia.org/wikipedia/commons/5/5d/Meirelles-primeiramissa2.jpg
 guararapes https://upload.wikimedia.org/wikipedia/commons/1/13/Batalha_dos_Guararapes.jpg
 ortelius https://upload.wikimedia.org/wikipedia/commons/4/4e/Ortelius_-_Maris_Pacifici_1589.jpg
+#
+# --- Canudos (categoria do Commons: "Guerra de Canudos") ---
+conselheiro https://commons.wikimedia.org/wiki/Special:FilePath/Conselheiro_Revista_Ilustrada.jpg?width=1200
+febronio https://commons.wikimedia.org/wiki/Special:FilePath/Febronio_de_Brito.jpg?width=1200
+matadeira https://commons.wikimedia.org/wiki/Special:FilePath/A_matadeira.jpg?width=1200
+altocomando https://commons.wikimedia.org/wiki/Special:FilePath/Canudos_Alto_comando_da_quarta_expedi%C3%A7%C3%A3o.jpg?width=1200
+jaguncopreso https://commons.wikimedia.org/wiki/Special:FilePath/Canudos_Jagun%C3%A7o_preso.jpg?width=1200
+cavalaria https://commons.wikimedia.org/wiki/Special:FilePath/Pris%C3%A3o_de_jagun%C3%A7os_pela_cavalaria.jpg?width=1200
+chegada https://commons.wikimedia.org/wiki/Special:FilePath/Chegada_das_for%C3%A7as_que_vieram_da_Guerra_dos_Canudos_na_Bahia.jpg?width=1200

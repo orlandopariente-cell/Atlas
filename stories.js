@@ -13,7 +13,10 @@
    Modo filme (opcional): beats: [{t: trecho narrado, np: 1 começa parágrafo, cam, at: [lon,lat] onde o texto aparece, s: lado 'r'|'l'|'t'|'b'|'tr'|'tl'|'br'|'bl',
      img: {i: índice em img, at, s}}, {q: 1} citação, {box: 1} caixa, {ask: 1} pergunta]. Com beats, os parágrafos (p) saem dos próprios beats.
    Nos elementos (hl, zones, lines, marks): b = beat em que aparece, out = beat em que sai, c: 1 = só no modo filme.
-   hl aceita {id, k: 's'|'r'|'o'} (cor de Portugal, Castela ou outros); zones aceitam k (cor) e ol: 0 (sem contorno); img aceita fr (moldura: quadro|foto|doc|mapa|figurinha) e tl (título curto). */
+   hl aceita {id, k: 's'|'r'|'o'} (cor de Portugal, Castela ou outros); zones aceitam k (cor) e ol: 0 (sem contorno); img aceita fr (moldura: quadro|foto|doc|mapa|figurinha) e tl (título curto).
+   lines aceitam v: veículo que acompanha a ponta da seta: 'nau' | 'vapor' | 'trem' | 'tropa' | 'pe'.
+   pin (no conto): {p:[lon,lat], n} o lugar principal, com ícone de cidade, visível em todos os capítulos;
+     no capítulo: nopin: 1 esconde, pinB = beat em que aparece, pinN = outro nome, pinAt = lado do rótulo. */
 const TL = { k: 'd', n: 'Linha de Tordesilhas (aprox.)', arrow: false, at: .12, p: [[-48.6, 10], [-48.6, -36]] };
 // ajudas para o modo filme: um paralelo (linha leste-oeste) e um retângulo que segue os paralelos
 const par = (lat, a, b, n = 24) => Array.from({ length: n + 1 }, (_, i) => [a + (b - a) * i / n, lat]);
@@ -78,7 +81,7 @@ window.STORIES = [
   zones: [{ poly: [[-19, 29.6], [-13, 29.6], [-13, 27.3], [-19, 27.3]], n: 'Canárias', lab: [-15.5, 29.4], b: 7 }],
   lines: [
    { k: 'm', n: 'Rota das especiarias', at: .45, c: 1, b: 2, p: [[127.4, 0.8], [102.25, 2.19], [80, 6], [75.78, 11.25], [60, 13], [45, 12.8], [40, 16.5], [34.5, 27.5], [31.2, 30.0], [29.9, 31.2], [20, 34.5], [12.33, 45.44]] },
-   { k: 's', n: 'Navegações portuguesas', at: .5, b: 4, p: [[-9.14, 38.72], [-16.9, 32.6], [-17.5, 21], [-23.5, 15], [-17.5, 9], [-1.2, 4.9], [9.5, 2], [12, -6], [13, -16], [15.5, -27], [18.5, -34.4]] },
+   { k: 's', v: 'nau', n: 'Navegações portuguesas', at: .5, b: 4, p: [[-9.14, 38.72], [-16.9, 32.6], [-17.5, 21], [-23.5, 15], [-17.5, 9], [-1.2, 4.9], [9.5, 2], [12, -6], [13, -16], [15.5, -27], [18.5, -34.4]] },
    { k: 'm', n: 'Alcáçovas: ao sul, Portugal', arrow: false, np: [-47, 27.3], b: 7, p: par(27.3, -60, -13.5) }
   ],
   marks: [{ p: [127.4, 0.8], n: 'Molucas: cravo e noz-moscada', k: 'star', at: 'l', c: 1, b: 0 }, { p: [75.78, 11.25], n: 'Índia: pimenta', k: 'city', at: 'l', c: 1, b: 0 },
@@ -102,8 +105,8 @@ window.STORIES = [
   cam: [-42, 26, 1.55], hl: [PT(0), CA(0)],
   lines: [
    { k: 'm', n: 'O plano: a Ásia pelo oeste', at: .6, c: 1, b: 0, out: 4, p: [[-6.89, 37.23], [-17.24, 28.09], [-58, 28]] },
-   { k: 'r', n: 'Ida, 1492', at: .55, b: 4, p: [[-6.89, 37.23], [-17.24, 28.09], [-45, 26.5], [-74.5, 24.05]] },
-   { k: 'r', n: 'Volta, 1493', at: .45, b: 7, p: [[-72, 19.9], [-50, 32], [-25.2, 37.0], [-9.14, 38.72]] },
+   { k: 'r', v: 'nau', n: 'Ida, 1492', at: .55, b: 4, p: [[-6.89, 37.23], [-17.24, 28.09], [-45, 26.5], [-74.5, 24.05]] },
+   { k: 'r', v: 'nau', n: 'Volta, 1493', at: .45, b: 7, p: [[-72, 19.9], [-50, 32], [-25.2, 37.0], [-9.14, 38.72]] },
    { k: 'm', n: 'Alcáçovas: ao sul, Portugal', arrow: false, np: [-47, 27.3], c: 1, b: 8, p: par(27.3, -80, -13.5) }
   ],
   marks: [{ p: [-6.89, 37.23], n: 'Palos', k: 'city', at: 'b', b: 0 }, { p: [-62, 28], n: 'Japão, nas contas de Colombo', k: 'city', at: 'b', c: 1, b: 2, out: 7 },
@@ -151,7 +154,7 @@ window.STORIES = [
    { k: 'm', n: 'Bula de 1493: 100 léguas (aprox.)', arrow: false, at: .3, b: 1, p: [[-38, 60], [-38, -50]] },
    { k: 'm', n: '+270 léguas', p: [[-38.5, 14], [-48, 14]], d: .3, b: 1 },
    { ...TL, b: 1 },
-   { k: 's', n: 'A volta do mar, atrás dos ventos', at: .55, c: 1, b: 5, p: [[-9.14, 38.72], [-15.5, 28], [-23.5, 15], [-25, 5], [-30, -8], [-32, -22], [-25, -33], [-5, -38], [18.5, -34.6]] }
+   { k: 's', v: 'nau', n: 'A volta do mar, atrás dos ventos', at: .55, c: 1, b: 5, p: [[-9.14, 38.72], [-15.5, 28], [-23.5, 15], [-25, 5], [-30, -8], [-32, -22], [-25, -33], [-5, -38], [18.5, -34.6]] }
   ],
   marks: [{ p: [-5.0, 41.52], n: 'Tordesilhas', k: 'star', at: 'r', b: 0 }, { p: [-23.6, 15.1], n: 'Cabo Verde', k: 'city', at: 'r', b: 1 }]
  },
@@ -195,8 +198,8 @@ window.STORIES = [
   zones: [ZPT(8)],
   lines: [
    { k: 'm', n: 'Rumo planejado: Índia', at: .45, c: 1, b: 1, out: 3, p: [[-9.14, 38.72], [-17, 12], [-22, -12], [5, -34], [18.5, -36]] },
-   { k: 's', n: 'Frota de Cabral', at: .35, b: 2, p: [[-9.14, 38.72], [-15.5, 28], [-24, 15], [-30, -2], [-39.0, -16.4]] },
-   { k: 's', b: 9, p: [[-39.0, -16.4], [-20, -30], [18.5, -36], [40, -15], [55, 5], [75.78, 11.25]] },
+   { k: 's', v: 'nau', n: 'Frota de Cabral', at: .35, b: 2, p: [[-9.14, 38.72], [-15.5, 28], [-24, 15], [-30, -2], [-39.0, -16.4]] },
+   { k: 's', v: 'nau', b: 9, p: [[-39.0, -16.4], [-20, -30], [18.5, -36], [40, -15], [55, 5], [75.78, 11.25]] },
    TL
   ],
   marks: [{ p: [-39.0, -16.4], n: 'Monte Pascoal, 22 abr. 1500', k: 'star', at: 'l', b: 3 }, { p: [-9.14, 38.72], n: 'Lisboa', k: 'cap', at: 'r', b: 0 }, { p: [75.78, 11.25], n: 'Calicute (Índia)', k: 'city', at: 'r', b: 9 }]
@@ -219,8 +222,8 @@ window.STORIES = [
   cam: [138, 5, 1.6],
   lines: [
    { k: 'd', n: 'A mesma linha, do outro lado', arrow: false, np: [131.4, 28], c: 1, b: 0, out: 3, p: [[-48.6, 80], [-48.6, -80], [131.4, -80], [131.4, 80], [-48.6, 80]] },
-   { k: 's', n: 'Portugueses, para o leste (até 1512)', np: [64, -30], c: 1, b: 3, p: [[-9.14, 38.72], [-18, 12], [-25, -14], [-5, -32], [18.5, -36], [40, -16], [52, 4], [73.8, 15.5], [79, 6.5], [95, 6], [102.25, 2.2], [112, -4], [127.38, 0.79]] },
-   { k: 'r', n: 'Magalhães, para o oeste (1519–1521)', np: [-118, -13], c: 1, b: 5, p: [[-6.35, 36.78], [-15.4, 28.1], [-25, 5], [-35, -8], [-43.2, -22.9], [-58, -38], [-67.7, -49.3], [-70.9, -53.2], [-75.5, -52.6], [-80, -40], [-95, -25], [-120, -12], [-150, 0], [-175, 10], [144.8, 13.4], [125.6, 10.0], [123.9, 10.3], [127.4, 0.8]] },
+   { k: 's', v: 'nau', n: 'Portugueses, para o leste (até 1512)', np: [64, -30], c: 1, b: 3, p: [[-9.14, 38.72], [-18, 12], [-25, -14], [-5, -32], [18.5, -36], [40, -16], [52, 4], [73.8, 15.5], [79, 6.5], [95, 6], [102.25, 2.2], [112, -4], [127.38, 0.79]] },
+   { k: 'r', v: 'nau', n: 'Magalhães, para o oeste (1519–1521)', np: [-118, -13], c: 1, b: 5, p: [[-6.35, 36.78], [-15.4, 28.1], [-25, 5], [-35, -8], [-43.2, -22.9], [-58, -38], [-67.7, -49.3], [-70.9, -53.2], [-75.5, -52.6], [-80, -40], [-95, -25], [-120, -12], [-150, 0], [-175, 10], [144.8, 13.4], [125.6, 10.0], [123.9, 10.3], [127.4, 0.8]] },
    { k: 'd', n: 'Linha de Saragoça, 1529 (aprox.)', arrow: false, at: .35, b: 9, p: [[144.5, 50], [144.5, -45]] }
   ],
   marks: [{ p: [127.38, 0.79], n: 'Molucas', k: 'star', at: 'l', b: 2 }, { p: [-6.35, 36.78], n: 'Sanlúcar (Castela)', k: 'city', at: 'r', c: 1, b: 4, out: 7 }, { p: [123.97, 10.3], n: 'Mactan: morte de Magalhães', k: 'battle', at: 'l', c: 1, b: 7, out: 9 }, { p: [120.98, 14.6], n: 'Filipinas (espanholas)', k: 'city', at: 'l', b: 10 }]
@@ -258,7 +261,7 @@ window.STORIES = [
   cam: [-53, -14, 2.4], hl: [{ id: 'PRT', k: 'o', c: 1, b: 0 }, { id: 'ESP', k: 'o', c: 1, b: 0 }, { id: 'BRA', b: 5 }],
   lines: [
    TL,
-   { k: 's', n: 'Bandeiras (ilustrativo)', at: .55, b: 3, p: [[-46.63, -23.55], [-50.5, -20.5], [-54.5, -17.5], [-56.1, -15.6]] },
+   { k: 's', v: 'pe', n: 'Bandeiras (ilustrativo)', at: .55, b: 3, p: [[-46.63, -23.55], [-50.5, -20.5], [-54.5, -17.5], [-56.1, -15.6]] },
    { k: 's', d: .2, b: 3, p: [[-46.63, -23.55], [-48.5, -19.5], [-50.1, -15.9]] }
   ],
   marks: [{ p: [-3.7, 40.4], n: 'Madri: um só rei', k: 'cap', at: 'r', c: 1, b: 0 }, { p: [-46.63, -23.55], n: 'São Paulo', k: 'city', at: 'r', b: 2 }, { p: [-56.1, -15.6], n: 'Cuiabá (1719)', k: 'city', at: 'l', b: 4 }, { p: [-50.14, -15.93], n: 'Vila Boa de Goiás (1727)', k: 'city', at: 'r', b: 4 }]
@@ -292,11 +295,13 @@ window.STORIES = [
  place: 'Sertão da Bahia',
  lead: 'Uma comunidade de sertanejos pobres cresceu até virar uma das maiores cidades da Bahia. A República mandou quatro expedições militares para destruí-la. E é dessa guerra que vem a palavra “favela”.',
  ask: 'Por que a República mandou milhares de soldados destruir uma cidade de sertanejos pobres?',
+ // pin: a cidade fica sempre no mapa (menos onde o capítulo diz nopin); pinB: beat em que aparece; pinN: outro rótulo
+ pin: { p: [-39.15, -9.95], n: 'Canudos' },
  legend: { s: 'Conselheiro e os sertanejos', r: 'Tropas da República', w: 'Rio', m: 'Trajeto' },
  sources: 'Euclides da Cunha, _Os Sertões_ (1902); José Calasans, estudos sobre Canudos; Walnice Nogueira Galvão, _No calor da hora_; Robert M. Levine, _O sertão prometido_. Números de população e de mortos são estimativas e variam entre os autores. Fotos: Flávio de Barros, fotógrafo do Exército em 1897, e outros autores, em domínio público no Wikimedia Commons.',
  steps: [
  {
-  kind: 'intro', y: '1893–1897', t: 'Uma cidade que o país mandou apagar',
+  kind: 'intro', y: '1893–1897', t: 'Uma cidade que o país mandou apagar', pinB: 1,
   beats: [
    { t: 'Você já se perguntou de onde vem a palavra “favela”? A resposta está numa guerra no sertão da Bahia, no fim do século XIX.', cam: [-44, -13, 2.4], at: [-41.5, -11.5], s: 'l' },
    { np: 1, t: 'Ali, sertanejos pobres, seguindo um pregador chamado Antônio Conselheiro, ergueram uma cidade. Deram a ela o nome de Belo Monte. O resto do país a chamava de Canudos.', at: [-39.15, -9.95], s: 'r' },
@@ -305,8 +310,8 @@ window.STORIES = [
    { ask: 1 }
   ],
   cam: [-44, -13, 2.4], hl: [{ id: 'BA', b: 0 }],
-  lines: [{ k: 'r', c: 1, b: 3, p: [[-43.17, -22.91], [-41.5, -18], [-39.15, -9.95]] }],
-  marks: [{ p: [-39.15, -9.95], n: 'Canudos', k: 'star', at: 'r', b: 1 }, { p: [-43.17, -22.91], n: 'Rio de Janeiro, a capital', k: 'cap', at: 'r', b: 3 }]
+  lines: [{ k: 'r', v: 'tropa', c: 1, b: 3, p: [[-43.17, -22.91], [-41.5, -18], [-39.15, -9.95]] }],
+  marks: [{ p: [-43.17, -22.91], n: 'Rio de Janeiro, a capital', k: 'cap', at: 'r', b: 3 }]
  },
  {
   tt: [1830, 1893], y: '1830–1893', t: 'O peregrino de túnica azul',
@@ -318,7 +323,7 @@ window.STORIES = [
    { t: 'Por onde passava, reconstruía igrejas, cemitérios e [[açudes|pequenas represas que guardam água para a seca]]. E, como dava conselhos a quem o procurava, o povo passou a chamá-lo de Conselheiro.', at: [-38.23, -11.31], s: 'r' }
   ],
   cam: [-39.2, -8.4, 6], hl: [{ id: 'CE', b: 0 }, { id: 'PE', b: 3 }, { id: 'SE', b: 3 }, { id: 'BA', b: 3 }],
-  lines: [{ k: 's', n: 'Andanças (trajeto ilustrativo)', b: 3, p: [[-39.29, -5.20], [-39.6, -6.6], [-38.6, -8.0], [-37.7, -9.4], [-37.6, -10.6], [-38.23, -11.31], [-38.6, -10.7]] }],
+  lines: [{ k: 's', v: 'pe', n: 'Andanças (trajeto ilustrativo)', b: 3, p: [[-39.29, -5.20], [-39.6, -6.6], [-38.6, -8.0], [-37.7, -9.4], [-37.6, -10.6], [-38.23, -11.31], [-38.6, -10.7]] }],
   marks: [{ p: [-39.29, -5.20], n: 'Quixeramobim (CE), 1830', k: 'city', at: 'r', b: 0 }, { p: [-38.23, -11.31], n: 'Itapicuru (BA)', k: 'church', at: 'r', b: 4 }]
  },
  {
@@ -336,7 +341,7 @@ window.STORIES = [
   marks: [{ p: [-43.17, -22.91], n: 'Rio de Janeiro: Lei Áurea e República', k: 'cap', at: 'r', b: 1 }]
  },
  {
-  tt: 1893.3, y: '1893', t: 'Os editais queimados',
+  tt: 1893.3, y: '1893', t: 'Os editais queimados', nopin: 1,
   beats: [
    { t: '1893. Com a República, os municípios da Bahia passaram a cobrar novos impostos.', cam: [-38.85, -10.35, 32], at: [-38.38, -10.6], s: 'r' },
    { t: 'Só que o Conselheiro e seus seguidores não aceitaram, pois, para eles, a cobrança era injusta com quem já não tinha quase nada.', at: [-38.38, -10.6], s: 'r' },
@@ -348,13 +353,13 @@ window.STORIES = [
   cam: [-38.85, -10.3, 40], hl: ['BA'],
   lines: [
    { k: 'w', n: 'Rio Vaza-Barris (traçado aproximado)', at: .92, arrow: false, b: 4, p: [[-39.75, -9.75], [-39.4, -9.88], [-39.15, -9.96], [-38.8, -10.12], [-38.45, -10.35], [-38.0, -10.62], [-37.55, -10.85], [-37.17, -11.08]] },
-   { k: 'r', n: 'Polícia baiana', c: 1, b: 3, out: 4, at: .3, p: [[-38.79, -10.96], [-38.9, -10.75]] },
-   { k: 's', n: 'Rumo a Canudos', np: [-38.98, -10.42], b: 4, p: [[-38.38, -10.60], [-38.75, -10.3], [-39.15, -9.95]] }
+   { k: 'r', v: 'tropa', n: 'Polícia baiana', c: 1, b: 3, out: 4, at: .3, p: [[-38.79, -10.96], [-38.9, -10.75]] },
+   { k: 's', v: 'pe', n: 'Rumo a Canudos', np: [-38.98, -10.42], b: 4, p: [[-38.38, -10.60], [-38.75, -10.3], [-39.15, -9.95]] }
   ],
   marks: [{ p: [-38.38, -10.60], n: 'Bom Conselho', k: 'city', at: 'r', b: 0 }, { p: [-38.9, -10.73], n: 'Masseté (local aproximado)', k: 'battle', at: 'l', b: 3 }, { p: [-39.15, -9.95], n: 'Belo Monte (Canudos)', k: 'star', at: 't', b: 5 }]
  },
  {
-  tt: [1893.5, 1896.8], y: '1893–1896', t: 'Belo Monte',
+  tt: [1893.5, 1896.8], y: '1893–1896', t: 'Belo Monte', nopin: 1,
   beats: [
    { t: 'A cidade cresceu depressa. Em poucos anos, tinha milhares de casas de [[taipa|parede de barro socado sobre uma trama de madeira]], em ruelas apertadas, e duas igrejas.', cam: [-39.15, -9.958, 1300], at: [-39.15, -9.94], s: 'r', img: { i: 0, at: [-39.17, -9.965], s: 'bl' } },
    { t: 'Chegava gente de todo o sertão: vaqueiros, ex-escravizados, indígenas kiriri e kaimbé, famílias sem terra.', at: [-39.16, -9.95], s: 'l' },
@@ -384,10 +389,10 @@ window.STORIES = [
   ],
   cam: [-39.8, -9.68, 42], hl: ['BA'],
   lines: [
-   { k: 'r', n: '1ª expedição: cerca de 100 soldados', b: 2, p: [[-40.50, -9.41], [-40.0, -9.6], [-39.48, -9.84]] },
-   { k: 's', n: 'Sertanejos', np: [-39.33, -10.04], b: 3, p: [[-39.15, -9.95], [-39.45, -9.86]] }
+   { k: 'r', v: 'tropa', n: '1ª expedição: cerca de 100 soldados', b: 2, p: [[-40.50, -9.41], [-40.0, -9.6], [-39.48, -9.84]] },
+   { k: 's', v: 'pe', n: 'Sertanejos', np: [-39.33, -10.04], b: 3, p: [[-39.15, -9.95], [-39.45, -9.86]] }
   ],
-  marks: [{ p: [-40.50, -9.41], n: 'Juazeiro', k: 'city', at: 't', b: 0 }, { p: [-39.48, -9.84], n: 'Uauá', k: 'battle', at: 't', b: 3 }, { p: [-39.15, -9.95], n: 'Canudos', k: 'star', at: 'r' }]
+  marks: [{ p: [-40.50, -9.41], n: 'Juazeiro', k: 'city', at: 't', b: 0 }, { p: [-39.48, -9.84], n: 'Uauá', k: 'battle', at: 't', b: 3 }]
  },
  {
   tt: 1897.04, y: 'jan. 1897', t: 'A emboscada do Cambaio',
@@ -400,10 +405,10 @@ window.STORIES = [
   ],
   cam: [-39.4, -10.45, 38], hl: ['BA'],
   lines: [
-   { k: 'r', n: '2ª expedição: cerca de 550 soldados', at: .22, b: 1, p: [[-39.63, -10.98], [-39.33, -10.44], [-39.24, -10.15]] },
-   { k: 's', c: 1, b: 3, p: [[-39.15, -9.95], [-39.22, -10.11]] }
+   { k: 'r', v: 'tropa', n: '2ª expedição: cerca de 550 soldados', at: .22, b: 1, p: [[-39.63, -10.98], [-39.33, -10.44], [-39.24, -10.15]] },
+   { k: 's', v: 'pe', c: 1, b: 3, p: [[-39.15, -9.95], [-39.22, -10.11]] }
   ],
-  marks: [{ p: [-39.63, -10.98], n: 'Queimadas (fim da ferrovia)', k: 'city', at: 'r', b: 0 }, { p: [-39.33, -10.44], n: 'Monte Santo', k: 'city', at: 'r', b: 1 }, { p: [-39.24, -10.15], n: 'Serra do Cambaio (aprox.)', k: 'battle', at: 'r', b: 3 }, { p: [-39.15, -9.95], n: 'Canudos', k: 'star', at: 'r' }]
+  marks: [{ p: [-39.63, -10.98], n: 'Queimadas (fim da ferrovia)', k: 'city', at: 'r', b: 0 }, { p: [-39.33, -10.44], n: 'Monte Santo', k: 'city', at: 'r', b: 1 }, { p: [-39.24, -10.15], n: 'Serra do Cambaio (aprox.)', k: 'battle', at: 'r', b: 3 }]
  },
  {
   tt: 1897.2, y: 'mar. 1897', t: 'A queda de Moreira César',
@@ -416,8 +421,8 @@ window.STORIES = [
   ],
   img: [{ f: 'img/canudos/combate.jpg', fr: 'doc', tl: 'Gravura de revista, 1897', c: 'A morte do capitão Salomão da Rocha, defendendo um canhão na retirada da terceira expedição. Gravura publicada no Rio de Janeiro em 1897, pelo lado do governo: os sertanejos aparecem como _fanáticos_.', a: 'Angelo Agostini, revista _Don Quixote_ nº 82, 1897 · domínio público, via Wikimedia Commons' }],
   cam: [-39.26, -10.2, 48], hl: ['BA'],
-  lines: [{ k: 'r', n: '3ª expedição: cerca de 1.300 soldados', b: 1, p: [[-39.33, -10.44], [-39.3, -10.2], [-39.17, -9.98]] }],
-  marks: [{ p: [-39.33, -10.44], n: 'Monte Santo', k: 'city', at: 'r', b: 0 }, { p: [-39.15, -9.95], n: 'Canudos: derrota da 3ª expedição', k: 'battle', at: 'r', b: 2 }]
+  lines: [{ k: 'r', v: 'tropa', n: '3ª expedição: cerca de 1.300 soldados', b: 1, p: [[-39.33, -10.44], [-39.3, -10.2], [-39.17, -9.98]] }],
+  marks: [{ p: [-39.33, -10.44], n: 'Monte Santo', k: 'city', at: 'r', b: 0 }, { p: [-39.2, -10.02], n: 'Derrota da 3ª expedição', k: 'battle', at: 'l', b: 2 }]
  },
  {
   tt: [1897.45, 1897.76], y: 'jun.–out. 1897', t: 'A quarta expedição',
@@ -432,15 +437,15 @@ window.STORIES = [
   img: [{ f: 'img/canudos/batalhao.jpg', fr: 'foto', tl: 'Soldados diante de Canudos', c: 'O 40º Batalhão de Infantaria, vindo do Pará, no acampamento diante de Canudos. Vieram tropas de quase todo o país.', a: 'Flávio de Barros, 1897 · domínio público, via Wikimedia Commons' }],
   cam: [-38.6, -11.3, 13], hl: ['BA', { id: 'SE', b: 2 }],
   lines: [
-   { k: 'm', n: 'Por mar, de outros estados', b: 0, p: [[-38.6, -16.5], [-38.75, -14.6], [-38.5, -12.97]] },
-   { k: 'r', n: 'Ferrovia até Queimadas', b: 1, p: [[-38.5, -12.97], [-38.95, -12.25], [-39.63, -10.98]] },
-   { k: 'r', n: '1ª coluna', np: [-39.85, -10.3], b: 2, p: [[-39.63, -10.98], [-39.33, -10.44], [-39.17, -9.98]] },
-   { k: 'r', n: '2ª coluna', np: [-38.1, -10.75], b: 2, p: [[-37.07, -10.91], [-38.47, -10.07], [-39.13, -9.96]] }
+   { k: 'm', v: 'vapor', n: 'Por mar, de outros estados', b: 0, p: [[-38.6, -16.5], [-38.75, -14.6], [-38.5, -12.97]] },
+   { k: 'r', v: 'trem', n: 'Ferrovia até Queimadas', b: 1, p: [[-38.5, -12.97], [-38.95, -12.25], [-39.63, -10.98]] },
+   { k: 'r', v: 'tropa', n: '1ª coluna', np: [-39.85, -10.3], b: 2, p: [[-39.63, -10.98], [-39.33, -10.44], [-39.17, -9.98]] },
+   { k: 'r', v: 'tropa', n: '2ª coluna', np: [-38.1, -10.75], b: 2, p: [[-37.07, -10.91], [-38.47, -10.07], [-39.13, -9.96]] }
   ],
-  marks: [{ p: [-38.5, -12.97], n: 'Salvador', k: 'cap', at: 'r', b: 0 }, { p: [-39.63, -10.98], n: 'Queimadas', k: 'city', at: 'l', b: 1 }, { p: [-39.33, -10.44], n: 'Monte Santo', k: 'city', at: 'l', b: 2 }, { p: [-37.07, -10.91], n: 'Aracaju', k: 'cap', at: 'r', b: 2 }, { p: [-38.47, -10.07], n: 'Jeremoabo', k: 'city', at: 'r', b: 2 }, { p: [-39.15, -9.95], n: 'Canudos', k: 'star', at: 't' }]
+  marks: [{ p: [-38.5, -12.97], n: 'Salvador', k: 'cap', at: 'r', b: 0 }, { p: [-39.63, -10.98], n: 'Queimadas', k: 'city', at: 'l', b: 1 }, { p: [-39.33, -10.44], n: 'Monte Santo', k: 'city', at: 'l', b: 2 }, { p: [-37.07, -10.91], n: 'Aracaju', k: 'cap', at: 'r', b: 2 }, { p: [-38.47, -10.07], n: 'Jeremoabo', k: 'city', at: 'r', b: 2 }]
  },
  {
-  tt: 1897.76, y: '5 out. 1897', t: 'Canudos não se rendeu',
+  tt: 1897.76, y: '5 out. 1897', t: 'Canudos não se rendeu', nopin: 1,
   beats: [
    { t: 'Em 22 de setembro de 1897, Antônio Conselheiro morreu, provavelmente de [[disenteria|infecção no intestino, com diarreia forte]].', cam: [-39.15, -9.958, 1300], at: [-39.15, -9.94], s: 'r' },
    { t: 'Mesmo assim, a cidade não se entregou. A luta continuou casa por casa, por mais duas semanas.', at: [-39.15, -9.952], s: 'r' },
@@ -457,7 +462,7 @@ window.STORIES = [
   marks: [{ p: [-39.15, -9.952], n: 'Último reduto, 5 de outubro', k: 'battle', at: 'r', b: 1 }]
  },
  {
-  kind: 'epi', y: '1897–hoje', t: 'O que ficou de Canudos',
+  kind: 'epi', y: '1897–hoje', t: 'O que ficou de Canudos', pinB: 1, pinN: 'Canudos, hoje sob o açude',
   beats: [
    { ask: 1 },
    { t: 'Agora dá para responder. Para os fazendeiros, para a Igreja e para os republicanos, Belo Monte era uma ameaça: tirava trabalhadores, escapava dos padres e, diziam os jornais, conspirava pela volta do imperador.', cam: [-40.5, -12, 3.4], at: [-39.15, -9.95], s: 'r' },
@@ -475,8 +480,8 @@ window.STORIES = [
   ],
   img: [{ f: 'img/canudos/ruinas.jpg', fr: 'foto', tl: 'Ruínas da Igreja Nova', c: 'Ruínas da Igreja Nova (Bom Jesus), derrubada pelos canhões em 1897. Hoje o lugar está sob as águas do açude de Cocorobó.', a: 'Flávio de Barros, 1897 · domínio público, via Wikimedia Commons' }],
   cam: [-42.5, -15.5, 3.4], hl: [{ id: 'BA', c: 1, b: 1, out: 3 }],
-  lines: [{ k: 'r', n: 'Soldados voltam ao Rio', b: 5, p: [[-39.15, -9.95], [-39.63, -10.98], [-38.5, -12.97], [-38.3, -14.8], [-38.6, -17.9], [-40.1, -21.4], [-41.9, -23.2], [-43.19, -22.90]] }],
-  marks: [{ p: [-39.15, -9.95], n: 'Canudos, sob o açude de Cocorobó', k: 'star', at: 'r', b: 1 }, { p: [-43.19, -22.90], n: 'Morro da Providência: a primeira “favela”', k: 'city', at: 'r', b: 5 }, { p: [-46.63, -23.55], n: 'São Paulo: O Estado de S. Paulo', k: 'city', at: 'l', b: 3 }]
+  lines: [{ k: 'r', v: 'vapor', n: 'Soldados voltam ao Rio', b: 5, p: [[-39.15, -9.95], [-39.63, -10.98], [-38.5, -12.97], [-38.3, -14.8], [-38.6, -17.9], [-40.1, -21.4], [-41.9, -23.2], [-43.19, -22.90]] }],
+  marks: [{ p: [-43.19, -22.90], n: 'Morro da Providência: a primeira “favela”', k: 'city', at: 'r', b: 5 }, { p: [-46.63, -23.55], n: 'São Paulo: O Estado de S. Paulo', k: 'city', at: 'l', b: 3 }]
  }
  ]
 }

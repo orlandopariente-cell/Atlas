@@ -61,7 +61,7 @@ Os princípios de multimídia de Richard Mayer se aplicam direto ao Atlas:
 - **Contiguidade:** tudo o que o texto cita pela primeira vez aparece no mapa *naquele* capítulo, com o mesmo nome. E o contrário: nada no mapa que o texto não explique.
 - **Sinalização:** um destaque novo por capítulo. O que já foi visto pode continuar na tela, mas o novo é o que se move ou acende.
 - **Coerência:** rótulos curtos (até 4 palavras, mais a data se precisar). A explicação fica no texto.
-- **Uma imagem por capítulo**, sempre que houver uma boa, e no máximo uma (duas só quando a comparação for o assunto). Imagens ajudam a lembrar, desde que mostrem o que o texto conta: o rosto do personagem, a cena, o documento, o mapa da época.
+- **Pelo menos uma imagem por capítulo**, sempre que houver uma boa. No modo filme cabem duas ou três, uma por beat, se cada uma mostrar algo que o texto conta naquele momento: o rosto do personagem, a cena, o documento, o mapa da época. O leitor pediu mais imagens: na dúvida entre uma imagem boa e nenhuma, use.
 - **A legenda diz o que olhar** e quando a imagem foi feita. Muitas pinturas famosas foram feitas séculos depois do fato: diga isso, porque é uma recriação, não uma fotografia ("pintada em 1860, 360 anos depois").
 - **Preferência por domínio público** (obras antigas, quase sempre o caso em história), com crédito completo. O repositório do projeto é público.
 
@@ -76,6 +76,8 @@ Para escrever o roteiro (`beats`):
 - **Saia de cena quando atrapalhar.** Um elemento que só servia para um momento (o plano de Colombo, por exemplo) sai com `out`, para não poluir o mapa.
 - **Elementos só do filme (`c: 1`)** podem ilustrar o que o modo leitura só conta em palavras: a rota das especiarias, os povos que já viviam na América, os dois lados da linha.
 - **Âncora do texto (`at`)** perto do lugar citado, com o lado (`s`) que não cobre o que importa. A imagem tem sua própria âncora.
+- **Veículos nas setas (`v`).** Todo deslocamento ganha o ícone do meio de transporte na ponta da seta: `nau` (navio a vela), `vapor` (navio a vapor), `trem`, `tropa` (soldados marchando) ou `pe` (gente a pé). Se o texto diz "foram de trem", o mapa mostra o trem.
+- **O lugar principal sempre à vista (`pin`).** Quando o conto gira em torno de um lugar (Canudos), ele ganha um alfinete com ícone de cidade que fica na tela em todos os capítulos. Esconda com `nopin: 1` só onde a câmera está longe e ele atrapalharia.
 - **Moldura conforme o tipo:** `quadro` para pinturas, `foto` para fotografias, `doc` para documentos e manuscritos, `mapa` para mapas antigos, `figurinha` para ilustrações. O título curto (`tl`) vai na moldura; a legenda longa aparece no "?".
 - **O texto é um só.** Num conto com roteiro, os parágrafos do modo leitura são montados a partir dos beats (`np: 1` começa um parágrafo novo). Nunca escreva o texto duas vezes.
 - **Teste no celular e no computador**, trecho por trecho: nenhuma janela pode cobrir o ponto de que o texto fala.
@@ -171,6 +173,8 @@ Exemplo, antes: "Com a República, os municípios da Bahia passaram a cobrar nov
 | `beats: [{t, np, cam, at, s, img}]` | capítulo | Roteiro do modo filme; `{q: 1}`, `{box: 1}` e `{ask: 1}` mostram a citação, a caixa e a pergunta |
 | `b`, `out`, `c: 1` | elementos do mapa | Beat em que aparece, beat em que sai, só no modo filme |
 | `img: [{f, c, a, fr, tl}]` | capítulo | `fr`: moldura (quadro, foto, doc, mapa, figurinha); `tl`: título curto |
+| `v` | linhas | Veículo na ponta da seta: `nau`, `vapor`, `trem`, `tropa`, `pe`. Use em todo deslocamento |
+| `pin: {p, n}` | conto | Lugar principal, sempre visível com ícone de cidade. No capítulo: `nopin: 1`, `pinB`, `pinN`, `pinAt` |
 
 Os campos de mapa (`cam`, `hl`, `zones`, `lines`, `marks`) estão descritos no começo de `stories.js`.
 
