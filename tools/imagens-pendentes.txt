@@ -1,0 +1,5 @@
+# nome  URL do original no Wikimedia Commons  (todas em domínio público; conferir a página da obra antes de usar)
+cabral https://upload.wikimedia.org/wikipedia/commons/7/7d/Desembarque_de_Pedro_%C3%81lvares_Cabral_em_Porto_Seguro_em_1500.jpg
+missa https://upload.wikimedia.org/wikipedia/commons/5/5d/Meirelles-primeiramissa2.jpg
+guararapes https://upload.wikimedia.org/wikipedia/commons/1/13/Batalha_dos_Guararapes.jpg
+ortelius https://upload.wikimedia.org/wikipedia/commons/4/4e/Ortelius_-_Maris_Pacifici_1589.jpg

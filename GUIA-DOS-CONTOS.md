@@ -103,6 +103,18 @@ Para escrever o roteiro (`beats`):
 - Títulos de obras em itálico com `_assim_`.
 - Glossário de toque: `[[termo|explicação curta]]` mostra a palavra sublinhada; ao tocar, a explicação aparece ao lado. Use para termos que o leitor pode já saber (assim não interrompe quem sabe) e explique direto no texto o que é essencial.
 
+### Voz de contador
+
+O texto deve soar como alguém contando uma história em voz alta, não como um verbete. Isso não é um enfeite: é a regra da causalidade (seção 3) aplicada à frase. Quando cada frase se liga à anterior, o leitor não precisa adivinhar por que uma coisa levou à outra.
+
+- **Conectores de causa e de virada:** "então", "por isso", "com isso", "só que", "mas", "mesmo assim", "enquanto isso". Evite "e depois" e frases soltas, uma ao lado da outra.
+- **Marcas de tempo que situam a cena:** "1893.", "seis anos depois", "na madrugada de 21 de novembro". Abrir um capítulo com o ano é bom de vez em quando; em todos, fica monótono.
+- **O motivo de quem age:** "pois, para eles, a cobrança era injusta". Só quando o motivo estiver nas fontes. Se for interpretação, diga de quem ("para eles", "diziam os jornais", "os historiadores acham").
+- **Sem exagero de narrador:** nada de "mal sabiam eles", suspense inventado ou pensamentos que ninguém registrou.
+- **Leia em voz alta.** O modo filme lê o texto com voz sintética: se a frase tropeça na leitura, reescreva.
+
+Exemplo, antes: "Com a República, os municípios da Bahia passaram a cobrar novos impostos. Em 1893, o Conselheiro queimou os editais." Depois: "1893. Com a República, os municípios da Bahia passaram a cobrar novos impostos. Só que o Conselheiro e seus seguidores não aceitaram, pois, para eles, a cobrança era injusta com quem já não tinha quase nada. Com isso, o governo mandou uma tropa da polícia atrás deles."
+
 ## 10. Rigor
 
 - Toda afirmação tem que poder ser conferida nas fontes do conto (campo `sources`).
@@ -130,6 +142,7 @@ Para escrever o roteiro (`beats`):
 - [ ] De 90 a 150 palavras, uma ideia nova.
 - [ ] Primeira frase com ação ou cena.
 - [ ] Nenhum detalhe que não ajuda a ideia do capítulo.
+- [ ] Soa como alguém contando: frases ligadas por conectores de causa, motivos só com fonte. Lido em voz alta sem tropeço.
 
 **Mapa**
 - [ ] Tudo o que o texto cita pela primeira vez está no mapa, com o mesmo nome.

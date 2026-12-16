@@ -91,7 +91,7 @@ window.STORIES = [
    { t: 'Cristóvão Colombo, um navegador italiano, tinha uma ideia ousada: chegar à Ásia navegando sempre para oeste.', cam: [-34, 30, 1.6], at: [-6.89, 37.23], s: 'tr' },
    { t: 'Que a Terra era redonda, os sábios da época já sabiam.' },
    { t: 'O erro de Colombo foi achar que ela era bem menor, e a Ásia, bem mais perto.', at: [-62, 28], s: 't' },
-   { t: 'Portugal recusou o plano. Os reis de Castela aceitaram.', at: [-6, 40], s: 'r' },
+   { t: 'Portugal recusou o plano. Já os reis de Castela aceitaram.', at: [-6, 40], s: 'r' },
    { np: 1, t: 'Ele saiu do porto de Palos em agosto de 1492.', cam: [-42, 26, 1.55], at: [-6.89, 37.23], s: 'r' },
    { t: 'Em 12 de outubro, chegou a uma ilha das Bahamas, onde vivia o povo taíno.', at: [-74.5, 24.05], s: 'b', img: { i: 0, at: [-76, 26], s: 'tl' } },
    { t: 'Achou que estava na Ásia. Na verdade, tinha chegado a um continente que os europeus não conheciam: a América.', cam: [-62, 14, 1.15], at: [-90, 2], s: 'l' },
@@ -114,7 +114,7 @@ window.STORIES = [
   tt: 1493.35, y: '1493', t: 'O papa risca a primeira linha',
   beats: [
    { t: 'Na Europa daquela época, quase todos os reinos eram católicos, e o papa, chefe da Igreja em Roma, era visto como uma autoridade acima dos reis.', cam: [4, 41, 3.2], at: [12.45, 41.9], s: 'b' },
-   { t: 'Castela correu até ele.', at: [-3.7, 40.4], s: 'l' },
+   { t: 'Por isso, Castela correu até ele.', at: [-3.7, 40.4], s: 'l' },
    { t: 'O papa Alexandre VI, nascido no reino de Valência, hoje parte da Espanha, ficou do lado de Castela.', at: [-0.38, 39.47], s: 'bl', img: { i: 0, at: [12.45, 41.9], s: 'tr' } },
    { np: 1, t: 'Em maio de 1493, ele publicou uma [[bula|documento oficial assinado pelo papa]] chamada _Inter caetera_.', cam: [-30, 15, 1.5], at: [12.45, 41.9], s: 'r' },
    { t: 'Ela traçava uma linha de norte a sul, a cem [[léguas|antiga medida de distância; uma légua dava uns 6 km]] (cerca de 600 km) a oeste das ilhas dos Açores e de Cabo Verde.', at: [-38, 25], s: 'l' },
@@ -158,7 +158,7 @@ window.STORIES = [
  {
   tt: 1494.6, y: '1494–1495', t: 'Onde fica a linha?',
   beats: [
-   { t: 'O tratado tinha um defeito: ninguém sabia onde a linha ficava de verdade.', cam: [-34, 6, 1.5], at: [-48.6, 4], s: 'l', img: { i: 0, at: [-20, 8], s: 'r' } },
+   { t: 'Só que o tratado tinha um defeito: ninguém sabia onde a linha ficava de verdade.', cam: [-34, 6, 1.5], at: [-48.6, 4], s: 'l', img: { i: 0, at: [-20, 8], s: 'r' } },
    { t: 'Ele não dizia de qual das ilhas de Cabo Verde começar a contar, e cada reino media a légua de um jeito.', cam: [-24, 16, 11], at: [-24, 14.6], s: 'b' },
    { np: 1, t: 'Pior: não havia como medir a [[longitude|a posição de um lugar na direção leste-oeste]] no mar.', cam: [-32, 10, 1.45], at: [-32, 3], s: 'b' },
    { t: 'Pela altura do Sol, um piloto sabia o quanto estava ao norte ou ao sul.', at: [-22, 22], s: 't' },
@@ -178,44 +178,52 @@ window.STORIES = [
  {
   tt: 1500.3, y: '22 abr. 1500', t: 'Cabral chega do lado certo',
   beats: [
-   { t: 'Seis anos depois do tratado, em março de 1500, 13 navios saíram de Lisboa rumo à Índia, sob o comando de um nobre português, Pedro Álvares Cabral.', cam: [-20, 14, 1.35], at: [-9.14, 38.72], s: 'r' },
-   { t: 'Como de costume, a frota fez a grande curva para oeste no Atlântico.', at: [-28, 2], s: 'l' },
-   { t: 'Em 22 de abril, os marinheiros avistaram um monte, que chamaram de Pascoal, no sul da atual Bahia.', cam: [-39.5, -16, 6], at: [-39.0, -16.4], s: 'r' },
+   { t: 'Março de 1500. Seis anos depois do tratado, 13 navios saíram de Lisboa sob o comando de um nobre português, Pedro Álvares Cabral.', cam: [-20, 14, 1.35], at: [-9.14, 38.72], s: 'r' },
+   { t: 'O destino era a Índia, do outro lado do mundo, onde os portugueses iam buscar especiarias. Ninguém esperava achar terra no caminho.', at: [-12, 30], s: 'l' },
+   { t: 'Como de costume, a frota fez a grande curva para oeste no meio do Atlântico, para aproveitar os ventos.', at: [-28, 2], s: 'l' },
+   { t: 'Só que, em 22 de abril, os marinheiros avistaram algo que não estava em mapa nenhum: um monte, que chamaram de Pascoal. Era terra, no sul da atual Bahia.', cam: [-39.5, -16, 6], at: [-39.0, -16.4], s: 'r' },
    { np: 1, t: 'Ali viviam os tupiniquins, que vieram até a praia ver os estrangeiros.', at: [-39.2, -16.1], s: 'l' },
    { t: 'O escrivão da frota, Pero Vaz de Caminha, contou tudo numa carta ao novo rei de Portugal, Dom Manuel.', at: [-39.0, -16.4], s: 'r' },
    { q: 1, at: [-39.0, -16.4], s: 'r' },
-   { np: 1, t: 'A terra ficava a leste da linha: pelo tratado, era de Portugal.', cam: [-44, -12, 2.3], at: [-38, -10], s: 'r' },
-   { t: 'Dez dias depois, a frota seguiu para a Índia, contornando a África.', cam: [22, -8, 1.12], at: [18.5, -36], s: 'b' },
-   { t: 'A terra nova parecia só uma parada no caminho.', at: [75.78, 11.25], s: 'l' }
+   { np: 1, t: 'Foi mesmo por acaso? Até hoje os historiadores discutem. Alguns acham que Portugal já desconfiava dessas terras, mas ninguém conseguiu provar.', cam: [-44, -12, 2.3], at: [-39.0, -16.4], s: 'r' },
+   { t: 'Fosse como fosse, a terra ficava a leste da linha. Pelo tratado, era de Portugal.', at: [-38, -10], s: 'r' },
+   { t: 'Cabral mandou um navio de volta a Lisboa com a notícia e, dez dias depois, seguiu viagem para a Índia, contornando a África.', cam: [22, -8, 1.12], at: [18.5, -36], s: 'bl' },
+   { t: 'Para os portugueses, a terra nova parecia só uma parada no caminho.', at: [75.78, 11.25], s: 'tl' }
   ],
   q: { t: 'Águas são muitas, infindas. E em tal maneira é graciosa que, querendo-a aproveitar, dar-se-á nela tudo.', a: 'Pero Vaz de Caminha, carta ao rei Dom Manuel, 1º de maio de 1500' },
   cam: [-22, -8, 1.25], hl: [PT(0)],
-  zones: [ZPT(6)],
+  zones: [ZPT(8)],
   lines: [
-   { k: 's', n: 'Frota de Cabral', at: .35, b: 1, p: [[-9.14, 38.72], [-15.5, 28], [-24, 15], [-30, -2], [-39.0, -16.4]] },
-   { k: 's', b: 7, p: [[-39.0, -16.4], [-20, -30], [18.5, -36], [40, -15], [55, 5], [75.78, 11.25]] },
+   { k: 'm', n: 'Rumo planejado: Índia', at: .45, c: 1, b: 1, out: 3, p: [[-9.14, 38.72], [-17, 12], [-22, -12], [5, -34], [18.5, -36]] },
+   { k: 's', n: 'Frota de Cabral', at: .35, b: 2, p: [[-9.14, 38.72], [-15.5, 28], [-24, 15], [-30, -2], [-39.0, -16.4]] },
+   { k: 's', b: 9, p: [[-39.0, -16.4], [-20, -30], [18.5, -36], [40, -15], [55, 5], [75.78, 11.25]] },
    TL
   ],
-  marks: [{ p: [-39.0, -16.4], n: 'Monte Pascoal, 22 abr. 1500', k: 'star', at: 'l', b: 2 }, { p: [-9.14, 38.72], n: 'Lisboa', k: 'cap', at: 'r', b: 0 }, { p: [75.78, 11.25], n: 'Calicute (Índia)', k: 'city', at: 'r', b: 7 }]
+  marks: [{ p: [-39.0, -16.4], n: 'Monte Pascoal, 22 abr. 1500', k: 'star', at: 'l', b: 3 }, { p: [-9.14, 38.72], n: 'Lisboa', k: 'cap', at: 'r', b: 0 }, { p: [75.78, 11.25], n: 'Calicute (Índia)', k: 'city', at: 'r', b: 9 }]
  },
  {
-  tt: 1529.3, y: '1529', t: 'E do outro lado do mundo?',
+  tt: 1529.3, y: '1512–1529', t: 'E do outro lado do mundo?',
   beats: [
    { t: 'Uma linha de polo a polo dá a volta inteira na Terra.', cam: [-20, 8, 1.05], at: [-48.6, 20], s: 'l' },
    { t: 'Então, do outro lado do planeta, onde ela passava?', cam: [150, 5, 1.05], at: [131.4, 20], s: 'r' },
    { t: 'Bem perto das ilhas Molucas, as ilhas das especiarias, o grande prêmio que os dois reinos disputavam.', cam: [128, 2, 2.4], at: [127.38, 0.79], s: 'l' },
-   { np: 1, t: 'Em 1521, a expedição de Fernão de Magalhães, um navegador português a serviço de Castela, chegou às Molucas pelo outro lado, depois de atravessar o oceano Pacífico.', cam: [-150, -8, 1.02], at: [-130, -8], s: 'b' },
-   { t: 'Os dois reinos disseram que as ilhas eram suas.', cam: [128, 2, 2.4], at: [127.38, 0.79], s: 'r' },
+   { np: 1, t: 'Os portugueses chegaram lá primeiro, em 1512, pelo caminho que já conheciam: contornando a África e passando pela Índia, sempre para o leste.', cam: [62, -4, 1.02], at: [85, 4], s: 'b' },
+   { t: 'Castela, que pelo tratado devia navegar para o oeste, tentou chegar às mesmas ilhas pelo lado oposto do mundo.', cam: [-45, -18, 1.05], at: [-6.35, 36.78], s: 'r' },
+   { t: 'Em 1519, mandou uma frota comandada por Fernão de Magalhães, um navegador português a serviço do rei de Castela.', at: [-30, -2], s: 'l' },
+   { t: 'Ele contornou o sul da América por um estreito e cruzou o oceano Pacífico, imenso e desconhecido.', cam: [-150, -8, 1.02], at: [-140, 10], s: 't' },
+   { t: 'Em 1521, a expedição chegou às Molucas, vinda do leste. Magalhães não estava mais nela: tinha morrido meses antes, numa luta nas Filipinas.', cam: [128, 4, 2.2], at: [127.38, 0.79], s: 'r' },
+   { t: 'Agora, os dois reinos diziam que as ilhas eram suas. Como ninguém sabia medir a longitude, cada um puxava a linha para o seu lado.', at: [131.4, -6], s: 'r' },
    { np: 1, t: 'Em 1529, no Tratado de Saragoça, Castela vendeu a Portugal seus direitos sobre as Molucas por 350 mil [[ducados|moedas de ouro usadas na Europa da época]], e uma segunda linha foi traçada no Pacífico.', cam: [138, 5, 1.6], at: [144.5, 20], s: 'r' },
    { t: 'Mesmo assim, anos depois, a Espanha ocupou as Filipinas, que ficavam do lado português.', at: [120.98, 14.6], s: 'l' }
   ],
   cam: [138, 5, 1.6],
   lines: [
-   { k: 'd', n: 'A mesma linha, do outro lado', arrow: false, np: [131.4, 28], c: 1, b: 0, p: [[-48.6, 80], [-48.6, -80], [131.4, -80], [131.4, 80], [-48.6, 80]] },
-   { k: 'r', n: 'Magalhães, 1519–1521', np: [-118, -13], c: 1, b: 3, p: [[-6.35, 36.78], [-15.4, 28.1], [-25, 5], [-35, -8], [-43.2, -22.9], [-58, -38], [-67.7, -49.3], [-70.9, -53.2], [-75.5, -52.6], [-80, -40], [-95, -25], [-120, -12], [-150, 0], [-175, 10], [144.8, 13.4], [125.6, 10.0], [123.9, 10.3], [127.4, 0.8]] },
-   { k: 'd', n: 'Linha de Saragoça, 1529 (aprox.)', arrow: false, at: .35, b: 5, p: [[144.5, 50], [144.5, -45]] }
+   { k: 'd', n: 'A mesma linha, do outro lado', arrow: false, np: [131.4, 28], c: 1, b: 0, out: 3, p: [[-48.6, 80], [-48.6, -80], [131.4, -80], [131.4, 80], [-48.6, 80]] },
+   { k: 's', n: 'Portugueses, para o leste (até 1512)', np: [64, -30], c: 1, b: 3, p: [[-9.14, 38.72], [-18, 12], [-25, -14], [-5, -32], [18.5, -36], [40, -16], [52, 4], [73.8, 15.5], [79, 6.5], [95, 6], [102.25, 2.2], [112, -4], [127.38, 0.79]] },
+   { k: 'r', n: 'Magalhães, para o oeste (1519–1521)', np: [-118, -13], c: 1, b: 5, p: [[-6.35, 36.78], [-15.4, 28.1], [-25, 5], [-35, -8], [-43.2, -22.9], [-58, -38], [-67.7, -49.3], [-70.9, -53.2], [-75.5, -52.6], [-80, -40], [-95, -25], [-120, -12], [-150, 0], [-175, 10], [144.8, 13.4], [125.6, 10.0], [123.9, 10.3], [127.4, 0.8]] },
+   { k: 'd', n: 'Linha de Saragoça, 1529 (aprox.)', arrow: false, at: .35, b: 9, p: [[144.5, 50], [144.5, -45]] }
   ],
-  marks: [{ p: [127.38, 0.79], n: 'Molucas', k: 'star', at: 'l', b: 2 }, { p: [120.98, 14.6], n: 'Filipinas (espanholas)', k: 'city', at: 'l', b: 6 }]
+  marks: [{ p: [127.38, 0.79], n: 'Molucas', k: 'star', at: 'l', b: 2 }, { p: [-6.35, 36.78], n: 'Sanlúcar (Castela)', k: 'city', at: 'r', c: 1, b: 4, out: 7 }, { p: [123.97, 10.3], n: 'Mactan: morte de Magalhães', k: 'battle', at: 'l', c: 1, b: 7, out: 9 }, { p: [120.98, 14.6], n: 'Filipinas (espanholas)', k: 'city', at: 'l', b: 10 }]
  },
  {
   tt: [1555, 1654], y: '1555–1654', t: 'Quem ficou de fora',
@@ -239,7 +247,7 @@ window.STORIES = [
   beats: [
    { t: 'Em 1580, o rei de Portugal morreu sem deixar herdeiro, e o rei da Espanha, Filipe II, herdou também a coroa portuguesa.', cam: [-5, 40, 4.2], at: [-3.7, 40.4], s: 'r' },
    { t: 'Durante 60 anos, na chamada União Ibérica, os dois reinos tiveram o mesmo rei, e a linha quase perdeu o sentido.', at: [-8, 39.5], s: 'b' },
-   { np: 1, t: 'Desde então, e por mais de um século, os [[bandeirantes|grupos armados que saíam de São Paulo para explorar o interior]] avançaram para oeste.', cam: [-53, -16, 2.4], at: [-46.63, -23.55], s: 'b', img: { i: 0, at: [-44, -21], s: 'r' } },
+   { np: 1, t: 'Com isso, por mais de um século, os [[bandeirantes|grupos armados que saíam de São Paulo para explorar o interior]] avançaram para oeste.', cam: [-53, -16, 2.4], at: [-46.63, -23.55], s: 'b', img: { i: 0, at: [-44, -21], s: 'r' } },
    { t: 'Caçavam indígenas para escravizar e procuravam ouro e pedras preciosas.', at: [-52, -19], s: 'l' },
    { t: 'Atrás deles surgiram vilas como Cuiabá e Vila Boa de Goiás, muito além da linha.', at: [-56.1, -15.6], s: 'l' },
    { np: 1, t: 'Em 1750, o Tratado de Madri substituiu o de Tordesilhas.', cam: [-55, -14, 2.0], at: [-62, -8], s: 'l' },
@@ -282,62 +290,83 @@ window.STORIES = [
  title: 'Canudos: a cidade de Belo Monte',
  period: '1893–1897',
  place: 'Sertão da Bahia',
- lead: 'Uma comunidade religiosa de sertanejos pobres cresceu até virar uma das maiores cidades da Bahia. A República mandou quatro expedições militares para destruí-la.',
+ lead: 'Uma comunidade de sertanejos pobres cresceu até virar uma das maiores cidades da Bahia. A República mandou quatro expedições militares para destruí-la. E é dessa guerra que vem a palavra “favela”.',
+ ask: 'Por que a República mandou milhares de soldados destruir uma cidade de sertanejos pobres?',
  legend: { s: 'Conselheiro e os sertanejos', r: 'Tropas da República', w: 'Rio', m: 'Trajeto' },
  sources: 'Euclides da Cunha, _Os Sertões_ (1902); José Calasans, estudos sobre Canudos; Walnice Nogueira Galvão, _No calor da hora_; Robert M. Levine, _O sertão prometido_. Números de população e de mortos são estimativas e variam entre os autores. Fotos: Flávio de Barros, fotógrafo do Exército em 1897, e outros autores, em domínio público no Wikimedia Commons.',
  steps: [
  {
-  kind: 'intro', y: '1897', t: 'O “estado paralelo” que não era um estado',
-  p: [
-   'No fim do século XIX, no meio do sertão da Bahia, surgiu uma cidade que chegou a ter entre 10 e 25 mil habitantes, conforme a estimativa. Seus moradores a chamavam de Belo Monte; o resto do país, de Canudos.',
-   'Ela não tinha exército regular nem declarou independência, e mesmo assim o governo mandou quatro expedições militares contra ela. É a história que muita gente conhece como o “estado paralelo” de Antônio Conselheiro. Vamos ver o que aconteceu de verdade.'
+  kind: 'intro', y: '1893–1897', t: 'Uma cidade que o país mandou apagar',
+  beats: [
+   { t: 'Você já se perguntou de onde vem a palavra “favela”? A resposta está numa guerra no sertão da Bahia, no fim do século XIX.', cam: [-44, -13, 2.4], at: [-41.5, -11.5], s: 'l' },
+   { np: 1, t: 'Ali, sertanejos pobres, seguindo um pregador chamado Antônio Conselheiro, ergueram uma cidade. Deram a ela o nome de Belo Monte. O resto do país a chamava de Canudos.', at: [-39.15, -9.95], s: 'r' },
+   { t: 'Ela chegou a ter entre 10 e 25 mil moradores, conforme a estimativa. Era uma das maiores cidades da Bahia.', at: [-39.15, -9.95], s: 'r' },
+   { np: 1, t: 'Não tinha exército e nunca quis ser um país à parte. Mesmo assim, o governo, lá no Rio de Janeiro, mandou quatro expedições militares contra ela.', at: [-43.17, -22.91], s: 'r' },
+   { ask: 1 }
   ],
-  cam: [-44, -13, 2.4], hl: ['BA'],
-  marks: [{ p: [-39.15, -9.95], n: 'Canudos', k: 'star', at: 'r' }, { p: [-43.17, -22.91], n: 'Rio de Janeiro, capital', k: 'cap', at: 'r' }]
+  cam: [-44, -13, 2.4], hl: [{ id: 'BA', b: 0 }],
+  lines: [{ k: 'r', c: 1, b: 3, p: [[-43.17, -22.91], [-41.5, -18], [-39.15, -9.95]] }],
+  marks: [{ p: [-39.15, -9.95], n: 'Canudos', k: 'star', at: 'r', b: 1 }, { p: [-43.17, -22.91], n: 'Rio de Janeiro, a capital', k: 'cap', at: 'r', b: 3 }]
  },
  {
   tt: [1830, 1893], y: '1830–1893', t: 'O peregrino de túnica azul',
-  p: [
-   'Antônio Vicente Mendes Maciel nasceu em 1830 em Quixeramobim, no Ceará. Foi caixeiro, professor e rábula (advogado sem diploma). Depois de uma vida de perdas, passou a andar pelos sertões como beato, de barba longa, túnica azul e cajado.',
-   'Durante cerca de vinte anos percorreu o Ceará, Pernambuco, Sergipe e a Bahia reconstruindo igrejas, capelas, cemitérios e açudes, sempre seguido por fiéis. O povo o chamava de Conselheiro pelos conselhos que dava.'
+  beats: [
+   { t: 'Antônio Vicente Mendes Maciel nasceu em 1830 em Quixeramobim, no interior do Ceará.', cam: [-39.2, -7.6, 6], at: [-39.29, -5.2], s: 'r' },
+   { t: 'Foi [[caixeiro|empregado de loja]], professor e [[rábula|advogado sem diploma, que defendia pessoas nos tribunais]]. Só que a vida foi dura com ele: perdeu a mãe ainda criança, os negócios não deram certo e a mulher o deixou.', at: [-39.29, -5.2], s: 'r' },
+   { np: 1, t: 'Então ele largou tudo e passou a andar pelo sertão como [[beato|homem que vivia de rezar e pregar, sem ser padre]], de barba longa, túnica azul e cajado.', at: [-39.6, -6.6], s: 'l' },
+   { t: 'Por cerca de vinte anos, percorreu o Ceará, Pernambuco, Sergipe e a Bahia, sempre seguido por mais fiéis.', at: [-38.3, -9.2], s: 'r' },
+   { t: 'Por onde passava, reconstruía igrejas, cemitérios e [[açudes|pequenas represas que guardam água para a seca]]. E, como dava conselhos a quem o procurava, o povo passou a chamá-lo de Conselheiro.', at: [-38.23, -11.31], s: 'r' }
   ],
-  cam: [-39.2, -8.4, 6], hl: ['CE', 'PE', 'SE', 'BA'],
-  lines: [{ k: 's', n: 'Andanças (trajeto ilustrativo)', p: [[-39.29, -5.20], [-39.6, -6.6], [-38.6, -8.0], [-37.7, -9.4], [-37.6, -10.6], [-38.23, -11.31], [-38.6, -10.7]] }],
-  marks: [{ p: [-39.29, -5.20], n: 'Quixeramobim (CE), 1830', k: 'city', at: 'r' }, { p: [-38.23, -11.31], n: 'Itapicuru (BA)', k: 'city', at: 'r' }]
+  cam: [-39.2, -8.4, 6], hl: [{ id: 'CE', b: 0 }, { id: 'PE', b: 3 }, { id: 'SE', b: 3 }, { id: 'BA', b: 3 }],
+  lines: [{ k: 's', n: 'Andanças (trajeto ilustrativo)', b: 3, p: [[-39.29, -5.20], [-39.6, -6.6], [-38.6, -8.0], [-37.7, -9.4], [-37.6, -10.6], [-38.23, -11.31], [-38.6, -10.7]] }],
+  marks: [{ p: [-39.29, -5.20], n: 'Quixeramobim (CE), 1830', k: 'city', at: 'r', b: 0 }, { p: [-38.23, -11.31], n: 'Itapicuru (BA)', k: 'church', at: 'r', b: 4 }]
  },
  {
   tt: [1888.36, 1890.1], y: '1888–1890', t: 'Um país que mudou de regime',
-  p: [
-   'Enquanto o Conselheiro peregrinava, o país mudou. Em 13 de maio de 1888 a Lei Áurea aboliu a escravidão, sem nenhuma política de terra, trabalho ou escola para os libertos. Um ano e meio depois, em 15 de novembro de 1889, militares no Rio de Janeiro derrubaram o imperador e proclamaram a República.',
-   'A República separou a Igreja do Estado e criou o casamento civil (1890). Para muitos católicos do interior, isso soava como ataque à fé. No sertão nordestino, castigado pela Grande Seca de 1877–1879, quem mandava eram os coronéis donos de terra, e a maioria das pessoas vivia na pobreza.'
+  beats: [
+   { t: 'Enquanto o Conselheiro andava pelo sertão, o Brasil mudou duas vezes em pouco tempo.', cam: [-42, -16, 3.2], at: [-40, -9], s: 'r' },
+   { t: 'Em 13 de maio de 1888, a Lei Áurea acabou com a escravidão. Só que os libertos não ganharam terra, trabalho nem escola.', at: [-43.17, -22.91], s: 'r' },
+   { t: 'Um ano e meio depois, em 15 de novembro de 1889, militares derrubaram o imperador Dom Pedro II e proclamaram a [[República|forma de governo em que o chefe do país não é um rei e não herda o cargo]].', at: [-43.17, -22.91], s: 'r' },
+   { np: 1, t: 'A República separou a Igreja do governo e criou o casamento civil. Para muitos católicos do interior, como o Conselheiro, aquilo parecia um ataque à fé.', at: [-40.5, -14], s: 'r' },
+   { np: 1, t: 'E, no sertão nordestino, a vida já era dura. A Grande Seca de 1877 a 1879 tinha matado centenas de milhares de pessoas.', cam: [-40.5, -10, 3.6], at: [-40, -6.5], s: 'r' },
+   { t: 'Ali, quem mandava eram os [[coronéis|grandes fazendeiros que controlavam a política e a polícia da região]], e quase todo mundo era pobre.', at: [-41.5, -10], s: 'l' }
   ],
-  cam: [-41.5, -12, 3.6], hl: ['BA', 'SE', 'PE', 'AL', 'PB', 'RN', 'CE', 'PI'],
-  zones: [{ c: [-40, -8.6], r: 3.6, n: 'Sertão nordestino (aproximado)' }],
-  marks: [{ p: [-43.17, -22.91], n: 'Rio de Janeiro: proclamação da República', k: 'cap', at: 'r' }]
+  cam: [-41.5, -12, 3.6], hl: [{ id: 'BA', b: 4 }, { id: 'SE', b: 4 }, { id: 'PE', b: 4 }, { id: 'AL', b: 4 }, { id: 'PB', b: 4 }, { id: 'RN', b: 4 }, { id: 'CE', b: 4 }, { id: 'PI', b: 4 }],
+  zones: [{ c: [-40, -8.6], r: 3.6, n: 'Sertão nordestino (aproximado)', b: 4 }],
+  marks: [{ p: [-43.17, -22.91], n: 'Rio de Janeiro: Lei Áurea e República', k: 'cap', at: 'r', b: 1 }]
  },
  {
   tt: 1893.3, y: '1893', t: 'Os editais queimados',
-  p: [
-   'Com a República, os municípios da Bahia passaram a cobrar novos impostos. Em 1893, na vila de Bom Conselho (hoje Cícero Dantas), o Conselheiro e seus seguidores arrancaram e queimaram os editais de cobrança em praça pública.',
-   'Uma tropa policial enviada atrás deles foi derrotada em Masseté. O grupo então seguiu para o norte, até uma fazenda abandonada chamada Canudos, à beira do rio Vaza-Barris. Ali o Conselheiro fundou Belo Monte.'
+  beats: [
+   { t: '1893. Com a República, os municípios da Bahia passaram a cobrar novos impostos.', cam: [-38.85, -10.35, 32], at: [-38.38, -10.6], s: 'r' },
+   { t: 'Só que o Conselheiro e seus seguidores não aceitaram, pois, para eles, a cobrança era injusta com quem já não tinha quase nada.', at: [-38.38, -10.6], s: 'r' },
+   { t: 'Na vila de Bom Conselho, hoje Cícero Dantas, eles arrancaram os [[editais|avisos oficiais pregados em lugar público]] de cobrança e os queimaram na praça.', at: [-38.38, -10.6], s: 'r' },
+   { np: 1, t: 'Com isso, o governo da Bahia mandou uma tropa da polícia atrás deles. Os sertanejos venceram o confronto, num lugar chamado Masseté.', at: [-38.9, -10.73], s: 'b' },
+   { t: 'Para escapar das próximas tropas, o grupo seguiu para o norte, até uma fazenda abandonada à beira do rio Vaza-Barris, chamada Canudos.', at: [-39.0, -10.2], s: 'l' },
+   { t: 'Ali, o Conselheiro fundou uma cidade e lhe deu o nome de Belo Monte.', at: [-39.15, -9.95], s: 'r' }
   ],
   cam: [-38.85, -10.3, 40], hl: ['BA'],
   lines: [
-   { k: 'w', n: 'Rio Vaza-Barris (traçado aproximado)', at: .92, arrow: false, p: [[-39.75, -9.75], [-39.4, -9.88], [-39.15, -9.96], [-38.8, -10.12], [-38.45, -10.35], [-38.0, -10.62], [-37.55, -10.85], [-37.17, -11.08]] },
-   { k: 's', n: 'Rumo a Canudos', d: .2, np: [-38.98, -10.42], p: [[-38.38, -10.60], [-38.75, -10.3], [-39.15, -9.95]] }
+   { k: 'w', n: 'Rio Vaza-Barris (traçado aproximado)', at: .92, arrow: false, b: 4, p: [[-39.75, -9.75], [-39.4, -9.88], [-39.15, -9.96], [-38.8, -10.12], [-38.45, -10.35], [-38.0, -10.62], [-37.55, -10.85], [-37.17, -11.08]] },
+   { k: 'r', n: 'Polícia baiana', c: 1, b: 3, out: 4, at: .3, p: [[-38.79, -10.96], [-38.9, -10.75]] },
+   { k: 's', n: 'Rumo a Canudos', np: [-38.98, -10.42], b: 4, p: [[-38.38, -10.60], [-38.75, -10.3], [-39.15, -9.95]] }
   ],
-  marks: [{ p: [-38.38, -10.60], n: 'Bom Conselho', k: 'city', at: 'r' }, { p: [-39.15, -9.95], n: 'Belo Monte (Canudos)', k: 'star', at: 't' }]
+  marks: [{ p: [-38.38, -10.60], n: 'Bom Conselho', k: 'city', at: 'r', b: 0 }, { p: [-38.9, -10.73], n: 'Masseté (local aproximado)', k: 'battle', at: 'l', b: 3 }, { p: [-39.15, -9.95], n: 'Belo Monte (Canudos)', k: 'star', at: 't', b: 5 }]
  },
  {
   tt: [1893.5, 1896.8], y: '1893–1896', t: 'Belo Monte',
-  p: [
-   'A cidade cresceu depressa, com milhares de casas de taipa em ruelas estreitas e duas igrejas. Chegavam vaqueiros, ex-escravizados, indígenas kiriri e kaimbé e famílias pobres de todo o sertão. A terra era trabalhada em comum, a cachaça e a prostituição eram proibidas e havia comércio com as vilas vizinhas.',
-   'Para os fazendeiros da região, Belo Monte era um problema: tirava deles mão de obra barata. Para a Igreja oficial, um beato fora do controle. Para os republicanos, um foco de monarquistas.'
+  beats: [
+   { t: 'A cidade cresceu depressa. Em poucos anos, tinha milhares de casas de [[taipa|parede de barro socado sobre uma trama de madeira]], em ruelas apertadas, e duas igrejas.', cam: [-39.15, -9.958, 1300], at: [-39.15, -9.94], s: 'r', img: { i: 0, at: [-39.17, -9.965], s: 'bl' } },
+   { t: 'Chegava gente de todo o sertão: vaqueiros, ex-escravizados, indígenas kiriri e kaimbé, famílias sem terra.', at: [-39.16, -9.95], s: 'l' },
+   { np: 1, t: 'Os moradores plantavam, criavam cabras e vendiam couro nas vilas vizinhas. A cachaça era proibida, e a vida girava em torno das rezas.', at: [-39.153, -9.952], s: 'l', img: { i: 1, at: [-39.12, -9.962], s: 'r' } },
+   { np: 1, t: 'Só que nem todo mundo gostou. Os fazendeiros da região perdiam trabalhadores baratos, que iam embora para Belo Monte.', at: [-39.16, -9.945], s: 'l' },
+   { t: 'A Igreja via um beato fora do seu controle. E os republicanos desconfiavam de um ninho de [[monarquistas|pessoas que queriam a volta do imperador]].', at: [-39.16, -9.945], s: 'l' },
+   { box: 1, at: [-39.15, -9.95], s: 'l' }
   ],
-  box: { t: 'Era mesmo um estado paralelo?', p: 'Belo Monte tinha regras próprias e não reconhecia a autoridade da República. Mas nunca declarou independência, não tinha um projeto de país nem tentou se expandir. A imagem de uma ameaça monarquista armada foi construída por jornais e políticos de Salvador e do Rio. Hoje os historiadores a descrevem como uma comunidade religiosa de sertanejos.' },
+  box: { t: 'Era mesmo um estado paralelo?', p: 'Belo Monte tinha regras próprias e não obedecia à República. Mas nunca declarou independência nem tentou crescer à força. A imagem de uma ameaça armada foi criada por jornais e políticos de Salvador e do Rio. Hoje os historiadores a descrevem como uma comunidade religiosa de sertanejos.' },
   img: [
-   { f: 'img/canudos/village.jpg', c: 'Casas de taipa em Belo Monte, numa das raras fotos da cidade.', a: 'Autor desconhecido, fim do século XIX · domínio público, via Wikimedia Commons' },
-   { f: 'img/canudos/planta.jpg', c: 'Planta do arraial desenhada pelo coronel Siqueira Menezes em 1897. O rio Vaza-Barris contorna a cidade; embaixo fica o Morro da Favela.', a: 'Siqueira Menezes, 1897 · domínio público, via Wikimedia Commons' }
+   { f: 'img/canudos/village.jpg', fr: 'foto', tl: 'Casas de Belo Monte', c: 'Casas de taipa em Belo Monte, numa das raras fotos da cidade.', a: 'Autor desconhecido, fim do século XIX · domínio público, via Wikimedia Commons' },
+   { f: 'img/canudos/planta.jpg', fr: 'mapa', tl: 'Planta da cidade, 1897', c: 'Planta do arraial desenhada pelo coronel Siqueira Menezes em 1897. O rio Vaza-Barris contorna a cidade; embaixo fica o Morro da Favela.', a: 'Siqueira Menezes, 1897 · domínio público, via Wikimedia Commons' }
   ],
   cam: [-39.15, -9.958, 1300], hl: ['BA'],
   zones: [{ c: [-39.15, -9.95], r: .022, n: 'Belo Monte (ilustração, área aproximada)', town: 1 }],
@@ -346,79 +375,108 @@ window.STORIES = [
  },
  {
   tt: 1896.88, y: 'nov. 1896', t: 'A madeira que não chegou',
-  p: [
-   'Belo Monte encomendou e pagou madeira em Juazeiro para terminar a igreja nova, mas ela não foi entregue. Correu o boato de que os conselheiristas viriam buscá-la à força. O juiz de Juazeiro pediu tropas ao governador da Bahia.',
-   'Cerca de cem soldados, sob o comando do tenente Manuel da Silva Pires Ferreira, partiram rumo a Canudos. Na madrugada de 21 de novembro de 1896, em Uauá, foram surpreendidos por sertanejos que avançavam rezando e carregando cruzes. A tropa recuou. Era a primeira expedição, e a primeira derrota.'
+  beats: [
+   { t: 'Em 1896, Belo Monte encomendou e pagou madeira em Juazeiro, para terminar a igreja nova. Só que a madeira nunca foi entregue.', cam: [-39.8, -9.68, 42], at: [-40.5, -9.41], s: 'r' },
+   { t: 'Correu o boato de que os conselheiristas iam buscá-la à força. Com isso, o juiz de Juazeiro pediu tropas ao governador da Bahia.', at: [-40.5, -9.41], s: 'b' },
+   { np: 1, t: 'Cerca de cem soldados, comandados pelo tenente Pires Ferreira, partiram rumo a Canudos.', at: [-40.0, -9.6], s: 'b' },
+   { t: 'Na madrugada de 21 de novembro, na vila de Uauá, foram surpreendidos por sertanejos que avançavam rezando e carregando cruzes.', at: [-39.48, -9.84], s: 't' },
+   { t: 'Depois de horas de luta, com mortos dos dois lados, a tropa recuou. Era a primeira expedição, e a primeira derrota.', at: [-39.48, -9.84], s: 'b' }
   ],
   cam: [-39.8, -9.68, 42], hl: ['BA'],
   lines: [
-   { k: 'r', n: '1ª expedição: cerca de 100 soldados', p: [[-40.50, -9.41], [-40.0, -9.6], [-39.48, -9.84]] },
-   { k: 's', n: 'Sertanejos', d: .35, np: [-39.33, -10.04], p: [[-39.15, -9.95], [-39.45, -9.86]] }
+   { k: 'r', n: '1ª expedição: cerca de 100 soldados', b: 2, p: [[-40.50, -9.41], [-40.0, -9.6], [-39.48, -9.84]] },
+   { k: 's', n: 'Sertanejos', np: [-39.33, -10.04], b: 3, p: [[-39.15, -9.95], [-39.45, -9.86]] }
   ],
-  marks: [{ p: [-40.50, -9.41], n: 'Juazeiro', k: 'city', at: 't' }, { p: [-39.48, -9.84], n: 'Uauá', k: 'battle', at: 't' }, { p: [-39.15, -9.95], n: 'Canudos', k: 'star', at: 'r' }]
+  marks: [{ p: [-40.50, -9.41], n: 'Juazeiro', k: 'city', at: 't', b: 0 }, { p: [-39.48, -9.84], n: 'Uauá', k: 'battle', at: 't', b: 3 }, { p: [-39.15, -9.95], n: 'Canudos', k: 'star', at: 'r' }]
  },
  {
   tt: 1897.04, y: 'jan. 1897', t: 'A emboscada do Cambaio',
-  p: [
-   'A segunda expedição veio maior: uns 550 soldados, com canhões, comandados pelo major Febrônio de Brito. A tropa seguiu de trem até Queimadas e de lá a pé, passando por Monte Santo.',
-   'Na serra do Cambaio, em janeiro de 1897, os sertanejos conheciam cada pedra e cada trilha da caatinga. Atacaram de surpresa e a expedição, sem munição e sem comida, teve de voltar.'
+  beats: [
+   { t: 'O governo, então, mandou uma tropa bem maior: uns 550 soldados, com canhões, comandados pelo major Febrônio de Brito.', cam: [-39.4, -10.5, 34], at: [-39.63, -10.98], s: 'r' },
+   { t: 'Eles foram de trem até Queimadas, onde a ferrovia acabava. De lá, seguiram a pé pela [[caatinga|vegetação do sertão, de arbustos secos e espinhentos]], passando por Monte Santo.', at: [-39.45, -10.7], s: 'l' },
+   { np: 1, t: 'Só que os sertanejos conheciam cada pedra e cada trilha da região.', at: [-39.15, -9.95], s: 'r' },
+   { t: 'Em janeiro de 1897, na serra do Cambaio, eles atacaram de surpresa.', at: [-39.24, -10.15], s: 'r' },
+   { t: 'Sem munição e sem comida, a expedição teve de voltar. Era a segunda derrota.', at: [-39.33, -10.44], s: 'l' }
   ],
   cam: [-39.4, -10.45, 38], hl: ['BA'],
-  lines: [{ k: 'r', n: '2ª expedição: cerca de 550 soldados', at: .22, p: [[-39.63, -10.98], [-39.33, -10.44], [-39.24, -10.15]] }],
-  marks: [{ p: [-39.63, -10.98], n: 'Queimadas (fim da ferrovia)', k: 'city', at: 'r' }, { p: [-39.33, -10.44], n: 'Monte Santo', k: 'city', at: 'r' }, { p: [-39.24, -10.15], n: 'Serra do Cambaio (aprox.)', k: 'battle', at: 'r' }, { p: [-39.15, -9.95], n: 'Canudos', k: 'star', at: 'r' }]
+  lines: [
+   { k: 'r', n: '2ª expedição: cerca de 550 soldados', at: .22, b: 1, p: [[-39.63, -10.98], [-39.33, -10.44], [-39.24, -10.15]] },
+   { k: 's', c: 1, b: 3, p: [[-39.15, -9.95], [-39.22, -10.11]] }
+  ],
+  marks: [{ p: [-39.63, -10.98], n: 'Queimadas (fim da ferrovia)', k: 'city', at: 'r', b: 0 }, { p: [-39.33, -10.44], n: 'Monte Santo', k: 'city', at: 'r', b: 1 }, { p: [-39.24, -10.15], n: 'Serra do Cambaio (aprox.)', k: 'battle', at: 'r', b: 3 }, { p: [-39.15, -9.95], n: 'Canudos', k: 'star', at: 'r' }]
  },
  {
   tt: 1897.2, y: 'mar. 1897', t: 'A queda de Moreira César',
-  p: [
-   'O governo federal então mandou o coronel Antônio Moreira César, famoso pela repressão violenta à Revolução Federalista em Santa Catarina. Eram cerca de 1.300 homens, com artilharia.',
-   'Em 3 de março de 1897 ele lançou um ataque direto contra a cidade. Nas ruelas, os soldados se perderam e foram atacados de todos os lados. Moreira César foi ferido de morte; a tropa fugiu e deixou para trás armas e munição, que acabaram nas mãos dos sertanejos.',
-   'A derrota causou choque no país. No Rio, multidões depredaram jornais monarquistas, acusados de apoiar Canudos.'
+  beats: [
+   { t: 'Duas derrotas para sertanejos pobres viraram escândalo no país inteiro. Por isso, o governo federal mandou o coronel Antônio Moreira César.', cam: [-39.26, -10.2, 48], at: [-39.33, -10.44], s: 'r' },
+   { t: 'Ele era famoso pela violência com que tinha esmagado uma revolta em Santa Catarina. Trazia cerca de 1.300 homens, com artilharia.', at: [-39.3, -10.25], s: 'r' },
+   { np: 1, t: 'Em 3 de março de 1897, atacou a cidade de frente. Só que, nas ruelas de Belo Monte, os soldados se perderam e foram atacados de todos os lados.', at: [-39.15, -9.95], s: 'r' },
+   { t: 'Moreira César foi ferido de morte. A tropa fugiu e largou armas e munição, que foram parar nas mãos dos sertanejos.', at: [-39.15, -9.95], s: 'r', img: { i: 0, at: [-39.32, -10.05], s: 'l' } },
+   { np: 1, t: 'A notícia chocou o país. No Rio de Janeiro, multidões atacaram jornais monarquistas, pois achavam que eles apoiavam Canudos num plano para trazer o imperador de volta.', at: [-39.2, -10.3], s: 'r' }
   ],
-  img: [{ f: 'img/canudos/combate.jpg', c: 'A morte do capitão Salomão da Rocha, defendendo um canhão na retirada da terceira expedição. Gravura publicada no Rio de Janeiro em 1897, pelo lado do governo: os sertanejos aparecem como _fanáticos_.', a: 'Angelo Agostini, revista _Don Quixote_ nº 82, 1897 · domínio público, via Wikimedia Commons' }],
+  img: [{ f: 'img/canudos/combate.jpg', fr: 'doc', tl: 'Gravura de revista, 1897', c: 'A morte do capitão Salomão da Rocha, defendendo um canhão na retirada da terceira expedição. Gravura publicada no Rio de Janeiro em 1897, pelo lado do governo: os sertanejos aparecem como _fanáticos_.', a: 'Angelo Agostini, revista _Don Quixote_ nº 82, 1897 · domínio público, via Wikimedia Commons' }],
   cam: [-39.26, -10.2, 48], hl: ['BA'],
-  lines: [{ k: 'r', n: '3ª expedição: cerca de 1.300 soldados', p: [[-39.33, -10.44], [-39.3, -10.2], [-39.17, -9.98]] }],
-  marks: [{ p: [-39.33, -10.44], n: 'Monte Santo', k: 'city', at: 'r' }, { p: [-39.15, -9.95], n: 'Canudos: derrota da 3ª expedição', k: 'battle', at: 'r' }]
+  lines: [{ k: 'r', n: '3ª expedição: cerca de 1.300 soldados', b: 1, p: [[-39.33, -10.44], [-39.3, -10.2], [-39.17, -9.98]] }],
+  marks: [{ p: [-39.33, -10.44], n: 'Monte Santo', k: 'city', at: 'r', b: 0 }, { p: [-39.15, -9.95], n: 'Canudos: derrota da 3ª expedição', k: 'battle', at: 'r', b: 2 }]
  },
  {
   tt: [1897.45, 1897.76], y: 'jun.–out. 1897', t: 'A quarta expedição',
-  p: [
-   'Agora era uma guerra nacional. Batalhões de vários estados chegaram por mar a Salvador e seguiram de trem até Queimadas. Sob o comando do general Artur Oscar, avançaram duas colunas: uma por Monte Santo e outra partindo de Sergipe, por Jeremoabo.',
-   'Ao todo, cerca de 10 mil soldados cercaram Belo Monte. O próprio ministro da Guerra, o marechal Carlos Machado Bittencourt, foi a Monte Santo organizar o abastecimento. Os canhões bombardearam as igrejas por semanas.'
+  beats: [
+   { t: 'Agora era uma guerra nacional. Batalhões de quase todo o país chegaram de navio a Salvador.', cam: [-38.6, -12.2, 11], at: [-38.5, -12.97], s: 'r' },
+   { t: 'De lá, seguiram de trem até Queimadas.', at: [-39.63, -10.98], s: 'l' },
+   { np: 1, t: 'Sob o comando do general Artur Oscar, avançaram duas colunas: uma por Monte Santo, outra vinda de Sergipe, por Jeremoabo.', cam: [-38.6, -10.7, 15], at: [-38.47, -10.07], s: 'r' },
+   { t: 'Ao todo, cerca de 10 mil soldados cercaram Belo Monte.', at: [-39.15, -9.95], s: 'tl', img: { i: 0, at: [-38.4, -10.9], s: 'br' } },
+   { np: 1, t: 'O próprio ministro da Guerra, o marechal Bittencourt, foi a Monte Santo cuidar da comida e da munição da tropa.', at: [-39.33, -10.44], s: 'l' },
+   { t: 'Enquanto isso, os canhões bombardeavam as igrejas da cidade, semana após semana.', at: [-39.15, -9.95], s: 'tl' }
   ],
-  img: [{ f: 'img/canudos/batalhao.jpg', c: 'O 40º Batalhão de Infantaria, vindo do Pará, no acampamento diante de Canudos. Vieram tropas de quase todo o país.', a: 'Flávio de Barros, 1897 · domínio público, via Wikimedia Commons' }],
-  cam: [-38.6, -11.3, 13], hl: ['BA', 'SE'],
+  img: [{ f: 'img/canudos/batalhao.jpg', fr: 'foto', tl: 'Soldados diante de Canudos', c: 'O 40º Batalhão de Infantaria, vindo do Pará, no acampamento diante de Canudos. Vieram tropas de quase todo o país.', a: 'Flávio de Barros, 1897 · domínio público, via Wikimedia Commons' }],
+  cam: [-38.6, -11.3, 13], hl: ['BA', { id: 'SE', b: 2 }],
   lines: [
-   { k: 'm', n: 'Por mar, de outros estados', p: [[-38.6, -16.5], [-38.75, -14.6], [-38.5, -12.97]] },
-   { k: 'r', n: 'Ferrovia até Queimadas', d: .15, p: [[-38.5, -12.97], [-38.95, -12.25], [-39.63, -10.98]] },
-   { k: 'r', n: '1ª coluna', d: .35, np: [-39.85, -10.3], p: [[-39.63, -10.98], [-39.33, -10.44], [-39.17, -9.98]] },
-   { k: 'r', n: '2ª coluna', d: .35, np: [-38.1, -10.75], p: [[-37.07, -10.91], [-38.47, -10.07], [-39.13, -9.96]] }
+   { k: 'm', n: 'Por mar, de outros estados', b: 0, p: [[-38.6, -16.5], [-38.75, -14.6], [-38.5, -12.97]] },
+   { k: 'r', n: 'Ferrovia até Queimadas', b: 1, p: [[-38.5, -12.97], [-38.95, -12.25], [-39.63, -10.98]] },
+   { k: 'r', n: '1ª coluna', np: [-39.85, -10.3], b: 2, p: [[-39.63, -10.98], [-39.33, -10.44], [-39.17, -9.98]] },
+   { k: 'r', n: '2ª coluna', np: [-38.1, -10.75], b: 2, p: [[-37.07, -10.91], [-38.47, -10.07], [-39.13, -9.96]] }
   ],
-  marks: [{ p: [-38.5, -12.97], n: 'Salvador', k: 'cap', at: 'r' }, { p: [-39.63, -10.98], n: 'Queimadas', k: 'city', at: 'l' }, { p: [-39.33, -10.44], n: 'Monte Santo', k: 'city', at: 'l' }, { p: [-37.07, -10.91], n: 'Aracaju', k: 'cap', at: 'r' }, { p: [-38.47, -10.07], n: 'Jeremoabo', k: 'city', at: 'r' }, { p: [-39.15, -9.95], n: 'Canudos', k: 'star', at: 't' }]
+  marks: [{ p: [-38.5, -12.97], n: 'Salvador', k: 'cap', at: 'r', b: 0 }, { p: [-39.63, -10.98], n: 'Queimadas', k: 'city', at: 'l', b: 1 }, { p: [-39.33, -10.44], n: 'Monte Santo', k: 'city', at: 'l', b: 2 }, { p: [-37.07, -10.91], n: 'Aracaju', k: 'cap', at: 'r', b: 2 }, { p: [-38.47, -10.07], n: 'Jeremoabo', k: 'city', at: 'r', b: 2 }, { p: [-39.15, -9.95], n: 'Canudos', k: 'star', at: 't' }]
  },
  {
   tt: 1897.76, y: '5 out. 1897', t: 'Canudos não se rendeu',
-  p: [
-   'Antônio Conselheiro morreu em 22 de setembro de 1897, provavelmente de disenteria. A resistência continuou casa por casa por mais duas semanas.',
-   'Muitos prisioneiros foram degolados depois de se render. Mulheres e crianças foram levadas e algumas, distribuídas como criadas. A cidade foi incendiada. As estimativas falam em até 25 mil mortos, somando sertanejos e soldados. A cabeça do Conselheiro foi cortada e levada a Salvador para ser examinada por médicos.'
+  beats: [
+   { t: 'Em 22 de setembro de 1897, Antônio Conselheiro morreu, provavelmente de [[disenteria|infecção no intestino, com diarreia forte]].', cam: [-39.15, -9.958, 1300], at: [-39.15, -9.94], s: 'r' },
+   { t: 'Mesmo assim, a cidade não se entregou. A luta continuou casa por casa, por mais duas semanas.', at: [-39.15, -9.952], s: 'r' },
+   { q: 1, at: [-39.15, -9.952], s: 'r' },
+   { np: 1, t: 'Muitos prisioneiros foram degolados depois de se render. Mulheres e crianças foram levadas, e algumas foram entregues como criadas.', at: [-39.16, -9.95], s: 'l', img: { i: 0, at: [-39.13, -9.95], s: 'r' } },
+   { t: 'As estimativas falam em até 25 mil mortos, somando sertanejos e soldados.', at: [-39.16, -9.95], s: 'l' },
+   { t: 'A cabeça do Conselheiro foi cortada e levada a Salvador, para que médicos procurassem nela sinais de loucura. Não encontraram nenhum.', at: [-39.16, -9.95], s: 'l' }
   ],
   q: { t: 'Canudos não se rendeu. Exemplo único em toda a história, resistiu até ao esgotamento completo. (...) Eram quatro apenas: um velho, dois homens feitos e uma criança, na frente dos quais rugiam raivosamente cinco mil soldados.', a: 'Euclides da Cunha, Os Sertões (1902)' },
-  img: [{ f: 'img/canudos/prisioneiros.jpg', c: 'Mulheres e crianças sobreviventes, presas pelo Exército no fim da guerra. Ao fundo, os soldados.', a: 'Flávio de Barros, fotógrafo da 4ª expedição, 1897 · domínio público, via Wikimedia Commons' }],
+  img: [{ f: 'img/canudos/prisioneiros.jpg', fr: 'foto', tl: 'Prisioneiras, 1897', c: 'Mulheres e crianças sobreviventes, presas pelo Exército no fim da guerra. Ao fundo, os soldados.', a: 'Flávio de Barros, fotógrafo da 4ª expedição, 1897 · domínio público, via Wikimedia Commons' }],
   cam: [-39.15, -9.958, 1300], hl: ['BA'],
   zones: [{ c: [-39.15, -9.95], r: .022, n: 'Belo Monte incendiada (ilustração)', town: 2 }],
   lines: [{ k: 'w', n: 'Rio Vaza-Barris', at: .15, arrow: false, p: [[-39.22, -9.948], [-39.19, -9.962], [-39.15, -9.976], [-39.11, -9.986], [-39.07, -9.998]] }],
-  marks: [{ p: [-39.15, -9.952], n: 'Último reduto, 5 de outubro', k: 'battle', at: 'r' }]
+  marks: [{ p: [-39.15, -9.952], n: 'Último reduto, 5 de outubro', k: 'battle', at: 'r', b: 1 }]
  },
  {
   kind: 'epi', y: '1897–hoje', t: 'O que ficou de Canudos',
-  p: [
-   'Euclides da Cunha cobriu o fim da guerra para o jornal _O Estado de S. Paulo_. Em 1902 publicou _Os Sertões_, um dos livros fundamentais do Brasil, que mudou a forma como o litoral via o sertão: “O sertanejo é, antes de tudo, um forte.”',
-   'Soldados que voltaram ao Rio, à espera do soldo, ocuparam o morro da Providência e o apelidaram de Morro da Favela, nome de um morro perto de Canudos coberto pela planta favela. Daí vem a palavra “favela”.',
-   'Em 1969 o açude de Cocorobó inundou as ruínas da cidade, que reaparecem nas secas. Hoje a região abriga o Parque Estadual de Canudos.'
+  beats: [
+   { ask: 1 },
+   { t: 'Agora dá para responder. Para os fazendeiros, para a Igreja e para os republicanos, Belo Monte era uma ameaça: tirava trabalhadores, escapava dos padres e, diziam os jornais, conspirava pela volta do imperador.', cam: [-40.5, -12, 3.4], at: [-39.15, -9.95], s: 'r' },
+   { t: 'Nunca apareceu prova dessa conspiração. Mas, a cada derrota, a honra do Exército e da jovem República ficava em jogo, e a guerra cresceu até destruir a cidade.', at: [-39.15, -9.95], s: 'r' },
+   { np: 1, t: 'Euclides da Cunha acompanhou o fim da guerra como repórter do jornal _O Estado de S. Paulo_. Em 1902, publicou _Os Sertões_, um dos livros mais importantes do Brasil.', cam: [-42.5, -16.5, 3.2], at: [-46.63, -23.55], s: 'l' },
+   { t: 'O livro mudou o jeito como o litoral via o sertão: “O sertanejo é, antes de tudo, um forte.”', at: [-41, -12], s: 'r' },
+   { np: 1, t: 'E a palavra “favela”? Soldados que voltaram ao Rio, à espera do pagamento, ergueram barracos num morro da cidade e o apelidaram de Morro da Favela.', at: [-43.19, -22.9], s: 'r' },
+   { t: 'Era o nome de um morro perto de Canudos, coberto por uma planta chamada favela.', at: [-39.15, -9.95], s: 'r' },
+   { np: 1, t: 'Em 1969, as águas do açude de Cocorobó cobriram as ruínas de Belo Monte. Nas secas fortes, elas reaparecem. Hoje, a região é um parque estadual.', at: [-39.15, -9.95], s: 'r', img: { i: 0, at: [-37.5, -13], s: 'r' } }
   ],
-  img: [{ f: 'img/canudos/ruinas.jpg', c: 'Ruínas da Igreja Nova (Bom Jesus), derrubada pelos canhões em 1897. Hoje o lugar está sob as águas do açude de Cocorobó.', a: 'Flávio de Barros, 1897 · domínio público, via Wikimedia Commons' }],
-  cam: [-42.5, -15.5, 3.4],
-  lines: [{ k: 'r', n: 'Soldados voltam ao Rio', p: [[-39.15, -9.95], [-39.63, -10.98], [-38.5, -12.97], [-38.3, -14.8], [-38.6, -17.9], [-40.1, -21.4], [-41.9, -23.2], [-43.19, -22.90]] }],
-  marks: [{ p: [-39.15, -9.95], n: 'Canudos, sob o açude de Cocorobó', k: 'star', at: 'r' }, { p: [-43.19, -22.90], n: 'Morro da Providência: a primeira “favela”', k: 'city', at: 'r' }, { p: [-46.63, -23.55], n: 'São Paulo: O Estado de S. Paulo', k: 'city', at: 'l' }]
+  quiz: [
+   { q: 'Por que tanta gente se mudou para Belo Monte?', o: ['Porque o governo pagava para as pessoas morarem lá', 'Porque a cidade oferecia terra, trabalho e fé a sertanejos pobres, num sertão de seca e de coronéis', 'Porque lá tinham achado ouro'], a: 1, e: 'Vaqueiros, ex-escravizados, indígenas e famílias sem terra viam em Belo Monte um lugar para viver longe dos coronéis, perto do Conselheiro.' },
+   { q: 'Por que a guerra cresceu até destruir a cidade?', o: ['Belo Monte tinha declarado independência do Brasil', 'Belo Monte atacou Salvador e o Rio de Janeiro', 'A cidade era vista como ameaça e, a cada derrota do Exército, a honra do governo ficava em jogo'], a: 2, e: 'Fazendeiros, Igreja e republicanos viam perigo em Belo Monte. Depois de três derrotas, o governo mandou 10 mil soldados.' },
+   { q: 'De onde vem a palavra “favela”?', o: ['De um morro perto de Canudos, cujo nome os soldados levaram para o Rio', 'De um bairro antigo de Lisboa', 'De uma lei da República de 1889'], a: 0, e: 'O morro perto de Canudos era coberto pela planta favela. Os soldados que voltaram ao Rio deram esse nome ao morro onde foram morar.' }
+  ],
+  img: [{ f: 'img/canudos/ruinas.jpg', fr: 'foto', tl: 'Ruínas da Igreja Nova', c: 'Ruínas da Igreja Nova (Bom Jesus), derrubada pelos canhões em 1897. Hoje o lugar está sob as águas do açude de Cocorobó.', a: 'Flávio de Barros, 1897 · domínio público, via Wikimedia Commons' }],
+  cam: [-42.5, -15.5, 3.4], hl: [{ id: 'BA', c: 1, b: 1, out: 3 }],
+  lines: [{ k: 'r', n: 'Soldados voltam ao Rio', b: 5, p: [[-39.15, -9.95], [-39.63, -10.98], [-38.5, -12.97], [-38.3, -14.8], [-38.6, -17.9], [-40.1, -21.4], [-41.9, -23.2], [-43.19, -22.90]] }],
+  marks: [{ p: [-39.15, -9.95], n: 'Canudos, sob o açude de Cocorobó', k: 'star', at: 'r', b: 1 }, { p: [-43.19, -22.90], n: 'Morro da Providência: a primeira “favela”', k: 'city', at: 'r', b: 5 }, { p: [-46.63, -23.55], n: 'São Paulo: O Estado de S. Paulo', k: 'city', at: 'l', b: 3 }]
  }
  ]
 }

@@ -1,0 +1,90 @@
+# Atlas interativo: instruções para o Claude
+
+Atlas educativo de geografia e história, no estilo Google Earth: um globo (e mapa plano) desenhado com D3 em canvas, com países, estados do Brasil, bandeiras, quiz e **contos**, histórias reais contadas no mapa.
+
+O dono do projeto não programa. O Claude faz o trabalho criativo e técnico; o usuário dá ideias, aprova e critica.
+
+## Regras de trabalho
+
+- **Responda sempre em português do Brasil.**
+- **Os contos seguem o [GUIA-DOS-CONTOS.md](GUIA-DOS-CONTOS.md).** Leia o guia antes de escrever ou revisar qualquer conto. Os pontos principais:
+  - leitor totalmente leigo: apresente cada pessoa, lugar e palavra;
+  - pergunta central (`ask`) respondida no epílogo;
+  - voz de contador: conectores de causa e motivos só com fonte;
+  - um elemento novo no mapa para cada coisa que o texto cita;
+  - quiz de 3 perguntas sobre causas.
+- **Rigor:** nada de cena, fala ou pensamento inventado. Incerteza marcada como incerteza.
+- **Imagens:**
+  - só de domínio público ou com licença livre (o repositório é público), com crédito completo na legenda;
+  - **olhe cada imagem antes de usar**;
+  - reduza com `python build/img_prep.py origem.jpg destino.jpg` (no máximo 960 px).
+- **Privacidade:**
+  - não ponha dados pessoais do usuário (e-mail, nome) em requisições a serviços externos;
+  - para baixar do Wikimedia, use o User-Agent genérico `AtlasInterativoEdu/1.0 (personal educational map; low volume)`.
+- **Git:**
+  - o usuário autorizou commit e push direto na `main` deste repositório;
+  - não abra pull request sem ele pedir;
+  - mensagens de commit em português.
+
+## Arquivos
+
+| Arquivo | O que é |
+|---|---|
+| `index.html` | O app inteiro: CSS, HTML e JS num arquivo só, com D3 v7 pelo CDN. |
+| `stories.js` | Os contos (`window.STORIES`) e os próximos contos, "Em breve" (`window.STORIES_SOON`). O comentário do topo documenta cada campo. |
+| `GUIA-DOS-CONTOS.md` | Método de escrita, lista de verificação e resumo técnico dos campos. |
+| `countries*.json`, `states.json`, `flags*` | Dados do mapa e das bandeiras, gerados pelos scripts em `build/`. |
+| `img/` | Capas (`img/capas/`, créditos em `CREDITOS.md`) e imagens de cada conto. |
+| `tests/` | Testes automáticos com Playwright (veja abaixo). |
+| `tools/` | `baixar-imagens.sh` e a lista `imagens-pendentes.txt`. |
+
+## Como o app funciona (resumo)
+
+- **Globo e mapa:**
+  - `S` guarda o estado (zoom `S.k`, modo, camadas) e é salvo no `localStorage`;
+  - `camTo(lon, lat, k)` move a câmera com animação.
+- **Contos:**
+  - `ST` guarda o conto aberto (`ST.s`) e o capítulo atual (`ST.i`); `goStep(i)` troca de capítulo;
+  - cada capítulo tem `cam`, `hl`, `zones`, `lines`, `marks`, `img`, `q`, `box` e `quiz`.
+- **Modo filme ("Assistir"):**
+  - só para contos com `beats` em todos os capítulos;
+  - o estado fica em `CIN`;
+  - funções principais: `cineStart`, `cineBeat(r)`, `cineNext`, `cineLayout` (onde pôr as janelas, desviando dos rótulos, alfinetes e linhas que estão na tela) e `cineSay` (narração frase por frase pela Web Speech API);
+  - o título do capítulo aparece centralizado no alto e some devagar (`cineHead`);
+  - o botão "1× · voz" abre a velocidade e a voz (`#cSet`).
+- **Para testes:** o app expõe `window.__atlas = {ST, CIN, cineList, storyStep}`.
+
+## Rodar e testar
+
+```bash
+python -m http.server 8765          # na pasta do projeto; abra http://localhost:8765
+npm i -D playwright && npx playwright install chromium   # uma vez
+node tests/fluxo.js                 # fluxo do modo filme (tocar, voz, fim, quiz, teclado)
+node tests/filme.js tordesilhas todos D   # captura cada trecho no computador (M = celular)
+python tests/folha.py "tests/out/tordesilhas_D_3_*.png" folha.png 3   # junta as capturas numa folha
+node tests/telas.js                 # lista de contos e quiz, temas claro e escuro
+```
+
+Depois de mudar um roteiro (`beats`), **inspecione as capturas** de todos os trechos alterados no computador (`D`) e no celular (`M`). Nenhuma janela pode cobrir o lugar de que o texto fala nem outra janela. O usuário pediu essa conferência visual.
+
+## Publicação
+
+- **GitHub:** https://github.com/orlandopariente-cell/Atlas. Todos os caminhos são relativos, então o site funciona no GitHub Pages. Para ligar, vá em Settings › Pages › Branch `main`, pasta `/ (root)`; o endereço fica https://orlandopariente-cell.github.io/Atlas/.
+- **Artifact no claude.ai:**
+  - também existe uma versão como artifact: slug `e591ad65-5296-42d3-b6bd-5a4c307251bc`;
+  - para atualizar, use `publish_files` com `index.html`, `stories.js` e as imagens novas;
+  - antes, chame `get_artifact` para obter o `base_version`.
+
+## Pendências
+
+1. **Imagens que faltam** (o Wikimedia bloqueava downloads na nuvem com erro 429):
+   - rode `tools/baixar-imagens.sh` e confira cada imagem em `img/_novas/`;
+   - **Cabral** (desembarque em Porto Seguro, pintura de Oscar Pereira da Silva): Tordesilhas, capítulo 7, moldura `quadro`;
+   - **Primeira Missa no Brasil** (Victor Meirelles, 1860): alternativa para o capítulo 7, mostra os tupiniquins;
+   - **Batalha dos Guararapes** (Victor Meirelles, 1879): Tordesilhas, capítulo 9 (holandeses);
+   - **Ortelius, Maris Pacifici (1589)**: Tordesilhas, capítulo 8 (Molucas e Pacífico), moldura `mapa`;
+   - Canudos: um retrato ou desenho de época de Antônio Conselheiro para o capítulo 2, se houver um em domínio público.
+2. **Próximos contos:** estão em `STORIES_SOON`. Cada um precisa de texto pelo guia, roteiro `beats`, imagens e quiz.
+3. **Ideias do usuário ainda não feitas:**
+   - mapa de satélite (Blue Marble), adiado por enquanto;
+   - avaliar uma versão sobre o Google Maps; a opinião dada foi continuar com o globo próprio.

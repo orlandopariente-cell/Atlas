@@ -38,6 +38,9 @@ python3 -m http.server 8000
 | `flags.png`, `flags.json`, `flags/` | Bandeiras: sprite pequeno para o mapa e PNGs grandes para fichas e quiz |
 | `img/` | Imagens históricas usadas nos contos; `img/capas/` tem as capas e miniaturas da lista |
 | `build/` | Scripts que geram os dados acima |
+| `tests/` | Testes automáticos com Playwright: fluxo do modo filme e capturas de cada trecho para conferir a tela |
+| `tools/` | Script para baixar as imagens pendentes do Wikimedia Commons |
+| `CLAUDE.md` | Instruções para o Claude continuar o projeto em outro computador |
 
 ## Regenerar os dados
 

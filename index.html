@@ -78,11 +78,24 @@ dt{color:var(--muted)}dd{margin:0}
 .gx{display:none;background:var(--soft);border-radius:6px;padding:1px 6px;margin-left:4px;font-size:.88em;color:var(--ink);box-decoration-break:clone;-webkit-box-decoration-break:clone}.nw{white-space:nowrap}.nw:has(.gl.open)+.gx{display:inline}
 .pent{background:var(--soft);border-radius:12px;padding:10px 14px;margin:14px 0;font-size:14.5px;line-height:1.5}.pent b{display:block;font:600 12px Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin-bottom:3px}
 .ask{border:1.5px solid var(--accent);border-radius:14px;padding:12px 16px;margin:16px 0;font:600 18px/1.35 Outfit,Inter,sans-serif}.ask small{display:block;font:600 11.5px Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin-bottom:4px}.ask.back{margin:0 0 14px;font-size:16px}
-.squiz{border-top:1px solid var(--line);margin-top:20px;padding-top:6px}.squiz h3{margin:10px 0 2px}.squiz .sub{margin:0 0 10px}
-.qz{margin:0 0 16px}.qq{margin:0 0 8px}
-.qo{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:9px 12px;margin:0 0 6px;font:inherit;font-size:14.5px;cursor:pointer}
-.qo:hover:not(:disabled){border-color:var(--accent)}.qo:disabled{cursor:default}.qo.ok{border-color:#2e9e5b;background:rgba(46,158,91,.12)}.qo.no{border-color:#d62f1f;background:rgba(214,47,31,.1)}.qo.dim{opacity:.5}
-.qe{font-size:14px;margin:4px 0 0;color:var(--ink)}.qsc{font-weight:600}
+.squiz{margin:26px 0 6px;padding:18px 16px 16px;border-radius:18px;background:var(--soft);border:1px solid var(--line)}
+.squiz .qh{display:flex;align-items:center;gap:12px;margin:0 0 14px}
+.squiz .qh .qi{flex:none;width:42px;height:42px;border-radius:12px;background:var(--accent);color:#fff;display:grid;place-items:center}.squiz .qh .qi .i{width:22px;height:22px}
+.squiz h3{margin:0;font:600 20px/1.2 Outfit,Inter,sans-serif}.squiz .qh p{margin:2px 0 0;font-size:13.5px;color:var(--muted)}
+.qz{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;margin:0 0 12px}
+.qq{display:flex;gap:10px;margin:0 0 12px;font:600 16px/1.4 Inter,sans-serif;color:var(--ink)}
+.qq .qn{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--panel);font:700 13px/26px Inter,sans-serif;text-align:center;margin-top:-1px}
+.qo{display:flex;align-items:flex-start;gap:11px;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);border-radius:12px;padding:10px 12px;margin:0 0 8px;font:500 15px/1.42 Inter,sans-serif;cursor:pointer;transition:border-color .15s,background .15s}
+.qo .ql{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);font:700 12px/21px Inter,sans-serif;text-align:center;color:var(--muted);margin-top:-1px}
+.qo:hover:not(:disabled){border-color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,var(--panel))}.qo:hover:not(:disabled) .ql{border-color:var(--accent);color:var(--accent)}
+.qo:disabled{cursor:default}
+.qo.ok{border-color:#2e9e5b;background:color-mix(in srgb,#2e9e5b 14%,var(--panel))}.qo.ok .ql{background:#2e9e5b;border-color:#2e9e5b;color:#fff}
+.qo.no{border-color:#d62f1f;background:color-mix(in srgb,#d62f1f 12%,var(--panel))}.qo.no .ql{background:#d62f1f;border-color:#d62f1f;color:#fff}
+.qo.dim{opacity:.55}
+.qe{font-size:14.5px;line-height:1.5;margin:4px 0 2px;color:var(--ink);padding:9px 12px;border-radius:10px;border-left:4px solid #2e9e5b;background:color-mix(in srgb,#2e9e5b 9%,var(--panel))}
+.qe.no{border-left-color:#d62f1f;background:color-mix(in srgb,#d62f1f 8%,var(--panel))}.qe b{display:block;margin-bottom:2px}
+.qsc{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:14px 0 0;padding:14px 16px;border-radius:14px;background:var(--panel);border:1.5px solid var(--accent)}
+.qsc .n{font:600 32px/1 Outfit,Inter,sans-serif;color:var(--accent)}.qsc .n small{font-size:18px;color:var(--muted)}.qsc span{flex:1;min-width:150px;font-size:14.5px;line-height:1.45}
 .big{font:600 38px/1.05 Outfit,Inter,sans-serif;margin:8px 0 2px}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .btn{border:0;border-radius:12px;min-height:44px;padding:0 18px;font:600 15px Inter,sans-serif;cursor:pointer;background:var(--accent);color:#fff;display:inline-flex;align-items:center;gap:8px}
@@ -122,7 +135,7 @@ blockquote cite{display:block;margin-top:8px;font-style:normal;color:var(--muted
 .ttsb{margin-left:auto;display:inline-flex;gap:6px}
 .tb{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px 0 9px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 12.5px Inter,sans-serif;cursor:pointer}
 .tb .i{width:15px;height:15px}.tb .sm{display:none}@media (max-width:760px){.tb .lg{display:none}.tb .sm{display:inline}.ttsb{gap:4px}.tb{padding:0 9px 0 7px}}.tb:hover{border-color:var(--accent)}.tb.on{background:var(--accent);border-color:var(--accent);color:#fff}
-.tb.rt{padding:0 10px;font-variant-numeric:tabular-nums}.tb.rt.open{border-color:var(--accent);color:var(--accent)}
+.tb.rt{padding:0 10px;font-variant-numeric:tabular-nums}.tb.rt .vz{font:inherit;font-weight:500;opacity:.75;margin-left:4px}.tb.rt.open{border-color:var(--accent);color:var(--accent)}
 .ttsset{margin:-2px 0 12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--soft);font:13px/1.45 Inter,sans-serif}
 .ttsset[hidden]{display:none}.ttsset b{display:block;font:600 12px Inter,sans-serif;color:var(--muted);margin:0 0 6px;text-transform:uppercase;letter-spacing:.04em}
 .ttsset .rts{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.ttsset .rts button{height:30px;min-width:52px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 12.5px Inter,sans-serif;cursor:pointer}
@@ -139,10 +152,13 @@ blockquote cite{display:block;margin-top:8px;font-style:normal;color:var(--muted
 .stnav .btn.alt{flex:0 0 auto}
 .stnav .btn:disabled{opacity:.35;cursor:default}
 .stnav .cnt{font-size:13px;color:var(--muted);white-space:nowrap;padding:0 4px}
-.prev{border-radius:16px;overflow:hidden;background:var(--soft);margin:4px 0 14px}
-.prev .pim{display:block;width:100%;height:178px;object-fit:cover;background:#cfd9e2}
-.prev .pv{padding:12px 16px 14px}.prev h3{margin:2px 0 6px;font-size:20px}.prev p{font-size:14.5px;line-height:1.5;margin:0 0 12px}
-.prev .meta{font-size:13px;color:var(--muted)}
+.prev{border-radius:18px;overflow:hidden;background:var(--soft);border:1px solid var(--line);margin:4px 0 16px}
+.prev .ph{position:relative;aspect-ratio:16/10;overflow:hidden;background:#0e1a28;display:flex;justify-content:center}
+.prev .ph .bg{position:absolute;inset:-90px;background-size:cover;background-position:center;filter:blur(22px) brightness(.5) saturate(1.2)}
+.prev .ph img{position:relative;display:block;height:100%;width:auto;max-width:100%;object-fit:contain;box-shadow:0 0 40px rgba(0,0,0,.5)}
+.prev .ph .pst{position:absolute;left:12px;top:12px;font:600 11.5px Inter,sans-serif;letter-spacing:.03em;color:#fff;background:rgba(8,16,27,.7);backdrop-filter:blur(6px);border-radius:999px;padding:4px 10px}
+.prev .pv{padding:14px 16px 16px}.prev h3{margin:0 0 8px;font:600 22px/1.2 Outfit,Inter,sans-serif}.prev p{font-size:15px;line-height:1.55;margin:0 0 14px}
+.prev .meta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.prev .meta span{font:600 12px Inter,sans-serif;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
 .soonb{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:10px;background:var(--line);color:var(--muted);font:600 14px Inter,sans-serif}
 .sgrp{margin:0 0 6px}.sgrp summary{display:flex;align-items:baseline;gap:8px;cursor:pointer;font:600 16px Outfit,Inter,sans-serif;padding:8px 2px;list-style:none}.sgrp summary::-webkit-details-marker{display:none}
 .sgrp summary:before{content:'▸';color:var(--muted);transition:transform .2s;display:inline-block}.sgrp[open] summary:before{transform:rotate(90deg)}
@@ -213,14 +229,20 @@ body.cine #panel,body.cine #show,body.cine #where{display:none!important}
 #cLead circle{fill:#fff;stroke:#ff5a36;stroke-width:3}
 .cc{position:absolute;left:0;top:0;pointer-events:auto}
 .cc[hidden],#cEnd[hidden]{display:none!important}
-#cHead{position:absolute;left:16px;top:14px;max-width:min(560px,calc(100% - 32px));background:var(--glass);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:10px 16px 12px;color:#fff;pointer-events:none}
-#cHead .cs{display:block;font:500 12.5px Inter,sans-serif;color:#9fb3c6;margin-bottom:6px}
-#cHead .cn{display:flex;gap:8px;align-items:center}
-#cHead .cn b{font:700 11px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#cfdbe6}
-#cHead .cn i{font:600 12px Inter,sans-serif;font-style:normal;background:var(--accent);border-radius:999px;padding:1px 9px}
-#cHead h2{font:600 26px/1.15 Outfit,Inter,sans-serif;margin:6px 0 0;color:#fff}
-#cHead.in{animation:cHd .7s cubic-bezier(.2,.8,.2,1)}
-@keyframes cHd{from{opacity:0;translate:-14px 0}to{opacity:1;translate:0 0}}
+#cHead{position:absolute;left:50%;top:22px;translate:-50% 0;max-width:min(720px,calc(100% - 32px));text-align:center;color:#fff;pointer-events:none;padding:14px 34px 16px;border-radius:22px;
+ background:radial-gradient(120% 140% at 50% 0%,rgba(18,32,51,.82),rgba(18,32,51,.62) 60%,rgba(18,32,51,.0) 100%);backdrop-filter:blur(6px);
+ opacity:0;transform:translateY(-10px);transition:opacity 2.2s ease,transform 2.2s ease}
+#cHead.show{opacity:1;transform:none;transition:opacity .8s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+#cHead small{display:inline-flex;align-items:center;gap:10px;font:700 11.5px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#ffb39f}
+#cHead small:before,#cHead small:after{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,#ffb39f)}#cHead small:after{transform:scaleX(-1)}
+#cHead h2{font:600 34px/1.12 Outfit,Inter,sans-serif;margin:6px 0 0;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.55);text-wrap:balance}
+#cHead .yr{display:inline-block;margin-top:8px;font:600 13px Inter,sans-serif;background:var(--accent);border-radius:999px;padding:2px 12px}
+#cBar>.cch{font-variant-numeric:tabular-nums;font-weight:600;background:none;padding:0 6px;color:#cfdbe6}
+#cSet{bottom:auto;width:min(300px,calc(100vw - 24px));background:#fffdf9;color:#122033;border-radius:16px;padding:12px 14px 13px;box-shadow:0 16px 40px rgba(0,0,0,.45)}
+#cSet .ttsset{display:block;margin:0;padding:0;border:0;background:none}
+#cSet .ttsset b{color:#122033}#cSet .ttsset select{background:#fff;color:#122033}
+#cSet .ttsset .rts button{color:#122033;background:#f1ede4;border-color:transparent}#cSet .ttsset .rts button.on{background:var(--accent);color:#fff}
+#cSet .ttsset p{color:#5a6a7a}
 #cTxt{width:min(370px,calc(100vw - 32px));background:#fffdf9;color:#122033;border-radius:16px;padding:14px 18px 15px;font:16.5px/1.55 Inter,sans-serif;box-shadow:0 14px 40px rgba(0,0,0,.4);border-left:4px solid var(--accent)}
 #cTxt.in{animation:cIn .5s cubic-bezier(.2,.8,.2,1)}
 @keyframes cIn{from{opacity:0;scale:.95}to{opacity:1;scale:1}}
@@ -265,7 +287,8 @@ body.cine #panel,body.cine #show,body.cine #where{display:none!important}
 .cta:hover{filter:brightness(1.05)}.cta .i{width:34px;height:34px;flex:none}.cta b{display:block;font:600 18px Outfit,Inter,sans-serif}.cta small{display:block;font:500 13px Inter,sans-serif;opacity:.92}
 @media(max-width:760px){
  body.cine .rail{display:none}
- #cHead{left:10px;top:10px;right:10px;padding:8px 12px 9px;max-width:none}#cHead .cs{display:none}#cHead h2{font-size:18px;margin-top:4px}
+ #cHead{top:12px;width:calc(100% - 20px);padding:10px 14px 12px}#cHead h2{font-size:22px}#cHead small{font-size:10.5px;letter-spacing:.12em}#cHead small:before,#cHead small:after{width:18px}
+ #cSet{left:10px!important;right:10px;width:auto;transform:none!important}
  #cTxt{left:10px;right:10px;top:auto;bottom:var(--cbh,74px);width:auto!important;transform:none!important;font-size:15.5px;max-height:36%;overflow:auto;padding:12px 15px}
  #cTxt.cask{font-size:18px}
  #cBar{left:10px;right:10px;bottom:10px;translate:none;justify-content:space-between}
@@ -323,7 +346,7 @@ body.cine #panel,body.cine #show,body.cine #where{display:none!important}
   <div id="pc"></div>
  </aside>
  <button class="btn" id="show">Mostrar painel</button>
- <div id="cine" aria-live="polite"><svg id="cLead" aria-hidden="true"></svg><div id="cHead"></div><div id="cImg" class="cc" hidden></div><div id="cTxt" class="cc" hidden></div><div id="cEnd" hidden></div><div id="cBar" role="toolbar" aria-label="Controles do conto"></div></div>
+ <div id="cine" aria-live="polite"><svg id="cLead" aria-hidden="true"></svg><div id="cHead"></div><div id="cImg" class="cc" hidden></div><div id="cTxt" class="cc" hidden></div><div id="cEnd" hidden></div><div id="cSet" class="cc" hidden></div><div id="cBar" role="toolbar" aria-label="Controles do conto"></div></div>
  <div id="layers" role="dialog" aria-label="Camadas">
   <h3>Estilo do mapa</h3>
   <div class="styles" id="styles"></div>
@@ -523,7 +546,7 @@ function draw(){
 function text(t,x,y,size=13,weight=500,col,align='center'){
  const st=STYLES[sty()];
  ctx.font=`${weight} ${size}px Inter, system-ui, sans-serif`;ctx.textAlign=align;ctx.textBaseline='middle';
- ctx.lineJoin='round';ctx.lineWidth=3.5;ctx.strokeStyle=st.halo;ctx.strokeText(t,x,y);ctx.fillStyle=col||st.lab;ctx.fillText(t,x,y);
+ ctx.lineJoin='round';ctx.lineWidth=3.5;ctx.strokeStyle=st.halo;ctx.strokeText(t,x,y);if(CIN.rec){const w=ctx.measureText(t).width+8;CIN.obs.push({x:align==='left'?x-4:align==='right'?x-w+4:x-w/2,y:y-size*.75,w,h:size*1.5,wt:8})}ctx.fillStyle=col||st.lab;ctx.fillText(t,x,y);
 }
 function drawLabels(R){
  const boxes=[],scale2=R*R,withSt=S.states&&R>700;
@@ -601,7 +624,7 @@ function pinShape(g,x,y,k,sc=1){
  g.restore();return {hy,r};
 }
 function drawMark(m,[x,y],e=1){
- const {hy,r}=pinShape(ctx,x,y,m.k||'city');
+ const {hy,r}=pinShape(ctx,x,y,m.k||'city');if(CIN.rec)CIN.obs.push({x:x-r-4,y:hy-r-4,w:2*r+8,h:y-hy+r+8,wt:6});
  if(m.k==='star'&&e<1){const ga=ctx.globalAlpha;ctx.save();ctx.globalAlpha=ga*(1-e)*.8;ctx.beginPath();ctx.arc(x,hy,r+4+e*40,0,7);ctx.strokeStyle='#ff5a36';ctx.lineWidth=3;ctx.stroke();ctx.restore()}
  const at=m.at||'r';
  if(at==='r')text(m.n,x+r+7,hy,14,600,null,'left');
@@ -679,6 +702,7 @@ function drawEl(el,e,a){
  if(el.t==='l'){const l=o;
   const lp=clamp((e-(l.d||0))/.5,0,1);if(lp<=0)return;
   const d=dens(l),n=Math.max(2,Math.ceil(lp*(d.length-1))+1),pts=d.slice(0,n),col=LCOL[l.k]||'#fff';
+  if(CIN.rec)for(let j=0;j<pts.length;j+=2)if(visible(pts[j])){const q=pr(pts[j]);CIN.obs.push({x:q[0]-8,y:q[1]-8,w:16,h:16,wt:4})}
   ctx.beginPath();path({type:'LineString',coordinates:pts});
   if(l.k==='w'){ctx.strokeStyle='rgba(255,255,255,.7)';ctx.lineWidth=6;ctx.stroke();ctx.strokeStyle=col;ctx.lineWidth=3;ctx.stroke()}
   else if(l.k==='d'){ctx.strokeStyle='rgba(255,255,255,.85)';ctx.lineWidth=7;ctx.stroke();ctx.strokeStyle=col;ctx.lineWidth=3.5;ctx.setLineDash([12,7]);ctx.stroke();ctx.setLineDash([])}
@@ -704,8 +728,9 @@ function drawStory(){
    return [x,ee,fo2*(x.t==='m'?Math.min(1,ee*2.5):x.t==='l'?1:Math.min(1,ee*3))]}
   const a=kept?1:x.t==='m'?Math.min(1,e*2.5):x.t==='l'?1:Math.min(1,e*3);return [x,kept?1:e,a]})].filter(Boolean);
  all.sort((a,b)=>ORDER[a[0].t]-ORDER[b[0].t]);
- for(const [x,ee,a] of all)if(a>0)drawEl(x,ee,a);
- ctx.restore();
+ CIN.obs=[];CIN.rec=CIN.on;
+ for(const [x,ee,a] of all)if(a>0.15)drawEl(x,ee,a);else if(a>0){CIN.rec=false;drawEl(x,ee,a);CIN.rec=CIN.on}
+ CIN.rec=false;ctx.restore();
 }
 
 /* ---------- mini globe & location ---------- */
@@ -760,7 +785,7 @@ function frame(now){
  if(anim){const e=anim.dur<=0?1:Math.min(1,(now-anim.t0)/anim.dur);anim.step(ease(e));if(e>=1){const d=anim.done;anim=null;d&&d()}}
  if(spin&&!anim){S.lon+=.06}
  if(ST.s&&ST.e<1&&ST.t0<now)ST.e=reduce?1:Math.min(1,(now-ST.t0)/1900);
- if(F.length){draw();updateWhere(now);if(CIN.on){cineLayout();if(now-CIN.last<2100)req()}}
+ if(F.length){draw();updateWhere(now);if(CIN.on){cineLayout();if(now-CIN.last<2100||now<(CIN.htEnd||0)+80)req()}}
  if(anim||spin||(ST.s&&ST.e<1))req();
  else if(F.length)setTimeout(()=>{whereT=0;updateWhere(performance.now())},130);
 }
@@ -1057,7 +1082,7 @@ function storyList(){
  const cov=x=>x.cover||mapThumb(x),th=x=>x.thumb||x.cover||mapThumb(x);
  const groups=[...new Set([...GROUPS,...all.map(x=>x.group||'Outros')])].map(g=>[g,all.filter(x=>(x.group||'Outros')===g).sort((a,b)=>(a.y0??0)-(b.y0??0))]).filter(g=>g[1].length);
  return `<h2>Contos</h2><p class="sub">Histórias reais contadas no mapa, com câmera, setas, fotos e linha do tempo.</p>
- <div class="prev"><img class="pim" src="${esc(cov(sel))}" alt=""><div class="pv"><p class="meta">${esc(sel.group||'')} · ${esc(sel.place)} · ${esc(sel.period)}${sel.ok?` · ${sel.steps.length} capítulos`:''}</p>
+ <div class="prev"><div class="ph"><i class="bg" style="background-image:url('${esc(cov(sel))}')"></i><img class="pim" src="${esc(cov(sel))}" alt=""><span class="pst">${esc(sel.group||'Conto')}</span></div><div class="pv"><p class="meta"><span>${esc(sel.place)}</span><span>${esc(sel.period)}</span>${sel.ok?`<span>${sel.steps.length} capítulos</span>`:''}</p>
  <h3>${esc(sel.title)}</h3><p>${esc(sel.lead)}</p>
  ${sel.ok?`<button class="btn" data-story="${esc(sel.id)}">Iniciar conto <svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>`:`<span class="soonb">Em breve</span>`}</div></div>
  ${groups.map(([g,xs])=>`<details class="sgrp" ${ST.closed&&ST.closed[g]?'':'open'} data-g="${esc(g)}"><summary>${esc(g)}<span>${xs.filter(x=>x.ok).length} de ${xs.length} prontos</span></summary>
@@ -1068,9 +1093,9 @@ const TTS={ok:typeof speechSynthesis!=='undefined'&&typeof SpeechSynthesisUttera
 const RATES=[.75,1,1.25,1.5,1.75,2],fmtR=r=>String(r).replace('.',',')+'×';
 const IC_PLAY='<svg class="i" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/></svg>',IC_PAUSE='<svg class="i" viewBox="0 0 24 24"><path d="M7 5h3v14H7zM14 5h3v14h-3z" fill="currentColor" stroke="none"/></svg>',IC_AUTO='<svg class="i" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>';
 function ttsButtons(){
- if(cineOK(ST.s))return `<span class="ttsb"><button class="tb on" data-tts="cine" aria-label="Assistir o conto narrado" title="O mapa se move com a narração">${IC_FILM}<span>Assistir</span></button>${TTS.ok?`<button class="tb rt${TTS.set?' open':''}" data-tts="set" aria-expanded="${TTS.set}" title="Velocidade e voz">${fmtR(S.ttsRate||1)}</button>`:''}</span>`;
+ if(cineOK(ST.s))return `<span class="ttsb"><button class="tb on" data-tts="cine" aria-label="Assistir o conto narrado" title="O mapa se move com a narração">${IC_FILM}<span>Assistir</span></button>${TTS.ok?`<button class="tb rt${TTS.set?' open':''}" data-tts="set" aria-expanded="${TTS.set}" title="Velocidade e voz">${fmtR(S.ttsRate||1)}<small class="vz">· voz</small></button>`:''}</span>`;
  if(!TTS.ok)return '';const p=TTS.state==='play';
- return `<span class="ttsb"><button class="tb${p?' on':''}" data-tts="play" aria-label="${p?'Pausar leitura':'Ouvir capítulo'}">${p?IC_PAUSE:IC_PLAY}<span>${p?'Pausar':TTS.state==='pause'?'Continuar':'Ouvir'}</span></button><button class="tb${S.ttsAuto?' on':''}" data-tts="auto" aria-pressed="${!!S.ttsAuto}" title="Ler cada capítulo assim que ele abrir">${IC_AUTO}<span class="lg">Automático</span><span class="sm">Auto</span></button><button class="tb rt${TTS.set?' open':''}" data-tts="set" aria-expanded="${TTS.set}" title="Velocidade e voz">${fmtR(S.ttsRate||1)}</button></span>`;
+ return `<span class="ttsb"><button class="tb${p?' on':''}" data-tts="play" aria-label="${p?'Pausar leitura':'Ouvir capítulo'}">${p?IC_PAUSE:IC_PLAY}<span>${p?'Pausar':TTS.state==='pause'?'Continuar':'Ouvir'}</span></button><button class="tb${S.ttsAuto?' on':''}" data-tts="auto" aria-pressed="${!!S.ttsAuto}" title="Ler cada capítulo assim que ele abrir">${IC_AUTO}<span class="lg">Automático</span><span class="sm">Auto</span></button><button class="tb rt${TTS.set?' open':''}" data-tts="set" aria-expanded="${TTS.set}" title="Velocidade e voz">${fmtR(S.ttsRate||1)}<small class="vz">· voz</small></button></span>`;
 }
 function ttsUI(){
  const b=pc.querySelector('.ttsb');if(b)b.outerHTML=ttsButtons();
@@ -1109,8 +1134,8 @@ function vName(x){let t=x.name.replace(/^Microsoft\s+/i,'').replace(/\s*[-–]\s
  if(/^pt[-_]PT/i.test(x.lang))t+=' (Portugal)';if(HQ.test(x.name))t+=' · natural';return t}
 function pickVoice(){if(!TTS.ok)return;const v=ttsVoices();ttsVoice=(S.ttsVoice&&v.find(x=>x.voiceURI===S.ttsVoice))||v[0]||null;
  if(TTS.set&&!(document.activeElement&&document.activeElement.matches('[data-ttsv]')))ttsSetUI()}
-function ttsSetHTML(){
- if(!TTS.ok||!TTS.set)return '<div class="ttsset" hidden></div>';
+function ttsSetHTML(force){
+ if(!TTS.ok||!(TTS.set||force))return '<div class="ttsset" hidden></div>';
  const r=S.ttsRate||1,v=ttsVoices(),hq=v.some(x=>HQ.test(x.name)),ua=navigator.userAgent;
  const tip=hq?'':/iPhone|iPad|Macintosh/.test(ua)&&!/Android/.test(ua)?'Dica: para uma voz bem melhor, baixe a voz “Luciana (Melhorada)” em Ajustes › Acessibilidade › Conteúdo Falado › Vozes › Português (Brasil).':/Windows/.test(ua)&&!/Edg\//.test(ua)?'Dica: no Windows, abra o atlas no navegador Edge. Ele traz vozes naturais (Francisca e Antônio), muito menos robóticas.':/Android/.test(ua)?'Dica: no Android, a voz vem do app “Serviços de Voz do Google”. Em Configurações › Acessibilidade › Saída de conversão de texto em voz dá para baixar uma voz de melhor qualidade.':'';
  return `<div class="ttsset"><b>Velocidade</b><div class="rts">${RATES.map(x=>`<button type="button" class="${x===r?'on':''}" data-tts="r:${x}">${fmtR(x)}</button>`).join('')}</div>
@@ -1142,7 +1167,7 @@ const IC_BK='<svg class="i" viewBox="0 0 24 24"><path d="M6.5 6v12"/><path d="M1
  IC_FW='<svg class="i" viewBox="0 0 24 24"><path d="M17.5 6v12"/><path d="M6 6.5l8.5 5.5L6 17.5z" fill="currentColor" stroke="none"/></svg>',
  IC_BOOK='<svg class="i" viewBox="0 0 24 24"><path d="M3 5.5c2.5-1 5.5-1 9 1v13c-3.5-2-6.5-2-9-1zM21 5.5c-2.5-1-5.5-1-9 1v13c3.5-2 6.5-2 9-1z"/></svg>',
  IC_FILM='<svg class="i" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="M10 8.8v6.4l5.4-3.2z" fill="currentColor" stroke="none"/></svg>';
-const cTxt=$('#cTxt'),cImg=$('#cImg'),cHead=$('#cHead'),cBar=$('#cBar'),cEnd=$('#cEnd'),cLead=$('#cLead');
+const cTxt=$('#cTxt'),cImg=$('#cImg'),cHead=$('#cHead'),cBar=$('#cBar'),cEnd=$('#cEnd'),cLead=$('#cLead'),cSet=$('#cSet');
 const sentences=t=>(speakable(t).match(/[^.!?…]+[.!?…]+["”»)]*\s*|[^.!?…]+$/g)||[]).map(x=>x.trim()).filter(Boolean);
 const replay=el=>{el.classList.remove('in');void el.offsetWidth;el.classList.add('in')};
 function cineTxt(st,b){
@@ -1152,16 +1177,20 @@ function cineTxt(st,b){
  if(b.ask){const e=st.kind==='epi';return {cls:'cask',h:`<small>${e?'Voltando à pergunta':'A pergunta deste conto'}</small>${esc(ST.s.ask)}`,s:(e?'Voltando à pergunta: ':'A pergunta deste conto: ')+ST.s.ask}}
  return {cls:'',h:rich(b.t),s:b.t};
 }
+// título do capítulo: aparece no alto, no centro, fica alguns segundos e some devagar
 function cineHead(){
- const s=ST.s,st=storyStep();
- cHead.innerHTML=`<span class="cs">${esc(s.title)}</span><span class="cn"><b>Capítulo ${ST.i+1} de ${s.steps.length}</b><i>${esc(st.y)}</i></span><h2>${esc(st.t)}</h2>`;replay(cHead);
+ const s=ST.s,st=storyStep();clearTimeout(CIN.ht);
+ cHead.innerHTML=`<small>Capítulo ${ST.i+1} de ${s.steps.length}</small><h2>${esc(st.t)}</h2>${st.y?`<span class="yr">${esc(st.y)}</span>`:''}`;
+ cHead.classList.remove('show');void cHead.offsetWidth;cHead.classList.add('show');
+ CIN.htEnd=performance.now()+4600+2300;CIN.ht=setTimeout(()=>{cHead.classList.remove('show');req()},4600);req();
 }
 function cineBar(){
  const st=storyStep();if(!st)return;const L=cineList(st);
  cBar.innerHTML=`<button data-c="prev" aria-label="Trecho anterior" title="Voltar (←)">${IC_BK}</button><button data-c="pp" class="pp" aria-label="${CIN.play?'Pausar':'Continuar'}" title="Pausar ou continuar (espaço)">${CIN.play?IC_PAUSE:IC_PLAY}</button><button data-c="next" aria-label="Próximo trecho" title="Avançar (→)">${IC_FW}</button>
  <span class="cdots">${L.slice(1).map((b,j)=>`<button data-cb="${j+1}" class="${j+1<CIN.k?'d':j+1===CIN.k?'on':''}" aria-label="Trecho ${j+1}"></button>`).join('')}</span>
- <button data-c="rate" title="Velocidade da voz">${fmtR(S.ttsRate||1)}</button><button data-c="read" title="Ler o texto do capítulo">${IC_BOOK}<span class="lg">Ler</span></button>`;
+ <button data-c="head" class="cch" title="${esc(st.t)}">${ST.i+1}/${ST.s.steps.length}</button><button data-c="set" aria-expanded="${!!CIN.set}" title="Velocidade e voz">${fmtR(S.ttsRate||1)}<span class="lg"> · voz</span></button><button data-c="read" title="Ler o texto do capítulo">${IC_BOOK}<span class="lg">Ler</span></button>`;
 }
+function cineSetUI(){cSet.hidden=!CIN.set;if(CIN.set)cSet.innerHTML=ttsSetHTML(true);cineBar();req()}
 function cineHush(){clearTimeout(CIN.tm);clearTimeout(CIN.wd);CIN.u=null;if(TTS.ok)speechSynthesis.cancel()}
 function cineCards(st,L,r){
  const b=L[r];CIN.side={};
@@ -1194,10 +1223,16 @@ function cinePlace(w,h,a,pref,avoid,A0,key,dflt){
   const [x0,y0]=C[s],x=cx(x0),y=cy(y0);
   let pen=Math.hypot(x-x0,y-y0)*1.5+(pref?(i?220+i*6:0):i*10);
   if(p[0]>x-8&&p[0]<x+w+8&&p[1]>y-8&&p[1]<y+h+8)pen+=2000;
-  for(const R of avoid){if(!R)continue;const ox=Math.max(0,Math.min(x+w,R.x+R.w)-Math.max(x,R.x)),oy=Math.max(0,Math.min(y+h,R.y+R.h)-Math.max(y,R.y));pen+=ox*oy/40}
+  for(const R of avoid){if(!R)continue;const ox=Math.max(0,Math.min(x+w,R.x+R.w)-Math.max(x,R.x)),oy=Math.max(0,Math.min(y+h,R.y+R.h)-Math.max(y,R.y));pen+=ox*oy*(R.wt||1)/40}
   if(CIN.side[key]===s)pen-=30;
   if(!best||pen<best.pen)best={x,y,pen,s};
  });
+ // saída de emergência: os cantos da área livre, quando todo lado perto da âncora cobre algo
+ if(best.pen>320)[['c1',A0.x0,A0.y0],['c2',A0.x1-w,A0.y0],['c3',A0.x0,A0.y1-h],['c4',A0.x1-w,A0.y1-h]].forEach(([s,x0,y0])=>{
+  const x=cx(x0),y=cy(y0);let pen=300+Math.hypot(x+w/2-p[0],y+h/2-p[1])*.15;
+  if(p[0]>x-8&&p[0]<x+w+8&&p[1]>y-8&&p[1]<y+h+8)pen+=2000;
+  for(const R of avoid){if(!R)continue;const ox=Math.max(0,Math.min(x+w,R.x+R.w)-Math.max(x,R.x)),oy=Math.max(0,Math.min(y+h,R.y+R.h)-Math.max(y,R.y));pen+=ox*oy*(R.wt||1)/40}
+  if(CIN.side[key]===s)pen-=30;if(pen<best.pen)best={x,y,pen,s}});
  CIN.side[key]=best.s;return {x:best.x,y:best.y,p};
 }
 const relR=(el,sr)=>{if(!el||el.offsetParent===null)return null;const r=el.getBoundingClientRect();return r.width?{x:r.left-sr.left,y:r.top-sr.top,w:r.width,h:r.height}:null};
@@ -1206,22 +1241,25 @@ function cineLayout(){
  if(wide){const t=tl.style.display==='flex'?tl.getBoundingClientRect():null;cBar.style.left=(t?t.left-sr.left+t.width/2:W/2)+'px';cBar.style.bottom=(t?sr.bottom-t.top+10:16)+'px'}
  else{cBar.style.left='';cBar.style.bottom='';cine.style.setProperty('--cbh',(cBar.offsetHeight+18)+'px')}
  cImg.style.setProperty('--ih',Math.round(wide?clamp(H*.27,150,250):clamp(H*.16,90,124))+'px');
- const bb=cBar.getBoundingClientRect(),hb=cHead.getBoundingClientRect();
- const A0={x0:12,y0:hb.bottom-sr.top+10,x1:W-12,y1:bb.top-sr.top-10};
+ const bb=cBar.getBoundingClientRect(),hd=performance.now()<(CIN.htEnd||0)?relR(cHead,sr):null;
+ const A0={x0:12,y0:12,x1:W-12,y1:bb.top-sr.top-10};
+ if(hd)hd.wt=6;
  if(!wide&&!cTxt.hidden)A0.y1=cTxt.getBoundingClientRect().top-sr.top-10;
  const f=n=>n.toFixed(1),dot=p=>`<circle cx="${f(p[0])}" cy="${f(p[1])}" r="5"/>`;
  const line=(p,R)=>{const q=[clamp(p[0],R.x,R.x+R.w),clamp(p[1],R.y,R.y+R.h)];return Math.hypot(q[0]-p[0],q[1]-p[1])>12?`<line x1="${f(p[0])}" y1="${f(p[1])}" x2="${f(q[0])}" y2="${f(q[1])}"/>`:''};
- const avoid=[relR($('.rail'),sr),relR(mini,sr)];
+ const tap=CIN.ta&&!cTxt.hidden&&visible(CIN.ta)?pr(CIN.ta):null;
+ const avoid=[relR($('.rail'),sr),relR(mini,sr),hd,...(CIN.obs||[]),tap&&{x:tap[0]-14,y:tap[1]-14,w:28,h:28,wt:20}];
  let lead='',IR=null;
  if(!cImg.hidden&&CIN.img){const w=cImg.offsetWidth,h=cImg.offsetHeight,pl=cinePlace(w,h,CIN.img.at,CIN.img.s,avoid,A0,'img');
-  IR={x:pl.x,y:pl.y,w,h};cImg.style.transform=`translate(${f(pl.x)}px,${f(pl.y)}px)`;if(pl.p)lead+=line(pl.p,IR)+dot(pl.p)}
+  IR={x:pl.x-10,y:pl.y-10,w:w+20,h:h+20,wt:60};cImg.style.transform=`translate(${f(pl.x)}px,${f(pl.y)}px)`;if(pl.p)lead+=line(pl.p,{x:pl.x,y:pl.y,w,h})+dot(pl.p)}
  if(!cTxt.hidden){
   if(!wide){cTxt.style.transform='';const p=CIN.ta&&visible(CIN.ta)?pr(CIN.ta):null;if(p&&p[1]<A0.y1)lead+=dot(p)}
   else{const w=cTxt.offsetWidth,h=cTxt.offsetHeight;
-   const pl=CIN.center?{x:(A0.x0+A0.x1-w)/2,y:(A0.y0+A0.y1-h)/2,p:null}:cinePlace(w,h,CIN.ta,CIN.ts,[IR,...avoid],A0,'txt');
+   const pl=CIN.center?{x:(A0.x0+A0.x1-w)/2,y:(A0.y0+A0.y1-h)/2,p:null}:cinePlace(w,h,CIN.ta,CIN.ts,[IR,...avoid.slice(0,-1)],A0,'txt');
    cTxt.style.transform=`translate(${f(pl.x)}px,${f(pl.y)}px)`;if(pl.p)lead+=line(pl.p,{x:pl.x,y:pl.y,w,h})+dot(pl.p)}
  }
  if(lead!==CIN.lead){cLead.innerHTML=lead;CIN.lead=lead}
+ if(!cSet.hidden){const sb=cBar.querySelector('[data-c="set"]');const r=sb?relR(sb,sr):null;if(r&&wide)cSet.style.transform=`translate(${f(clamp(r.x+r.w/2-cSet.offsetWidth/2,12,W-12-cSet.offsetWidth))}px,${f(r.y-cSet.offsetHeight-12)}px)`;else cSet.style.transform=`translate(0,${f(bb.top-sr.top-cSet.offsetHeight-10)}px)`}
 }
 // narração: frase por frase; sem voz no aparelho, o texto avança no tempo de leitura
 function cineSay(){
@@ -1242,6 +1280,7 @@ function cineBeat(r){
  const st=storyStep();if(!st)return;const L=cineList(st);r=clamp(r,0,L.length-1);
  cineHush();const now=performance.now();
  for(let j=0;j<L.length;j++){if(j>r)CIN.bt[j]=null;else if(j<r&&CIN.bt[j]==null)CIN.bt[j]=-1e9}
+ if(r===0&&CIN.k>0)cineHead();
  CIN.bt[r]=now;CIN.last=now;CIN.k=r;CIN.c=0;CIN.done=false;cEnd.hidden=true;
  let cam=null;for(let j=r;j>=0&&!cam;j--)cam=j?L[j].cam:st.cam;
  // na tela estreita do celular, a câmera abre um pouco mais para não perder o contexto
@@ -1250,6 +1289,7 @@ function cineBeat(r){
  if(CIN.play)cineSay();
 }
 function cineEnter(){CIN.bt=[];CIN.cam=null;CIN.img=undefined;cineHead();cineBeat(0)}
+function cineTitleAgain(){if(CIN.on)cineHead()}
 function cineNext(){const st=storyStep();if(!st)return;if(CIN.k<cineList(st).length-1)cineBeat(CIN.k+1);else if(ST.i<ST.s.steps.length-1)goStep(ST.i+1);else cineFinish()}
 function cinePrev(){if(CIN.k>0)cineBeat(CIN.k-1);else if(ST.i>0)goStep(ST.i-1);else cineBeat(0)}
 function cinePlay(){if(CIN.done)return cineAgain();CIN.play=true;cineBar();cineSay()}
@@ -1264,7 +1304,7 @@ function cineStart(){
  document.body.classList.add('cine');resize();cineEnter();
 }
 function cineExit(quiet){
- if(!CIN.on)return;cinePause();CIN.on=false;CIN.done=false;cEnd.hidden=true;document.body.classList.remove('cine');resize();
+ if(!CIN.on)return;cinePause();CIN.on=false;CIN.set=false;cSet.hidden=true;clearTimeout(CIN.ht);CIN.htEnd=0;cHead.classList.remove('show');CIN.done=false;cEnd.hidden=true;document.body.classList.remove('cine');resize();
  if(!quiet&&ST.s){showPanel();pc.scrollTop=0;const st=storyStep();if(st&&st.cam)camTo(st.cam[0],st.cam[1],st.cam[2])}
  req();
 }
@@ -1276,21 +1316,27 @@ cine.addEventListener('click',e=>{
  if(d.c==='pp')CIN.play?cinePause():cinePlay();
  else if(d.c==='prev')cinePrev();
  else if(d.c==='next')cineNext();
- else if(d.c==='rate'){const i=RATES.indexOf(S.ttsRate||1);S.ttsRate=RATES[(i+1)%RATES.length];save();cineBar();if(CIN.play){cineHush();cineSay()}}
+ else if(d.c==='set'){CIN.set=!CIN.set;cineSetUI()}
+ else if(d.c==='head')cineHead();
+ else if(d.tts&&d.tts.startsWith('r:')){S.ttsRate=+d.tts.slice(2);save();cineSetUI();if(CIN.play){cineHush();cineSay()}}
  else if(d.c==='read')cineExit();
  else if(d.c==='lb'){const st=storyStep(),x=CIN.img&&st.img&&st.img[CIN.img.i||0];if(x){CIN.resume=CIN.play;if(CIN.play)cinePause();openLb(x)}}
  else if(d.c==='desc'){const o=b.parentElement.classList.toggle('open');b.setAttribute('aria-expanded',o);req()}
  else if(d.c==='quiz'){cineExit();setTimeout(()=>{const q=pc.querySelector('.squiz');if(q)q.scrollIntoView({behavior:'smooth',block:'start'})},350)}
  else if(d.c==='again')cineAgain();
 });
+cine.addEventListener('change',e=>{const t=e.target;if(t.matches&&t.matches('[data-ttsv]')){S.ttsVoice=t.value;save();pickVoice();if(CIN.play){cineHush();cineSay()}else ttsSample()}});
 window.__atlas={ST,CIN,cineList,storyStep}; // para testes automáticos
+const plain=t=>esc(t).replace(/_(.+?)_/g,'<i>$1</i>').replace(/\[\[(.+?)\|(.+?)\]\]/g,'$1');
+const IC_QZ='<svg class="i" viewBox="0 0 24 24"><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.6-3 4.5"/><circle cx="12" cy="18" r=".6" fill="currentColor"/><circle cx="12" cy="12" r="9.5"/></svg>';
 function quizHTML(qz){
- const qa=ST.qa||{},ok=qz.filter((x,i)=>qa[i]===x.a).length,done=qz.every((x,i)=>qa[i]!==undefined);
- return `<section class="squiz"><h3>Teste sua memória</h3><p class="sub">Tentar lembrar fixa a história melhor do que reler.</p>
- ${qz.map((x,i)=>{const r=qa[i];return `<div class="qz"><p class="qq"><b>${i+1}.</b> ${rich(x.q)}</p>
- ${x.o.map((o,j)=>`<button class="qo${r===undefined?'':j===x.a?' ok':j===r?' no':' dim'}" data-qz="${i}:${j}" ${r===undefined?'':'disabled'}>${rich(o)}</button>`).join('')}
- ${r===undefined?'':`<p class="qe"><b>${r===x.a?'Isso mesmo.':'Não foi bem assim.'}</b> ${rich(x.e)}</p>`}</div>`}).join('')}
- ${done?`<p class="qsc">Você acertou ${ok} de ${qz.length}.${ok<qz.length?' <button class="lk" data-qz="reset">Tentar de novo</button>':''}</p>`:''}</section>`;
+ const qa=ST.qa||{},ok=qz.filter((x,i)=>qa[i]===x.a).length,n=qz.filter((x,i)=>qa[i]!==undefined).length,done=n===qz.length;
+ const msg=ok===qz.length?'Acertou tudo. A história ficou na memória!':ok>=qz.length/2?'Muito bem. Releia as explicações das que errou.':'Vale a pena assistir de novo e tentar outra vez.';
+ return `<section class="squiz"><div class="qh"><span class="qi">${IC_QZ}</span><div><h3>Teste sua memória</h3><p>Tentar lembrar fixa a história melhor do que reler.${n&&!done?` · ${n} de ${qz.length} respondidas`:''}</p></div></div>
+ ${qz.map((x,i)=>{const r=qa[i];return `<div class="qz"><p class="qq"><span class="qn">${i+1}</span><span>${plain(x.q)}</span></p>
+ ${x.o.map((o,j)=>`<button class="qo${r===undefined?'':j===x.a?' ok':j===r?' no':' dim'}" data-qz="${i}:${j}" ${r===undefined?'':'disabled'}><span class="ql">${r!==undefined&&j===x.a?'✓':r===j?'✕':'ABCDE'[j]}</span><span>${plain(o)}</span></button>`).join('')}
+ ${r===undefined?'':`<p class="qe${r===x.a?'':' no'}"><b>${r===x.a?'Isso mesmo.':'Não foi bem assim.'}</b>${rich(x.e)}</p>`}</div>`}).join('')}
+ ${done?`<div class="qsc"><b class="n">${ok}<small>/${qz.length}</small></b><span>${msg}</span>${ok<qz.length?'<button class="btn alt" data-qz="reset">Tentar de novo</button>':''}</div>`:''}</section>`;
 }
 function figHTML(st){
  const im=st.img||[];if(!im.length)return '';const k=clamp(ST.im||0,0,im.length-1),x=im[k];
