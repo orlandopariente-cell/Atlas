@@ -56,7 +56,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-v
 .scale{display:flex;flex-direction:column;align-items:center;font-size:12px;color:#cfdbe5;line-height:1.1}
 .scale i{display:block;height:6px;border:2px solid #eef4f9;border-top:0;margin-top:2px}
 /* panel */
-#wins{position:absolute;top:12px;right:12px;z-index:3;width:min(var(--pw,370px),calc(100% - 24px));max-height:calc(100% - 24px);display:flex;flex-direction:column;gap:10px}
+#wins{position:absolute;top:12px;left:12px;z-index:3;width:min(var(--pw,370px),calc(100% - 24px));max-height:calc(100% - 24px);display:flex;flex-direction:column;gap:10px}
 aside{position:relative;display:flex;flex-direction:column;background:var(--panel);color:var(--ink);border-radius:18px;box-shadow:0 16px 48px rgba(0,0,0,.45);min-height:0;flex:0 1 auto}
 aside[hidden]{display:none}
 #bwin{max-height:48%}#bwin .ph{cursor:default;padding-left:20px}
@@ -94,6 +94,33 @@ dt{color:var(--muted)}dd{margin:0}
 .mi .mt{flex:1}.mi .mt b{display:block;font:600 17px/1.25 Outfit,Inter,sans-serif}.mi .mt small{display:block;color:var(--muted);font-size:13.5px;line-height:1.35;margin-top:2px}
 .mi .nbad{flex:none;min-width:26px;height:26px;border-radius:13px;background:var(--accent);color:#fff;font:700 13px/26px Inter,sans-serif;text-align:center;padding:0 8px}
 .mi>.i{color:var(--muted);width:18px;height:18px}
+/* menu: capa com o título, atividades, ferramentas e rodapé com a versão */
+.mhero{position:relative;z-index:2;margin:2px 0 16px;padding:22px 18px 18px;border-radius:20px;text-align:center;color:#fff;
+ background:radial-gradient(120% 90% at 50% 0%,#24507f 0%,#12294a 55%,#0a1628 100%)}
+.mhero:before{content:"";position:absolute;inset:0;border-radius:inherit;opacity:.55;pointer-events:none;
+ background-image:radial-gradient(1.2px 1.2px at 12% 22%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 82% 18%,#fff 50%,transparent 51%),radial-gradient(1.4px 1.4px at 70% 72%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 24% 78%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 92% 52%,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 6% 58%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 46% 12%,#fff 50%,transparent 51%)}
+.mlogo{position:relative;width:74px;height:74px;margin:0 auto 10px;display:block;filter:drop-shadow(0 6px 18px rgba(80,160,255,.45))}
+.mlogo .spin{animation:mspin 18s linear infinite;transform-origin:37px 37px}
+@keyframes mspin{to{transform:rotate(360deg)}}
+.mtitle{position:relative;margin:0;font:600 32px/1.05 Outfit,Inter,sans-serif;letter-spacing:-.01em}.mtitle span{color:#ff8a6b}
+.mtag{position:relative;margin:7px 0 0;font:600 11.5px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#a9c4de}
+.mhelp{position:absolute;top:10px;right:10px;z-index:2}
+.mhelp>button{all:unset;box-sizing:border-box;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);color:#fff;font:700 15px Inter,sans-serif;cursor:help;border:1px solid rgba(255,255,255,.25)}
+.mhelp>button:hover,.mhelp>button:focus-visible{background:rgba(255,255,255,.26)}
+.mhelp .tipx{display:none;position:absolute;right:0;top:38px;width:min(290px,72vw);text-align:left;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font:13.5px/1.5 Inter,sans-serif;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.mhelp:hover .tipx,.mhelp:focus-within .tipx{display:block}
+.mhelp .tipx b{display:block;font:600 12px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.mhelp .tipx ul{margin:0;padding-left:17px}.mhelp .tipx li{margin:3px 0}
+.msec{font:700 11.5px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:18px 2px 8px}
+.menu{margin-top:0}
+.mtools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mtl{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:16px;padding:14px 6px 12px;cursor:pointer;font:600 13px/1.25 Inter,sans-serif;text-align:center;transition:border-color .15s,background .15s}
+.mtl:hover{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 6%,var(--panel))}
+.mtl .i{width:26px;height:26px;color:var(--accent)}
+.mtl small{font:500 11.5px Inter,sans-serif;color:var(--muted)}
+.mtl.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--panel))}.mtl.on small{color:var(--accent);font-weight:700}
+.mfoot{margin:22px 0 2px;padding-top:12px;border-top:1px solid var(--line);text-align:center;font-size:12px;color:var(--muted);line-height:1.6}
+.mfoot b{color:var(--ink);font-weight:600}.mfoot .ver{display:inline-block;font:700 11px Inter,sans-serif;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:1px 9px;margin-right:4px;color:var(--ink)}
 .lk.back{display:inline-flex;align-items:center;gap:2px;text-decoration:none;min-height:34px;margin:-6px 0 2px -4px;font-weight:600;color:var(--muted)}.lk.back:hover{color:var(--accent)}.lk.back .i{width:18px;height:18px}
 .sw.opt{background:var(--soft);border-radius:12px;padding:6px 14px;margin:12px 0}
 /* quiz: opções antes de começar */
@@ -108,6 +135,40 @@ dt{color:var(--muted)}dd{margin:0}
 .qopt.sm{padding:6px 14px;border-radius:999px;min-height:36px}.qopt.sm.on{background:var(--accent);color:#fff}
 .qset .hint{margin:-6px 0 10px}
 .btn.wide{width:100%;justify-content:center}
+.qopts.five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.qopt.col{flex-direction:column;align-items:center;gap:0;padding:7px 4px;border-radius:12px;text-align:center}.qopt.col b{font-size:13.5px}.qopt.col small{font-size:11px}
+.qopt.sm.col.on small{color:rgba(255,255,255,.85)}
+/* o jogo em andamento: um cartão destacado, tudo centralizado */
+#wins.col.game{box-shadow:inset -4px 0 0 var(--accent),6px 0 28px rgba(0,0,0,.35)}
+.qarena{position:relative;text-align:center;border:2px solid var(--accent);border-radius:20px;padding:12px 16px 16px;margin:4px 0 10px;
+ background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 13%,var(--panel)),var(--panel) 46%);box-shadow:0 10px 30px color-mix(in srgb,var(--accent) 18%,transparent)}
+.qarena.end{border-color:var(--muted)}
+.qlive{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 8px;font:700 11.5px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.qarena.end .qlive{color:var(--muted)}
+.qlive .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);animation:qdot 1.2s ease-in-out infinite}.qarena.end .qlive .dot{animation:none;background:var(--muted)}
+@keyframes qdot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+.qlive .qchip{letter-spacing:0;text-transform:none;font-weight:600}
+.qlives{display:flex;justify-content:center;gap:4px;margin:8px 0 2px;flex-wrap:wrap}
+.qlives i{width:16px;height:15px;background:#e5484d;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21.5 10.3 20C4.2 14.6 0 10.9 0 6.4 0 2.8 2.8 0 6.4 0c2 0 4 .9 5.6 2.4C13.6.9 15.6 0 17.6 0 21.2 0 24 2.8 24 6.4c0 4.5-4.2 8.2-10.3 13.6z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21.5 10.3 20C4.2 14.6 0 10.9 0 6.4 0 2.8 2.8 0 6.4 0c2 0 4 .9 5.6 2.4C13.6.9 15.6 0 17.6 0 21.2 0 24 2.8 24 6.4c0 4.5-4.2 8.2-10.3 13.6z'/%3E%3C/svg%3E") center/contain no-repeat}
+.qlives i.lost{background:var(--line)}
+.qask{margin:10px 0 4px}.qask .fl{margin:6px auto 0;display:block}
+.qlab{font:700 12px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:6px 0 2px}
+.qname{font:600 40px/1.08 Outfit,Inter,sans-serif;margin:2px 0 4px;color:var(--ink);text-wrap:balance}.qname.sm{font-size:26px;margin-top:8px}
+.qtip{font-size:13px;color:var(--muted);margin:6px 0 0}
+.qres{margin:12px 0 4px;padding:10px 12px;border-radius:12px;font-size:14.5px;line-height:1.45}.qres b{display:block;font:600 17px Outfit,Inter,sans-serif;margin-bottom:2px}
+.qres.ok{background:color-mix(in srgb,#2e9e5b 13%,var(--panel));color:var(--ink)}.qres.ok b{color:#2e9e5b}
+.qres.no{background:color-mix(in srgb,#d62f1f 11%,var(--panel));color:var(--ink)}.qres.no b{color:#d62f1f}
+.qbtns{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.qover{margin:10px 0 0}.qover .qbig{font:600 64px/1 Outfit,Inter,sans-serif;color:var(--accent);margin:4px 0 0}.qover p{margin:4px 0}
+.qarena .qstat{margin:14px 0 0}.qstat small{font-size:14px;color:var(--muted)}
+#qh{text-align:center;margin:4px 0 0}
+/* aviso da pergunta sobre o mapa */
+#qpill{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:2;display:flex;align-items:center;gap:10px;max-width:calc(100% - 32px);background:var(--glass);backdrop-filter:blur(8px);color:#fff;border:2px solid var(--accent);border-radius:999px;padding:7px 14px 7px 16px;font-size:15px;white-space:nowrap;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+#qpill[hidden]{display:none}
+#qpill b{font:600 19px Outfit,Inter,sans-serif}#qpill .qk{color:#c8d6e2;font-size:13.5px}#qpill .qk.ok{color:#6fdc9a;font-weight:700}#qpill .qk.no{color:#ff8f80;font-weight:700}
+#qpill.right{border-color:#2e9e5b}#qpill.wrong,#qpill.over{border-color:#d62f1f}
+#qpill .ql{color:#ff6b6b;letter-spacing:1px;font-size:14px}#qpill .ql s{color:rgba(255,255,255,.25);text-decoration:none}
+#qpill .qs2{font:600 13px Inter,sans-serif;background:rgba(255,255,255,.12);border-radius:999px;padding:2px 9px}
 .qtop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px}.qtop h2{margin:0}
 .qchip{font:600 12.5px Inter,sans-serif;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--muted)}
 .qtop .lk{min-height:30px}
@@ -264,6 +325,9 @@ blockquote cite{display:block;margin-top:8px;font-style:normal;color:var(--muted
  #wins aside{border-radius:0;box-shadow:none;background:none}
  #bwin{border-top:1px solid var(--line);max-height:50%}
  #projs button{font-size:13.5px;padding:0 10px}
+ #qpill{top:12px;left:76px!important;right:12px;transform:none;flex-wrap:wrap;border-radius:16px;gap:4px 8px;white-space:normal;font-size:13px}#qpill b{font-size:16px}
+ .mhero{padding:14px 14px 12px;margin-bottom:10px}.mlogo{width:50px;height:50px;margin-bottom:6px}.mtitle{font-size:25px}.mtag{font-size:10.5px}
+ .qopts.five{grid-template-columns:repeat(3,minmax(0,1fr))}.mtools .mtl small{display:none}
  #show{top:auto;bottom:16px}
  .rail{bottom:auto;top:12px;left:12px}
  #mini{display:none!important}
@@ -387,6 +451,7 @@ body.cine.cpaused .track .ln i,body.cine.cpaused .track button.done i,body.cine.
  </div>
  <canvas id="mini" width="96" height="96" aria-hidden="true"></canvas>
  <div id="where" aria-live="polite"></div>
+ <div id="qpill" aria-live="polite" hidden></div>
  <div id="tl">
   <button id="tlPrev" aria-label="Capítulo anterior"><svg class="i" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
   <div class="track" id="track"></div>
@@ -498,11 +563,11 @@ let S={view:'globe',proj:'natural',lon:45,tilt:8,k:1,my:0,mode:'explore',pts:[],
 try{Object.assign(S,JSON.parse(localStorage.getItem('atlas-v1')||'{}'))}catch(e){}
 const hot=window.claude?.hot?.data;if(hot&&hot.S)Object.assign(S,hot.S);
 S.sel=null;S.states=false;if(!STYLES[S.style])S.style='atlas'; // os estados do Brasil começam desligados
-const save=()=>{try{localStorage.setItem('atlas-v1',JSON.stringify({view:S.view,proj:S.proj,lon:S.lon,tilt:S.tilt,k:S.k,my:S.my,mode:S.mode,pts:S.pts,labels:S.labels,states:S.states,flags:S.flags,story:S.story,lines:S.lines,tissot:S.tissot,bloc:S.bloc,style:S.style,pf:S.pf,ttsAuto:S.ttsAuto,ttsRate:S.ttsRate,ttsVoice:S.ttsVoice}))}catch(e){}};
+const save=()=>{try{localStorage.setItem('atlas-v1',JSON.stringify({view:S.view,proj:S.proj,lon:S.lon,tilt:S.tilt,k:S.k,my:S.my,mode:S.mode,pts:S.pts,labels:S.labels,states:S.states,flags:S.flags,story:S.story,lines:S.lines,tissot:S.tissot,qtop:S.qtop,qdiff:Q.diff,bloc:S.bloc,style:S.style,pf:S.pf,ttsAuto:S.ttsAuto,ttsRate:S.ttsRate,ttsVoice:S.ttsVoice}))}catch(e){}};
 window.claude?.hot?.snapshot?.(()=>({S:{...S,sel:null}}));
 
 let F=[],SF=[],byId={},hover=null,L50=null,spin=!reduce&&S.pts.length===0&&S.mode!=='story';
-const Q={on:false,kind:'name',target:null,bad:null,state:'ask',score:0,tries:0,streak:0,best:0,queue:[],scope:'',n:0};
+const Q={on:false,kind:'name',target:null,bad:null,state:'ask',score:0,tries:0,streak:0,best:0,queue:[],scope:'',n:0,diff:'facil',miss:0,over:false};if(S.qdiff)Q.diff=S.qdiff;
 
 /* ---------- flags ---------- */
 let FL={ids:[]},FLI={};const FIMG=new Image();
@@ -1044,7 +1109,7 @@ const zoomBy=f=>{if(!resting())return;const k0=S.k,m0=myB;spin=false;run(260,e=>
 $('#zin').onclick=()=>zoomBy(1.6);$('#zout').onclick=()=>zoomBy(1/1.6);
 const tip=$('#tip');
 function showTip(f,x,y){
- if(!f||(Q.on&&Q.state==='ask')){tip.style.display='none';return}
+ if(!f||Q.on){tip.style.display='none';return}
  const p=f.properties;tip.innerHTML=`${flagHTML(p.id,20)}${esc(p.pt)}<small>${p.cap?'Capital: '+esc(p.cap):esc(p.sub)}</small>`;
  tip.style.display='block';tip.style.left=Math.min(x,W-270)+'px';tip.style.top=y+'px';
 }
@@ -1071,12 +1136,17 @@ function quizNext(){
  else{const pool=quizPool().filter(f=>f!==Q.target);Q.target=pool[Math.floor(Math.random()*pool.length)]}
  panel();req();
 }
+// dificuldade: quantos erros terminam o jogo (0 = sem fim)
+const QDIFF=[['livre','Treino','sem fim',0],['facil','Fácil','10 erros',10],['medio','Médio','5 erros',5],['dificil','Difícil','3 erros',3],['hard','Hardcore','1 erro',1]];
+const qMax=()=>(QDIFF.find(x=>x[0]===Q.diff)||QDIFF[1])[3];
 function quizClick(f){
+ if(Q.over)return;
  if(Q.state!=='ask'){quizNext();return}
  if(!f)return;
  Q.tries++;
  if(f===Q.target){Q.score++;Q.streak++;Q.best=Math.max(Q.best,Q.streak);Q.state='right'}
- else{Q.streak=0;Q.state='wrong';Q.bad=f;Q.queue.push({f:Q.target,at:Q.n+3});flyTo(Q.target,3)}
+ else{Q.streak=0;Q.state='wrong';Q.bad=f;Q.miss++;Q.queue.push({f:Q.target,at:Q.n+3});flyTo(Q.target,3);
+  if(qMax()&&Q.miss>=qMax()){Q.over=true;S.qtop=S.qtop||{};const k=Q.diff+'|'+Q.kind+'|'+Q.scope;Q.newTop=Q.score>(S.qtop[k]||0);if(Q.newTop)S.qtop[k]=Q.score;Q.top=S.qtop[k]||0;save()}}
  panel();req();
 }
 
@@ -1202,7 +1272,7 @@ function measureBox(){
  const P=S.pts;let tot=0,segs=[],str=0,strOk=G<.001&&resting()&&P.length>1;
  for(let i=1;i<P.length;i++){const d=km(P[i-1],P[i]);tot+=d;segs.push(d);if(strOk){const s=straightKm(P[i-1],P[i]);if(s==null)strOk=false;else str+=s}}
  const projName={natural:'Natural Earth',equirect:'equiretangular',mercator:'Mercator'}[S.proj];
- return `<h2>Medir distâncias</h2><p class="sub">Clique no ${B.key==='globe'?'globo':'mapa'} para marcar pontos. Eles continuam no lugar quando você troca entre globo e mapa.</p>
+ return `${backBtn()}<h2>Medir distâncias</h2><p class="sub">Clique no ${B.key==='globe'?'globo':'mapa'} para marcar pontos. Eles continuam no lugar quando você troca entre globo e mapa.</p>
  ${P.length?`<ol>${P.map((p,i)=>`<li>${esc(p[2]||'Ponto')} <span class="hint">${nf1.format(Math.abs(p[1]))}°${p[1]>=0?'N':'S'}, ${nf1.format(Math.abs(p[0]))}°${p[0]>=0?'L':'O'}</span>${i?` <span class="hint">· +${nf.format(segs[i-1])} km</span>`:''}</li>`).join('')}</ol>`:''}
  ${P.length>1?`<p class="hint">Distância total pela rota mais curta</p><p class="big">${nf.format(tot)} km</p><p class="hint">Cerca de ${nf1.format(tot/850+.5)} h de voo comercial (850 km/h, sem escalas)</p>`:''}
  ${strOk&&str>tot*1.005?`<div class="note">A linha tracejada é a reta neste mapa (${projName}). Seguindo-a, a viagem teria <b>${nf.format(str)} km</b>, ${nf.format((str/tot-1)*100)}% a mais. A rota mais curta numa esfera é um arco de círculo máximo, que no mapa plano parece curvo.</div><div class="bar" aria-hidden="true"><i style="width:${Math.min(100,tot/str*100)}%"></i></div><p class="hint">Barra: rota mais curta em proporção à linha reta do mapa.</p>`:''}
@@ -1224,22 +1294,45 @@ function quizBox(){
  <div class="qopts two"><button class="qopt${Q.kind==='name'?' on':''}" data-qk="name" aria-pressed="${Q.kind==='name'}">${IC_PIN}<span><b>Pelo nome</b><small>“Onde fica ${br?'a Bahia':'o Peru'}?”</small></span></button><button class="qopt${Q.kind==='flag'?' on':''}" data-qk="flag" aria-pressed="${Q.kind==='flag'}">${IC_FLAG}<span><b>Pela bandeira</b><small>“De ${br?'que estado':'que país'} é esta bandeira?”</small></span></button></div>
  <div class="qs"><i>2</i>Em que parte do mundo?</div>
  <div class="qopts">${QREG.map(([v,l])=>`<button class="qopt sm${Q.scope===v?' on':''}" data-scope="${v}" aria-pressed="${Q.scope===v}">${l}</button>`).join('')}</div>
- <p class="hint">${n} ${br?'estados':'países'} no sorteio${Q.best?` · seu recorde: ${Q.best} acertos seguidos`:''}</p></div>
+ <p class="hint">${n} ${br?'estados':'países'} no sorteio</p>
+ <div class="qs"><i>3</i>Quantos erros até o fim do jogo?</div>
+ <div class="qopts five">${QDIFF.map(([v,l,d])=>`<button class="qopt sm col${Q.diff===v?' on':''}" data-qd="${v}" aria-pressed="${Q.diff===v}"><b>${l}</b><small>${d}</small></button>`).join('')}</div></div>
  <button class="btn big wide" data-act="start">${IC_PLAY}Iniciar o quiz</button>`;
  }
- const t=Q.target?Q.target.properties:null;
- const flagMode=Q.kind==='flag';
- let msg='';
- if(Q.state==='right')msg=`<p class="note"><b>Acertou!</b> ${flagMode?`Essa é a bandeira de <b>${esc(t.pt)}</b>, que`:esc(t.pt)} fica ${t.kind?'na região '+esc(t.reg):'em '+esc(t.sub||t.reg)}${t.cap?`; a capital é ${esc(t.cap)}`:''}.</p>`;
- if(Q.state==='wrong')msg=`<p class="note">Você clicou em <b>${esc(Q.bad.properties.pt)}</b>. ${flagMode?`A bandeira é de <b>${esc(t.pt)}</b>, destacado no mapa`:`${esc(t.pt)} está destacado no mapa`}, a ${nf.format(km(Q.bad.lp,Q.target.lp))} km dali. Volta daqui a algumas perguntas.</p>`;
- const prompt=flagMode?(Q.state==='ask'?`<p class="hint" style="margin-top:14px">${Q.scope==='BR'?'De que estado é esta bandeira? Clique nele no mapa.':'De que país é esta bandeira? Clique nele no mapa.'}</p>${flagHTML(t.id,180).replace('class="fl"','class="fl flagq"')}`:`<p class="hint" style="margin-top:14px">Esta bandeira</p>${flagHTML(t.id,120)}<p class="big">${esc(t.pt)}</p>`)
-  :`<p class="hint" style="margin-top:14px">Onde fica</p><p class="big">${esc(t?t.pt:'')}</p>`;
- return `${backBtn()}<div class="qtop"><h2>Quiz</h2><span class="qchip">${kindN} · ${esc(regN)}</span></div>
- ${t?prompt:''}${msg}
- <div class="row">${Q.state==='ask'?`<button class="btn alt" data-act="hint">Dica</button><button class="btn alt" data-act="skip">Pular</button>`:`<button class="btn" data-act="next">Próximo</button>`}</div>
- <p id="qh" class="hint"></p>
- <div class="qstat"><span><b>${Q.score}<small style="font-size:14px;color:var(--muted)">/${Q.tries}</small></b>acertos</span><span><b>${Q.streak}</b>seguidos</span><span><b>${Q.best}</b>recorde</span></div>
- <button class="lk" data-act="setup">Encerrar e mudar as opções</button>`;
+ const t=Q.target?Q.target.properties:null,flagMode=Q.kind==='flag',br=Q.scope==='BR',mx=qMax();
+ const hearts=mx?`<div class="qlives" aria-label="${mx-Q.miss} de ${mx} chances">${Array.from({length:mx},(_,i)=>`<i class="${i<mx-Q.miss?'':'lost'}"></i>`).join('')}</div>`:'';
+ let ask='',msg='';
+ if(t){
+  if(Q.state==='ask')ask=flagMode?`<p class="qlab">${br?'De que estado é esta bandeira?':'De que país é esta bandeira?'}</p>${flagHTML(t.id,180).replace('class="fl"','class="fl flagq"')}<p class="qtip">Clique no lugar certo do mapa</p>`
+   :`<p class="qlab">Onde fica</p><p class="qname">${esc(t.pt)}</p><p class="qtip">Clique no lugar certo do mapa</p>`;
+  else ask=`${flagMode?flagHTML(t.id,96):''}<p class="qname sm">${esc(t.pt)}</p>`;
+  if(Q.state==='right')msg=`<div class="qres ok"><b>Acertou!</b>${flagMode?`Essa é a bandeira de ${esc(t.pt)}, que`:esc(t.pt)} fica ${t.kind?'na região '+esc(t.reg):'em '+esc(t.sub||t.reg)}${t.cap?`; a capital é ${esc(t.cap)}`:''}.</div>`;
+  if(Q.state==='wrong')msg=`<div class="qres no"><b>Não foi dessa vez</b>Você clicou em ${esc(Q.bad.properties.pt)}. ${esc(t.pt)} está destacado no mapa, a ${nf.format(km(Q.bad.lp,Q.target.lp))} km dali.${Q.over?'':' Volta daqui a algumas perguntas.'}</div>`;
+ }
+ const over=Q.over?`<div class="qover"><p class="qlab">Fim de jogo</p><p class="qbig">${Q.score}</p><p>${Q.score===1?'acerto':'acertos'} em ${Q.tries} ${Q.tries===1?'tentativa':'tentativas'}</p>
+  <p class="hint">${Q.newTop&&Q.score?'Novo recorde nesta dificuldade!':`Recorde nesta dificuldade: ${Q.top}`}</p>
+  <div class="qbtns"><button class="btn big" data-act="start">${IC_PLAY}Jogar de novo</button><button class="btn alt" data-act="setup">Mudar as opções</button></div></div>`:'';
+ const dN=(QDIFF.find(x=>x[0]===Q.diff)||QDIFF[1])[1];
+ return `${backBtn()}<div class="qarena${Q.over?' end':''}">
+ <div class="qlive"><span class="dot"></span>${Q.over?'Jogo encerrado':'Quiz em andamento'}<span class="qchip">${kindN} · ${esc(regN)} · ${dN}</span></div>
+ ${hearts}
+ ${Q.over?msg+over:`<div class="qask">${ask}</div>${msg}
+ <div class="qbtns">${Q.state==='ask'?`<button class="btn alt" data-act="hint">Dica</button><button class="btn alt" data-act="skip">Pular</button>`:`<button class="btn big" data-act="next">Próximo <svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>`}</div>
+ <p id="qh" class="hint"></p>`}
+ <div class="qstat"><span><b>${Q.score}<small>/${Q.tries}</small></b>acertos</span><span><b>${Q.streak}</b>seguidos</span><span><b>${Q.best}</b>maior sequência</span></div>
+ </div>
+ ${Q.over?'':`<p style="text-align:center"><button class="lk" data-act="setup">Encerrar e mudar as opções</button></p>`}`;
+}
+// no mapa: a pergunta do quiz fica num aviso no alto, para não precisar olhar a coluna
+function qpillUI(){
+ const el=$('#qpill'),on=S.mode==='quiz'&&Q.started&&!!Q.target&&!CIN.on;el.hidden=!on;if(!on)return;
+ const t=Q.target.properties,mx=qMax(),lives=mx?`<span class="ql">${'♥'.repeat(Math.max(0,mx-Q.miss))}<s>${'♥'.repeat(Math.min(mx,Q.miss))}</s></span>`:'';
+ let h;
+ if(Q.over)h=`<span class="qk">Fim de jogo</span><b>${Q.score} ${Q.score===1?'acerto':'acertos'}</b>`;
+ else if(Q.state==='ask')h=Q.kind==='flag'?`${flagHTML(t.id,34)}<span class="qk">De quem é esta bandeira?</span>`:`<span class="qk">Onde fica</span><b>${esc(t.pt)}</b>`;
+ else if(Q.state==='right')h=`<span class="qk ok">Acertou!</span><b>${esc(t.pt)}</b><span class="qk">clique no mapa para seguir</span>`;
+ else h=`<span class="qk no">Era aqui:</span><b>${esc(t.pt)}</b><span class="qk">clique no mapa para seguir</span>`;
+ el.className=Q.over?'over':Q.state;el.innerHTML=h+lives+`<span class="qs2">${Q.score}/${Q.tries}</span>`;
 }
 // thumbnails for the story list: the cover photo, or a small rendered map around the story's place
 const thumbC={};
@@ -1517,7 +1610,7 @@ cine.addEventListener('click',e=>{
  else if(d.c==='close'){cineExit(true);if(S.mode==='story')toggleMode('story')}
 });
 cine.addEventListener('change',e=>{const t=e.target;if(t.matches&&t.matches('[data-ttsv]')){S.ttsVoice=t.value;save();pickVoice();if(CIN.play){cineHush();cineSay()}else ttsSample()}});
-window.__atlas={ST,CIN,cineList,storyStep}; // para testes automáticos
+window.__atlas={ST,CIN,cineList,storyStep,Q,get byId(){return byId}}; // para testes automáticos
 const plain=t=>esc(t).replace(/_(.+?)_/g,'<i>$1</i>').replace(/\[\[(.+?)\|(.+?)\]\]/g,'$1');
 const IC_QZ='<svg class="i" viewBox="0 0 24 24"><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.6-3 4.5"/><circle cx="12" cy="18" r=".6" fill="currentColor"/><circle cx="12" cy="12" r="9.5"/></svg>';
 function quizHTML(qz){
@@ -1564,17 +1657,33 @@ const IC_CHEV='<svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
  IC_GLOBE='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>',
  IC_TARGET='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>';
 // a janela inicial é um menu
+const APP_VER='12',APP_DATE='dezembro de 2026';
+const IC_RULER='<svg class="i" viewBox="0 0 24 24"><path d="M3 16.5 16.5 3 21 7.5 7.5 21z"/><path d="m7 12.5 2 2M9.8 9.7l2.6 2.6M12.6 6.9l2 2"/></svg>',
+ IC_BR='<svg class="i" viewBox="0 0 24 24"><path d="M4 9.5 9 4l6 1.5 5 4.5-2 6-6.5 4.5L6 17z"/><path d="M9 4.2 11 11l-5 6M11 11l7.8-1M11 11l1.5 9.4"/></svg>',
+ IC_PAL='<svg class="i" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.1" fill="currentColor"/><circle cx="10" cy="7.5" r="1.1" fill="currentColor"/><circle cx="14.6" cy="7.5" r="1.1" fill="currentColor"/></svg>';
+const LOGO=`<svg class="mlogo" viewBox="0 0 74 74" aria-hidden="true"><defs><radialGradient id="lg1" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#7cc3ff"/><stop offset=".55" stop-color="#2a7fc4"/><stop offset="1" stop-color="#123f6e"/></radialGradient></defs>
+ <circle cx="37" cy="37" r="30" fill="url(#lg1)"/><path d="M24 22c5-3 10-2 12 2s-2 6-6 7-5 5-2 9-1 8-5 7-7-6-6-11 3-11 7-14zM44 20c4 0 9 3 11 8s-1 6-5 5-6 2-5 6 5 4 6 8-3 7-7 6-5-5-4-10-3-6-4-10 3-13 8-13z" fill="#bfe3a6" opacity=".92"/>
+ <g class="spin" fill="none" stroke="#ff8a6b" stroke-width="2.2" stroke-linecap="round"><ellipse cx="37" cy="37" rx="35" ry="13" transform="rotate(-24 37 37)" stroke-dasharray="4 5"/></g>
+ <circle cx="37" cy="37" r="30" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.2"/></svg>`;
+// a janela inicial é um menu
 function intro(){
  const n=STORIES.length;
- return `<h2>Atlas interativo</h2><p class="sub">Escolha uma atividade, ou gire o globo e clique num país para ver a ficha dele.</p>
+ return `<div class="mhero">${LOGO}<h2 class="mtitle">Atlas <span>interativo</span></h2><p class="mtag">Geografia e história no globo</p>
+ <div class="mhelp"><button type="button" aria-label="Como usar o atlas">?</button><div class="tipx" role="tooltip"><b>Como usar</b><ul>
+ <li>Arraste para girar o globo.</li><li>Use a roda do mouse ou a pinça para aproximar.</li><li>Clique num país ou estado para ver a ficha; clique duas vezes para chegar perto.</li><li>Troque entre Globo e Mapa na barra de cima.</li><li>Nos contos, as setas ← → do teclado mudam o capítulo e o espaço pausa.</li></ul></div></div></div>
+ <div class="msec">Aprender</div>
  <nav class="menu" aria-label="Atividades">
  <button class="mi" data-menu="story"><span class="mic">${IC_BOOK}</span><span class="mt"><b>Contos históricos</b><small>Histórias reais narradas no mapa, com câmera, setas e imagens de época</small></span><span class="nbad" title="${n} contos prontos">${n}</span>${IC_CHEV}</button>
  <button class="mi" data-menu="demo"><span class="mic b">${IC_GLOBE}</span><span class="mt"><b>Demonstração: a distorção do mapa</b><small>Por que o mapa plano estica a Terra, e o globo não</small></span>${IC_CHEV}</button>
  <button class="mi" data-menu="quiz"><span class="mic g">${IC_TARGET}</span><span class="mt"><b>Quiz: encontre o país</b><small>Pelo nome ou pela bandeira, no mundo ou no Brasil</small></span>${IC_CHEV}</button>
  </nav>
- <p class="hint">Arraste para girar, use a roda ou a pinça para aproximar. Em <b>Aparência</b> você muda o estilo do mapa e liga bandeiras, nomes e linhas.</p>
- <h3>Para começar</h3><div class="tags">${['UKR','TWN','UNK','PSE','KAZ','BA'].map(id=>byId[id]).filter(Boolean).map(chip).join('')}</div>
- ${S.tissot?`<p class="note">Círculos de Tissot: cada um tem raio de 5° (cerca de 556 km) na superfície real. No globo todos parecem iguais; no mapa, a projeção os estica.</p>`:''}`;
+ <div class="msec">Ferramentas</div>
+ <div class="mtools"><button class="mtl" data-menu="measure">${IC_RULER}Medir distâncias<small>Rotas e quilômetros</small></button>
+ <button class="mtl${S.states?' on':''}" data-tog="states" aria-pressed="${S.states}">${IC_BR}Estados brasileiros<small>${S.states?'Ligados':'Desligados'}</small></button>
+ <button class="mtl" data-open="layers">${IC_PAL}Aparência<small>Estilo, nomes, bandeiras</small></button></div>
+ <div class="msec">Para começar, visite</div><div class="tags">${['UKR','TWN','UNK','PSE','KAZ','BA'].map(id=>byId[id]).filter(Boolean).map(chip).join('')}</div>
+ ${S.tissot?`<p class="note">Círculos de Tissot: cada um tem raio de 5° (cerca de 556 km) na superfície real. No globo todos parecem iguais; no mapa, a projeção os estica.</p>`:''}
+ <div class="mfoot"><span class="ver">versão ${APP_VER}</span>${APP_DATE}<br>Mapas: Natural Earth · Imagens: Wikimedia Commons, domínio público</div>`;
 }
 function panel(){
  if(F.length&&W)setup();
@@ -1592,6 +1701,7 @@ function panel(){
  const bo=!!(S.bloc&&BLOCS[S.bloc]&&S.panel&&(S.mode==='explore'||S.mode==='measure'));
  if(bo){const y=bwin.hidden?0:bc.scrollTop;bc.innerHTML=blocBox();bc.scrollTop=y}bwin.hidden=!bo;
  menuBtn.setAttribute('aria-expanded',menuOpen());
+ wins.classList.toggle('game',S.mode==='quiz'&&!!Q.started);qpillUI();
  if(CIN.on&&!(S.mode==='story'&&ST.s))cineExit(true);
  if(TTS.state!=='idle'&&!(S.mode==='story'&&ST.s))ttsStop();else ttsUI();
  $('#tl').style.display=S.mode==='story'&&ST.s?'flex':'none';
@@ -1604,6 +1714,8 @@ pc.addEventListener('change',e=>{const t=e.target;if(t.matches&&t.matches('[data
 pc.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.menu){if(d.menu==='home')goMenu();else setMode(d.menu)}
+ else if(d.tog==='states'){S.states=!S.states;save();ui();const y=pc.scrollTop;panel();pc.scrollTop=y;req()}
+ else if(d.open==='layers'){lay.style.display='block';lb.setAttribute('aria-expanded','true')}
  else if(d.dm){demoGo(DM.i+(d.dm==='next'?1:-1))}
  else if(d.dj!==undefined)demoGo(+d.dj);
  else if(d.go)select(byId[d.go]);
@@ -1616,8 +1728,9 @@ pc.addEventListener('click',e=>{
  else if(d.act==='hint'){const t=Q.target.properties;$('#qh').textContent=t.kind?`Fica na região ${t.reg} e faz divisa com ${t.nb.length} estado${t.nb.length>1?'s':''}.`:`Fica em ${t.sub||t.reg}${t.nb.length?`, faz fronteira com ${t.nb.length} país${t.nb.length>1?'es':''}`:', sem fronteiras terrestres'}.`}
  else if(d.scope!==undefined){Q.scope=d.scope;const y=pc.scrollTop;panel();pc.scrollTop=y}
  else if(d.qk){Q.kind=d.qk;const y=pc.scrollTop;panel();pc.scrollTop=y}
+ else if(d.qd){Q.diff=d.qd;save();const y=pc.scrollTop;panel();pc.scrollTop=y}
  else if(d.act==='start')quizStart();
- else if(d.act==='setup'){Q.started=false;Q.on=false;Q.target=null;Q.bad=null;Q.state='ask';panel();pc.scrollTop=0;req()}
+ else if(d.act==='setup'){Q.started=false;Q.on=false;Q.over=false;Q.target=null;Q.bad=null;Q.state='ask';panel();pc.scrollTop=0;req()}
  else if(d.story){openStory(d.story);pc.scrollTop=0;if(d.cine)cineStart()}
  else if(d.st==='next')goStep(ST.i+1);
  else if(d.st==='prev')goStep(ST.i-1);
@@ -1650,16 +1763,16 @@ $('#show').onclick=()=>showPanel();
 function placePanel(){
  const wide=W>760,col=wide&&!S.pf,dk=$('#dock');wins.classList.toggle('col',col);
  dk.style.display=wide?'grid':'none';dk.setAttribute('aria-pressed',col);dk.title=col?'Soltar a janela':'Coluna à esquerda';dk.setAttribute('aria-label',dk.title);
- if(S.pf&&wide){const r=wins.getBoundingClientRect();const x=clamp(S.pf[0],8,W-Math.min(r.width,W)-8),y=clamp(S.pf[1],8,Math.max(8,H-80));wins.style.left=x+'px';wins.style.top=y+'px';wins.style.right='auto';
+ if(S.pf&&wide){const r=wins.getBoundingClientRect();const x=clamp(S.pf[0],8,W-Math.min(r.width,W)-8),y=clamp(S.pf[1],8,Math.max(8,H-80));wins.style.left=x+'px';wins.style.top=y+'px';
   const tl=$('#tl'),low=tl.style.display==='flex'?tl.offsetHeight+28:16;wins.style.maxHeight=Math.max(220,H-y-low)+'px'}
- else{wins.style.left='';wins.style.top='';wins.style.right='';wins.style.maxHeight=''}
+ else{wins.style.left='';wins.style.top='';wins.style.maxHeight=''}
 }
 let pd=null;
 ph.addEventListener('pointerdown',e=>{if(W<=760||e.target.closest('button'))return;const r=wins.getBoundingClientRect(),sr=$('#stage').getBoundingClientRect();pd={dx:e.clientX-r.left,dy:e.clientY-r.top,sr};ph.setPointerCapture(e.pointerId);ph.classList.add('drag')});
 ph.addEventListener('pointermove',e=>{if(!pd)return;S.pf=[e.clientX-pd.sr.left-pd.dx,e.clientY-pd.sr.top-pd.dy];placePanel()});
 ph.addEventListener('pointerup',()=>{if(!pd)return;pd=null;ph.classList.remove('drag');save();resize()});
 ph.addEventListener('dblclick',()=>{S.pf=null;save();placePanel();resize()});
-$('#dock').onclick=()=>{S.pf=S.pf?null:[Math.max(8,W-wins.offsetWidth-12),12];save();placePanel();resize()};
+$('#dock').onclick=()=>{S.pf=S.pf?null:[12,12];save();placePanel();resize()};
 
 /* ---------- layers ---------- */
 const lay=$('#layers'),lb=$('#layersBtn');
@@ -1694,7 +1807,7 @@ function toggleMode(m){
 // ao começar, a câmera vai para a região escolhida
 const QCAM={'':null,'África':[20,3,1.6],'Américas':[-80,8,1.15],'Ásia':[92,30,1.45],'Europa':[15,52,3.2],'Oceania':[150,-22,2.2],BR:[-52,-14,3.2]};
 function quizStart(){
- Q.started=true;Q.on=true;Q.score=Q.tries=Q.streak=0;Q.queue=[];Q.target=null;Q.n=0;
+ Q.started=true;Q.on=true;Q.score=Q.tries=Q.streak=Q.miss=0;Q.over=false;Q.queue=[];Q.target=null;Q.n=0;
  if(Q.scope==='BR'&&!S.states){S.states=true;ui()}spin=false;quizNext();pc.scrollTop=0;
  const c=QCAM[Q.scope];if(c&&resting())camTo(c[0],c[1],c[2]*(W>760?1:.75));
 }
@@ -1735,7 +1848,7 @@ function resize(){
  CX=side+WU/2;CY=HU/2+(wide?0:6);
  $('#tl').style.right='16px';$('#tl').style.left=(wide?side+190:16)+'px';
  $('.rail').style.left=wide?(side+16)+'px':'';mini.style.left=wide?(side+78)+'px':'';
- where.style.left=wide?(side+WU/2)+'px':'';where.style.maxWidth=wide?(WU-32)+'px':'';
+ where.style.left=wide?(side+WU/2)+'px':'';$('#qpill').style.left=wide?(side+WU/2)+'px':'';where.style.maxWidth=wide?(WU-32)+'px':'';
  if(B.key!=='globe'&&old>1){myB=clampMy(myB*sc(B.key)/old);S.my=myB}
  placePanel();if(ST.s)updTrack();
  req();

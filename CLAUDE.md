@@ -48,7 +48,9 @@ O dono do projeto não programa. O Claude faz o trabalho criativo e técnico; o 
   - a janela inicial é um menu (`intro()`): Contos, Demonstração e Quiz; o botão ☰ da barra abre e fecha o menu (`goMenu`);
   - modos (`S.mode`): `explore`, `measure`, `quiz`, `story`, `demo`; `setMode`, `toggleMode` e `leaveMode`;
   - as janelas ficam em `#wins`: a principal (`#panel`) e a do bloco (`#bwin`, embaixo). Sem posição livre (`S.pf`), viram uma coluna à esquerda (`placePanel`); o mapa ocupa o resto (`CX` desloca o centro);
-  - quiz: primeiro as opções e o botão "Iniciar" (`Q.started`), depois o jogo;
+  - o menu tem capa com logo e título, o "?" de ajuda (no hover), Aprender (Contos, Demonstração, Quiz), Ferramentas (Medir, Estados brasileiros, Aparência) e o rodapé com a versão (`APP_VER`: aumente a cada entrega);
+  - a janela solta (`S.pf`) também fica à esquerda;
+  - quiz: primeiro as opções (pergunta, região, dificuldade `QDIFF`: Treino, Fácil 10, Médio 5, Difícil 3, Hardcore 1 erro) e o botão "Iniciar" (`Q.started`); depois o jogo, num cartão destacado (`.qarena`), com o aviso da pergunta sobre o mapa (`#qpill`) e o fim de jogo (`Q.over`; recordes em `S.qtop`). Durante o jogo, passar o mouse não mostra nomes;
   - demonstração da distorção: `DEMO` (passos), `demoGo(i)`, `drawDemo` (rotas aéreas com avião e a reta do mapa).
 - **Contos:**
   - `ST` guarda o conto aberto (`ST.s`) e o capítulo atual (`ST.i`); `goStep(i)` troca de capítulo;
@@ -60,7 +62,7 @@ O dono do projeto não programa. O Claude faz o trabalho criativo e técnico; o 
   - o título do capítulo aparece centralizado no alto e some devagar (`cineHead`);
   - o botão "1× · voz" abre a velocidade e a voz (`#cSet`).
   - abrir um termo do glossário pausa o conto ao fim da janela de texto (`CIN.hold`); fechar o termo continua. Pausado, o player fica azul.
-- **Para testes:** o app expõe `window.__atlas = {ST, CIN, cineList, storyStep}`.
+- **Para testes:** o app expõe `window.__atlas = {ST, CIN, cineList, storyStep, Q, byId}`.
 
 ## Rodar e testar
 
