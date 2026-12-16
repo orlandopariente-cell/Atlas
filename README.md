@@ -12,6 +12,7 @@ Página única (HTML + D3 em canvas), sem servidor e sem etapa de build para rod
 - **Quiz** por nome ou por bandeira, por continente ou pelos estados do Brasil
 - **Contos**: histórias reais narradas no mapa, com câmera, setas, linha do tempo e fotos de época. Prontos: Tratado de Tordesilhas e Guerra de Canudos. A lista é agrupada (Brasil, Rondônia, Mundo) e mostra os próximos como "Em breve"
   - Cada conto parte de uma pergunta central, explica termos com um glossário de toque e termina com "Teste sua memória"
+  - Leitura em voz alta: "Ouvir" lê o capítulo e "Automático" lê cada capítulo assim que ele abre, com a voz do próprio aparelho
   - Todos seguem o [Guia de escrita dos contos](GUIA-DOS-CONTOS.md), escrito para um leitor que não sabe nada do assunto
 
 ## Rodar no seu computador

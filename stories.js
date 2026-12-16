@@ -72,6 +72,7 @@ window.STORIES = [
    'Em maio de 1493, ele publicou uma [[bula|documento oficial assinado pelo papa]] chamada _Inter caetera_. Ela traçava uma linha de norte a sul, a cem [[léguas|antiga medida de distância; uma légua dava uns 6 km]] (cerca de 600 km) a oeste das ilhas dos Açores e de Cabo Verde. O que fosse encontrado além dela seria de Castela.',
    'Para Portugal, era um desastre: a linha passava tão perto da África que tirava dos portugueses quase todo o oceano. Dom João II não aceitou. Mas, em vez de guerra, propôs negociar direto com Castela.'
   ],
+  img: [{ f: 'img/tordesilhas/alexandre.jpg', c: 'O papa Alexandre VI, num retrato do século XVI. No alto está escrito, em latim, "Alexandre VI, Sumo Pontífice", o título do chefe da Igreja.', a: "Cristofano dell'Altissimo, século XVI · domínio público, via Wikimedia Commons" }],
   cam: [-30, 15, 1.5], hl: ['PRT', 'ESP'],
   lines: [{ k: 'm', n: 'Bula de 1493: 100 léguas (aprox.)', arrow: false, at: .3, p: [[-38, 60], [-38, -50]] }],
   marks: [{ p: [12.45, 41.9], n: 'Roma', k: 'church', at: 'r' }, { p: [-27.5, 38.6], n: 'Açores', k: 'city', at: 'r' }, { p: [-23.6, 15.1], n: 'Cabo Verde', k: 'city', at: 'r' }]
@@ -83,6 +84,7 @@ window.STORIES = [
    'Por que Portugal insistiu tanto nas 270 léguas a mais? Para chegar ao sul da África, seus navios faziam uma grande curva para oeste no meio do Atlântico, atrás de ventos favoráveis. Com a linha perto demais, esse caminho ficava ameaçado.',
    'Alguns historiadores suspeitam que Portugal já sabia de terras a oeste. Não há prova. Mas foi graças a essas léguas que um pedaço da América do Sul ficou do lado português.'
   ],
+  img: [{ f: 'img/tordesilhas/tratado.jpg', c: 'A primeira página do tratado, escrita à mão em castelhano. No alto, ela começa com "En el nombre de Dios todo poderoso" (em nome de Deus todo-poderoso). No meio, em letras maiores, aparecem os reis de Castela: "Don Fernando y doña Ysabel".', a: 'Manuscrito de 1494, exemplar da Biblioteca Nacional de Portugal, Lisboa · foto de Joserebelo · domínio público, via Wikimedia Commons' }],
   q: { t: 'Que se trace e assinale pelo dito mar Oceano uma raia ou linha direita de polo a polo (...) a trezentas e setenta léguas das ilhas de Cabo Verde, para a parte do poente.', a: 'Tratado de Tordesilhas, 1494 (tradução livre)' },
   cam: [-32, 8, 1.45], hl: ['PRT', 'ESP'],
   lines: [
@@ -150,6 +152,7 @@ window.STORIES = [
    'Desde então, e por mais de um século, os [[bandeirantes|grupos armados que saíam de São Paulo para explorar o interior]] avançaram para oeste. Caçavam indígenas para escravizar e procuravam ouro e pedras preciosas. Atrás deles surgiram vilas como Cuiabá e Vila Boa de Goiás, muito além da linha.',
    'Em 1750, o Tratado de Madri substituiu o de Tordesilhas. O diplomata Alexandre de Gusmão, nascido em Santos, defendeu uma regra simples: a terra fica com quem a ocupa. Com ela, o Brasil ganhou um contorno parecido com o de hoje.'
   ],
+  img: [{ f: 'img/tordesilhas/bandeirantes.jpg', c: 'O bandeirante Domingos Jorge Velho (à frente), numa pintura feita em 1903, mais de 200 anos depois. Repare nas armas: pistola, faca, espada e espingarda. As bandeiras eram expedições de guerra, não só de exploração.', a: 'Benedito Calixto, _Domingos Jorge Velho e o loco-tenente Antônio Fernandes de Abreu_, 1903 · Museu Paulista · domínio público, via Wikimedia Commons' }],
   cam: [-53, -14, 2.4], hl: ['BRA'],
   lines: [
    TL,
