@@ -63,7 +63,8 @@ window.STORIES = [
    { k: 'r', n: 'Ida, 1492', at: .55, p: [[-6.89, 37.23], [-17.24, 28.09], [-45, 26.5], [-74.5, 24.05]] },
    { k: 'r', n: 'Volta, 1493', at: .45, d: .25, p: [[-72, 19.9], [-50, 32], [-25.2, 37.0], [-9.14, 38.72]] }
   ],
-  marks: [{ p: [-6.89, 37.23], n: 'Palos', k: 'city', at: 'b' }, { p: [-74.5, 24.05], n: 'Bahamas, 12 out. 1492', k: 'star', at: 'b' }, { p: [-9.14, 38.72], n: 'Lisboa', k: 'cap', at: 'l' }]
+  marks: [{ p: [-6.89, 37.23], n: 'Palos', k: 'city', at: 'b' }, { p: [-74.5, 24.05], n: 'Bahamas, 12 out. 1492', k: 'star', at: 'b' }, { p: [-9.14, 38.72], n: 'Lisboa', k: 'cap', at: 'l' }],
+  img: [{ f: 'img/tordesilhas/colombo.jpg', c: 'A chegada de Colombo à América, numa pintura de 1862, quase 370 anos depois. Ele está ajoelhado, de vermelho, erguendo a bandeira dos reis de Castela. À esquerda, os taínos observam escondidos. Ninguém sabe ao certo como era o rosto dele: não há nenhum retrato confirmado feito em vida.', a: 'Dióscoro Puebla, _Primer desembarco de Cristóbal Colón en América_, 1862 · Museo del Prado, Madri · domínio público, via Wikimedia Commons' }]
  },
  {
   tt: 1493.35, y: '1493', t: 'O papa risca a primeira linha',
