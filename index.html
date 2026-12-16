@@ -100,7 +100,7 @@ ol{padding-left:22px;margin:8px 0;font-size:15px}ol li{margin:3px 0}
 .st p{font-size:16px;line-height:1.6}
 figure.fig{margin:2px 0 14px}
 .fig .ph0{display:block;width:100%;padding:0;border:0;background:#d9d4c7;border-radius:12px;overflow:hidden;cursor:zoom-in;position:relative}
-.fig .ph0 img{display:block;width:100%;height:220px;object-fit:contain;filter:sepia(.12)}
+.fig .ph0 img{display:block;width:100%;height:250px;object-fit:contain;filter:sepia(.12)}
 .fig .ph0:after{content:"⤢";position:absolute;right:8px;bottom:8px;width:28px;height:28px;border-radius:8px;background:rgba(10,18,28,.6);color:#fff;display:grid;place-items:center;font-size:15px}
 .fig figcaption{font-size:13px;color:var(--muted);margin-top:7px;line-height:1.45}
 .fig figcaption small{display:block;font-size:11.5px;opacity:.85;margin-top:2px}
@@ -118,6 +118,12 @@ blockquote cite{display:block;margin-top:8px;font-style:normal;color:var(--muted
 .sthead .ttl{flex:1 1 100%;font-size:13px;color:var(--muted);margin-bottom:2px}
 .chip{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;background:var(--soft);color:var(--ink);font:600 12.5px Inter,sans-serif}
 .chip.yr{background:var(--accent);color:#fff}
+.ttsb{margin-left:auto;display:inline-flex;gap:6px}
+.tb{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px 0 9px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 12.5px Inter,sans-serif;cursor:pointer}
+.tb .i{width:15px;height:15px}.tb .sm{display:none}@media (max-width:760px){.tb .lg{display:none}.tb .sm{display:inline}.ttsb{gap:4px}.tb{padding:0 9px 0 7px}}.tb:hover{border-color:var(--accent)}.tb.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.st [data-pi]{transition:background .3s,box-shadow .3s;border-radius:8px}
+.st p.rd,.st h2.rd{background:rgba(255,90,54,.09);box-shadow:0 0 0 6px rgba(255,90,54,.09)}
+.st .pent.rd,.st blockquote.rd,.st .ask.rd{box-shadow:0 0 0 2px var(--accent)}
 .st h2{font-size:29px;margin:0 0 14px}
 .stnav{box-shadow:0 40px 0 0 var(--panel);position:sticky;bottom:0;margin:18px -20px -18px;padding:12px 20px 14px;background:var(--panel);border-top:1px solid var(--line);display:flex;gap:8px;align-items:center;z-index:1}
 .stnav .btn{flex:1;justify-content:center}
@@ -327,7 +333,7 @@ let S={view:'globe',proj:'natural',lon:45,tilt:8,k:1,my:0,mode:'explore',pts:[],
 try{Object.assign(S,JSON.parse(localStorage.getItem('atlas-v1')||'{}'))}catch(e){}
 const hot=window.claude?.hot?.data;if(hot&&hot.S)Object.assign(S,hot.S);
 S.sel=null;if(!STYLES[S.style])S.style='atlas';
-const save=()=>{try{localStorage.setItem('atlas-v1',JSON.stringify({view:S.view,proj:S.proj,lon:S.lon,tilt:S.tilt,k:S.k,my:S.my,mode:S.mode,pts:S.pts,labels:S.labels,states:S.states,flags:S.flags,story:S.story,lines:S.lines,tissot:S.tissot,bloc:S.bloc,style:S.style,pf:S.pf}))}catch(e){}};
+const save=()=>{try{localStorage.setItem('atlas-v1',JSON.stringify({view:S.view,proj:S.proj,lon:S.lon,tilt:S.tilt,k:S.k,my:S.my,mode:S.mode,pts:S.pts,labels:S.labels,states:S.states,flags:S.flags,story:S.story,lines:S.lines,tissot:S.tissot,bloc:S.bloc,style:S.style,pf:S.pf,ttsAuto:S.ttsAuto}))}catch(e){}};
 window.claude?.hot?.snapshot?.(()=>({S:{...S,sel:null}}));
 
 let F=[],SF=[],byId={},hover=null,L50=null,spin=!reduce&&S.pts.length===0&&S.mode!=='story';
@@ -811,6 +817,7 @@ function goStep(i){
  ST.prev=was;ST.prevT=performance.now();const pk=new Set(stepEls(was).map(x=>x.k));ST.keep=new Set(stepEls(st).map(x=>x.k).filter(k=>pk.has(k)));
  ST.e=0;ST.im=0;ST.t0=Infinity;S.sel=null;S.story={id:s.id,i:ST.i};save();showPanel();$('#pc').scrollTop=0;updTrack();
  const start=()=>{ST.t0=performance.now();req()};
+ ttsStop();if(S.ttsAuto)setTimeout(()=>{if(ST.s&&storyStep()===st)ttsPlay()},450);
  if(st.cam)camTo(st.cam[0],st.cam[1],st.cam[2],start);else start();
 }
 function closeStory(){shadeC_reset();miniKey='';try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}ST.s=null;S.story=null;save();ui();panel();pc.scrollTop=0;req();if(S.k>12&&resting()){const c=viewCenter();camTo(c[0],c[1],5)}}
@@ -960,6 +967,58 @@ function storyList(){
  ${groups.map(([g,xs])=>`<details class="sgrp" ${ST.closed&&ST.closed[g]?'':'open'} data-g="${esc(g)}"><summary>${esc(g)}<span>${xs.filter(x=>x.ok).length} de ${xs.length} prontos</span></summary>
  ${xs.map(x=>`<button class="sitem${x===sel?' on':''}${x.ok?'':' off'}" data-pick="${esc(x.id)}"><img src="${esc(th(x))}" alt="" loading="lazy"><span class="tx"><b>${esc(x.title)}</b><small>${esc(x.period)}</small></span>${x.ok?'<i class="ok">Pronto</i>':'<em>Em breve</em>'}</button>`).join('')}</details>`).join('')}`;
 }
+/* ---------- leitura em voz alta (Web Speech API, voz do próprio aparelho) ---------- */
+const TTS={ok:typeof speechSynthesis!=='undefined'&&typeof SpeechSynthesisUtterance!=='undefined',state:'idle',q:[],k:0,u:null};
+const IC_PLAY='<svg class="i" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/></svg>',IC_PAUSE='<svg class="i" viewBox="0 0 24 24"><path d="M7 5h3v14H7zM14 5h3v14h-3z" fill="currentColor" stroke="none"/></svg>',IC_AUTO='<svg class="i" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>';
+function ttsButtons(){
+ if(!TTS.ok)return '';const p=TTS.state==='play';
+ return `<span class="ttsb"><button class="tb${p?' on':''}" data-tts="play" aria-label="${p?'Pausar leitura':'Ouvir capítulo'}">${p?IC_PAUSE:IC_PLAY}<span>${p?'Pausar':TTS.state==='pause'?'Continuar':'Ouvir'}</span></button><button class="tb${S.ttsAuto?' on':''}" data-tts="auto" aria-pressed="${!!S.ttsAuto}" title="Ler cada capítulo assim que ele abrir">${IC_AUTO}<span class="lg">Automático</span><span class="sm">Auto</span></button></span>`;
+}
+function ttsUI(){
+ const b=pc.querySelector('.ttsb');if(b)b.outerHTML=ttsButtons();
+ pc.querySelectorAll('[data-pi].rd').forEach(x=>x.classList.remove('rd'));
+ const c=TTS.q[TTS.k];if(TTS.state!=='idle'&&c){const el=pc.querySelector(`[data-pi="${c.pi}"]`);if(el){el.classList.add('rd');if(TTS.state==='play'&&c.first){const r=el.getBoundingClientRect(),R=pc.getBoundingClientRect();if(r.top<R.top+40||r.bottom>R.bottom-90)pc.scrollTo({top:pc.scrollTop+r.top-R.top-60,behavior:'smooth'})}}}
+}
+const ROMV={I:1,V:5,X:10,L:50,C:100};
+const ORD=['','primeiro','segundo','terceiro','quarto','quinto','sexto','sétimo','oitavo','nono','décimo'];
+const CARD=['zero','um','dois','três','quatro','cinco','seis','sete','oito','nove','dez','onze','doze','treze','catorze','quinze','dezesseis','dezessete','dezoito','dezenove','vinte','vinte e um','vinte e dois','vinte e três'];
+function romN(r){let n=0;for(let i=0;i<r.length;i++){const a=ROMV[r[i]],b=ROMV[r[i+1]]||0;n+=a<b?-a:a}return n}
+// texto escrito para os olhos, ajustado para o ouvido: algarismos romanos, graus, abreviações, glossário
+function speakable(t){
+ return String(t).replace(/\[\[(.+?)\|.+?\]\]/g,'$1').replace(/_/g,'').replace(/\(\.\.\.\)/g,' ')
+  .replace(/(^|[^\wÀ-ú])([IVXL]{1,6})(?![\wÀ-ú])/g,(m,pre,r,o,str)=>{const n=romN(r);if(!n||n>23)return m;const pv=(str.slice(0,o+pre.length).match(/(\S+)\s+$/)||[])[1]||'';
+   return pre+(/^[A-ZÁÉÍÓÚÂÊÔÃÕÇ][a-záéíóúâêôãõç]+$/.test(pv)&&n<=10?ORD[n]:CARD[n])})
+  .replace(/\b1º/g,'primeiro').replace(/(\d)\s*°/g,'$1 graus').replace(/\bkm\b/g,'quilômetros').replace(/\bnº\s*/g,'número ').replace(/\baprox\./g,'aproximadamente').replace(/\bS\. Paulo/g,'São Paulo')
+  .replace(/\s+/g,' ').trim();
+}
+function ttsChunks(st){
+ const out=[],add=(t,pi)=>{const ss=speakable(t).match(/[^.!?…]+[.!?…]+["”»)]*\s*|[^.!?…]+$/g)||[];ss.forEach((x,i)=>{x=x.trim();if(x)out.push({t:x,pi,first:i===0})})};
+ add(st.t+'.','t');
+ if(ST.s.ask&&st.kind==='epi')add('Voltando à pergunta: '+ST.s.ask,'ask');
+ st.p.forEach((x,j)=>add(x,j));
+ if(st.q)add('Citação. '+st.q.t+' '+String(st.q.a).replace(/\(.+?\)/g,''),'q');
+ if(st.box)add((st.box.t||'Para entender')+'. '+st.box.p,'box');
+ if(ST.s.ask&&st.kind==='intro')add('A pergunta deste conto: '+ST.s.ask,'ask');
+ return out;
+}
+let ttsVoice=null;
+function pickVoice(){if(!TTS.ok)return;const v=speechSynthesis.getVoices(),br=v.filter(x=>/^pt[-_]BR/i.test(x.lang));
+ ttsVoice=br.find(x=>/natural|neural|online|google|luciana|francisca|thalita/i.test(x.name))||br[0]||v.find(x=>/^pt/i.test(x.lang))||null}
+if(TTS.ok){pickVoice();if(speechSynthesis.addEventListener)speechSynthesis.addEventListener('voiceschanged',pickVoice)}
+function ttsSpeak(){
+ if(TTS.state!=='play')return;
+ const c=TTS.q[TTS.k];if(!c){TTS.state='idle';TTS.k=0;ttsUI();return}
+ const u=new SpeechSynthesisUtterance(c.t);u.lang='pt-BR';if(ttsVoice)u.voice=ttsVoice;u.rate=1;
+ u.onend=()=>{if(TTS.u!==u)return;TTS.k++;ttsUI();ttsSpeak()};
+ u.onerror=e=>{if(TTS.u!==u||e.error==='interrupted'||e.error==='canceled')return;TTS.k++;ttsSpeak()};
+ TTS.u=u;speechSynthesis.speak(u);
+}
+// pausar = parar e lembrar a frase; continuar = recomeçar dela (o pause() nativo falha no Android)
+function ttsPlay(){if(!TTS.ok||!ST.s)return;if(TTS.state!=='pause'){TTS.q=ttsChunks(storyStep());TTS.k=0}TTS.state='play';TTS.u=null;speechSynthesis.cancel();ttsUI();ttsSpeak()}
+function ttsPause(){TTS.state='pause';TTS.u=null;if(TTS.ok)speechSynthesis.cancel();ttsUI()}
+function ttsStop(){if(TTS.state==='idle')return;TTS.state='idle';TTS.k=0;TTS.u=null;if(TTS.ok)speechSynthesis.cancel();ttsUI()}
+function ttsToggle(){TTS.state==='play'?ttsPause():ttsPlay()}
+addEventListener('pagehide',()=>{if(TTS.ok)speechSynthesis.cancel()});
 function quizHTML(qz){
  const qa=ST.qa||{},ok=qz.filter((x,i)=>qa[i]===x.a).length,done=qz.every((x,i)=>qa[i]!==undefined);
  return `<section class="squiz"><h3>Teste sua memória</h3><p class="sub">Tentar lembrar fixa a história melhor do que reler.</p>
@@ -981,14 +1040,14 @@ function storyBox(){
  if(!ST.s)return storyList();
  const s=ST.s,st=storyStep(),n=s.steps.length,last=ST.i===n-1;
  const kinds=[...new Set((st.lines||[]).map(l=>l.k))];
- return `<div class="st"><div class="sthead"><span class="ttl">${esc(s.title)}</span><span class="chip">Capítulo ${ST.i+1} de ${n}</span><span class="chip yr">${esc(st.y)}</span></div>
- <h2>${esc(st.t)}</h2>
- ${s.ask&&st.kind==='epi'?`<div class="ask back"><small>Voltando à pergunta</small>${esc(s.ask)}</div>`:''}
+ return `<div class="st"><div class="sthead"><span class="ttl">${esc(s.title)}</span><span class="chip">Capítulo ${ST.i+1} de ${n}</span><span class="chip yr">${esc(st.y)}</span>${ttsButtons()}</div>
+ <h2 data-pi="t">${esc(st.t)}</h2>
+ ${s.ask&&st.kind==='epi'?`<div class="ask back" data-pi="ask"><small>Voltando à pergunta</small>${esc(s.ask)}</div>`:''}
  ${figHTML(st)}
- ${st.p.map(x=>`<p>${rich(x)}</p>`).join('')}
- ${st.q?`<blockquote>“${esc(st.q.t)}”<cite>${rich(st.q.a)}</cite></blockquote>`:''}
- ${st.box?`<div class="pent"><b>${esc(st.box.t||'Para entender')}</b>${rich(st.box.p)}</div>`:''}
- ${s.ask&&st.kind==='intro'?`<div class="ask"><small>A pergunta deste conto</small>${esc(s.ask)}</div>`:''}
+ ${st.p.map((x,j)=>`<p data-pi="${j}">${rich(x)}</p>`).join('')}
+ ${st.q?`<blockquote data-pi="q">“${esc(st.q.t)}”<cite>${rich(st.q.a)}</cite></blockquote>`:''}
+ ${st.box?`<div class="pent" data-pi="box"><b>${esc(st.box.t||'Para entender')}</b>${rich(st.box.p)}</div>`:''}
+ ${s.ask&&st.kind==='intro'?`<div class="ask" data-pi="ask"><small>A pergunta deste conto</small>${esc(s.ask)}</div>`:''}
  ${st.quiz?quizHTML(st.quiz):''}
  ${kinds.length?`<div class="keys">${kinds.filter(k=>s.legend[k]).map(k=>`<span><i style="background:${k==='m'||k==='d'?`repeating-linear-gradient(90deg,${k==='d'?LCOL.d:LCOL.r} 0 6px,transparent 6px 10px)`:LCOL[k]}"></i>${esc(s.legend[k]||'')}</span>`).join('')}</div>`:''}
  <div class="mdots">${s.steps.map((x,j)=>`<button data-sj="${j}" class="${j===ST.i?'on':''}" title="${esc(x.y)}: ${esc(x.t)}">${j+1}</button>`).join('')}</div>
@@ -1006,7 +1065,7 @@ function intro(){
 }
 function panel(){
  if(F.length&&W)setup();
- {const pw=S.mode==='story'?'540px':'400px',el=$('#panel');if(el.style.getPropertyValue('--pw')!==pw){el.style.setProperty('--pw',pw);if(W)requestAnimationFrame(resize)}}
+ {const pw=pwFor()+'px',el=$('#panel');if(el.style.getPropertyValue('--pw')!==pw){el.style.setProperty('--pw',pw);if(W)requestAnimationFrame(resize)}}
  $('#panel').style.display=S.panel?'':'none';
  $('#show').style.display=!S.panel&&(S.mode!=='explore'||S.sel)?'block':'none';
  let h='';
@@ -1016,6 +1075,7 @@ function panel(){
  else if(S.sel)h=blocBox()+(S.sel.properties.kind?stateCard(S.sel):card(S.sel));
  else h=blocBox()+intro();
  pc.innerHTML=h;
+ if(TTS.state!=='idle'&&!(S.mode==='story'&&ST.s))ttsStop();else ttsUI();
  $('#tl').style.display=S.mode==='story'&&ST.s?'flex':'none';
  if(ST.s)updTrack();
 }
@@ -1039,6 +1099,7 @@ pc.addEventListener('click',e=>{
  else if(d.pick!==undefined){ST.pick=d.pick;panel()}
  else if(d.st==='exit')closeStory();
  else if(d.sj!==undefined)goStep(+d.sj);
+ else if(d.tts){if(d.tts==='auto'){S.ttsAuto=!S.ttsAuto;save();if(S.ttsAuto&&TTS.state!=='play')ttsPlay();ttsUI()}else ttsToggle()}
  else if(d.gl!==undefined){const o=b.classList.toggle('open');b.setAttribute('aria-expanded',o)}
  else if(d.qz!==undefined){if(d.qz==='reset')ST.qa={};else{const[i,j]=d.qz.split(':').map(Number);ST.qa[i]=j}const y=pc.scrollTop;panel();pc.scrollTop=y}
  else if(d.im!==undefined){ST.im=+d.im;panel()}
@@ -1108,11 +1169,14 @@ $('#q').addEventListener('keydown',e=>{if(e.key==='Enter')search()});
 
 /* ---------- size ---------- */
 const stage=$('#stage');
+// story panel grows with the screen: 540px on small laptops, up to 680px on wide monitors
+function pwFor(){return S.mode==='story'?Math.round(Math.min(680,Math.max(540,(W||1280)*.49))):400}
 function resize(){
  const r=stage.getBoundingClientRect();
  const old=W?sc(B.key):0;W=r.width;H=r.height;DPR=Math.min(2,devicePixelRatio||1);
  cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
- const wide=W>760,side=wide&&S.panel&&!S.pf?Math.min((S.mode==='story'?540:400)+12,W*.46):0;
+ const wide=W>760,side=wide&&S.panel&&!S.pf?Math.min(pwFor()+12,W*.5):0;
+ if(wide)$('#panel').style.setProperty('--pw',pwFor()+'px');
  WU=W-side;HU=!wide&&S.panel?H*.52:H;
  CX=WU/2;CY=HU/2+(wide?0:6);
  $('#tl').style.right=(side?side+16:16)+'px';

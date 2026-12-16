@@ -61,7 +61,9 @@ Os princípios de multimídia de Richard Mayer se aplicam direto ao Atlas:
 - **Contiguidade:** tudo o que o texto cita pela primeira vez aparece no mapa *naquele* capítulo, com o mesmo nome. E o contrário: nada no mapa que o texto não explique.
 - **Sinalização:** um destaque novo por capítulo. O que já foi visto pode continuar na tela, mas o novo é o que se move ou acende.
 - **Coerência:** rótulos curtos (até 4 palavras, mais a data se precisar). A explicação fica no texto.
-- **Imagens que informam:** uma foto ou gravura de época só entra se mostra algo que o texto discute. A legenda diz o que olhar nela.
+- **Uma imagem por capítulo**, sempre que houver uma boa, e no máximo uma (duas só quando a comparação for o assunto). Imagens ajudam a lembrar, desde que mostrem o que o texto conta: o rosto do personagem, a cena, o documento, o mapa da época.
+- **A legenda diz o que olhar** e quando a imagem foi feita. Muitas pinturas famosas foram feitas séculos depois do fato: diga isso, porque é uma recriação, não uma fotografia ("pintada em 1860, 360 anos depois").
+- **Preferência por domínio público** (obras antigas, quase sempre o caso em história), com crédito completo. O repositório do projeto é público.
 
 ## 7. Gente de verdade, vários lados
 
@@ -117,6 +119,7 @@ Os princípios de multimídia de Richard Mayer se aplicam direto ao Atlas:
 **Mapa**
 - [ ] Tudo o que o texto cita pela primeira vez está no mapa, com o mesmo nome.
 - [ ] Nada no mapa sem explicação no texto.
+- [ ] Uma imagem por capítulo onde houver uma boa, com legenda que diz o que olhar e quando foi feita.
 - [ ] Rótulos com até 4 palavras, sem sobreposição no celular e no computador.
 
 **Final e rigor**
