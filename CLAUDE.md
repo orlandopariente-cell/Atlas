@@ -36,7 +36,7 @@ O dono do projeto não programa. O Claude faz o trabalho criativo e técnico; o 
 | `countries*.json`, `states.json`, `flags*` | Dados do mapa e das bandeiras, gerados pelos scripts em `build/`. |
 | `img/` | Capas (`img/capas/`, créditos em `CREDITOS.md`) e imagens de cada conto. |
 | `tests/` | Testes automáticos com Playwright (veja abaixo). |
-| `tools/` | `baixar-imagens.sh` e a lista `imagens-pendentes.txt`. |
+| `tools/` | `baixar-imagens.sh`, a lista `imagens-pendentes.txt` e `commons.py` (busca e baixa do Wikimedia Commons com crédito e licença: `python tools/commons.py cat "Category:..."`, `info "File:..."`, `baixa nome "File:..."`). |
 
 ## Como o app funciona (resumo)
 

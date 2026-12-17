@@ -11,10 +11,10 @@
    Em textos, [[termo|explicação]] vira glossário de toque. Regras de escrita: GUIA-DOS-CONTOS.md
    Em textos, _assim_ vira itálico.
    Modo filme (opcional): beats: [{t: trecho narrado, np: 1 começa parágrafo, cam, at: [lon,lat] onde o texto aparece, s: lado 'r'|'l'|'t'|'b'|'tr'|'tl'|'br'|'bl',
-     img: {i: índice em img, at, s}}, {q: 1} citação, {box: 1} caixa, {ask: 1} pergunta]. Com beats, os parágrafos (p) saem dos próprios beats.
+     img: {i: índice em img, at, s} ou {off: 1} para tirar a imagem de cena}, {q: 1} citação, {box: 1} caixa, {ask: 1} pergunta]. Com beats, os parágrafos (p) saem dos próprios beats.
    Nos elementos (hl, zones, lines, marks): b = beat em que aparece, out = beat em que sai, c: 1 = só no modo filme.
    hl aceita {id, k: 's'|'r'|'o'} (cor de Portugal, Castela ou outros); zones aceitam k (cor) e ol: 0 (sem contorno); img aceita fr (moldura: quadro|foto|doc|mapa|figurinha) e tl (título curto).
-   lines aceitam v: veículo que acompanha a ponta da seta: 'nau' | 'vapor' | 'trem' | 'tropa' | 'pe'.
+   lines aceitam v: veículo que acompanha a ponta da seta: 'nau' | 'vapor' | 'trem' | 'tropa' | 'pe' | 'canoa'.
    pin (no conto): {p:[lon,lat], n} o lugar principal, com ícone de cidade, visível em todos os capítulos;
      no capítulo: nopin: 1 esconde, pinB = beat em que aparece, pinN = outro nome, pinAt = lado do rótulo. */
 const TL = { k: 'd', n: 'Linha de Tordesilhas (aprox.)', arrow: false, at: .12, p: [[-48.6, 10], [-48.6, -36]] };
@@ -29,6 +29,8 @@ const sides = (lon, b) => [
 const ZPT = b => ({ poly: [[-48.6, -0.5], [-47, -0.6], [-44.5, -2.3], [-41.5, -2.9], [-38.5, -3.7], [-35.3, -5.2], [-34.8, -7.5], [-35.3, -9.5], [-37.3, -11.6], [-38.9, -13.6], [-39.1, -17.6], [-40.2, -20.3], [-41.1, -22.2], [-43.2, -23.0], [-44.7, -23.4], [-46.4, -24.0], [-48.0, -25.6], [-48.6, -26.3]], k: 's', n: 'O lado português', lab: [-43, -9], c: 1, b });
 const HISP = b => ['ARG', 'BOL', 'CHL', 'COL', 'ECU', 'PRY', 'PER', 'URY', 'VEN'].map(id => ({ id, k: 'r', b }));
 const PT = b => ({ id: 'PRT', k: 's', b }), CA = b => ({ id: 'ESP', k: 'r', b });
+
+const RAPOSO = { k: 's', v: 'canoa', n: 'Raposo Tavares, 1648–1651', np: [-60.5, -9.5], p: [[-46.63, -23.55], [-49.5, -22.0], [-51.4, -20.67], [-54.0, -21.6], [-57.6, -21.5], [-60.5, -19.5], [-63.2, -17.8], [-64.9, -14.8], [-65.3, -11.0], [-64.4, -9.3], [-63.9, -8.76], [-61.0, -5.5], [-58.8, -3.4], [-55.0, -2.2], [-51.65, -1.4]] };
 
 window.STORIES = [
 /* Tordesilhas: a linha do tratado aparece em vários capítulos com a mesma definição (TL), assim ela fica na tela entre eles.
@@ -484,6 +486,255 @@ window.STORIES = [
   marks: [{ p: [-43.19, -22.90], n: 'Morro da Providência: a primeira “favela”', k: 'city', at: 'r', b: 5 }, { p: [-46.63, -23.55], n: 'São Paulo: O Estado de S. Paulo', k: 'city', at: 'l', b: 3 }]
  }
  ]
+},
+/* Bandeiras: São Paulo é o lugar principal (pin). A rota de Raposo Tavares aparece em dois capítulos com a mesma definição (RAPOSO). */
+{
+ id: 'bandeirantes', cover: 'img/capas/bandeirantes.jpg', thumb: 'img/capas/bandeirantes-p.jpg', group: 'Brasil', y0: 1650, scale: 'lin',
+ title: 'Bandeiras: o Brasil anda para oeste',
+ period: '1554–1750',
+ place: 'Interior do Brasil',
+ lead: 'Em 2021, uma estátua de bandeirante pegou fogo em São Paulo. Quem foram esses homens? Por dois séculos, expedições saídas de uma vila pobre caçaram indígenas para escravizar, acharam ouro e levaram a fronteira do Brasil muito além da linha de Tordesilhas.',
+ ask: 'Por que uma estátua de bandeirante foi incendiada em São Paulo, em 2021?',
+ pin: { p: [-46.63, -23.55], n: 'São Paulo' },
+ legend: { s: 'Bandeirantes (paulistas)', r: 'Jesuítas, guaranis e espanhóis', w: 'Rio', m: 'Trajeto', d: 'Linha de Tordesilhas' },
+ sources: 'John M. Monteiro, _Negros da terra: índios e bandeirantes nas origens de São Paulo_ (1994); Sérgio Buarque de Holanda, _Monções_ (1945) e _Caminhos e fronteiras_ (1957); Jaime Cortesão, _Raposo Tavares e a formação territorial do Brasil_ (1958) e _Alexandre de Gusmão e o Tratado de Madri_ (1950); Antonio Ruiz de Montoya, _Conquista espiritual_ (1639); Flávio dos Santos Gomes, _Palmares_ (2005); Jorge Pimentel Cintra, estudos sobre o Mapa das Cortes (_Anais do Museu Paulista_ e _Boletim de Ciências Geodésicas_, 2012); Boris Fausto, _História do Brasil_; Katia Abud, _O sangue intimorato e as nobilíssimas tradições_ (tese, USP, 1985), sobre a criação do herói bandeirante. Os números de cativos, de combatentes e de viajantes são estimativas e variam muito entre os autores; várias datas e lugares também.',
+ steps: [
+ {
+  kind: 'intro', y: '1554–1750', t: 'A estátua que pegou fogo', nopin: 1,
+  beats: [
+   { t: '24 de julho de 2021. Na zona sul de São Paulo, um grupo pôs fogo em pneus em volta de uma estátua de 10 metros de altura.', cam: [-46.68, -23.62, 220], at: [-46.703, -23.653], s: 'r', img: { i: 0, at: [-46.75, -23.64], s: 'l' } },
+   { t: 'Ela mostra Manuel de Borba Gato, um [[bandeirante|homem que comandava ou seguia as bandeiras, expedições armadas que saíam de São Paulo para o interior]] que viveu há mais de 300 anos. O fogo foi apagado logo. A discussão, não.', at: [-46.703, -23.653], s: 'r' },
+   { np: 1, t: 'Em São Paulo, os bandeirantes estão por toda parte. Dão nome ao palácio do governo, a avenidas e a estradas, como a Rodovia dos Bandeirantes.', cam: [-46.84, -23.25, 70], at: [-47.15, -23.35], s: 'l', img: { off: 1 } },
+   { t: 'Para uns, eles foram heróis que fizeram o Brasil crescer. Para outros, caçadores de gente.', at: [-46.716, -23.583], s: 'r' },
+   { np: 1, t: 'Quem foram, afinal, esses homens? A história deles começa há mais de 400 anos, numa vila pequena e pobre.', cam: [-52, -19, 2.2], at: [-46.63, -23.55], s: 'r', img: { off: 1 } },
+   { ask: 1 }
+  ],
+  img: [{ f: 'img/bandeiras/chamas.jpg', fr: 'foto', tl: 'Borba Gato em chamas, 2021', c: 'A estátua de Borba Gato, no bairro de Santo Amaro, pegando fogo em 24 de julho de 2021. Feita pelo escultor Júlio Guerra e inaugurada em 1963, ela tem 10 metros de altura. O fogo foi apagado em pouco tempo, e a estátua foi restaurada.', a: 'Foto de Lucas Porto Martins, 2021 · licença CC BY 4.0, via Wikimedia Commons' }],
+  cam: [-46.68, -23.62, 220],
+  lines: [{ k: 'm', n: 'Rodovia dos Bandeirantes', arrow: false, at: .6, c: 1, b: 2, out: 4, p: [[-46.73, -23.50], [-46.82, -23.36], [-46.92, -23.2], [-47.0, -23.03], [-47.08, -22.92]] }],
+  marks: [{ p: [-46.703, -23.653], n: 'Estátua de Borba Gato', k: 'star', at: 'r', b: 0, out: 4 }, { p: [-46.716, -23.583], n: 'Palácio dos Bandeirantes', k: 'cap', at: 'l', c: 1, b: 2, out: 4 },
+   { p: [-47.06, -22.9], n: 'Campinas', k: 'city', at: 'r', c: 1, b: 2, out: 4 }, { p: [-46.63, -23.55], n: 'São Paulo', k: 'city', at: 'r', b: 0 }]
+ },
+ {
+  tt: [1554, 1600], y: '1554–1600', t: 'Uma vila pobre no alto da serra', pinN: 'São Paulo, 1554',
+  beats: [
+   { t: 'Em 1554, padres [[jesuítas|religiosos católicos da Companhia de Jesus, que vinham converter os indígenas ao cristianismo]] ergueram um colégio no alto de uma serra, a uns 70 km do mar. Em volta dele nasceu a vila de São Paulo.', cam: [-46.5, -23.75, 45], at: [-46.63, -23.55], s: 'r', img: { i: 0, at: [-46.9, -23.55], s: 'l' } },
+   { t: 'Para chegar lá, era preciso subir a serra do Mar, uma subida de uns 700 metros pela mata fechada.', at: [-46.45, -23.8], s: 'r' },
+   { np: 1, t: 'Lá em cima, longe dos portos, a vila ficou isolada. No litoral do Nordeste, o açúcar enriquecia os donos de engenho. Em São Paulo, quase não havia o que vender.', cam: [-42, -16, 2.5], at: [-36.5, -9.5], s: 'r', img: { off: 1 } },
+   { t: 'Os moradores eram poucos, e muitos eram [[mamelucos|filhos de portugueses com mulheres indígenas]]. Em casa, falavam mais a língua geral, de origem tupi, do que o português.', at: [-46.63, -23.55], s: 'r' },
+   { np: 1, t: 'Só que, perto da vila, corria um rio diferente. Em vez de ir para o mar, o Tietê entrava terra adentro, rumo ao oeste.', cam: [-48.7, -22.4, 8], at: [-48.6, -22.5], s: 't' },
+   { t: 'Por esse caminho, os paulistas sairiam atrás do que lhes faltava. E o que mais lhes faltava era gente para trabalhar.', at: [-50.3, -21.3], s: 't' }
+  ],
+  img: [{ f: 'img/bandeiras/fundacao.jpg', fr: 'quadro', tl: 'A fundação de São Paulo', c: 'A missa de fundação de São Paulo, numa pintura de 1909, mais de 350 anos depois. No centro, os jesuítas; em volta, os indígenas da região. A cena é uma recriação: não há imagens feitas na época.', a: 'Oscar Pereira da Silva, _Fundação de São Paulo_, 1909 · Museu Paulista da USP · domínio público, via Wikimedia Commons' }],
+  cam: [-46.5, -23.75, 45],
+  zones: [{ c: [-35.4, -8.2], r: 1.1, n: 'Engenhos de Pernambuco', b: 2 }, { c: [-38.6, -12.7], r: .9, n: 'Engenhos da Bahia', b: 2 }],
+  lines: [
+   { k: 's', v: 'pe', n: 'Subida da serra do Mar', at: .5, b: 1, out: 2, p: [[-46.39, -23.96], [-46.42, -23.85], [-46.5, -23.75], [-46.63, -23.56]] },
+   { k: 'w', n: 'Rio Tietê', at: .8, arrow: false, b: 4, p: [[-46.2, -23.55], [-46.63, -23.52], [-47.3, -23.35], [-47.52, -23.21], [-48.1, -22.75], [-48.6, -22.5], [-49.3, -22.0], [-50.3, -21.3], [-51.4, -20.67]] }
+  ],
+  marks: [{ p: [-46.39, -23.96], n: 'São Vicente', k: 'city', at: 'b', b: 1 }]
+ },
+ {
+  tt: [1628, 1632], y: '1628–1632', t: 'Caçadores de gente',
+  beats: [
+   { t: 'Para plantar trigo e criar gado, os paulistas precisavam de trabalhadores. Africanos escravizados custavam caro demais para a vila pobre. Por isso, eles iam buscar indígenas no [[sertão|nome que se dava ao interior desconhecido, longe da costa]].', cam: [-49.5, -23.2, 5.5], at: [-46.63, -23.55], s: 'r' },
+   { t: 'Essas expedições se chamavam [[bandeiras|grupos armados que passavam meses ou anos no interior]]. Nelas, os paulistas eram poucos: a maioria era de indígenas aliados ou já escravizados.', at: [-48.3, -23.6], s: 'b', img: { i: 0, at: [-44.4, -21.4], s: 'r' } },
+   { box: 1, at: [-46.63, -23.55], s: 'r' },
+   { np: 1, t: 'O alvo mais cobiçado ficava a oeste, do lado espanhol da linha de Tordesilhas: as [[missões|aldeias organizadas pelos jesuítas, onde os indígenas viviam, rezavam e trabalhavam]] do Guairá, onde hoje é o Paraná. Ali, jesuítas a serviço da Espanha reuniam milhares de guaranis.', cam: [-50.2, -23.7, 8], at: [-52.4, -24], s: 'l', img: { off: 1 } },
+   { t: 'Em 1628, uma grande bandeira, comandada por Manuel Preto e Antônio Raposo Tavares, atacou as missões. Em poucos anos, quase todas foram destruídas.', at: [-50.6, -23.3], s: 'b' },
+   { t: 'Os jesuítas acusaram os paulistas de levar dezenas de milhares de cativos. O número pode ser exagerado; o total, ninguém sabe.', at: [-52.4, -24], s: 'l' },
+   { np: 1, t: 'Em 1631, o padre Antonio Ruiz de Montoya juntou os sobreviventes e fugiu com eles rio abaixo, pelo Paraná, para o sul.', cam: [-53.5, -25.2, 5.5], at: [-54.3, -25.4], s: 'l', img: { i: 1, at: [-51.5, -26.5], s: 'r' } },
+   { t: 'Mas os bandeirantes iriam atrás deles.', at: [-55.5, -27.3], s: 'l' }
+  ],
+  box: { t: 'Escravizar indígenas era permitido?', p: 'Desde 1570, as leis portuguesas só permitiam escravizar indígenas presos numa “guerra justa”. Os paulistas contornavam a lei: chamavam os cativos de “administrados”, como se apenas cuidassem deles. Na prática, eram escravos: trabalhavam à força e eram vendidos e deixados de herança.' },
+  img: [
+   { f: 'img/bandeiras/chefe.jpg', fr: 'quadro', tl: 'Um chefe bandeirante', c: 'Um chefe bandeirante, numa pintura dos anos 1920, quase 300 anos depois (o pintor se inspirou em Fernão Dias Pais, que aparece mais adiante). Repare no fundo: indígenas carregam a bagagem nas costas. Nas bandeiras, eles eram a maioria.', a: 'Henrique Bernardelli, _Chefe bandeirante (Fernão Dias Paes Leme)_, 1923–1929 · Museu Mariano Procópio, Juiz de Fora · domínio público, via Wikimedia Commons' },
+   { f: 'img/bandeiras/montoya.jpg', fr: 'quadro', tl: 'O padre Ruiz de Montoya', c: 'Antonio Ruiz de Montoya, o jesuíta que guiou a fuga dos guaranis do Guairá. Detalhe de uma pintura antiga, de autor desconhecido, na igreja de São Pedro, em Lima, no Peru, onde ele morreu em 1652.', a: 'Pintura de autor desconhecido · foto de Jonathan Adrianzén, 2016 · licença CC BY-SA 4.0, via Wikimedia Commons' }
+  ],
+  cam: [-49.5, -23.2, 5.5],
+  zones: [{ poly: [[-54.3, -23.1], [-52.6, -22.55], [-51.0, -22.6], [-50.6, -24.4], [-51.5, -25.4], [-54.3, -25.2]], k: 'r', n: 'Missões do Guairá (aprox.)', lab: [-52.4, -24.2], b: 3 }],
+  lines: [
+   { ...TL, b: 3 },
+   { k: 's', v: 'pe', n: 'Bandeira de 1628', at: .5, b: 4, p: [[-46.63, -23.55], [-47.9, -23.6], [-49.4, -23.5], [-50.6, -23.3], [-51.6, -23.2]] },
+   { k: 'r', v: 'canoa', n: 'Fuga dos guaranis, 1631', at: .55, b: 6, p: [[-52.0, -22.7], [-52.9, -22.6], [-53.4, -23.0], [-54.0, -24.0], [-54.5, -25.4], [-54.7, -26.4], [-55.5, -27.3]] }
+  ],
+  marks: [{ p: [-52.0, -22.7], n: 'Missões de Loreto e Santo Inácio', k: 'church', at: 't', b: 3 }, { p: [-55.53, -27.26], n: 'Novas missões', k: 'church', at: 'l', b: 6 }]
+ },
+ {
+  tt: 1641.2, y: 'mar. 1641', t: 'Os guaranis pegam em armas', nopin: 1,
+  beats: [
+   { t: 'Os jesuítas e os guaranis refizeram as missões mais ao sul, entre os rios Paraná e Uruguai, onde hoje ficam a Argentina, o Paraguai e o Rio Grande do Sul.', cam: [-54.3, -28.1, 9], at: [-55.9, -27.6], s: 't', img: { i: 0, at: [-50.8, -30.2], s: 'r' } },
+   { t: 'Só que os bandeirantes continuaram vindo, missão após missão.', at: [-54.5, -28.4], s: 'r' },
+   { np: 1, t: 'Por isso, os jesuítas pediram ao rei da Espanha algo raro: licença para dar armas de fogo aos indígenas. Em 1640, o rei permitiu.', at: [-55.6, -27.6], s: 'l' },
+   { t: 'Os guaranis treinaram com espingardas e prepararam canoas de guerra, sob o comando de um [[cacique|chefe indígena]] guarani, Nicolás Ñeenguirú.', at: [-55.6, -27.6], s: 'l' },
+   { np: 1, t: 'Em março de 1641, uma grande bandeira desceu o rio Uruguai em canoas. Na foz de um riacho chamado Mbororé, os guaranis esperavam.', cam: [-54.6, -27.6, 16], at: [-54.0, -27.3], s: 't' },
+   { t: 'Eles venceram a luta, na água e em terra. Quantos combateram de cada lado, as fontes não concordam.', at: [-54.95, -27.72], s: 'b' },
+   { np: 1, t: 'Foi uma das maiores derrotas dos bandeirantes. Depois dela, os grandes ataques às missões do sul quase acabaram.', at: [-54.95, -27.72], s: 'b' },
+   { t: 'Com esse caminho fechado, para onde os paulistas iriam?', at: [-54.0, -27.3], s: 't' }
+  ],
+  img: [{ f: 'img/bandeiras/missoes.jpg', fr: 'mapa', tl: 'As missões, mapa de 1732', c: 'Parte de um mapa feito pelos jesuítas em 1732, noventa anos depois de Mbororé (cópia impressa em 1867). Cada igrejinha é uma missão: repare nos nomes de santos, como San Ignacio e Loreto, entre o rio Paraná, à esquerda, e o Uruguai, que desce no meio.', a: 'Mapa da Província Jesuítica do Paraguai, Roma, 1732, gravado por Giovanni Petroschi; fac-símile de Victor Martin de Moussy, 1867 · domínio público, via Wikimedia Commons (David Rumsey Map Collection)' }],
+  cam: [-54.3, -28.1, 9],
+  zones: [{ c: [-55.9, -27.7], r: .8, k: 'r', n: 'Novas missões', b: 0, out: 4 }],
+  lines: [
+   { k: 'w', n: 'Rio Uruguai', at: .78, arrow: false, b: 0, p: [[-52.6, -27.3], [-53.3, -27.2], [-54.0, -27.2], [-54.95, -27.72], [-55.9, -28.4], [-56.6, -29.3], [-57.3, -30.4]] },
+   { k: 'w', n: 'Rio Paraná', at: .04, arrow: false, b: 0, p: [[-54.6, -25.6], [-54.8, -26.6], [-55.5, -27.3], [-56.4, -27.45], [-57.6, -27.35], [-58.6, -27.4]] },
+   { k: 's', v: 'canoa', n: 'Bandeira de 1641', at: .4, b: 4, p: [[-52.9, -27.25], [-53.6, -27.2], [-54.4, -27.4], [-54.9, -27.69]] }
+  ],
+  marks: [{ p: [-54.95, -27.72], n: 'Mbororé, março de 1641', k: 'battle', at: 'b', b: 5 }]
+ },
+ {
+  tt: [1648, 1651], y: '1648–1651', t: 'A viagem de 10 mil quilômetros',
+  beats: [
+   { t: 'Em 1648, o mesmo Raposo Tavares que atacara o Guairá saiu de São Paulo com cerca de 200 paulistas e mais de mil indígenas, segundo as estimativas.', cam: [-56, -14, 1.75], at: [-46.63, -23.55], s: 'r', img: { i: 0, at: [-42, -16], s: 'r' } },
+   { t: 'O que ele buscava? Indígenas para escravizar, prata ou terras para o rei de Portugal. Os historiadores ainda discutem.', at: [-46.63, -23.55], s: 'r' },
+   { np: 1, t: 'Primeiro, a bandeira foi até o rio Paraguai. Depois, chegou ao pé dos Andes, perto das terras espanholas da prata.', at: [-63.2, -17.8], s: 'l' },
+   { t: 'Dali, desceu os rios Mamoré e Madeira até o Amazonas, e o Amazonas até Gurupá, perto de Belém, em 1651.', at: [-58, -3.5], s: 'b' },
+   { np: 1, t: 'Foram mais de 10 mil quilômetros em três anos, mais que a distância de São Paulo a Lisboa.', at: [-56, -12], s: 'r' },
+   { t: 'Dos que partiram, voltaram vivos só algumas dezenas, contam as fontes. Não acharam prata.', at: [-51.65, -1.4], s: 'r' },
+   { t: 'Mas tinham dado uma volta enorme por dentro do continente, pelas beiradas do que hoje é o Brasil. E o rei de Portugal estava de olho no interior.', at: [-56, -12], s: 'r' }
+  ],
+  img: [{ f: 'img/bandeiras/raposo.jpg', fr: 'figurinha', tl: 'Raposo Tavares em mármore', c: 'Estátua de Raposo Tavares feita nos anos 1920 pelo escultor Luigi Brizzolara para o Museu Paulista, quase 300 anos depois da viagem. O rosto é imaginado: a mão na testa, olhando ao longe, mostra como o século XX quis lembrar os bandeirantes.', a: 'Luigi Brizzolara, década de 1920 · Museu Paulista da USP · foto de Rodrigo Tetsuo Argenton, 2018 · licença CC BY-SA 4.0, via Wikimedia Commons' }],
+  cam: [-56, -14, 1.75],
+  lines: [
+   { ...TL },
+   { ...RAPOSO, b: 2 }
+  ],
+  marks: [{ p: [-65.75, -19.59], n: 'Potosí (prata)', k: 'city', at: 'l', c: 1, b: 2 }, { p: [-51.65, -1.4], n: 'Gurupá, 1651', k: 'star', at: 'r', b: 3 }]
+ },
+ {
+  tt: [1674, 1682], y: '1674–1682', t: 'As esmeraldas que não eram',
+  beats: [
+   { t: 'Portugal estava pobre, depois de quase 30 anos de guerra contra a Espanha, e sonhava com uma mina como a de Potosí.', cam: [-55, -19, 2.0], at: [-65.75, -19.59], s: 'r' },
+   { t: 'Por isso, o rei passou a prometer títulos e honras aos paulistas que achassem ouro, prata ou pedras preciosas.', at: [-46.63, -23.55], s: 'r' },
+   { np: 1, t: 'Em 1674, Fernão Dias Pais, um rico bandeirante de 66 anos, partiu atrás de esmeraldas, com o título de “governador das esmeraldas”.', cam: [-44.6, -20.5, 7.5], at: [-46.63, -23.55], s: 'r' },
+   { t: 'Passou sete anos no sertão de Minas Gerais, abrindo roças e pousos pelo caminho.', at: [-44.6, -21.1], s: 'l' },
+   { t: 'Achou enfim pedras verdes. Mas morreu de febre em 1681, sem saber que eram turmalinas, pedras que na época quase não valiam nada.', cam: [-43.4, -19.6, 13], at: [-44.03, -19.55], s: 'l', img: { i: 0, at: [-41.3, -21.0], s: 'r' } },
+   { np: 1, t: 'Seu genro, Manuel de Borba Gato, o da estátua, ficou no sertão. Em 1682, brigou com um enviado do rei, Dom Rodrigo de Castel Blanco, que acabou morto, por ele ou por seus homens: as versões divergem.', at: [-44.03, -19.55], s: 'l' },
+   { t: 'Borba Gato fugiu para o vale do rio Doce e passou anos escondido. Ali, guardava um segredo que valeria o perdão do rei.', at: [-42.6, -19.5], s: 'r' }
+  ],
+  img: [{ f: 'img/bandeiras/fernaodias.jpg', fr: 'quadro', tl: 'A morte de Fernão Dias', c: 'A morte de Fernão Dias na mata, como a imaginou o pintor Antônio Parreiras em 1920, quase 240 anos depois. Ninguém registrou a cena: sabe-se só que ele morreu de febre, perto do rio das Velhas.', a: 'Antônio Parreiras, _Morte de Fernão Dias Paes Leme_, 1920 · domínio público, via Wikimedia Commons' }],
+  cam: [-44.6, -20.5, 7.5],
+  hl: [{ id: 'MG', b: 3 }],
+  lines: [
+   { k: 's', v: 'pe', n: 'Bandeira das esmeraldas (aprox.)', at: .45, b: 2, p: [[-46.63, -23.55], [-46.1, -22.5], [-45.2, -21.6], [-44.6, -21.1], [-44.25, -20.2], [-44.03, -19.55], [-43.8, -18.6], [-43.5, -17.9]] },
+   { k: 's', v: 'pe', n: 'Fuga de Borba Gato', np: [-43.0, -18.95], b: 6, p: [[-44.03, -19.55], [-43.4, -19.4], [-42.6, -19.5]] },
+   { k: 'w', n: 'Rio Doce', at: .7, arrow: false, b: 6, p: [[-43.1, -20.4], [-42.7, -19.8], [-42.4, -19.45], [-41.9, -19.35], [-41.2, -19.45], [-40.4, -19.55], [-39.82, -19.63]] }
+  ],
+  marks: [{ p: [-65.75, -19.59], n: 'Potosí (prata)', k: 'city', at: 'b', c: 1, b: 0, out: 2 }, { p: [-44.03, -19.55], n: 'Morte de Fernão Dias, 1681', k: 'city', at: 'l', b: 4 }, { p: [-43.5, -17.9], n: 'Pedras verdes (local incerto)', k: 'star', at: 't', b: 4 }]
+ },
+ {
+  tt: [1687, 1695], y: '1687–1695', t: 'Soldados de aluguel', nopin: 1,
+  beats: [
+   { t: 'Enquanto isso, no Nordeste, os donos de engenho tinham um problema que não conseguiam resolver: Palmares.', cam: [-37.6, -8.4, 7.5], at: [-36.03, -9.16], s: 'r' },
+   { t: 'Era um [[quilombo|comunidade formada por africanos e seus descendentes que fugiam da escravidão]] na serra da Barriga, hoje em Alagoas. Milhares de pessoas viviam ali livres havia quase cem anos.', at: [-36.03, -9.16], s: 'r', img: { i: 0, at: [-35.2, -6.6], s: 'r' } },
+   { t: 'Expedição após expedição, o governo de Pernambuco não conseguia destruí-lo.', at: [-37.8, -9.2], s: 'b' },
+   { np: 1, t: 'Por isso, em 1687, contratou um bandeirante que estava no sertão do Piauí: Domingos Jorge Velho.', at: [-41.5, -7.6], s: 'l', img: { i: 1, at: [-41.6, -10.6], s: 'l' } },
+   { t: 'Era o que se chamava de [[sertanismo de contrato|quando o governo pagava bandeirantes para fazer guerra a indígenas ou a quilombos]]: em troca, ele ficaria com terras e com parte dos prisioneiros.', at: [-39.2, -8.6], s: 'l' },
+   { q: 1, at: [-41.5, -7.6], s: 'l' },
+   { np: 1, t: 'No começo de 1694, depois de semanas de cerco, sua tropa tomou a Cerca do Macaco, a principal povoação de Palmares.', cam: [-36.3, -9.0, 22], at: [-36.03, -9.16], s: 'r' },
+   { t: 'Zumbi, o líder do quilombo, escapou. Mas foi traído, preso e morto em 20 de novembro de 1695. Hoje, essa data é o Dia da Consciência Negra.', at: [-36.03, -9.16], s: 'r' }
+  ],
+  q: { t: 'Este homem é um dos maiores selvagens com que tenho topado: quando se avistou comigo, trouxe consigo língua [intérprete], porque nem falar sabe.', a: 'Dom frei Francisco de Lima, bispo de Pernambuco, sobre Domingos Jorge Velho, carta ao rei, 1697' },
+  img: [
+   { f: 'img/bandeiras/palmares.jpg', fr: 'mapa', tl: 'Mapa holandês, 1647', c: 'Mapa do sul de Pernambuco, hoje Alagoas, feito para um livro holandês de 1647. À direita, o desenhista pôs pessoas negras livres perto de uma torre de vigia, numa cena que costuma ser lida como Palmares.', a: 'Georg Marcgrave e Frans Post, em Caspar Barlaeus, _Rerum per octennium in Brasilia_, 1647 · domínio público, via Wikimedia Commons' },
+   { f: 'img/tordesilhas/bandeirantes.jpg', fr: 'quadro', tl: 'Domingos Jorge Velho', c: 'Domingos Jorge Velho (à frente), numa pintura de 1903, mais de 200 anos depois. Repare nas armas: pistola, faca, espada e espingarda. O pintor o imaginou; não se conhece retrato feito em vida.', a: 'Benedito Calixto, _Domingos Jorge Velho e o loco-tenente Antônio Fernandes de Abreu_, 1903 · Museu Paulista · domínio público, via Wikimedia Commons' }
+  ],
+  cam: [-37.6, -8.4, 7.5],
+  hl: [{ id: 'AL', b: 1 }, { id: 'PE', b: 2, out: 6 }],
+  zones: [{ c: [-36.1, -9.2], r: .45, k: 'o', n: 'Palmares (aprox.)', b: 1 }],
+  lines: [{ k: 's', v: 'tropa', n: 'Do Piauí a Palmares (trajeto ilustrativo)', at: .2, b: 6, p: [[-41.8, -7.4], [-40.0, -8.3], [-38.3, -8.9], [-36.9, -9.2], [-36.1, -9.17]] }],
+  marks: [{ p: [-34.88, -8.05], n: 'Recife', k: 'cap', at: 'r', b: 2 }, { p: [-41.8, -7.4], n: 'Sertão do Piauí', k: 'city', at: 't', b: 3 }, { p: [-36.03, -9.16], n: 'Cerca do Macaco, 1694', k: 'battle', at: 'r', b: 6 }]
+ },
+ {
+  tt: [1693, 1709], y: '1693–1709', t: 'Ouro!',
+  beats: [
+   { t: 'Na década de 1690, bandeirantes acharam ouro nos rios de Minas Gerais. Quem achou primeiro, não se sabe: foram vários grupos, quase ao mesmo tempo.', cam: [-44, -20.6, 10.5], at: [-43.5, -20.39], s: 'r' },
+   { t: 'Borba Gato contou ao governador onde ficava o ouro do rio das Velhas, perto de onde nasceria Sabará. Em troca, foi perdoado.', at: [-43.81, -19.89], s: 'l' },
+   { np: 1, t: 'A notícia correu o mundo português. Gente de Portugal, da Bahia e de Pernambuco largou tudo para ir às minas.', cam: [-42, -18, 3.4], at: [-40, -15], s: 'r' },
+   { t: 'Chegou tanta gente que, em 1697 e 1698, houve fome: havia ouro, mas faltava comida.', cam: [-44, -20.6, 10.5], at: [-43.5, -20.39], s: 'r' },
+   { t: 'E quem tirava o ouro da água eram, sobretudo, africanos escravizados.', at: [-43.5, -20.39], s: 'r', img: { i: 0, at: [-40.6, -22.4], s: 'r' } },
+   { np: 1, t: 'Os paulistas se achavam donos das minas e chamavam os recém-chegados de [[emboabas|apelido dado aos forasteiros; a origem da palavra é discutida]].', at: [-44.3, -20.9], s: 'l' },
+   { t: 'Em 1708 e 1709, as brigas viraram guerra. Os paulistas perderam e, num lugar chamado Capão da Traição, muitos deles foram mortos depois de se render.', at: [-44.3, -21.1], s: 'l' },
+   { t: 'Derrotados, eles foram procurar ouro ainda mais longe.', at: [-44.3, -21.1], s: 'l' }
+  ],
+  img: [{ f: 'img/bandeiras/ouro.jpg', fr: 'figurinha', tl: 'Lavagem do ouro', c: 'Africanos escravizados lavando cascalho atrás de ouro, perto do pico do Itacolomi, em Ouro Preto, o nome atual de Vila Rica. Desenho feito por volta de 1825, mais de cem anos depois da corrida do ouro, quando o trabalho ainda era quase o mesmo.', a: 'Johann Moritz Rugendas, _Lavage du minerai d’or près de la montagne Itacolumi_, em _Voyage pittoresque dans le Brésil_, 1835 · domínio público, via Wikimedia Commons' }],
+  cam: [-44, -20.6, 10.5],
+  hl: [{ id: 'MG', b: 0 }],
+  zones: [{ poly: [[-44.25, -19.55], [-43.15, -19.55], [-43.15, -20.75], [-44.25, -20.75]], k: 's', n: 'Região das minas', lab: [-43.7, -20.95], b: 0 }],
+  lines: [
+   { k: 'm', v: 'nau', n: 'De Portugal', at: .5, c: 1, b: 2, out: 3, p: [[-30, -12], [-38, -19], [-43.17, -22.9]] },
+   { k: 'm', v: 'pe', n: 'Da Bahia', at: .5, c: 1, b: 2, out: 3, p: [[-38.5, -12.97], [-40.8, -15.5], [-42.8, -18.4], [-43.6, -19.9]] },
+   { k: 'm', v: 'pe', c: 1, b: 2, out: 3, p: [[-43.17, -22.9], [-43.4, -21.7], [-43.5, -20.6]] }
+  ],
+  marks: [{ p: [-43.5, -20.39], n: 'Vila Rica, 1698', k: 'star', at: 'r', b: 0 }, { p: [-43.81, -19.89], n: 'Sabará', k: 'city', at: 'l', b: 1 },
+   { p: [-38.5, -12.97], n: 'Salvador', k: 'cap', at: 'r', c: 1, b: 2, out: 3 }, { p: [-43.17, -22.9], n: 'Rio de Janeiro', k: 'city', at: 'r', c: 1, b: 2, out: 3 },
+   { p: [-44.3, -21.1], n: 'Capão da Traição (aprox.)', k: 'battle', at: 'l', b: 6 }]
+ },
+ {
+  tt: [1718, 1727], y: '1718–1727', t: 'Mais longe: Cuiabá e Goiás',
+  beats: [
+   { t: 'Em 1718, o bandeirante Pascoal Moreira Cabral achou ouro perto do rio Cuiabá, no meio da América do Sul. Ali nasceu a vila de Cuiabá.', cam: [-52.5, -19.5, 4.8], at: [-56.1, -15.6], s: 'l' },
+   { t: 'Para chegar lá, os paulistas usavam as [[monções|comboios de dezenas de canoas que levavam gente e carga pelos rios]].', at: [-47.52, -23.21], s: 'r', img: { i: 0, at: [-46.2, -19.8], s: 'r' } },
+   { t: 'Saíam de Porto Feliz, no Tietê, seguiam por vários rios e arrastavam as canoas por terra em Camapuã, até o rio Paraguai. Eram uns cinco meses de viagem.', at: [-54.04, -19.53], s: 'b' },
+   { np: 1, t: 'No caminho havia corredeiras, febres e ataques: os paiaguás, canoeiros do rio Paraguai, e os guaicurus, guerreiros a cavalo, defendiam suas terras.', at: [-57.6, -18.6], s: 'l' },
+   { np: 1, t: 'Mais ao norte, em 1725, Bartolomeu Bueno da Silva voltou de Goiás com ouro e ajudou a fundar o arraial que viraria Vila Boa.', at: [-50.14, -15.93], s: 'r', img: { off: 1 } },
+   { t: 'Como o pai, era chamado de Anhanguera, “diabo velho” em tupi. Diz a lenda que o pai queimou aguardente e ameaçou pôr fogo nos rios se os indígenas não mostrassem o ouro. Hoje, uma estrada leva o apelido: a Via Anhanguera.', at: [-48.5, -19.5], s: 'r' },
+   { t: 'Ouro, vilas e caminhos, todos muito a oeste da linha de Tordesilhas. De quem eram, afinal, essas terras?', at: [-48.6, -12.5], s: 'r' }
+  ],
+  img: [{ f: 'img/bandeiras/moncao.jpg', fr: 'quadro', tl: 'A partida da monção', c: 'Uma monção saindo de Porto Feliz, no rio Tietê, rumo a Cuiabá, numa pintura de 1897, mais de 150 anos depois. Repare nas canoas compridas, carregadas de gente e de caixas, e no padre que abençoa a viagem.', a: 'Almeida Júnior, _Partida da Monção_, 1897 · Museu Paulista da USP · domínio público, via Wikimedia Commons' }],
+  cam: [-52.5, -19.5, 4.8],
+  hl: [{ id: 'MT', b: 0 }, { id: 'GO', b: 4 }],
+  lines: [
+   { ...TL, b: 6 },
+   { k: 's', v: 'canoa', n: 'Rota das monções (aprox.)', np: [-51.3, -22.4], b: 2, p: [[-47.52, -23.21], [-48.6, -22.5], [-50.3, -21.3], [-51.4, -20.67], [-51.95, -21.1], [-52.9, -20.75], [-53.6, -20.1], [-54.04, -19.53], [-54.76, -18.5], [-55.8, -18.7], [-57.4, -18.6], [-57.55, -17.6], [-56.9, -16.6], [-56.1, -15.6]] },
+   { k: 's', v: 'pe', n: 'Bandeira do Anhanguera (aprox.)', at: .5, b: 4, p: [[-46.63, -23.55], [-47.06, -22.9], [-47.8, -21.2], [-47.9, -19.9], [-48.8, -18.2], [-49.6, -16.9], [-50.14, -15.93]] }
+  ],
+  marks: [{ p: [-56.1, -15.6], n: 'Cuiabá, 1719', k: 'star', at: 'l', b: 0 }, { p: [-47.52, -23.21], n: 'Porto Feliz', k: 'city', at: 'r', b: 1 },
+   { p: [-54.04, -19.53], n: 'Camapuã', k: 'city', at: 'r', b: 2, out: 4 }, { p: [-57.6, -18.6], n: 'Paiaguás e guaicurus', k: 'battle', at: 'b', b: 3, out: 4 },
+   { p: [-50.14, -15.93], n: 'Vila Boa de Goiás', k: 'star', at: 'r', b: 4 }]
+ },
+ {
+  tt: 1750.04, y: '13 jan. 1750', t: 'A terra é de quem a ocupa', nopin: 1,
+  beats: [
+   { t: 'Pela linha de Tordesilhas, Cuiabá, Vila Boa e quase todo o caminho de Raposo Tavares ficavam do lado espanhol.', cam: [-55, -16, 2.1], at: [-56.1, -15.6], s: 'l' },
+   { np: 1, t: 'Em 13 de janeiro de 1750, Portugal e Espanha assinaram o Tratado de Madri, que trocou a linha velha por uma regra nova: cada reino ficaria com as terras que já ocupava.', at: [-62, -8], s: 'l' },
+   { t: 'Quem defendeu essa regra foi Alexandre de Gusmão, um diplomata do rei de Portugal nascido em Santos.', at: [-46.33, -23.96], s: 'r' },
+   { np: 1, t: 'Na negociação, os dois reinos usaram um mapa feito em Lisboa, o Mapa das Cortes.', at: [-48.6, -5], s: 'r', img: { i: 0, at: [-38, -6], s: 'r' } },
+   { t: 'Hoje se sabe que esse mapa tinha erros de posição que favoreciam Portugal. Para estudiosos que mediram esses erros um a um, eles foram feitos de propósito.', at: [-56.1, -15.6], s: 'l' },
+   { np: 1, t: 'O tratado também trocou terras: Portugal entregou a Colônia do Sacramento, no rio da Prata, e recebeu os Sete Povos das Missões, no atual Rio Grande do Sul.', cam: [-55, -27, 4.2], at: [-57.84, -34.47], s: 'r', img: { off: 1 } },
+   { t: 'Ninguém perguntou aos guaranis que moravam ali. Mandados embora, resistiram, e foram vencidos em 1756 por tropas portuguesas e espanholas juntas.', at: [-54.55, -28.55], s: 'r' }
+  ],
+  img: [{ f: 'img/bandeiras/cortes.jpg', fr: 'mapa', tl: 'O Mapa das Cortes, 1749', c: 'O Mapa das Cortes, preparado em Lisboa em 1749 para negociar o Tratado de Madri (cópia guardada na Espanha). A linha vermelha marca a nova fronteira, que hoje é parecida com a do Brasil.', a: 'Autor desconhecido, sob a direção de Alexandre de Gusmão, 1749 · Archivo del Ministerio de Estado, Madri · domínio público, via Wikimedia Commons' }],
+  cam: [-55, -16, 2.1],
+  hl: [{ id: 'BRA', k: 's', b: 1 }],
+  lines: [TL, { ...RAPOSO, n: 'Caminho de Raposo Tavares', c: 1, b: 0, out: 1 }, { k: 'm', n: 'A troca de 1750', at: .5, arrow: false, c: 1, b: 5, p: [[-57.84, -34.47], [-56.4, -31.6], [-54.55, -28.55]] }],
+  marks: [{ p: [-56.1, -15.6], n: 'Cuiabá', k: 'city', at: 'l', b: 0 }, { p: [-50.14, -15.93], n: 'Vila Boa', k: 'city', at: 'r', b: 0 },
+   { p: [-46.33, -23.96], n: 'Santos', k: 'city', at: 'r', b: 2 },
+   { p: [-57.84, -34.47], n: 'Colônia do Sacramento', k: 'city', at: 'r', b: 5 }, { p: [-54.55, -28.55], n: 'Sete Povos das Missões', k: 'church', at: 'r', b: 5 }]
+ },
+ {
+  kind: 'epi', y: '1750–hoje', t: 'Heróis de pedra', nopin: 1,
+  beats: [
+   { ask: 1 },
+   { t: 'Agora dá para responder. Por quase dois séculos, as bandeiras foram, antes de tudo, expedições para capturar e escravizar indígenas. Também destruíram quilombos e acharam ouro. Com elas, a ocupação portuguesa foi muito além da linha de Tordesilhas.', cam: [-53, -17, 2.0], at: [-46.63, -23.55], s: 'r' },
+   { np: 1, t: 'No começo do século XX, São Paulo ficou rica com o café e as fábricas. Seus líderes queriam mostrar que os paulistas tinham feito o Brasil, e escolheram o bandeirante como símbolo.', cam: [-46.656, -23.618, 380], at: [-46.609, -23.585], s: 'r' },
+   { t: 'O Museu Paulista encomendou estátuas e pinturas de bandeirantes heroicos. Depois vieram o Monumento às Bandeiras, em 1953, e a estátua de Borba Gato, em 1963.', at: [-46.66, -23.585], s: 'l', img: { i: 0, at: [-46.645, -23.63], s: 'r' } },
+   { np: 1, t: 'Para muitos indígenas, negros e historiadores, homenagear os bandeirantes sem lembrar quem eles escravizaram é contar só metade da história. Os autores do protesto de 2021 disseram que queriam abrir esse debate.', at: [-46.703, -23.653], s: 'r', img: { off: 1 } },
+   { t: 'Uma coisa não apaga a outra. O Brasil cresceu para oeste com as bandeiras, e esse crescimento custou a liberdade e a vida de milhares de indígenas e africanos.', cam: [-53, -17, 2.0], at: [-38, -12], s: 'r', img: { off: 1 } }
+  ],
+  quiz: [
+   { q: 'Qual era o principal objetivo das bandeiras no século XVII?', o: ['Capturar indígenas para escravizar', 'Levar os jesuítas para o interior', 'Fundar cidades para o rei da Espanha'], a: 0, e: 'São Paulo era pobre e não podia comprar africanos escravizados. Por isso, as bandeiras iam ao sertão capturar indígenas, inclusive nas missões dos jesuítas.' },
+   { q: 'Por que o Brasil ficou com terras muito a oeste da linha de Tordesilhas?', o: ['A Espanha vendeu essas terras a Portugal em 1494', 'Bandeirantes e colonos ocuparam o interior, e o Tratado de Madri aceitou que a terra fica com quem a ocupa', 'Os jesuítas entregaram as missões a Portugal'], a: 1, e: 'Atrás de cativos e de ouro, os paulistas chegaram a Cuiabá e a Goiás. Em 1750, o Tratado de Madri reconheceu essa ocupação.' },
+   { q: 'Por que os bandeirantes viraram heróis de estátua em São Paulo?', o: ['Porque o rei de Portugal mandou fazer as estátuas', 'Porque os indígenas pediram homenagens a eles', 'Porque, no século XX, São Paulo quis um símbolo de que os paulistas tinham feito o Brasil'], a: 2, e: 'Rica com o café, a elite paulista transformou os bandeirantes em heróis, com museus, monumentos e nomes de estradas. Hoje, muita gente questiona essa homenagem.' }
+  ],
+  img: [{ f: 'img/bandeiras/monumento.jpg', fr: 'foto', tl: 'Monumento às Bandeiras', c: 'O Monumento às Bandeiras, de Victor Brecheret, inaugurado em 1953 no parque Ibirapuera. Os chefes vão a cavalo, na frente; atrás, a pé, empurrando uma canoa de monção, vão os outros: portugueses, mamelucos, indígenas e africanos.', a: 'Victor Brecheret, 1953 · foto de Lucas B. Salles (Dornicke), 2008 · domínio público, via Wikimedia Commons' }],
+  cam: [-53, -17, 2.0],
+  hl: [{ id: 'BRA', k: 's', b: 1, out: 2 }],
+  lines: [{ ...TL, b: 1, out: 2 }],
+  marks: [{ p: [-46.609, -23.585], n: 'Museu Paulista', k: 'church', at: 'r', b: 2, out: 5 }, { p: [-46.66, -23.585], n: 'Monumento às Bandeiras', k: 'star', at: 'l', b: 3, out: 5 },
+   { p: [-46.703, -23.653], n: 'Estátua de Borba Gato', k: 'star', at: 'b', b: 4, out: 5 }]
+ }
+ ]
 }
 ];
 
@@ -491,8 +742,6 @@ window.STORIES = [
    at: [lon, lat] do alfinete e centro da miniatura; zoom: escala da miniatura; route: linhas opcionais */
 window.STORIES_SOON = [
  /* Brasil */
- { id: 'bandeirantes', cover: 'img/capas/bandeirantes.jpg', thumb: 'img/capas/bandeirantes-p.jpg', group: 'Brasil', y0: 1650, title: 'Bandeiras: o Brasil anda para oeste', period: 'séculos XVII e XVIII', place: 'Interior do Brasil', at: [-46.6, -23.5], zoom: 420, route: [[[-46.6, -23.5], [-50, -19], [-54, -16], [-56.1, -15.6]], [[-46.6, -23.5], [-44.5, -20.5], [-43.5, -20.4]]],
-   lead: 'Expedições que saíam de São Paulo atrás de indígenas para escravizar, ouro e pedras empurraram a fronteira muito além da linha de Tordesilhas.' },
  { id: 'inconfidencia', cover: 'img/capas/inconfidencia.jpg', thumb: 'img/capas/inconfidencia-p.jpg', group: 'Brasil', y0: 1789, title: 'Inconfidência Mineira', period: '1789–1792', place: 'Minas Gerais', at: [-43.5, -20.4], zoom: 1500, route: [[[-43.5, -20.4], [-43.2, -22.9]]],
    lead: 'Em Vila Rica, uma conspiração contra os impostos sobre o ouro foi denunciada antes de começar. Tiradentes foi enforcado no Rio de Janeiro.' },
  { id: 'farroupilha', cover: 'img/capas/farroupilha.jpg', thumb: 'img/capas/farroupilha-p.jpg', group: 'Brasil', y0: 1835, title: 'Revolução Farroupilha', period: '1835–1845', place: 'Rio Grande do Sul', at: [-51.2, -30.0], zoom: 1300,
