@@ -735,6 +735,318 @@ window.STORIES = [
    { p: [-46.703, -23.653], n: 'Estátua de Borba Gato', k: 'star', at: 'b', b: 4, out: 5 }]
  }
  ]
+},
+/* Guerra do Paraguai: Assunção é o lugar principal (pin). Os rios (RPY, RPN, RUY) e Humaitá (HUM) aparecem em vários capítulos com a mesma definição. */
+{
+ id: 'paraguai', cover: 'img/capas/paraguai.jpg', thumb: 'img/capas/paraguai-p.jpg', group: 'Brasil', y0: 1864, scale: 'lin',
+ title: 'Guerra do Paraguai',
+ period: '1864–1870',
+ place: 'Bacia do Prata',
+ lead: 'Riachuelo, Humaitá, Tuiuti: muitas cidades do Brasil têm ruas com esses nomes. São batalhas da maior guerra entre países da América do Sul, que pôs o Brasil, a Argentina e o Uruguai contra o Paraguai por mais de cinco anos.',
+ ask: 'Por que tantas cidades brasileiras têm ruas chamadas Riachuelo, Humaitá e Voluntários da Pátria?',
+ pin: { p: [-57.635, -25.282], n: 'Assunção' },
+ legend: { s: 'Paraguai', r: 'Brasil e aliados', w: 'Rio', m: 'Trajeto' },
+ sources: 'Francisco Doratioto, _Maldita guerra: nova história da Guerra do Paraguai_ (2002); Thomas L. Whigham, _The Paraguayan War_ (2002) e _The Road to Armageddon_ (2017); Ricardo Salles, _Guerra do Paraguai: escravidão e cidadania na formação do exército_ (1990); Vitor Izecksohn, _O cerne da discórdia_ (1997); Alfredo d’Escragnolle Taunay, _A Retirada da Laguna_ (1871); Thomas Whigham e Barbara Potthast, “The Paraguayan Rosetta Stone” (_Latin American Research Review_, 1999), e Vera Blinn Reber, “The Demographics of Paraguay” (_Hispanic American Historical Review_, 1988), sobre o número de mortos; Boris Fausto, _História do Brasil_. Os números de soldados, de mortos e de habitantes são estimativas e variam muito entre os autores; vários lugares do mapa são aproximados.',
+ steps: [
+ {
+  kind: 'intro', y: '1864–1870', t: 'Ruas com nome de batalha', pinB: 2,
+  beats: [
+   { t: 'No centro do Rio de Janeiro passa a rua do Riachuelo. Em Botafogo, a rua Voluntários da Pátria vai dar no bairro do Humaitá.', cam: [-43.6, -22.75, 26], at: [-43.17, -22.9], s: 'r', img: { i: 0, at: [-44.3, -22.6], s: 'l' } },
+   { t: 'Porto Alegre também tem a sua Voluntários da Pátria e um bairro Humaitá. Curitiba tem outra Voluntários da Pátria, e São Paulo, ruas Riachuelo, Humaitá e Tuiuti.', cam: [-47.6, -26.4, 4.2], at: [-51.23, -30.03], s: 'r', img: { off: 1 } },
+   { np: 1, t: 'Riachuelo, Humaitá e Tuiuti não são nomes de gente. São lugares no Paraguai e na Argentina, a uns 1.600 km do Rio, onde aconteceram batalhas.', cam: [-58.5, -27.3, 60], at: [-58.25, -27.4], s: 'r' },
+   { t: 'Ali, entre 1864 e 1870, o Paraguai enfrentou ao mesmo tempo o Brasil, a Argentina e o Uruguai, na maior guerra entre países da história da América do Sul. Os Voluntários da Pátria eram brasileiros que foram lutar nela.', cam: [-56, -27, 1.9], at: [-57.635, -25.282], s: 'r' },
+   { ask: 1 }
+  ],
+  img: [{ f: 'img/paraguai/templo.jpg', fr: 'foto', tl: 'Festa da vitória, Rio, 1870', c: 'O Templo da Vitória, um monumento provisório erguido no Rio de Janeiro em 1870 para receber as tropas que voltavam da guerra. Repare na cúpula, nas colunas e nas pessoas na escadaria, que dão a ideia do tamanho: o Império comemorava a vitória em grande estilo.', a: 'Foto de Georges Leuzinger, 1870 · domínio público, via Wikimedia Commons' }],
+  cam: [-43.6, -22.75, 26],
+  hl: [{ id: 'PRY', k: 's', b: 3 }, { id: 'BRA', k: 'r', b: 3 }, { id: 'ARG', k: 'r', b: 3 }, { id: 'URY', k: 'r', b: 3 }],
+  marks: [{ p: [-43.17, -22.9], n: 'Rio de Janeiro', k: 'star', at: 'r', b: 0, out: 2 }, { p: [-46.63, -23.55], n: 'São Paulo', k: 'city', at: 'r', c: 1, b: 1, out: 2 }, { p: [-49.27, -25.43], n: 'Curitiba', k: 'city', at: 'r', c: 1, b: 1, out: 2 }, { p: [-51.23, -30.03], n: 'Porto Alegre', k: 'city', at: 'l', c: 1, b: 1, out: 2 },
+   { p: [-58.79, -27.57], n: 'Riachuelo', k: 'battle', at: 'b', b: 2, out: 3 }, { p: [-58.5, -27.07], n: 'Humaitá', k: 'battle', at: 't', b: 2, out: 3 }, { p: [-58.44, -27.21], n: 'Tuiuti', k: 'battle', at: 'r', b: 2, out: 3 }]
+ },
+ {
+  tt: [1856, 1864], y: '1856–1864', t: 'Um país que só chegava ao mar pelos rios',
+  beats: [
+   { t: 'O Paraguai não tem litoral. Para vender ao mundo sua erva-mate e seu fumo, dependia de um caminho só: os rios.', cam: [-58, -29.5, 3.0], at: [-57.635, -25.282], s: 'r' },
+   { t: 'Os barcos desciam o rio Paraguai e o Paraná, e só chegavam ao mar no rio da Prata, entre Buenos Aires e Montevidéu. Quem mandava nesses rios mandava na saída do país.', cam: [-58.6, -30.2, 4.4], at: [-55.6, -33.2], s: 'r' },
+   { np: 1, t: 'O Brasil também precisava deles. Do Rio de Janeiro a Cuiabá, em Mato Grosso, o caminho mais usado era de navio, descendo até o Prata e subindo os rios. Por terra, a viagem levava meses.', cam: [-52, -25, 2.7], at: [-45, -30], s: 'r' },
+   { t: 'Um tratado de 1856 garantiu a passagem dos navios brasileiros. Mas os dois países ainda brigavam por um pedaço de fronteira, entre os rios Apa e Branco.', cam: [-57, -22.3, 6], at: [-55.3, -21.4], s: 'r' },
+   { np: 1, t: 'Em Assunção, a capital, governava Francisco Solano López, presidente desde 1862, depois do pai, Carlos Antonio López. Com técnicos europeus, os dois deram ao Paraguai ferrovia, estaleiro e fundição de ferro.', cam: [-57.5, -25.6, 9], at: [-57.15, -25.62], s: 'r', img: { i: 0, at: [-59.0, -25.5], s: 'l' } },
+   { t: 'López montou o maior exército da região: queria, dizem os historiadores, que o Paraguai pesasse nas decisões do Prata. Em 1864, uma crise num país vizinho lhe deu a ocasião.', cam: [-58, -29.5, 3.0], at: [-57.635, -25.282], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/paraguai/lopez.jpg', fr: 'quadro', tl: 'Francisco Solano López', c: 'Retrato oficial de Francisco Solano López pintado em 1866, já durante a guerra, pelo paraguaio Aurelio García. Repare no uniforme de gala cheio de medalhas e na espada de marechal.', a: 'Aurelio García, 1866 · domínio público, via Wikimedia Commons' }],
+  cam: [-58, -29.5, 3.0],
+  hl: [{ id: 'PRY', k: 's', b: 0 }],
+  zones: [{ poly: [[-57.92, -21.1], [-56.9, -21.15], [-56.0, -21.6], [-55.6, -22.25], [-56.5, -22.12], [-57.95, -22.08]], k: 'o', n: 'Terra disputada (aprox.)', lab: [-56.75, -21.5], b: 3, out: 4 }],
+  lines: [
+   { k: 'w', n: 'Rio Paraguai', at: .6, arrow: false, b: 1, p: [[-57.65, -19.0], [-57.79, -19.92], [-57.88, -21.7], [-57.95, -22.08], [-57.43, -23.4], [-57.635, -25.282], [-57.56, -25.51], [-58.3, -26.86], [-58.5, -27.07], [-58.6, -27.3]] },
+   { k: 'w', n: 'Rio Paraná', at: .35, arrow: false, b: 1, p: [[-58.6, -27.3], [-58.84, -27.47], [-59.05, -28.5], [-59.27, -29.14], [-60.6, -31.7], [-60.64, -32.95], [-59.2, -33.9], [-58.6, -34.15]] },
+   { k: 'm', v: 'vapor', n: 'Saída para o mar', at: .42, b: 1, out: 2, p: [[-57.635, -25.282], [-58.3, -26.86], [-58.84, -27.47], [-59.27, -29.14], [-60.6, -31.7], [-60.64, -32.95], [-58.6, -34.15], [-57.0, -35.0], [-55.0, -35.3]] },
+   { k: 'r', v: 'vapor', n: 'Do Rio a Cuiabá pelos rios', np: [-40, -27.5], c: 1, b: 2, out: 3, p: [[-43.17, -22.9], [-48, -29], [-56.0, -35.0], [-58.6, -34.15], [-60.64, -32.95], [-60.6, -31.7], [-59.27, -29.14], [-58.84, -27.47], [-58.5, -27.07], [-57.635, -25.282], [-57.43, -23.4], [-57.88, -21.7], [-57.65, -19.0], [-57.5, -17.7], [-56.1, -15.6]] },
+   { k: 'm', v: 'trem', n: 'Ferrovia, 1861', at: .6, c: 1, b: 4, out: 5, p: [[-57.635, -25.282], [-57.45, -25.4], [-57.3, -25.5], [-57.15, -25.62]] }
+  ],
+  marks: [{ p: [-58.38, -34.6], n: 'Buenos Aires', k: 'city', at: 'l', b: 1 }, { p: [-56.19, -34.9], n: 'Montevidéu', k: 'city', at: 'r', b: 1 },
+   { p: [-43.17, -22.9], n: 'Rio de Janeiro', k: 'cap', at: 'r', c: 1, b: 2, out: 3 }, { p: [-56.1, -15.6], n: 'Cuiabá', k: 'city', at: 'r', c: 1, b: 2, out: 3 },
+   { p: [-57.05, -26.02], n: 'Fundição de Ybycuí', k: 'city', at: 'r', c: 1, b: 4, out: 5 }]
+ },
+ {
+  tt: [1863.3, 1865.13], y: '1863–1865', t: 'Uma briga no Uruguai',
+  beats: [
+   { t: 'O Uruguai vivia dividido entre dois partidos, os blancos e os colorados. Em 1863, o colorado Venancio Flores pegou em armas contra o governo blanco, com apoio da Argentina.', cam: [-56, -31.6, 7.5], at: [-56.19, -34.9], s: 'r' },
+   { t: 'Do outro lado da fronteira, fazendeiros gaúchos com terras no norte do Uruguai reclamavam de roubos e violências, e pressionaram o governo do Brasil a agir.', at: [-55.4, -30.9], s: 'r' },
+   { np: 1, t: 'Em agosto de 1864, o Brasil deu um [[ultimato|exigência final, com a ameaça de usar a força se não for atendida]] ao governo uruguaio. Como não foi atendido, tropas brasileiras entraram no Uruguai em outubro, ao lado de Flores.', at: [-56.9, -32.0], s: 'b' },
+   { t: 'López tinha avisado: para ele, invadir o Uruguai rompia o equilíbrio do Prata. Os blancos eram seus aliados, e Montevidéu era um porto para o comércio paraguaio.', cam: [-57, -29.6, 3.6], at: [-57.635, -25.282], s: 'r' },
+   { np: 1, t: 'O Brasil não recuou. Em dezembro, cercou a cidade de Paysandú, que caiu em 2 de janeiro de 1865, depois de semanas de bombardeio.', cam: [-58.3, -32.3, 16], at: [-57.9, -32.75], s: 'r', img: { i: 0, at: [-58.75, -32.2], s: 'l' } },
+   { t: 'Em fevereiro, Flores tomou o poder em Montevidéu, agora aliado do Brasil. Mas, antes disso, López já tinha agido.', cam: [-56, -31.6, 7.5], at: [-56.19, -34.9], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/paraguai/paysandu.jpg', fr: 'foto', tl: 'Paysandú depois do cerco', c: 'A igreja de Paysandú destruída pelo bombardeio, em 1865. É considerada uma das primeiras fotografias de guerra feitas na América do Sul.', a: 'Bate & Cía, Montevidéu, 1865 · domínio público, via Wikimedia Commons' }],
+  cam: [-56, -31.6, 7.5],
+  hl: [{ id: 'URY', k: 'o', b: 0 }, { id: 'RS', k: 'r', b: 1 }],
+  zones: [{ c: [-55.9, -31.3], r: .9, k: 'r', n: 'Fazendas de gaúchos (aprox.)', b: 1, out: 3 }],
+  lines: [
+   { k: 'r', v: 'tropa', n: 'Tropas brasileiras, 1864', at: .5, b: 2, p: [[-54.1, -31.33], [-55.5, -31.75], [-56.9, -32.0], [-58.08, -32.32]] },
+   { k: 'm', n: 'Aliados de López', at: .5, arrow: false, c: 1, b: 3, out: 4, p: [[-57.635, -25.282], [-57.2, -29], [-56.19, -34.9]] }
+  ],
+  marks: [{ p: [-56.19, -34.9], n: 'Montevidéu', k: 'cap', at: 'r', b: 0 }, { p: [-58.08, -32.32], n: 'Paysandú, 1864–1865', k: 'battle', at: 'l', b: 4 }]
+ },
+ {
+  tt: [1864.87, 1865.05], y: 'nov. 1864 – jan. 1865', t: 'López ataca primeiro',
+  beats: [
+   { t: 'Em 11 de novembro de 1864, o vapor brasileiro Marquês de Olinda saiu de Assunção rio acima, rumo a Mato Grosso. Levava o novo presidente da província, o coronel Frederico Carneiro de Campos.', cam: [-57.0, -24.4, 10], at: [-57.635, -25.282], s: 'r' },
+   { t: 'No dia seguinte, um navio de guerra paraguaio o alcançou e o trouxe de volta. Carneiro de Campos ficou preso e morreu na prisão, anos depois.', at: [-57.4, -24.5], s: 'r' },
+   { np: 1, t: 'Em dezembro, o Paraguai invadiu Mato Grosso. Uma força subiu o rio em navios e atacou o Forte Coimbra, que resistiu por dois dias e foi abandonado à noite.', cam: [-57.2, -20.6, 9], at: [-57.79, -19.92], s: 'l', img: { i: 0, at: [-56.0, -20.9], s: 'r' } },
+   { t: 'Depois, os paraguaios tomaram Corumbá e outras vilas do rio.', at: [-57.65, -19.01], s: 'l' },
+   { t: 'Outra coluna veio por terra. Na colônia militar de Dourados, o tenente Antônio João Ribeiro e uns 15 soldados se recusaram a fugir e morreram lutando.', cam: [-56.6, -21.9, 7], at: [-55.95, -22.19], s: 'r', img: { off: 1 } },
+   { np: 1, t: 'Mato Grosso ficava longe demais, e o caminho pelos rios estava fechado. O Brasil não tinha como mandar socorro depressa.', cam: [-50, -20, 2.2], at: [-48, -17], s: 'r' },
+   { t: 'Só que López queria chegar ao Uruguai, para ajudar os blancos. E, para isso, precisava passar pela Argentina.', cam: [-57, -27, 2.6], at: [-57.635, -25.282], s: 'r' }
+  ],
+  img: [{ f: 'img/paraguai/coimbra.jpg', fr: 'figurinha', tl: 'O ataque a Coimbra', c: 'O ataque ao Forte Coimbra numa gravura do _Cabichuí_, jornal que o exército paraguaio imprimia nos acampamentos, em 1867. É a versão do lado paraguaio: repare nos soldados subindo os muros e nos canhões disparando dos barcos.', a: 'G. Y. Aquino, _Cabichuí_, 30 de dezembro de 1867 · Biblioteca Nacional del Paraguay · domínio público, via Wikimedia Commons' }],
+  cam: [-57.0, -24.4, 10],
+  hl: [{ id: 'MT', k: 'r', b: 0 }, { id: 'MS', k: 'r', b: 0 }, { id: 'PRY', k: 's', b: 0 }],
+  lines: [
+   { k: 'r', v: 'vapor', n: 'Marquês de Olinda', at: .5, b: 0, out: 1, p: [[-57.635, -25.282], [-57.5, -24.8], [-57.4, -24.5]] },
+   { k: 's', v: 'vapor', n: 'Navio levado de volta', np: [-58.5, -24.9], b: 1, out: 2, p: [[-57.4, -24.5], [-57.55, -24.9], [-57.64, -25.22]] },
+   { k: 's', v: 'vapor', n: 'Invasão pelo rio', at: .62, b: 2, p: [[-57.635, -25.282], [-57.43, -23.4], [-57.95, -22.08], [-57.88, -21.7], [-57.79, -19.95]] },
+   { k: 's', v: 'tropa', n: 'Invasão por terra', at: .25, b: 4, p: [[-57.43, -23.4], [-56.8, -23.0], [-56.2, -22.6], [-55.97, -22.22]] }
+  ],
+  marks: [{ p: [-57.79, -19.92], n: 'Forte Coimbra', k: 'battle', at: 'l', b: 2 }, { p: [-57.65, -19.01], n: 'Corumbá', k: 'city', at: 'r', b: 3 },
+   { p: [-55.95, -22.19], n: 'Colônia de Dourados', k: 'battle', at: 'r', b: 4 }, { p: [-43.17, -22.9], n: 'Rio de Janeiro', k: 'cap', at: 'r', c: 1, b: 5, out: 6 }]
+ },
+ {
+  tt: [1865.28, 1865.33], y: 'abr.–maio 1865', t: 'Três contra um',
+  beats: [
+   { t: 'López pediu ao presidente da Argentina, Bartolomé Mitre, licença para que suas tropas atravessassem a província de Corrientes. Mitre recusou.', cam: [-58.6, -28.6, 5], at: [-58.83, -27.47], s: 'r', img: { i: 0, at: [-62.3, -30.6], s: 'l' } },
+   { t: 'Então o Paraguai declarou guerra também à Argentina. Em 13 de abril de 1865, seus navios tomaram dois barcos argentinos no porto de Corrientes, e suas tropas ocuparam a cidade.', at: [-58.83, -27.47], s: 'r' },
+   { np: 1, t: 'Com isso, López juntou contra si os três vizinhos. Em 1º de maio de 1865, em Buenos Aires, o Brasil, a Argentina e o Uruguai, já governado por Flores, assinaram o Tratado da Tríplice Aliança.', cam: [-56, -28.5, 2.4], at: [-58.38, -34.6], s: 'r', img: { off: 1 } },
+   { box: 1, at: [-58.38, -34.6], s: 'r' },
+   { np: 1, t: 'No papel, era uma luta desigual. Só o Brasil tinha uns 9 milhões de habitantes; o Paraguai, entre 300 e 450 mil, conforme a estimativa.', at: [-47, -17], s: 'r' },
+   { q: 1, at: [-58.38, -34.6], s: 'r' },
+   { t: 'A guerra duraria mais de cinco anos.', at: [-57.635, -25.282], s: 'r' }
+  ],
+  box: { t: 'O tratado secreto', p: 'O tratado foi mantido em segredo. Os aliados prometiam não parar de lutar enquanto López estivesse no poder e já decidiam, antes da guerra, as fronteiras que o Paraguai teria de aceitar. Quando o texto vazou, em 1866, foi muito criticado.' },
+  q: { t: 'Em 24 horas nos quartéis, em 15 dias em campanha, em três meses em Assunção!', a: 'Frase atribuída a Bartolomé Mitre, presidente da Argentina, em 1865. A redação varia entre as fontes.' },
+  img: [{ f: 'img/paraguai/mitre.jpg', fr: 'quadro', tl: 'Bartolomé Mitre', c: 'Bartolomé Mitre, presidente da Argentina e comandante dos exércitos aliados no começo da guerra, num retrato de 1862. Na mesa, a Constituição do país. O pintor, Cándido López, foi depois à guerra como soldado e pintou várias das batalhas deste conto.', a: 'Cándido López, 1862 · Museo Mitre, Buenos Aires · domínio público, via Wikimedia Commons' }],
+  cam: [-58.6, -28.6, 5],
+  hl: [{ id: 'ARG', k: 'o', b: 0, out: 2 }, { id: 'PRY', k: 's', b: 0 }, { id: 'BRA', k: 'r', b: 2 }, { id: 'ARG', k: 'r', b: 2 }, { id: 'URY', k: 'r', b: 2 }],
+  lines: [{ k: 's', v: 'vapor', n: 'Ataque a Corrientes', np: [-58.0, -27.2], b: 1, p: [[-58.5, -27.07], [-58.6, -27.3], [-58.82, -27.45]] }],
+  marks: [{ p: [-58.83, -27.47], n: 'Corrientes, 13 abr. 1865', k: 'battle', at: 'b', b: 1, out: 2 }, { p: [-58.38, -34.6], n: 'Buenos Aires, 1º maio 1865', k: 'star', at: 'b', b: 2 }]
+ },
+ {
+  tt: [1865.02, 1866.9], y: '1865–1866', t: 'Quem foi para a guerra',
+  beats: [
+   { t: 'O Brasil tinha um exército pequeno, de menos de 20 mil soldados. Para formar um maior, em janeiro de 1865, o governo criou os Voluntários da Pátria, com promessa de salário, terras e emprego público para quem se alistasse.', cam: [-46, -19, 2.0], at: [-43.17, -22.9], s: 'r' },
+   { t: 'No começo, muitos se alistaram. Navios levaram batalhões de todas as províncias para o sul.', at: [-38.5, -12.97], s: 'r' },
+   { np: 1, t: 'Mas a guerra se arrastou, e os voluntários ficaram raros. Então cresceu o recrutamento à força: homens pobres eram agarrados na rua e mandados para a frente.', at: [-43.17, -22.9], s: 'r', img: { i: 0, at: [-40.5, -29.5], s: 'r' } },
+   { t: 'Quem tinha dinheiro podia mandar outro em seu lugar, e muitos senhores mandaram homens escravizados, libertados para isso. Em 1866, o governo também libertou escravos que pertenciam ao Estado, para que fossem lutar.', at: [-43.17, -22.9], s: 'r' },
+   { np: 1, t: 'Assim, entre os soldados do Império havia muitos negros, alguns recém-saídos da escravidão. Lutavam por um país onde suas famílias continuavam escravizadas.', at: [-43.17, -22.9], s: 'l', img: { i: 1, at: [-38.5, -24], s: 'r' } }
+  ],
+  img: [
+   { f: 'img/paraguai/recruta.jpg', fr: 'figurinha', tl: 'Recrutamento no Rio, visto do Paraguai', c: '“Recrutamento nas ruas do Rio de Janeiro”, gravura do _Cabichuí_, jornal do exército paraguaio, de janeiro de 1868. Era propaganda contra o inimigo, e o jornal também zombava dos soldados negros do Brasil com desenhos racistas. Mas a cena mostra algo real: homens eram caçados na rua para ir à guerra.', a: '_Cabichuí_, 23 de janeiro de 1868 · Biblioteca Nacional del Paraguay · domínio público, via Wikimedia Commons' },
+   { f: 'img/paraguai/agostini.jpg', fr: 'figurinha', tl: 'De volta do Paraguai', c: '“De volta do Paraguai”, desenho de Angelo Agostini publicado no Rio de Janeiro em 1870, no fim da guerra. Um soldado negro, com medalhas no peito, volta para casa e encontra a mãe amarrada a um tronco, sendo açoitada. A legenda original fala numa “horrível realidade”.', a: 'Angelo Agostini, 1870 · domínio público, via Wikimedia Commons' }
+  ],
+  cam: [-46, -19, 2.0],
+  hl: [{ id: 'BRA', k: 'r', b: 0 }],
+  lines: [
+   { k: 'r', v: 'vapor', c: 1, b: 1, p: [[-34.88, -8.05], [-33.5, -14], [-37, -23], [-46, -31], [-56.0, -35.0], [-58.4, -34.2]] },
+   { k: 'r', v: 'vapor', c: 1, b: 1, p: [[-38.5, -12.97], [-37.5, -18], [-40.5, -25]] },
+   { k: 'r', v: 'vapor', n: 'Batalhões para o sul', np: [-44, -32.5], c: 1, b: 1, p: [[-43.17, -22.9], [-46.5, -27], [-50, -32]] }
+  ],
+  marks: [{ p: [-43.17, -22.9], n: 'Rio de Janeiro, a capital', k: 'cap', at: 'r', b: 0 }, { p: [-38.5, -12.97], n: 'Salvador', k: 'city', at: 'r', c: 1, b: 1 }, { p: [-34.88, -8.05], n: 'Recife', k: 'city', at: 'r', c: 1, b: 1 }]
+ },
+ {
+  tt: [1865.44, 1865.72], y: 'jun.–set. 1865', t: 'A esquadra paraguaia afunda no Riachuelo',
+  beats: [
+   { t: 'Em junho de 1865, López atacou em duas frentes. Por terra, uma coluna paraguaia entrou no Rio Grande do Sul por São Borja e desceu o rio Uruguai.', cam: [-57.4, -28.5, 5.2], at: [-56.0, -28.66], s: 'r' },
+   { np: 1, t: 'Pelo rio Paraná, os navios paraguaios tentaram surpreender a esquadra brasileira, ancorada perto de Corrientes. Na manhã de 11 de junho começou a Batalha do Riachuelo.', cam: [-58.7, -27.45, 55], at: [-58.79, -27.57], s: 'l', img: { i: 0, at: [-58.5, -27.6], s: 'r' } },
+   { t: 'O almirante Francisco Manuel Barroso usou o próprio navio, o Amazonas, como [[aríete|peça pesada usada para arrombar; aqui, o navio era jogado de frente contra o inimigo]], jogando-o contra os barcos paraguaios. No fim do dia, a esquadra paraguaia tinha perdido metade dos navios e recuou.', at: [-58.79, -27.57], s: 'l' },
+   { t: 'Com isso, o Brasil passou a mandar nos rios. O Paraguai ficou cercado: não recebia mais armas nem mercadorias de fora.', cam: [-58.2, -27.6, 7], at: [-58.5, -27.07], s: 'l', img: { off: 1 } },
+   { np: 1, t: 'Em terra, a coluna paraguaia ficou cercada em Uruguaiana e se rendeu em 18 de setembro de 1865, diante do imperador Dom Pedro II, que tinha ido ao Sul ver a guerra de perto.', cam: [-57.1, -29.6, 12], at: [-57.08, -29.76], s: 'l', img: { i: 1, at: [-56.3, -29.95], s: 'r' } },
+   { t: 'O ataque de López tinha fracassado. Até o fim do ano, os paraguaios deixaram Corrientes. Agora, a guerra ia entrar no Paraguai.', cam: [-57.4, -28.5, 5.2], at: [-58.83, -27.47], s: 'l', img: { off: 1 } }
+  ],
+  img: [
+   { f: 'img/paraguai/riachuelo.jpg', fr: 'quadro', tl: 'A Batalha do Riachuelo', c: 'A Batalha do Riachuelo pintada por Victor Meirelles em 1882 e 1883, quase 20 anos depois. No centro, o Amazonas, navio do almirante Barroso; na água, homens dos dois lados tentam se salvar. É uma recriação, feita para celebrar a vitória.', a: 'Victor Meirelles, _Combate Naval do Riachuelo_, 1882–1883 · Museu Histórico Nacional · domínio público, via Wikimedia Commons' },
+   { f: 'img/paraguai/uruguaiana.jpg', fr: 'quadro', tl: 'A rendição de Uruguaiana', c: 'A rendição de Uruguaiana, em litografia feita a partir de Pedro Américo. De pé, à esquerda, o imperador Pedro II e outros chefes aliados recebem os paraguaios que chegam a cavalo para se render. A cena foi desenhada depois, não no local.', a: 'Pedro Américo, litografia, século XIX · domínio público, via Wikimedia Commons' }
+  ],
+  cam: [-57.4, -28.5, 5.2],
+  hl: [{ id: 'RS', k: 'r', b: 0 }],
+  lines: [
+   { k: 'w', n: 'Rio Uruguai', at: .85, arrow: false, b: 0, p: [[-55.3, -27.6], [-56.0, -28.66], [-56.6, -29.2], [-57.08, -29.76], [-57.6, -30.4], [-57.97, -31.39]] },
+   { k: 's', v: 'tropa', n: 'Coluna paraguaia', at: .7, b: 0, p: [[-55.87, -27.33], [-56.0, -28.66], [-56.6, -29.2], [-57.05, -29.72]] },
+   { k: 'w', n: 'Rio Paraná', at: .2, arrow: false, b: 1, p: [[-58.1, -27.35], [-58.6, -27.3], [-58.84, -27.47], [-58.82, -27.65], [-59.05, -28.5]] },
+   { k: 's', v: 'vapor', n: 'Navios paraguaios', np: [-58.3, -27.05], b: 1, out: 3, p: [[-58.5, -27.07], [-58.62, -27.28], [-58.8, -27.45], [-58.79, -27.55]] }
+  ],
+  marks: [{ p: [-56.0, -28.66], n: 'São Borja', k: 'city', at: 'r', b: 0 }, { p: [-58.79, -27.57], n: 'Riachuelo, 11 jun. 1865', k: 'battle', at: 'l', b: 1 },
+   { p: [-58.83, -27.47], n: 'Corrientes', k: 'city', at: 't', b: 1 }, { p: [-57.08, -29.76], n: 'Uruguaiana, 18 set. 1865', k: 'battle', at: 'l', b: 4 }]
+ },
+ {
+  tt: [1866.29, 1866.4], y: 'abr.–maio 1866', t: 'Tuiuti, a maior batalha',
+  beats: [
+   { t: 'Em abril de 1866, os aliados atravessaram o rio Paraná em barcos, perto do Passo da Pátria, e entraram no Paraguai pelo lugar onde o rio Paraguai encontra o Paraná.', cam: [-58.45, -27.2, 140], at: [-58.57, -27.33], s: 'b' },
+   { t: 'Era uma terra de [[esteros|banhados, áreas alagadas cobertas de capim alto]], cortada por lagoas e matas. Os aliados acamparam num trecho seco chamado Tuiuti.', at: [-58.44, -27.21], s: 'r' },
+   { np: 1, t: 'Em 24 de maio de 1866, López atacou o acampamento com cerca de 24 mil homens. A luta durou poucas horas, mas é considerada a maior batalha campal da história da América do Sul.', at: [-58.44, -27.21], s: 'r', img: { i: 0, at: [-58.05, -27.4], s: 'r' } },
+   { t: 'Os aliados venceram. O comandante geral era Mitre; os brasileiros eram chefiados pelo general Manuel Luís Osório. Os paraguaios perderam cerca de 13 mil homens, entre mortos e feridos, e os aliados, uns 4 mil. Os números variam entre as fontes.', at: [-58.44, -27.21], s: 'r' },
+   { np: 1, t: 'O exército de López quase deixou de existir. Mesmo assim, os aliados não avançaram logo: à frente deles, atrás de trincheiras, estava a fortaleza de Humaitá.', at: [-58.5, -27.07], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/paraguai/tuiuti.jpg', fr: 'quadro', tl: 'Tuiuti, por um soldado', c: 'Um momento da Batalha de Tuiuti, pintado por Cándido López, soldado argentino que lutou na guerra. Ele desenhava nos acampamentos e terminou os quadros anos depois, entre 1876 e 1885. Repare no campo plano, coberto de soldados e de cavalos.', a: 'Cándido López, _Episodio de la 2da División Buenos Aires en la batalla de Tuyutí_ · Museo Nacional de Bellas Artes, Buenos Aires · domínio público, via Wikimedia Commons' }],
+  cam: [-58.45, -27.2, 140],
+  zones: [{ poly: [[-58.52, -27.12], [-58.36, -27.12], [-58.33, -27.27], [-58.5, -27.29]], k: 'o', ol: 0, n: 'Esteros (banhados)', lab: [-58.42, -27.34], b: 1 }],
+  lines: [
+   { k: 'w', n: 'Rio Paraguai', at: .5, arrow: false, b: 0, p: [[-58.42, -26.9], [-58.5, -27.07], [-58.56, -27.17], [-58.6, -27.3]] },
+   { k: 'w', n: 'Rio Paraná', at: .15, arrow: false, b: 0, p: [[-58.1, -27.35], [-58.35, -27.32], [-58.6, -27.3], [-58.84, -27.47]] },
+   { k: 'r', v: 'tropa', n: 'Travessia, abr. 1866', np: [-58.82, -27.47], b: 0, p: [[-58.6, -27.4], [-58.57, -27.33], [-58.53, -27.28], [-58.46, -27.23]] },
+   { k: 's', v: 'tropa', n: 'Ataque paraguaio', np: [-58.28, -27.03], b: 2, p: [[-58.42, -27.1], [-58.43, -27.16], [-58.44, -27.2]] }
+  ],
+  marks: [{ p: [-58.57, -27.33], n: 'Passo da Pátria', k: 'city', at: 'b', b: 0 }, { p: [-58.44, -27.21], n: 'Tuiuti, 24 maio 1866', k: 'battle', at: 'r', b: 1 }, { p: [-58.5, -27.07], n: 'Fortaleza de Humaitá', k: 'cap', at: 't', b: 4 }]
+ },
+ {
+  tt: [1866.72, 1867.9], y: '1866–1867', t: 'Curupaiti: a guerra empaca',
+  beats: [
+   { t: 'Em 22 de setembro de 1866, os aliados atacaram as trincheiras de Curupaiti, uma das defesas de Humaitá, na beira do rio Paraguai.', cam: [-58.45, -27.14, 120], at: [-58.574, -27.113], s: 'l' },
+   { t: 'Foi um desastre. Os soldados avançaram por um terreno alagado, debaixo do fogo dos canhões, e uns 4 mil aliados morreram ou ficaram feridos. Os paraguaios perderam menos de cem.', at: [-58.574, -27.113], s: 'l', img: { i: 0, at: [-58.15, -27.28], s: 'r' } },
+   { np: 1, t: 'Depois disso, a guerra parou por quase um ano. Os dois exércitos ficaram frente a frente, em trincheiras, no calor, na lama e entre mosquitos.', at: [-58.42, -27.17], s: 'b' },
+   { t: 'Quem mais matava era a doença. Em 1867, o [[cólera|doença que causa uma diarreia forte e pode matar em poucos dias]] se espalhou pelos acampamentos dos dois lados. Entre os aliados, a maioria dos mortos da guerra morreu de doença, não em combate.', at: [-58.42, -27.17], s: 'b', img: { i: 1, at: [-58.15, -27.0], s: 'r' } },
+   { np: 1, t: 'Para comandar os brasileiros, o governo mandou o general Luís Alves de Lima e Silva, o marquês de Caxias. Ele reorganizou tropas, hospitais e abastecimento, e chegou a usar balões presos por cordas para espiar o inimigo.', at: [-58.46, -27.23], s: 'b', img: { i: 2, at: [-58.15, -27.05], s: 'r' } },
+   { box: 1, at: [-58.5, -27.07], s: 'l', img: { off: 1 } },
+   { t: 'Enquanto isso, longe dali, em Mato Grosso, outra tropa brasileira vivia uma tragédia.', cam: [-57, -24, 3.0], at: [-56.2, -21.7], s: 'r' }
+  ],
+  box: { t: 'Humaitá, a fortaleza do rio', p: 'Humaitá ficava numa curva fechada do rio Paraguai. Os navios que subiam tinham de passar devagar, perto da margem, debaixo de dezenas de canhões, e correntes de ferro atravessavam o rio. Enquanto ela resistisse, ninguém chegava a Assunção pelo rio.' },
+  img: [
+   { f: 'img/paraguai/curupaiti.jpg', fr: 'quadro', tl: 'As trincheiras de Curupaiti', c: 'A trincheira de Curupaiti numa pintura de Cándido López, de 1899. Na batalha, uma granada destruiu a mão direita do pintor, e o braço foi amputado; ele aprendeu a pintar com a mão esquerda.', a: 'Cándido López, _Trinchera de Curupaytí_, 1899 · Museo Nacional de Bellas Artes, Buenos Aires · domínio público, via Wikimedia Commons' },
+   { f: 'img/paraguai/colera.jpg', fr: 'figurinha', tl: 'O cólera no teatro da guerra', c: 'Caricatura do jornal paulista _Cabrião_, de maio de 1867. O cólera, um esqueleto com asas e foice, espanta os dois generais, Caxias e López. Para o desenhista, a doença acabaria com a guerra antes deles.', a: '_Cabrião_, São Paulo, 12 de maio de 1867 · Biblioteca Brasiliana Guita e José Mindlin, USP · domínio público, via Wikimedia Commons' },
+   { f: 'img/paraguai/balao.jpg', fr: 'figurinha', tl: 'Um balão espião', c: 'O balão usado pelos aliados para observar Humaitá, preso ao chão por cordas seguradas por soldados. Embaixo, o aparelho que fazia o gás. Gravura publicada em 1893, num álbum sobre a guerra.', a: '_Álbum de la Guerra del Paraguay_, vol. 1, 1893 · Biblioteca Nacional del Paraguay · domínio público, via Wikimedia Commons' }
+  ],
+  cam: [-58.45, -27.14, 120],
+  lines: [
+   { k: 'w', n: 'Rio Paraguai', at: .2, arrow: false, b: 0, out: 6, p: [[-58.42, -26.9], [-58.5, -27.07], [-58.56, -27.1], [-58.58, -27.2], [-58.6, -27.3]] },
+   { k: 'r', v: 'tropa', n: 'Ataque aliado', np: [-58.63, -27.2], b: 0, out: 2, p: [[-58.53, -27.24], [-58.56, -27.18], [-58.57, -27.125]] },
+   { k: 's', n: 'Trincheiras paraguaias (aprox.)', at: .7, arrow: false, b: 2, out: 6, p: [[-58.57, -27.11], [-58.5, -27.14], [-58.42, -27.16], [-58.35, -27.14], [-58.3, -27.1]] }
+  ],
+  marks: [{ p: [-58.574, -27.113], n: 'Curupaiti, 22 set. 1866', k: 'battle', at: 'l', b: 0, out: 6 }, { p: [-58.5, -27.07], n: 'Fortaleza de Humaitá', k: 'cap', at: 't', b: 0, out: 6 }, { p: [-58.46, -27.23], n: 'Acampamento aliado', k: 'city', at: 'l', b: 4, out: 6 }]
+ },
+ {
+  tt: [1867.35, 1867.45], y: 'maio–jun. 1867', t: 'A retirada da Laguna', nopin: 1,
+  beats: [
+   { t: 'Para retomar Mato Grosso, o Brasil tinha mandado, em 1865, uma coluna que saiu de São Paulo e de Minas Gerais. Foram quase dois anos de marcha pelo sertão, com fome e febres.', cam: [-52, -20.5, 3.4], at: [-51.5, -18.2], s: 't', img: { i: 0, at: [-44.5, -25.5], s: 'r' } },
+   { t: 'Em abril de 1867, uns 1.700 homens, sob o comando do coronel Carlos de Morais Camisão, atravessaram o rio Apa e entraram no Paraguai, até uma fazenda chamada Laguna.', cam: [-56.15, -21.45, 30], at: [-56.42, -22.4], s: 'r', img: { off: 1 } },
+   { t: 'Esperavam encontrar gado e mantimentos. Não encontraram, e a cavalaria paraguaia não lhes dava descanso. Em 8 de maio, começaram a voltar.', at: [-56.42, -22.4], s: 'r' },
+   { np: 1, t: 'A volta durou mais de um mês, sob ataques e queimadas no capim. Então veio o cólera. Sem como carregar os doentes, o comando mandou deixar cerca de cem para trás.', at: [-56.3, -21.9], s: 'l' },
+   { t: 'O próprio Camisão morreu de cólera. Quem guiou os sobreviventes pelo mato foi José Francisco Lopes, o Guia Lopes, um sertanejo da região, que também morreu no caminho.', at: [-56.14, -21.48], s: 'l' },
+   { t: 'Em 11 de junho, uns 700 homens chegaram ao rio Aquidauana. Um deles, o tenente Alfredo Taunay, contou tudo num livro famoso, _A Retirada da Laguna_.', at: [-55.8, -20.5], s: 'l', img: { i: 1, at: [-55.0, -21.3], s: 'r' } },
+   { np: 1, t: 'A guerra seria decidida no sul, em Humaitá.', cam: [-57.5, -25, 3.0], at: [-58.5, -27.07], s: 'r', img: { off: 1 } }
+  ],
+  img: [
+   { f: 'img/paraguai/expedicao.jpg', fr: 'figurinha', tl: 'A coluna no sertão', c: 'Acampamento da coluna que ia para Mato Grosso, nas matas de Goiás, junto ao rio dos Bois. Gravura de uma revista francesa de fevereiro de 1866, feita a partir de um desenho enviado do Brasil durante a marcha.', a: 'P. Blanchard, a partir de croqui de José Maria da Silva Paranhos Júnior · _L’Illustration_, Paris, 17 de fevereiro de 1866 · domínio público, via Wikimedia Commons' },
+   { f: 'img/paraguai/taunay.jpg', fr: 'figurinha', tl: 'Alfredo Taunay', c: 'Alfredo d’Escragnolle Taunay num desenho de 1870, já com as medalhas da guerra. Na retirada, ele tinha 24 anos. Seu livro, publicado primeiro em francês, em 1871, é a principal fonte sobre o que aconteceu.', a: 'Angelo Agostini, _A Vida Fluminense_, 1870 · domínio público, via Wikimedia Commons' }
+  ],
+  cam: [-52, -20.5, 3.4],
+  hl: [{ id: 'MS', k: 'r', b: 0 }],
+  lines: [
+   { k: 'r', v: 'pe', n: 'Marcha da coluna, 1865–1867', np: [-50.5, -22.3], b: 0, out: 6, p: [[-47.06, -22.9], [-47.93, -19.75], [-49.6, -18.4], [-51.5, -18.2], [-53.5, -18.3], [-54.76, -18.5], [-55.9, -19.6], [-56.38, -20.24], [-55.83, -21.14]] },
+   { k: 'w', n: 'Rio Apa', at: .3, arrow: false, b: 1, out: 6, p: [[-55.6, -22.4], [-56.0, -22.25], [-56.52, -22.12], [-57.2, -22.15], [-57.95, -22.08]] },
+   { k: 'r', v: 'tropa', n: 'Avanço, abril', np: [-55.5, -21.75], b: 1, out: 3, p: [[-55.83, -21.14], [-56.2, -21.6], [-56.52, -22.11], [-56.42, -22.38]] },
+   { k: 'r', v: 'pe', n: 'Retirada, maio e junho', np: [-56.95, -21.3], b: 3, out: 6, p: [[-56.42, -22.4], [-56.52, -22.11], [-56.3, -21.75], [-56.14, -21.48], [-55.83, -21.14], [-55.75, -20.55]] },
+   { k: 'w', n: 'Rio Aquidauana', at: .25, arrow: false, b: 5, out: 6, p: [[-55.0, -20.35], [-55.45, -20.45], [-55.78, -20.5], [-56.3, -20.2], [-56.9, -19.9]] }
+  ],
+  marks: [{ p: [-47.93, -19.75], n: 'Uberaba', k: 'city', at: 'r', b: 0, out: 6 }, { p: [-54.76, -18.5], n: 'Coxim', k: 'city', at: 't', b: 0, out: 6 }, { p: [-55.83, -21.14], n: 'Nioaque', k: 'city', at: 'r', b: 0, out: 6 },
+   { p: [-56.42, -22.4], n: 'Fazenda Laguna (aprox.)', k: 'star', at: 'r', b: 1, out: 6 }, { p: [-56.14, -21.48], n: 'Jardim', k: 'city', at: 'r', b: 4, out: 6 }]
+ },
+ {
+  tt: [1868.13, 1869.0], y: '1868', t: 'Humaitá cai, e Assunção também',
+  beats: [
+   { t: 'Na madrugada de 19 de fevereiro de 1868, seis navios brasileiros [[encouraçados|navios de guerra cobertos de chapas de ferro]] passaram por Humaitá debaixo de fogo e subiram o rio.', cam: [-58.25, -26.95, 60], at: [-58.5, -27.07], s: 'l', img: { i: 0, at: [-57.6, -27.2], s: 'r' } },
+   { t: 'Com o rio aberto, a fortaleza ficou cercada. Os paraguaios acabaram por abandoná-la, e os aliados a ocuparam em julho.', at: [-58.5, -27.07], s: 'l' },
+   { np: 1, t: 'López recuou para uma nova linha de defesa, mais ao norte, perto de Villeta. Para pegá-lo por trás, Caxias abriu uma estrada no [[Chaco|planície alagada e cheia de mata na margem oeste do rio Paraguai]], do outro lado do rio.', cam: [-57.55, -25.62, 55], at: [-57.67, -25.62], s: 'l', img: { off: 1 } },
+   { t: 'Em dezembro de 1868, os brasileiros voltaram a cruzar o rio atrás das linhas paraguaias e venceram três batalhas seguidas: Itororó, Avaí e Lomas Valentinas.', cam: [-57.45, -25.54, 140], at: [-57.47, -25.55], s: 'r' },
+   { t: 'O exército paraguaio foi destroçado. López escapou com poucos homens para as serras, a leste.', at: [-57.3, -25.5], s: 'r', img: { i: 1, at: [-57.25, -25.82], s: 'r' } },
+   { np: 1, t: 'Em 1º de janeiro de 1869, tropas brasileiras entraram em Assunção, quase vazia, e saquearam a cidade. Caxias deu a guerra por terminada e voltou para o Brasil.', cam: [-57.45, -25.38, 45], at: [-57.635, -25.282], s: 'l', img: { i: 2, at: [-57.1, -25.15], s: 'r' } },
+   { t: 'Mas López continuava solto, e não pretendia se render.', at: [-57.635, -25.282], s: 'l' }
+  ],
+  img: [
+   { f: 'img/paraguai/humaita.jpg', fr: 'quadro', tl: 'A passagem de Humaitá', c: 'A passagem de Humaitá pintada por Victor Meirelles entre 1868 e 1872. O governo mandou o pintor ao Paraguai para fazer estudos. Repare nos navios escuros, quase rentes à água, e no céu iluminado pelos tiros e pelos incêndios.', a: 'Victor Meirelles, _Passagem de Humaitá_, 1868–1872 · Museu Histórico Nacional · domínio público, via Wikimedia Commons' },
+   { f: 'img/paraguai/avai.jpg', fr: 'quadro', tl: 'A Batalha do Avaí', c: 'A Batalha do Avaí pintada por Pedro Américo entre 1872 e 1877. O quadro tem uns 11 metros de largura, um dos maiores do Brasil. O pintor não viu a batalha: montou a cena com relatos e imaginação.', a: 'Pedro Américo, _Batalha do Avaí_, 1872–1877 · Museu Nacional de Belas Artes · domínio público, via Wikimedia Commons' },
+   { f: 'img/paraguai/assuncao.jpg', fr: 'quadro', tl: 'Assunção ocupada', c: 'Tropas aliadas em Assunção ocupada, em aquarela de José Ignacio Garmendia, oficial do exército argentino, por volta de 1870. Repare nos soldados em fila diante dos prédios do governo.', a: 'José Ignacio Garmendia, c. 1870 · domínio público, via Wikimedia Commons' }
+  ],
+  cam: [-58.25, -26.95, 60],
+  lines: [
+   { k: 'w', n: 'Rio Paraguai', at: .1, arrow: false, b: 0, p: [[-57.635, -25.282], [-57.56, -25.51], [-57.62, -25.85], [-57.9, -26.3], [-58.3, -26.86], [-58.5, -27.07], [-58.6, -27.3]] },
+   { k: 'r', v: 'vapor', n: 'Encouraçados, 19 fev. 1868', np: [-58.25, -26.98], b: 0, out: 2, p: [[-58.58, -27.22], [-58.53, -27.1], [-58.45, -26.98], [-58.3, -26.86]] },
+   { k: 'r', v: 'tropa', n: 'Estrada do Chaco', np: [-57.85, -25.7], b: 2, p: [[-57.7, -25.85], [-57.68, -25.62], [-57.64, -25.45], [-57.56, -25.42]] },
+   { k: 'r', v: 'tropa', n: 'Dezembro de 1868', np: [-57.62, -25.72], c: 1, b: 3, p: [[-57.56, -25.42], [-57.49, -25.44], [-57.47, -25.55], [-57.52, -25.65]] },
+   { k: 's', v: 'pe', n: 'Fuga de López', at: .6, b: 4, out: 5, p: [[-57.52, -25.65], [-57.35, -25.55], [-57.15, -25.45]] }
+  ],
+  marks: [{ p: [-58.5, -27.07], n: 'Fortaleza de Humaitá', k: 'cap', at: 'l', b: 0, out: 2 }, { p: [-57.56, -25.51], n: 'Villeta', k: 'city', at: 'l', b: 2 },
+   { p: [-57.49, -25.44], n: 'Itororó', k: 'battle', at: 'r', b: 3 }, { p: [-57.47, -25.55], n: 'Avaí', k: 'battle', at: 'r', b: 3 }, { p: [-57.52, -25.65], n: 'Lomas Valentinas', k: 'battle', at: 'r', b: 3 }]
+ },
+ {
+  tt: [1869.3, 1870.17], y: '1869–1870', t: 'A caçada a López',
+  beats: [
+   { t: 'Em 1869, o comando brasileiro passou ao conde d’Eu, marido da princesa Isabel, filha do imperador. Sua missão: acabar com López.', cam: [-57.2, -25.4, 35], at: [-57.635, -25.282], s: 'l' },
+   { t: 'Nas serras da [[Cordilheira|morros baixos a leste de Assunção]], López refez um pequeno exército, com velhos, feridos e meninos. Sua capital agora era a vila de Piribebuy.', at: [-56.93, -25.47], s: 'r' },
+   { np: 1, t: 'Em 12 de agosto, os aliados tomaram Piribebuy. Quatro dias depois, em Acosta Ñu, que os brasileiros chamam de Campo Grande, enfrentaram uma tropa formada em boa parte por crianças e adolescentes.', cam: [-56.95, -25.42, 120], at: [-56.97, -25.37], s: 'l', img: { i: 0, at: [-56.5, -25.55], s: 'r' } },
+   { t: 'Morreram centenas, talvez milhares, de paraguaios. Hoje, o Paraguai lembra o 16 de agosto como o Dia da Criança.', at: [-56.97, -25.37], s: 'l' },
+   { np: 1, t: 'López fugiu para o norte, pela mata, com cada vez menos soldados e famílias. Muitos morreram de fome. Com medo de traição, ele já tinha mandado executar centenas de pessoas, até um dos próprios irmãos.', cam: [-56.4, -24.0, 8], at: [-55.6, -24.3], s: 'r', img: { off: 1 } },
+   { t: 'Em 1º de março de 1870, tropas brasileiras alcançaram seu acampamento em Cerro Corá, perto da fronteira com o Brasil. Ferido de lança pelo cabo José Francisco Lacerda, o Chico Diabo, López foi morto à beira de um riacho.', cam: [-56.5, -22.9, 24], at: [-56.0, -22.65], s: 'r', img: { i: 1, at: [-57.0, -22.55], s: 'l' } },
+   { t: 'Suas últimas palavras teriam sido “Morro com a minha pátria!”; a frase tem várias versões. Era o fim da guerra.', at: [-56.0, -22.65], s: 'r' }
+  ],
+  img: [
+   { f: 'img/paraguai/campogrande.jpg', fr: 'quadro', tl: 'Campo Grande, ou Acosta Ñu', c: 'A batalha de Campo Grande, ou Acosta Ñu, pintada por Pedro Américo em 1871. No centro, no cavalo branco, o conde d’Eu. O quadro foi feito para celebrar a vitória e quase não mostra quem lutava do outro lado: em boa parte, meninos.', a: 'Pedro Américo, _Batalha de Campo Grande_, 1871 · Museu Imperial, Petrópolis · domínio público, via Wikimedia Commons' },
+   { f: 'img/paraguai/cerrocora.jpg', fr: 'quadro', tl: 'A morte de López', c: 'A morte de Francisco Solano López à beira do riacho Aquidabán, em Cerro Corá, numa aquarela de 1870 do pintor Adolf Methfessel, que vivia em Buenos Aires. Ele não viu a cena, que só teve tropas brasileiras: ela foi imaginada a partir das notícias.', a: 'Adolf Methfessel, 1870 · Museo Roca, Buenos Aires · domínio público, via Wikimedia Commons' }
+  ],
+  cam: [-57.2, -25.4, 35],
+  zones: [{ poly: [[-57.25, -25.22], [-56.75, -25.12], [-56.6, -25.62], [-57.15, -25.68]], k: 's', ol: 0, n: 'Cordilheira', lab: [-56.75, -25.68], b: 1 }],
+  lines: [
+   { k: 's', v: 'pe', n: 'Fuga de López (aprox.)', at: .45, b: 4, p: [[-56.97, -25.37], [-56.7, -25.0], [-56.45, -24.6], [-56.2, -24.1], [-55.9, -23.6], [-55.7, -23.1], [-56.0, -22.68]] },
+   { k: 'r', v: 'tropa', n: 'Tropas brasileiras', np: [-56.9, -23.25], b: 5, p: [[-57.43, -23.4], [-56.8, -23.0], [-56.3, -22.75], [-56.03, -22.66]] }
+  ],
+  marks: [{ p: [-56.93, -25.47], n: 'Piribebuy, 12 ago. 1869', k: 'battle', at: 'r', b: 1 }, { p: [-56.97, -25.37], n: 'Acosta Ñu, 16 ago. 1869', k: 'battle', at: 'l', b: 2 },
+   { p: [-57.43, -23.4], n: 'Concepción', k: 'city', at: 'l', b: 5 }, { p: [-56.0, -22.65], n: 'Cerro Corá, 1º mar. 1870', k: 'battle', at: 'r', b: 5 }]
+ },
+ {
+  kind: 'epi', y: '1870–hoje', t: 'O que os nomes das ruas não contam',
+  beats: [
+   { ask: 1 },
+   { t: 'Agora dá para responder. Riachuelo, Humaitá e Tuiuti são batalhas da maior guerra entre países da América do Sul, vencidas pelo Império do Brasil. Em 1870, as cidades festejaram a volta dos soldados, e muitas ruas ganharam nomes das vitórias e dos Voluntários da Pátria.', cam: [-51, -24, 1.9], at: [-43.17, -22.9], s: 'r' },
+   { np: 1, t: 'Para o Paraguai, a guerra foi uma catástrofe. Quantos morreram, ninguém sabe: as estimativas vão de menos de 10% a quase 70% da população. Muitos historiadores acham que o país perdeu mais da metade dos habitantes.', cam: [-57.5, -25, 4.2], at: [-57.635, -25.282], s: 'l', img: { i: 0, at: [-54.2, -26.5], s: 'r' } },
+   { t: 'O Paraguai também abriu mão das terras que disputava com o Brasil e a Argentina, e tropas brasileiras ficaram em Assunção até 1876.', at: [-54.2, -21.5], s: 'r', img: { off: 1 } },
+   { np: 1, t: 'O Brasil perdeu de 50 a 60 mil homens, conforme a estimativa, e se endividou. Mas o exército saiu da guerra forte, e foram militares que, em 1889, derrubaram o imperador e proclamaram a República.', cam: [-49, -19, 2.0], at: [-43.17, -22.9], s: 'r', img: { off: 1 } },
+   { t: 'Para os [[abolicionistas|pessoas que lutavam pelo fim da escravidão]] da época, a guerra mostrou uma contradição: homens negros lutaram por um país que escravizava suas famílias. A escravidão só acabou em 1888.', at: [-43.17, -22.9], s: 'r' },
+   { np: 1, t: 'Muitos livros escolares diziam que a Inglaterra provocou a guerra. Os historiadores que estudaram os documentos não acharam provas disso: ela nasceu das disputas entre os países do Prata, da invasão do Uruguai pelo Brasil e da decisão de López de responder com a guerra.', cam: [-55, -27, 2.2], at: [-49, -31], s: 'r' },
+   { t: 'No Paraguai, o 1º de março, dia da morte de López, é o Dia dos Heróis. Lá, as ruas também lembram a guerra, com outros nomes e outros heróis.', cam: [-57.5, -25, 4.2], at: [-57.635, -25.282], s: 'r', img: { i: 1, at: [-59.8, -25.8], s: 'l' } }
+  ],
+  quiz: [
+   { q: 'Por que o Brasil precisava navegar livremente pelo rio Paraguai?', o: ['Porque era o caminho mais usado do Rio de Janeiro até Mato Grosso', 'Porque o rio levava ao oceano Pacífico', 'Porque a capital do Brasil ficava às margens dele'], a: 0, e: 'Por terra, chegar a Cuiabá levava meses. Pelos rios do Prata, os navios brasileiros chegavam mais depressa, mas tinham de passar pelo Paraguai.' },
+   { q: 'O que levou López a atacar o Brasil no fim de 1864?', o: ['Uma ordem da Inglaterra', 'A invasão do Uruguai por tropas brasileiras, contra os aliados de López', 'A invasão de Assunção pelo exército brasileiro'], a: 1, e: 'Para López, a intervenção brasileira no Uruguai rompia o equilíbrio do Prata e ameaçava seus aliados, os blancos. Ele respondeu prendendo um navio brasileiro e invadindo Mato Grosso.' },
+   { q: 'Por que tantas ruas brasileiras se chamam Riachuelo ou Humaitá?', o: ['São nomes de generais do Império', 'São nomes indígenas de rios brasileiros', 'São lugares de batalhas da Guerra do Paraguai, que o Brasil celebrou como vitórias'], a: 2, e: 'Riachuelo, Humaitá e Tuiuti ficam na Argentina e no Paraguai. Depois da guerra, as cidades brasileiras homenagearam as vitórias e os Voluntários da Pátria nos nomes das ruas. No Paraguai, a mesma guerra é lembrada como uma tragédia.' }
+  ],
+  img: [
+   { f: 'img/paraguai/methfessel.jpg', fr: 'quadro', tl: 'O Paraguai depois da guerra', c: 'Um menino magro, quase sem roupa, ao lado de um tambor com as palavras “Viva la República del Paraguay” e “Vencer o morir”; no chão, um quepe e um fuzil. Com essa aquarela, o pintor Adolf Methfessel, que vivia em Buenos Aires, simbolizou o estado em que o Paraguai ficou depois da guerra. É uma imagem simbólica, não o retrato de uma pessoa real.', a: 'Aquarela de Adolf Methfessel, antes de 1909, Museo Udaondo (Luján, Argentina) · domínio público, via Wikimedia Commons' },
+   { f: 'img/paraguai/familias.jpg', fr: 'foto', tl: 'Famílias paraguaias, 1867', c: 'Mulheres e crianças paraguaias sem casa, fotografadas em 1867, durante a guerra. Repare em quantas crianças há e em como quase não há homens adultos: eles estavam na guerra ou já tinham morrido.', a: 'Autor desconhecido, 1867 · Arquivo Nacional, fundo Polidoro da Fonseca Quintanilha Jordão · domínio público, via Wikimedia Commons' }
+  ],
+  cam: [-51, -24, 1.9],
+  hl: [{ id: 'BRA', k: 'r', b: 1, out: 2 }, { id: 'PRY', k: 's', b: 2 }],
+  zones: [{ poly: [[-57.92, -21.1], [-56.9, -21.15], [-56.0, -21.6], [-55.6, -22.25], [-56.5, -22.12], [-57.95, -22.08]], k: 'r', n: 'Para o Brasil', lab: [-56.4, -20.75], b: 3, out: 4 },
+   { poly: [[-62.3, -22.3], [-57.7, -25.3], [-58.6, -27.25], [-62.3, -24.4]], k: 'o', n: 'Para a Argentina (aprox.)', lab: [-60.6, -24.9], b: 3, out: 4 }]
+ }
+ ]
 }
 ];
 
@@ -746,8 +1058,6 @@ window.STORIES_SOON = [
    lead: 'Em Vila Rica, uma conspiração contra os impostos sobre o ouro foi denunciada antes de começar. Tiradentes foi enforcado no Rio de Janeiro.' },
  { id: 'farroupilha', cover: 'img/capas/farroupilha.jpg', thumb: 'img/capas/farroupilha-p.jpg', group: 'Brasil', y0: 1835, title: 'Revolução Farroupilha', period: '1835–1845', place: 'Rio Grande do Sul', at: [-51.2, -30.0], zoom: 1300,
    lead: 'Estancieiros gaúchos se rebelaram contra o Império, proclamaram a República Rio-Grandense e resistiram por dez anos.' },
- { id: 'paraguai', cover: 'img/capas/paraguai.jpg', thumb: 'img/capas/paraguai-p.jpg', group: 'Brasil', y0: 1864, title: 'Guerra do Paraguai', period: '1864–1870', place: 'Bacia do Prata', at: [-57.6, -25.3], zoom: 900,
-   lead: 'A maior guerra da história da América do Sul colocou Brasil, Argentina e Uruguai contra o Paraguai de Solano López.' },
  { id: 'brasilia', group: 'Brasil', y0: 1956, title: 'Brasília: uma capital no meio do mapa', period: '1956–1960', place: 'Planalto Central', at: [-47.9, -15.8], zoom: 700, route: [[[-43.2, -22.9], [-47.9, -15.8]]],
    lead: 'Como e por que o Brasil levou a capital do litoral para o cerrado, numa cidade erguida em poucos anos.' },
  /* Rondônia */
