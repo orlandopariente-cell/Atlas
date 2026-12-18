@@ -34,6 +34,9 @@ O dono do projeto não programa. O Claude faz o trabalho criativo e técnico; o 
 | `stories.js` | Os contos (`window.STORIES`) e os próximos contos, "Em breve" (`window.STORIES_SOON`). O comentário do topo documenta cada campo. |
 | `GUIA-DOS-CONTOS.md` | Método de escrita, lista de verificação e resumo técnico dos campos. |
 | `countries*.json`, `states.json`, `flags*` | Dados do mapa e das bandeiras, gerados pelos scripts em `build/`. |
+| `rivers.json`, `relief.json`, `climate.json` | Camadas de rios, relevo e clima (Natural Earth e Köppen), ligadas em Aparência. |
+| `hist/*.json` | Fronteiras históricas de 500 a.C. a 1994, de _historical-basemaps_ (André Ourednik, **GPL-3.0**; veja `hist/LEIAME.md`). Geradas por `node build/hist_build.js <pasta>`, com nomes traduzidos em `build/hist_nomes.js`. |
+| `geo.json` | Indicadores do Banco Mundial (CC BY 4.0) e áreas em disputa (Natural Earth). Gerado por `python build/geo_build.py <pasta_wb> <disputed.geojson>`. |
 | `img/` | Capas (`img/capas/`, créditos em `CREDITOS.md`) e imagens de cada conto. |
 | `tests/` | Testes automáticos com Playwright (veja abaixo). |
 | `tools/` | `baixar-imagens.sh`, a lista `imagens-pendentes.txt` e `commons.py` (busca e baixa do Wikimedia Commons com crédito e licença: `python tools/commons.py cat "Category:..."`, `info "File:..."`, `baixa nome "File:..."`). |
@@ -46,7 +49,13 @@ O dono do projeto não programa. O Claude faz o trabalho criativo e técnico; o 
   - os estados do Brasil começam desligados (a ficha do Brasil tem o botão "Mostrar os estados").
 - **Menu e janelas:**
   - a janela inicial é um menu (`intro()`): Contos, Demonstração e Quiz; o botão ☰ da barra abre e fecha o menu (`goMenu`);
-  - modos (`S.mode`): `explore`, `measure`, `quiz`, `story`, `demo`; `setMode`, `toggleMode` e `leaveMode`;
+  - modos (`S.mode`): `explore`, `measure`, `quiz`, `story`, `demo`, `hist`, `time`, `geo`; `setMode`, `toggleMode` e `leaveMode`;
+  - **Fronteiras na história** (`hist`): `HY` (os anos), `HNOTE` (o texto de cada ano), `HIST`, `histGo(i)`, `drawHist`; régua de anos embaixo (`#hbar`), setas ← → mudam o ano;
+  - **Linha do tempo** (`time`): `WEV` (acontecimentos do mundo) e os contos ordenados por século em `timeBox()`; clicar num acontecimento leva a câmera até ele (`TMK`);
+  - **Geopolítica** (`geo`): três abas (`GEO.tab`): mapas temáticos (`GIND`, quintis em `geoClasses`), estreitos do petróleo (`GSTR`, dados da EIA) e disputas (`GDSP`, com hachura);
+  - **Aparência:** estilos do mapa e as camadas de rios, relevo e clima; projeção azimutal; arrastar um país para comparar tamanhos;
+  - **Quiz** com repetição espaçada (o progresso fica em `S.srs`);
+  - a largura da janela vem de `pwFor()`: maior nos contos e, em telas largas (ultrawide), nos modos `hist`, `time` e `geo`;
   - as janelas ficam em `#wins`: a principal (`#panel`) e a do bloco (`#bwin`, embaixo). Sem posição livre (`S.pf`), viram uma coluna à esquerda (`placePanel`); o mapa ocupa o resto (`CX` desloca o centro);
   - o menu tem capa com logo e título, o "?" de ajuda (no hover), Aprender (Contos, Demonstração, Quiz), Ferramentas (Medir, Estados brasileiros, Aparência) e o rodapé com a versão (`APP_VER`: aumente a cada entrega);
   - a janela solta (`S.pf`) também fica à esquerda;
@@ -54,7 +63,9 @@ O dono do projeto não programa. O Claude faz o trabalho criativo e técnico; o 
   - demonstração da distorção: `DEMO` (passos), `demoGo(i)`, `drawDemo` (rotas aéreas com avião e a reta do mapa).
 - **Contos:**
   - `ST` guarda o conto aberto (`ST.s`) e o capítulo atual (`ST.i`); `goStep(i)` troca de capítulo;
-  - cada capítulo tem `cam`, `hl`, `zones`, `lines`, `marks`, `img`, `q`, `box` e `quiz`.
+  - cada capítulo tem `cam`, `hl`, `zones`, `lines`, `marks`, `img`, `q`, `box` e `quiz`;
+  - `lay: ['rios','relevo','clima']` liga camadas no capítulo (ou no conto inteiro); `hist: 1492` põe o mapa político daquele ano por baixo;
+  - trechos `mw: 1` do roteiro são o "Enquanto isso, no mundo…": um acontecimento de outro lugar na mesma época, com `mk` (estrela no mapa).
 - **Modo filme ("Assistir"):**
   - só para contos com `beats` em todos os capítulos;
   - o estado fica em `CIN`;
@@ -73,6 +84,11 @@ node tests/fluxo.js                 # fluxo do modo filme (tocar, voz, fim, quiz
 node tests/filme.js tordesilhas todos D   # captura cada trecho no computador (M = celular)
 python tests/folha.py "tests/out/tordesilhas_D_3_*.png" folha.png 3   # junta as capturas numa folha
 node tests/telas.js                 # lista de contos e quiz, temas claro e escuro
+node tests/hist.js U                # fronteiras na história (D computador, M celular, U ultrawide)
+node tests/tempo.js U               # linha do tempo
+node tests/geo.js U                 # geopolítica
+node tests/camadas.js               # rios, relevo e clima (LAYS=tRelevo,... com os ids das caixas)
+node tests/proj.js; node tests/srs.js   # projeção azimutal e arrastar país; repetição espaçada
 ```
 
 Depois de mudar um roteiro (`beats`), **inspecione as capturas** de todos os trechos alterados no computador (`D`) e no celular (`M`). Nenhuma janela pode cobrir o lugar de que o texto fala nem outra janela. O usuário pediu essa conferência visual.
