@@ -38,6 +38,10 @@ button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-v
 .stage{position:relative;overflow:hidden}
 #cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;display:block}
 #cv.drag{cursor:grabbing}#cv.pick{cursor:crosshair}
+#legend{position:absolute;right:16px;top:16px;z-index:2;max-width:min(560px,calc(100% - 32px));background:var(--glass);backdrop-filter:blur(6px);color:#eef4f9;border-radius:14px;padding:9px 12px;font-size:12.5px;border:1px solid rgba(255,255,255,.12)}#legend .lgc button{all:unset;display:flex;align-items:center;gap:7px;cursor:pointer;border-radius:6px;padding:1px 4px}#legend .lgc button:hover,#legend .lgc button.on{background:rgba(255,255,255,.14)}#legend .lgc button.on{font-weight:600}
+#legend b{font:600 11px Inter,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#a9bccc;display:block;margin-bottom:5px}#legend p{margin:5px 0 0;color:#c5d3df;font-size:12px}#legend .lgb+.lgb{margin-top:9px;padding-top:9px;border-top:1px solid rgba(255,255,255,.12)}
+.lgr{display:flex;gap:0}.lgr span{display:flex;flex-direction:column;gap:3px;font-size:11.5px;min-width:52px}.lgr i{height:10px;display:block}.lgr span:first-child i{border-radius:5px 0 0 5px}.lgr span:last-child i{border-radius:0 5px 5px 0}
+.lgc{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 12px}.lgc span{display:flex;align-items:center;gap:7px}.lgc i{width:14px;height:14px;border-radius:4px;flex:none}
 #aziBox{position:absolute;right:16px;top:16px;z-index:3;width:300px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:14px;line-height:1.45}#aziBox>b{font:600 16px Outfit,Inter,sans-serif}#aziBox p{margin:4px 0}#aziBox .hint{margin-top:8px}
 @media(max-width:760px){#aziBox{left:10px;right:10px;top:10px;width:auto;padding:9px 11px;font-size:13px}#aziBox p{display:none}#aziBox>b{font-size:14px}#aziBox .tags{flex-wrap:nowrap;overflow-x:auto;margin:4px 0 0}#aziBox .tags button{min-height:30px;padding:2px 9px;font-size:13px}}
 #tip{position:absolute;pointer-events:none;background:var(--glass);backdrop-filter:blur(6px);color:#fff;padding:7px 11px;border-radius:10px;font-size:14px;line-height:1.3;transform:translate(14px,14px);display:none;max-width:260px}
@@ -486,10 +490,15 @@ body.cine.cpaused .track .ln i,body.cine.cpaused .track button.done i,body.cine.
   <label class="sw">Bandeiras<input type="checkbox" id="tFlags"></label>
   <label class="sw"><span>Linhas notáveis<small>Equador, trópicos, círculos polares, Greenwich</small></span><input type="checkbox" id="tLines"></label>
   <label class="sw"><span>Distorção<small>Círculos de mesmo tamanho real</small></span><input type="checkbox" id="tTissot"></label>
+  <h3>Geografia física</h3>
+  <label class="sw"><span>Rios e lagos<small>Os grandes rios aparecem primeiro; aproxime para ver mais</small></span><input type="checkbox" id="tRios"></label>
+  <label class="sw"><span>Relevo<small>Altitude das terras e profundidade do mar</small></span><input type="checkbox" id="tRelevo"></label>
+  <label class="sw"><span>Clima<small>Zonas climáticas de Köppen</small></span><input type="checkbox" id="tClima"></label>
   <h3>Destacar bloco</h3>
   <div class="tags" id="blocs"></div>
  </div>
  <div id="aziBox" hidden aria-label="Projeção azimutal"></div>
+ <div id="legend" hidden aria-label="Legenda do mapa"></div>
  <div id="load">Carregando o mapa…</div>
  <div id="lb" role="dialog" aria-label="Foto ampliada"><img alt=""><p></p></div>
 </div>
@@ -566,7 +575,7 @@ let S={view:'globe',proj:'natural',lon:45,tilt:8,k:1,my:0,mode:'explore',pts:[],
 try{Object.assign(S,JSON.parse(localStorage.getItem('atlas-v1')||'{}'))}catch(e){}
 const hot=window.claude?.hot?.data;if(hot&&hot.S)Object.assign(S,hot.S);
 S.sel=null;S.states=false;if(!STYLES[S.style])S.style='atlas'; // os estados do Brasil começam desligados
-const save=()=>{try{localStorage.setItem('atlas-v1',JSON.stringify({view:S.view,proj:S.proj,lon:S.lon,tilt:S.tilt,k:S.k,my:S.my,mode:S.mode,pts:S.pts,labels:S.labels,states:S.states,flags:S.flags,story:S.story,lines:S.lines,tissot:S.tissot,qtop:S.qtop,qdiff:Q.diff,bloc:S.bloc,style:S.style,pf:S.pf,ttsAuto:S.ttsAuto,ttsRate:S.ttsRate,ttsVoice:S.ttsVoice}))}catch(e){}};
+const save=()=>{try{localStorage.setItem('atlas-v1',JSON.stringify({view:S.view,proj:S.proj,lon:S.lon,tilt:S.tilt,k:S.k,my:S.my,mode:S.mode,pts:S.pts,labels:S.labels,states:S.states,flags:S.flags,story:S.story,lines:S.lines,tissot:S.tissot,rios:S.rios,relevo:S.relevo,clima:S.clima,qtop:S.qtop,qdiff:Q.diff,bloc:S.bloc,style:S.style,pf:S.pf,ttsAuto:S.ttsAuto,ttsRate:S.ttsRate,ttsVoice:S.ttsVoice}))}catch(e){}};
 window.claude?.hot?.snapshot?.(()=>({S:{...S,sel:null}}));
 
 let F=[],SF=[],byId={},hover=null,L50=null,spin=!reduce&&S.pts.length===0&&S.mode!=='story';
@@ -659,6 +668,7 @@ function draw(){
  ctx.beginPath();path({type:'Sphere'});
  const sg=ctx.createRadialGradient(CX-R*.25,CY-R*.3,R*.1,CX,CY,Math.max(R,10)*1.05);sg.addColorStop(0,st.sea[0]);sg.addColorStop(1,G>.5?st.sea[1]:st.sea[0]);
  ctx.fillStyle=G>.01?sg:st.sea[0];ctx.fill();
+ if(layOn('relevo'))drawSeaBands();
  ctx.beginPath();path(grat);ctx.strokeStyle=st.grid;ctx.lineWidth=.7;ctx.stroke();
  const bl=S.bloc&&!Q.on?BLOCS[S.bloc].set:null;
  if(S.k>2.2&&!L50)load50();
@@ -669,6 +679,9 @@ function draw(){
  const fillOf=f=>{let c=landOf(f,st);if(dh){const id=f.properties.kind?'BRA':f.properties.id;c=dh[id]||st.off}if(bl)c=bl.has(f.properties.kind?'BRA':f.properties.id)?'#ff5a36':st.off;if(Q.on&&Q.state!=='ask'&&f===Q.target)c='#ff5a36';return c};
  for(const f of F){if(!VIS(f))continue;ctx.beginPath();path(geo(f));ctx.fillStyle=fillOf(f);ctx.fill();ctx.strokeStyle=st.border;ctx.lineWidth=.6;ctx.stroke()}
  if(S.states)for(const f of SF){if(!VIS(f))continue;ctx.beginPath();path(f);ctx.fillStyle=fillOf(f);ctx.fill();ctx.strokeStyle=st.sborder;ctx.lineWidth=.8;ctx.stroke()}
+ if(layOn('clima'))drawClimate();
+ if(layOn('relevo'))drawRelief();
+ if(layOn('rios'))drawRivers();
  const outline=(f,col,w)=>{if(!f)return;ctx.beginPath();path(geo(f));ctx.strokeStyle=col;ctx.lineWidth=w;ctx.stroke()};
  if(Q.on&&Q.bad)outline(Q.bad,st.lab,2.5);
  if(S.sel&&!Q.on){outline(S.sel,'#fff',4.5);outline(S.sel,'#ff5a36',2.2)}
@@ -676,7 +689,9 @@ function draw(){
  if(S.tissot){ctx.fillStyle='rgba(255,90,54,.45)';ctx.strokeStyle='#fff';ctx.lineWidth=1;for(const c of tissot){ctx.beginPath();path(c);ctx.fill();ctx.stroke()}}
  if(S.lines)drawLines();
  if(B.key==='azi'&&resting()&&S.mode!=='story')drawAzi();
- if(S.labels&&!Q.on)drawLabels(R);
+ LBOX=[];if(S.labels&&!Q.on)drawLabels(R);
+ if(layOn('rios')&&!Q.on)drawRivLabels();
+ legendUI();
  if(S.mode==='story')drawStory();
  if(S.mode==='demo')drawDemo();
  // globe shading
@@ -692,7 +707,7 @@ function text(t,x,y,size=13,weight=500,col,align='center'){
  ctx.lineJoin='round';ctx.lineWidth=3.5;ctx.strokeStyle=st.halo;ctx.strokeText(t,x,y);if(CIN.rec){const w=ctx.measureText(t).width+8;CIN.obs.push({x:align==='left'?x-4:align==='right'?x-w+4:x-w/2,y:y-size*.75,w,h:size*1.5,wt:8})}ctx.fillStyle=col||st.lab;ctx.fillText(t,x,y);
 }
 function drawLabels(R){
- const boxes=[],scale2=R*R,withSt=S.states&&R>700;
+ const boxes=LBOX,scale2=R*R,withSt=S.states&&R>700;
  const list=withSt?F.filter(f=>f.properties.id!=='BRA').concat(SF).sort((a,b)=>b.sr-a.sr):F;
  for(const f of list){
   const p=f.properties;if(f.sr*scale2<(p.kind?500:900))continue;
@@ -724,6 +739,72 @@ function drawAzi(){
 function aziUI(){
  const box=$('#aziBox'),on=B.key==='azi'&&resting()&&(S.mode==='explore'||S.mode==='measure');box.hidden=!on;if(!on)return;
  if(!box.innerHTML)box.innerHTML=`<b>Azimutal equidistante</b><p>A partir do ponto central, as distâncias e as direções são verdadeiras: uma reta que sai do centro é o caminho mais curto, e cada anel marca 5.000 km. Longe do centro as formas se deformam, e a borda inteira é um único lugar, o lado oposto da Terra.</p><p class="hint">Escolha o centro, ou arraste o mapa:</p><div class="tags">${AZC.map((c,i)=>`<button data-az="${i}">${esc(c[0])}</button>`).join('')}</div>`;
+}
+/* ---------- geografia física: rios, lagos, relevo e clima (cada arquivo só é baixado quando a camada é ligada) ---------- */
+const PHY={ld:{}};let LBOX=[];
+function phyLoad(k,url,fn){if(PHY.ld[k])return;PHY.ld[k]=1;fetch(url).then(r=>r.json()).then(o=>{fn(o);req()}).catch(()=>{PHY.ld[k]=0})}
+// num conto, as camadas vêm do capítulo (lay) ou do conto; fora dele, das escolhas em Aparência
+const layOn=k=>S.mode==='story'?!!(ST.s&&((storyStep()||{}).lay||ST.s.lay||[]).includes(k)):!!S[k];
+const fixWind=g=>{if(g.type==='MultiPolygon')g.coordinates=g.coordinates.map(p=>d3.geoArea({type:'Polygon',coordinates:p})>2*Math.PI?p.map(r=>r.slice().reverse()):p);return g};
+function rivPrep(o){
+ PHY.rg=o.rivers.map(r=>({r:r.r,g:{type:'MultiLineString',coordinates:r.c}})).sort((a,b)=>b.r-a.r);
+ PHY.lak=o.lakes.map(l=>fixWind({type:'MultiPolygon',coordinates:l.p}));
+ const by={};for(const r of o.rivers)for(const c of r.c){let L=0;for(let i=1;i<c.length;i++)L+=d3.geoDistance(c[i-1],c[i]);const b=by[r.n]||(by[r.n]={n:r.n,r:9,L:0,bl:0,best:null});b.r=Math.min(b.r,r.r);b.L+=L;if(L>b.bl){b.bl=L;b.best=c}}
+ PHY.rlab=Object.values(by).filter(b=>b.n&&b.L>.015).map(b=>{const c=b.best;let t=b.bl/2;for(let i=1;i<c.length;i++){const d=d3.geoDistance(c[i-1],c[i]);if(t<=d){const f=d3.geoInterpolate(c[i-1],c[i]);return {n:'Rio '+b.n,r:b.r,L:b.L,p:f(t/d),a:f(Math.max(0,t/d-.3)),b:f(Math.min(1,t/d+.3))}}t-=d}return null}).filter(Boolean).sort((a,b)=>a.r-b.r||b.L-a.L);
+ PHY.riv=1;
+}
+const RIVC={atlas:'#2c7cc4',natural:'#3f8fd0',noite:'#4aa3e0',minimal:'#6fa6d4'};
+const rivMax=()=>S.k<1.6?3:S.k<3?5:S.k<6?6:S.k<12?7:8;
+function drawRivers(){
+ if(!PHY.riv)return phyLoad('riv','rivers.json',rivPrep);
+ const st=STYLES[sty()],col=RIVC[sty()],rm=rivMax(),zf=clamp(Math.sqrt(S.k)/1.3,.75,2.4);
+ for(const g of PHY.lak){ctx.beginPath();path(g);ctx.fillStyle=st.sea[0];ctx.fill();ctx.strokeStyle=col;ctx.lineWidth=.7;ctx.stroke()}
+ ctx.save();ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=col;
+ for(const x of PHY.rg){if(x.r>rm)continue;ctx.beginPath();path(x.g);ctx.lineWidth=clamp((7.6-x.r)*.33,.55,2.3)*zf;ctx.stroke()}
+ ctx.restore();
+}
+function drawRivLabels(){
+ if(!PHY.rlab||S.k<2.2)return;const rm=rivMax()-1,st=STYLES[sty()],col=sty()==='noite'||sty()==='natural'?'#a8d8ff':d3.color(RIVC[sty()]).darker(.6).formatHex();
+ ctx.save();ctx.font='italic 600 12.5px Inter, system-ui, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';
+ for(const L of PHY.rlab){if(L.r>rm||!visible(L.p))continue;const q=pr(L.p),qa=pr(L.a),qb=pr(L.b);if(!q||!qa||!qb)continue;
+  let ang=Math.atan2(qb[1]-qa[1],qb[0]-qa[0]);if(ang>Math.PI/2)ang-=Math.PI;if(ang<-Math.PI/2)ang+=Math.PI;
+  const w=ctx.measureText(L.n).width+8,h=16,bw=Math.abs(w*Math.cos(ang))+Math.abs(h*Math.sin(ang)),bh=Math.abs(w*Math.sin(ang))+Math.abs(h*Math.cos(ang));
+  const b=[q[0]-bw/2,q[1]-bh/2,q[0]+bw/2,q[1]+bh/2];if(b[0]<0||b[2]>W||b[1]<0||b[3]>H||LBOX.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]))continue;
+  LBOX.push(b);if(CIN.rec)CIN.obs.push({x:b[0],y:b[1],w:bw,h:bh,wt:6});
+  ctx.save();ctx.translate(q[0],q[1]);ctx.rotate(ang);ctx.lineWidth=3.5;ctx.strokeStyle=st.halo;ctx.strokeText(L.n,0,0);ctx.fillStyle=col;ctx.fillText(L.n,0,0);ctx.restore()}
+ ctx.restore();
+}
+// relevo: faixas de altitude empilhadas (cada uma escurece um pouco mais) e, no mar, as águas profundas mais escuras que a plataforma continental
+const RELC={atlas:['rgba(105,70,35,.085)','rgba(105,70,35,.16)'],minimal:['rgba(120,85,45,.10)','rgba(120,85,45,.2)'],natural:['rgba(95,70,40,.13)','rgba(60,40,20,.2)'],noite:['rgba(170,205,240,.06)','rgba(170,205,240,.12)']};
+function drawSeaBands(){
+ if(!PHY.rel)return phyLoad('rel','relief.json',o=>{o.land.forEach(b=>fixWind(b.g));o.sea.forEach(b=>fixWind(b.g));PHY.rel=o});
+ ctx.fillStyle=sty()==='noite'?'rgba(0,0,0,.2)':'rgba(8,35,80,.12)';for(const b of PHY.rel.sea){ctx.beginPath();path(b.g);ctx.fill()}
+}
+function drawRelief(){
+ if(!PHY.rel)return;const c=RELC[sty()];ctx.globalAlpha=clamp(1.5-S.k/12,.4,1);
+ for(const b of PHY.rel.land){ctx.beginPath();path(b.g);ctx.fillStyle=b.v>=3000&&sty()==='natural'?'rgba(255,255,255,.22)':c[0];ctx.fill();ctx.strokeStyle=c[1];ctx.lineWidth=.6;ctx.stroke()}
+ ctx.globalAlpha=1;
+}
+const CLC={eq:'#1f7a45',tr:'#93c84e',sa:'#e9b44c',de:'#de6b3d',me:'#d8cd3c',su:'#6cc3a0',te:'#4f9fc8',co:'#9a7fd0',sb:'#5a5fa6',tu:'#a9b6c1',ge:'#f2f6f9'};
+let climHl='';
+function drawClimate(){
+ if(!PHY.clim)return phyLoad('clim','climate.json',o=>{o.forEach(z=>fixWind(z.g));PHY.clim=o;legKey=''});
+ const st=STYLES[sty()];
+ for(const z of PHY.clim){ctx.beginPath();path(z.g);ctx.globalAlpha=climHl&&climHl!==z.id?.18:.86;ctx.fillStyle=CLC[z.id];ctx.fill()}
+ ctx.globalAlpha=1;ctx.strokeStyle=sty()==='noite'?'rgba(255,255,255,.5)':'rgba(255,255,255,.75)';ctx.lineWidth=.6;
+ for(const f of F){if(!VIS(f))continue;ctx.beginPath();path(geo(f));ctx.stroke()}
+}
+function climLegend(){return `<div class="lgb"><b>Clima (Köppen, 1991–2020)</b><div class="lgc">${PHY.clim.map(z=>`<button class="${climHl===z.id?'on':''}" data-cl="${z.id}" title="${esc(z.d)}"><i style="background:${CLC[z.id]}"></i>${esc(z.n)}</button>`).join('')}</div><p>Clique numa zona para destacá-la. Fonte: Beck et al. (2023), CC BY 4.0.</p></div>`}
+// legenda das camadas ligadas, no canto do mapa
+let legKey='';
+function legendUI(){
+ const k=['relevo','clima'].filter(layOn).join(',')+'|'+sty();if(k===legKey)return;legKey=k;const el=$('#legend');
+ const base=d3.color(sty()==='natural'?'#86a65a':sty()==='noite'?'#2e425a':'#ebe7de');
+ const stack=n=>{const c=d3.rgb(base),t=sty()==='noite'?[170,205,240,.06]:[105,70,35,.1];let a=0;for(let i=0;i<n;i++)a=1-(1-a)*(1-t[3]);return d3.rgb(c.r*(1-a)+t[0]*a,c.g*(1-a)+t[1]*a,c.b*(1-a)+t[2]*a).formatHex()};
+ let h='';
+ if(layOn('relevo'))h+=`<div class="lgb"><b>Altitude</b><div class="lgr">${['0','200','500','1.000','2.000','3.000','4.500 m'].map((v,i)=>`<span><i style="background:${stack(i)}"></i>${v}</span>`).join('')}</div><p>Mar mais claro: a plataforma continental, com menos de 200 m de profundidade.</p></div>`;
+ if(layOn('clima')&&PHY.clim)h+=climLegend();
+ el.innerHTML=h;el.hidden=!h;const az=$('#aziBox');el.style.top=(az.hidden?16:az.offsetHeight+28)+'px';
 }
 function drawLines(){
  ctx.setLineDash([6,5]);ctx.lineWidth=1.6;
@@ -1661,7 +1742,7 @@ cine.addEventListener('click',e=>{
  else if(d.c==='close'){cineExit(true);if(S.mode==='story')toggleMode('story')}
 });
 cine.addEventListener('change',e=>{const t=e.target;if(t.matches&&t.matches('[data-ttsv]')){S.ttsVoice=t.value;save();pickVoice();if(CIN.play){cineHush();cineSay()}else ttsSample()}});
-window.__atlas={ST,CIN,cineList,storyStep,Q,DG,get byId(){return byId},xy:p=>pr(p),get key(){return B.key}}; // para testes automáticos
+window.__atlas={ST,CIN,cineList,storyStep,Q,DG,get byId(){return byId},xy:p=>pr(p),get key(){return B.key},cam:(a,b,k)=>camTo(a,b,k),S}; // para testes automáticos
 const plain=t=>esc(t).replace(/_(.+?)_/g,'<i>$1</i>').replace(/\[\[(.+?)\|(.+?)\]\]/g,'$1');
 const IC_QZ='<svg class="i" viewBox="0 0 24 24"><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.6-3 4.5"/><circle cx="12" cy="18" r=".6" fill="currentColor"/><circle cx="12" cy="12" r="9.5"/></svg>';
 function quizHTML(qz){
@@ -1708,7 +1789,7 @@ const IC_CHEV='<svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
  IC_GLOBE='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>',
  IC_TARGET='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>';
 // a janela inicial é um menu
-const APP_VER='15',APP_DATE='dezembro de 2026';
+const APP_VER='16',APP_DATE='dezembro de 2026';
 const IC_RULER='<svg class="i" viewBox="0 0 24 24"><path d="M3 16.5 16.5 3 21 7.5 7.5 21z"/><path d="m7 12.5 2 2M9.8 9.7l2.6 2.6M12.6 6.9l2 2"/></svg>',
  IC_BR='<svg class="i" viewBox="0 0 24 24"><path d="M4 9.5 9 4l6 1.5 5 4.5-2 6-6.5 4.5L6 17z"/><path d="M9 4.2 11 11l-5 6M11 11l7.8-1M11 11l1.5 9.4"/></svg>',
  IC_PAL='<svg class="i" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.1" fill="currentColor"/><circle cx="10" cy="7.5" r="1.1" fill="currentColor"/><circle cx="14.6" cy="7.5" r="1.1" fill="currentColor"/></svg>';
@@ -1734,7 +1815,7 @@ function intro(){
  <button class="mtl" data-open="layers">${IC_PAL}Aparência<small>Estilo, nomes, bandeiras</small></button></div>
  <div class="msec">Para começar, visite</div><div class="tags">${['UKR','TWN','UNK','PSE','KAZ','BA'].map(id=>byId[id]).filter(Boolean).map(chip).join('')}</div>
  ${S.tissot?`<p class="note">Círculos de Tissot: cada um tem raio de 5° (cerca de 556 km) na superfície real. No globo todos parecem iguais; no mapa, a projeção os estica.</p>`:''}
- <div class="mfoot"><span class="ver">versão ${APP_VER}</span>${APP_DATE}<br>Mapas: Natural Earth · Imagens: Wikimedia Commons, domínio público</div>`;
+ <div class="mfoot"><span class="ver">versão ${APP_VER}</span>${APP_DATE}<br>Mapas, rios e lagos: Natural Earth · Relevo: Terrain Tiles (ETOPO1, GMTED2010) · Clima: Beck et al. 2023, CC BY 4.0 · Imagens: Wikimedia Commons</div>`;
 }
 function panel(){
  if(F.length&&W)setup();
@@ -1826,6 +1907,7 @@ ph.addEventListener('pointerup',()=>{if(!pd)return;pd=null;ph.classList.remove('
 ph.addEventListener('dblclick',()=>{S.pf=null;save();placePanel();resize()});
 $('#dock').onclick=()=>{S.pf=S.pf?null:[12,12];save();placePanel();resize()};
 
+$('#legend').addEventListener('click',e=>{const b=e.target.closest('[data-cl]');if(!b)return;climHl=climHl===b.dataset.cl?'':b.dataset.cl;legKey='';req()});
 $('#aziBox').addEventListener('click',e=>{const b=e.target.closest('[data-az]');if(!b||!resting())return;const c=AZC[+b.dataset.az];camTo(c[1],c[2],1)});
 /* ---------- layers ---------- */
 const lay=$('#layers'),lb=$('#layersBtn');
@@ -1837,7 +1919,7 @@ $('#styles').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.style
 $('#blocs').innerHTML=['',...Object.keys(BLOCS)].map(k=>`<button class="tag" data-bl="${k}">${k||'Nenhum'}</button>`).join('');
 $('#blocs').onclick=e=>{const b=e.target.closest('button');if(b)setBloc(b.dataset.bl)};
 function setBloc(k){S.bloc=k;save();ui();if(k&&(S.mode==='explore'||S.mode==='measure'))showPanel();else panel();req()}
-for(const [id,key,fn] of [['tStates','states'],['tLabels','labels'],['tFlags','flags'],['tLines','lines'],['tTissot','tissot',()=>panel()]])
+for(const [id,key,fn] of [['tStates','states'],['tLabels','labels'],['tFlags','flags'],['tLines','lines'],['tTissot','tissot',()=>panel()],['tRios','rios'],['tRelevo','relevo'],['tClima','clima']])
  $('#'+id).onchange=e=>{S[key]=e.target.checked;save();fn&&fn();req()};
 
 /* ---------- modes & toolbar ---------- */
@@ -1869,7 +1951,7 @@ function ui(){
  $('#vGlobe').setAttribute('aria-pressed',S.view==='globe');$('#vMap').setAttribute('aria-pressed',S.view==='map');
  $('#projs').hidden=S.view!=='map';$('#projs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.proj===S.proj));
  for(const [id,m] of [['mExplore','explore'],['mMeasure','measure']])$('#'+id).setAttribute('aria-pressed',S.mode===m);
- $('#tStates').checked=S.states;$('#tLabels').checked=S.labels;$('#tFlags').checked=S.flags;$('#tLines').checked=S.lines;$('#tTissot').checked=S.tissot;
+ $('#tStates').checked=S.states;$('#tLabels').checked=S.labels;$('#tFlags').checked=S.flags;$('#tLines').checked=S.lines;$('#tTissot').checked=S.tissot;$('#tRios').checked=!!S.rios;$('#tRelevo').checked=!!S.relevo;$('#tClima').checked=!!S.clima;
  $('#styles').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.style===S.style));$('#styNote').style.display=ST.s?'block':'none';
  $('#blocs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.bl===S.bloc));
  if(S.mode==='measure'&&!anim&&F.length)panel();
