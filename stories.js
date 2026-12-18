@@ -328,6 +328,7 @@ window.STORIES = [
    { t: 'Por cerca de vinte anos, percorreu o Ceará, Pernambuco, Sergipe e a Bahia, sempre seguido por mais fiéis.', at: [-38.3, -9.2], s: 'r' },
    { t: 'Por onde passava, reconstruía igrejas, cemitérios e [[açudes|pequenas represas que guardam água para a seca]]. E, como dava conselhos a quem o procurava, o povo passou a chamá-lo de Conselheiro.', at: [-38.23, -11.31], s: 'r' }
   ],
+  lay: ['clima'],
   cam: [-39.2, -8.4, 6], hl: [{ id: 'CE', b: 0 }, { id: 'PE', b: 3 }, { id: 'SE', b: 3 }, { id: 'BA', b: 3 }],
   lines: [{ k: 's', v: 'pe', n: 'Andanças (trajeto ilustrativo)', b: 3, p: [[-39.29, -5.20], [-39.6, -6.6], [-38.6, -8.0], [-37.7, -9.4], [-37.6, -10.6], [-38.23, -11.31], [-38.6, -10.7]] }],
   marks: [{ p: [-39.29, -5.20], n: 'Quixeramobim (CE), 1830', k: 'city', at: 'r', b: 0 }, { p: [-38.23, -11.31], n: 'Itapicuru (BA)', k: 'church', at: 'r', b: 4 }]
@@ -486,6 +487,7 @@ window.STORIES = [
    { q: 'De onde vem a palavra “favela”?', o: ['De um morro perto de Canudos, cujo nome os soldados levaram para o Rio', 'De um bairro antigo de Lisboa', 'De uma lei da República de 1889'], a: 0, e: 'O morro perto de Canudos era coberto pela planta favela. Os soldados que voltaram ao Rio deram esse nome ao morro onde foram morar.' }
   ],
   img: [{ f: 'img/canudos/ruinas.jpg', fr: 'foto', tl: 'Ruínas da Igreja Nova', c: 'Ruínas da Igreja Nova (Bom Jesus), derrubada pelos canhões em 1897. Hoje o lugar está sob as águas do açude de Cocorobó.', a: 'Flávio de Barros, 1897 · domínio público, via Wikimedia Commons' }],
+  lay: ['clima'],
   cam: [-42.5, -15.5, 3.4], hl: [{ id: 'BA', c: 1, b: 1, out: 3 }],
   lines: [{ k: 'r', v: 'vapor', n: 'Soldados voltam ao Rio', b: 5, p: [[-39.15, -9.95], [-39.63, -10.98], [-38.5, -12.97], [-38.3, -14.8], [-38.6, -17.9], [-40.1, -21.4], [-41.9, -23.2], [-43.19, -22.90]] }],
   marks: [{ p: [-43.19, -22.90], n: 'Morro da Providência: a primeira “favela”', k: 'city', at: 'r', b: 5 }, { p: [-46.63, -23.55], n: 'São Paulo: O Estado de S. Paulo', k: 'city', at: 'l', b: 3 }]
@@ -556,6 +558,7 @@ window.STORIES = [
    { f: 'img/bandeiras/chefe.jpg', fr: 'quadro', tl: 'Um chefe bandeirante', c: 'Um chefe bandeirante, numa pintura dos anos 1920, quase 300 anos depois (o pintor se inspirou em Fernão Dias Pais, que aparece mais adiante). Repare no fundo: indígenas carregam a bagagem nas costas. Nas bandeiras, eles eram a maioria.', a: 'Henrique Bernardelli, _Chefe bandeirante (Fernão Dias Paes Leme)_, 1923–1929 · Museu Mariano Procópio, Juiz de Fora · domínio público, via Wikimedia Commons' },
    { f: 'img/bandeiras/montoya.jpg', fr: 'quadro', tl: 'O padre Ruiz de Montoya', c: 'Antonio Ruiz de Montoya, o jesuíta que guiou a fuga dos guaranis do Guairá. Detalhe de uma pintura antiga, de autor desconhecido, na igreja de São Pedro, em Lima, no Peru, onde ele morreu em 1652.', a: 'Pintura de autor desconhecido · foto de Jonathan Adrianzén, 2016 · licença CC BY-SA 4.0, via Wikimedia Commons' }
   ],
+  lay: ['rios'],
   cam: [-49.5, -23.2, 5.5],
   zones: [{ poly: [[-54.3, -23.1], [-52.6, -22.55], [-51.0, -22.6], [-50.6, -24.4], [-51.5, -25.4], [-54.3, -25.2]], k: 'r', n: 'Missões do Guairá (aprox.)', lab: [-52.4, -24.2], b: 3 }],
   lines: [
@@ -578,6 +581,7 @@ window.STORIES = [
    { t: 'Com esse caminho fechado, para onde os paulistas iriam?', at: [-54.0, -27.3], s: 't' }
   ],
   img: [{ f: 'img/bandeiras/missoes.jpg', fr: 'mapa', tl: 'As missões, mapa de 1732', c: 'Parte de um mapa feito pelos jesuítas em 1732, noventa anos depois de Mbororé (cópia impressa em 1867). Cada igrejinha é uma missão: repare nos nomes de santos, como San Ignacio e Loreto, entre o rio Paraná, à esquerda, e o Uruguai, que desce no meio.', a: 'Mapa da Província Jesuítica do Paraguai, Roma, 1732, gravado por Giovanni Petroschi; fac-símile de Victor Martin de Moussy, 1867 · domínio público, via Wikimedia Commons (David Rumsey Map Collection)' }],
+  lay: ['rios'],
   cam: [-54.3, -28.1, 9],
   zones: [{ c: [-55.9, -27.7], r: .8, k: 'r', n: 'Novas missões', b: 0, out: 4 }],
   lines: [
@@ -600,6 +604,7 @@ window.STORIES = [
    { mw: 1, t: 'Na Europa, em 1648, os tratados da Paz de Vestfália encerraram a Guerra dos Trinta Anos, que tinha devastado boa parte da atual Alemanha. No mesmo ano, a Espanha reconheceu a independência dos Países Baixos.', cam: [9, 51, 4], at: [7.63, 51.96], s: 'tl', mk: { p: [7.63, 51.96], n: 'Münster, 1648' } }
   ],
   img: [{ f: 'img/bandeiras/raposo.jpg', fr: 'figurinha', tl: 'Raposo Tavares em mármore', c: 'Estátua de Raposo Tavares feita nos anos 1920 pelo escultor Luigi Brizzolara para o Museu Paulista, quase 300 anos depois da viagem. O rosto é imaginado: a mão na testa, olhando ao longe, mostra como o século XX quis lembrar os bandeirantes.', a: 'Luigi Brizzolara, década de 1920 · Museu Paulista da USP · foto de Rodrigo Tetsuo Argenton, 2018 · licença CC BY-SA 4.0, via Wikimedia Commons' }],
+  lay: ['rios', 'relevo'],
   cam: [-56, -14, 1.75],
   lines: [
    { ...TL },
@@ -619,6 +624,7 @@ window.STORIES = [
    { t: 'Borba Gato fugiu para o vale do rio Doce e passou anos escondido. Ali, guardava um segredo que valeria o perdão do rei.', at: [-42.6, -19.5], s: 'r' }
   ],
   img: [{ f: 'img/bandeiras/fernaodias.jpg', fr: 'quadro', tl: 'A morte de Fernão Dias', c: 'A morte de Fernão Dias na mata, como a imaginou o pintor Antônio Parreiras em 1920, quase 240 anos depois. Ninguém registrou a cena: sabe-se só que ele morreu de febre, perto do rio das Velhas.', a: 'Antônio Parreiras, _Morte de Fernão Dias Paes Leme_, 1920 · domínio público, via Wikimedia Commons' }],
+  lay: ['rios', 'relevo'],
   cam: [-44.6, -20.5, 7.5],
   hl: [{ id: 'MG', b: 3 }],
   lines: [
@@ -664,6 +670,7 @@ window.STORIES = [
    { t: 'Derrotados, eles foram procurar ouro ainda mais longe.', at: [-44.3, -21.1], s: 'l' }
   ],
   img: [{ f: 'img/bandeiras/ouro.jpg', fr: 'figurinha', tl: 'Lavagem do ouro', c: 'Africanos escravizados lavando cascalho atrás de ouro, perto do pico do Itacolomi, em Ouro Preto, o nome atual de Vila Rica. Desenho feito por volta de 1825, mais de cem anos depois da corrida do ouro, quando o trabalho ainda era quase o mesmo.', a: 'Johann Moritz Rugendas, _Lavage du minerai d’or près de la montagne Itacolumi_, em _Voyage pittoresque dans le Brésil_, 1835 · domínio público, via Wikimedia Commons' }],
+  lay: ['rios', 'relevo'],
   cam: [-44, -20.6, 10.5],
   hl: [{ id: 'MG', b: 0 }],
   zones: [{ poly: [[-44.25, -19.55], [-43.15, -19.55], [-43.15, -20.75], [-44.25, -20.75]], k: 's', n: 'Região das minas', lab: [-43.7, -20.95], b: 0 }],
@@ -688,6 +695,7 @@ window.STORIES = [
    { t: 'Ouro, vilas e caminhos, todos muito a oeste da linha de Tordesilhas. De quem eram, afinal, essas terras?', at: [-48.6, -12.5], s: 'r' }
   ],
   img: [{ f: 'img/bandeiras/moncao.jpg', fr: 'quadro', tl: 'A partida da monção', c: 'Uma monção saindo de Porto Feliz, no rio Tietê, rumo a Cuiabá, numa pintura de 1897, mais de 150 anos depois. Repare nas canoas compridas, carregadas de gente e de caixas, e no padre que abençoa a viagem.', a: 'Almeida Júnior, _Partida da Monção_, 1897 · Museu Paulista da USP · domínio público, via Wikimedia Commons' }],
+  lay: ['rios'],
   cam: [-52.5, -19.5, 4.8],
   hl: [{ id: 'MT', b: 0 }, { id: 'GO', b: 4 }],
   lines: [
@@ -711,6 +719,7 @@ window.STORIES = [
    { t: 'Ninguém perguntou aos guaranis que moravam ali. Mandados embora, resistiram, e foram vencidos em 1756 por tropas portuguesas e espanholas juntas.', at: [-54.55, -28.55], s: 'r' }
   ],
   img: [{ f: 'img/bandeiras/cortes.jpg', fr: 'mapa', tl: 'O Mapa das Cortes, 1749', c: 'O Mapa das Cortes, preparado em Lisboa em 1749 para negociar o Tratado de Madri (cópia guardada na Espanha). A linha vermelha marca a nova fronteira, que hoje é parecida com a do Brasil.', a: 'Autor desconhecido, sob a direção de Alexandre de Gusmão, 1749 · Archivo del Ministerio de Estado, Madri · domínio público, via Wikimedia Commons' }],
+  lay: ['rios'],
   cam: [-55, -16, 2.1],
   hl: [{ id: 'BRA', k: 's', b: 1 }],
   lines: [TL, { ...RAPOSO, n: 'Caminho de Raposo Tavares', c: 1, b: 0, out: 1 }, { k: 'm', n: 'A troca de 1750', at: .5, arrow: false, c: 1, b: 5, p: [[-57.84, -34.47], [-56.4, -31.6], [-54.55, -28.55]] }],
@@ -734,6 +743,7 @@ window.STORIES = [
    { q: 'Por que os bandeirantes viraram heróis de estátua em São Paulo?', o: ['Porque o rei de Portugal mandou fazer as estátuas', 'Porque os indígenas pediram homenagens a eles', 'Porque, no século XX, São Paulo quis um símbolo de que os paulistas tinham feito o Brasil'], a: 2, e: 'Rica com o café, a elite paulista transformou os bandeirantes em heróis, com museus, monumentos e nomes de estradas. Hoje, muita gente questiona essa homenagem.' }
   ],
   img: [{ f: 'img/bandeiras/monumento.jpg', fr: 'foto', tl: 'Monumento às Bandeiras', c: 'O Monumento às Bandeiras, de Victor Brecheret, inaugurado em 1953 no parque Ibirapuera. Os chefes vão a cavalo, na frente; atrás, a pé, empurrando uma canoa de monção, vão os outros: portugueses, mamelucos, indígenas e africanos.', a: 'Victor Brecheret, 1953 · foto de Lucas B. Salles (Dornicke), 2008 · domínio público, via Wikimedia Commons' }],
+  lay: ['rios'],
   cam: [-53, -17, 2.0],
   hl: [{ id: 'BRA', k: 's', b: 1, out: 2 }],
   lines: [{ ...TL, b: 1, out: 2 }],
@@ -780,6 +790,7 @@ window.STORIES = [
    { t: 'López montou o maior exército da região: queria, dizem os historiadores, que o Paraguai pesasse nas decisões do Prata. Em 1864, uma crise num país vizinho lhe deu a ocasião.', cam: [-58, -29.5, 3.0], at: [-57.635, -25.282], s: 'r', img: { off: 1 } }
   ],
   img: [{ f: 'img/paraguai/lopez.jpg', fr: 'quadro', tl: 'Francisco Solano López', c: 'Retrato oficial de Francisco Solano López pintado em 1866, já durante a guerra, pelo paraguaio Aurelio García. Repare no uniforme de gala cheio de medalhas e na espada de marechal.', a: 'Aurelio García, 1866 · domínio público, via Wikimedia Commons' }],
+  lay: ['rios'],
   cam: [-58, -29.5, 3.0],
   hl: [{ id: 'PRY', k: 's', b: 0 }],
   zones: [{ poly: [[-57.92, -21.1], [-56.9, -21.15], [-56.0, -21.6], [-55.6, -22.25], [-56.5, -22.12], [-57.95, -22.08]], k: 'o', n: 'Terra disputada (aprox.)', lab: [-56.75, -21.5], b: 3, out: 4 }],
@@ -805,6 +816,7 @@ window.STORIES = [
    { t: 'Em fevereiro, Flores tomou o poder em Montevidéu, agora aliado do Brasil. Mas, antes disso, López já tinha agido.', cam: [-56, -31.6, 7.5], at: [-56.19, -34.9], s: 'r', img: { off: 1 } }
   ],
   img: [{ f: 'img/paraguai/paysandu.jpg', fr: 'foto', tl: 'Paysandú depois do cerco', c: 'A igreja de Paysandú destruída pelo bombardeio, em 1865. É considerada uma das primeiras fotografias de guerra feitas na América do Sul.', a: 'Bate & Cía, Montevidéu, 1865 · domínio público, via Wikimedia Commons' }],
+  lay: ['rios'],
   cam: [-56, -31.6, 7.5],
   hl: [{ id: 'URY', k: 'o', b: 0 }, { id: 'RS', k: 'r', b: 1 }],
   zones: [{ c: [-55.9, -31.3], r: .9, k: 'r', n: 'Fazendas de gaúchos (aprox.)', b: 1, out: 3 }],
@@ -826,6 +838,7 @@ window.STORIES = [
    { t: 'Só que López queria chegar ao Uruguai, para ajudar os blancos. E, para isso, precisava passar pela Argentina.', cam: [-57, -27, 2.6], at: [-57.635, -25.282], s: 'r' }
   ],
   img: [{ f: 'img/paraguai/coimbra.jpg', fr: 'figurinha', tl: 'O ataque a Coimbra', c: 'O ataque ao Forte Coimbra numa gravura do _Cabichuí_, jornal que o exército paraguaio imprimia nos acampamentos, em 1867. É a versão do lado paraguaio: repare nos soldados subindo os muros e nos canhões disparando dos barcos.', a: 'G. Y. Aquino, _Cabichuí_, 30 de dezembro de 1867 · Biblioteca Nacional del Paraguay · domínio público, via Wikimedia Commons' }],
+  lay: ['rios'],
   cam: [-57.0, -24.4, 10],
   hl: [{ id: 'MT', k: 'r', b: 0 }, { id: 'MS', k: 'r', b: 0 }, { id: 'PRY', k: 's', b: 0 }],
   lines: [
@@ -852,6 +865,7 @@ window.STORIES = [
   box: { t: 'O tratado secreto', p: 'O tratado foi mantido em segredo. Os aliados prometiam não parar de lutar enquanto López estivesse no poder e já decidiam, antes da guerra, as fronteiras que o Paraguai teria de aceitar. Quando o texto vazou, em 1866, foi muito criticado.' },
   q: { t: 'Em 24 horas nos quartéis, em 15 dias em campanha, em três meses em Assunção!', a: 'Frase atribuída a Bartolomé Mitre, presidente da Argentina, em 1865. A redação varia entre as fontes.' },
   img: [{ f: 'img/paraguai/mitre.jpg', fr: 'quadro', tl: 'Bartolomé Mitre', c: 'Bartolomé Mitre, presidente da Argentina e comandante dos exércitos aliados no começo da guerra, num retrato de 1862. Na mesa, a Constituição do país. O pintor, Cándido López, foi depois à guerra como soldado e pintou várias das batalhas deste conto.', a: 'Cándido López, 1862 · Museo Mitre, Buenos Aires · domínio público, via Wikimedia Commons' }],
+  lay: ['rios'],
   cam: [-58.6, -28.6, 5],
   hl: [{ id: 'ARG', k: 'o', b: 0, out: 2 }, { id: 'PRY', k: 's', b: 0 }, { id: 'BRA', k: 'r', b: 2 }, { id: 'ARG', k: 'r', b: 2 }, { id: 'URY', k: 'r', b: 2 }],
   lines: [{ k: 's', v: 'vapor', n: 'Ataque a Corrientes', np: [-58.0, -27.2], b: 1, p: [[-58.5, -27.07], [-58.6, -27.3], [-58.82, -27.45]] }],
@@ -870,6 +884,7 @@ window.STORIES = [
    { f: 'img/paraguai/recruta.jpg', fr: 'figurinha', tl: 'Recrutamento no Rio, visto do Paraguai', c: '“Recrutamento nas ruas do Rio de Janeiro”, gravura do _Cabichuí_, jornal do exército paraguaio, de janeiro de 1868. Era propaganda contra o inimigo, e o jornal também zombava dos soldados negros do Brasil com desenhos racistas. Mas a cena mostra algo real: homens eram caçados na rua para ir à guerra.', a: '_Cabichuí_, 23 de janeiro de 1868 · Biblioteca Nacional del Paraguay · domínio público, via Wikimedia Commons' },
    { f: 'img/paraguai/agostini.jpg', fr: 'figurinha', tl: 'De volta do Paraguai', c: '“De volta do Paraguai”, desenho de Angelo Agostini publicado no Rio de Janeiro em 1870, no fim da guerra. Um soldado negro, com medalhas no peito, volta para casa e encontra a mãe amarrada a um tronco, sendo açoitada. A legenda original fala numa “horrível realidade”.', a: 'Angelo Agostini, 1870 · domínio público, via Wikimedia Commons' }
   ],
+  lay: ['rios'],
   cam: [-46, -19, 2.0],
   hl: [{ id: 'BRA', k: 'r', b: 0 }],
   lines: [
@@ -893,6 +908,7 @@ window.STORIES = [
    { f: 'img/paraguai/riachuelo.jpg', fr: 'quadro', tl: 'A Batalha do Riachuelo', c: 'A Batalha do Riachuelo pintada por Victor Meirelles em 1882 e 1883, quase 20 anos depois. No centro, o Amazonas, navio do almirante Barroso; na água, homens dos dois lados tentam se salvar. É uma recriação, feita para celebrar a vitória.', a: 'Victor Meirelles, _Combate Naval do Riachuelo_, 1882–1883 · Museu Histórico Nacional · domínio público, via Wikimedia Commons' },
    { f: 'img/paraguai/uruguaiana.jpg', fr: 'quadro', tl: 'A rendição de Uruguaiana', c: 'A rendição de Uruguaiana, em litografia feita a partir de Pedro Américo. De pé, à esquerda, o imperador Pedro II e outros chefes aliados recebem os paraguaios que chegam a cavalo para se render. A cena foi desenhada depois, não no local.', a: 'Pedro Américo, litografia, século XIX · domínio público, via Wikimedia Commons' }
   ],
+  lay: ['rios'],
   cam: [-57.4, -28.5, 5.2],
   hl: [{ id: 'RS', k: 'r', b: 0 }],
   lines: [
@@ -964,6 +980,7 @@ window.STORIES = [
    { f: 'img/paraguai/expedicao.jpg', fr: 'figurinha', tl: 'A coluna no sertão', c: 'Acampamento da coluna que ia para Mato Grosso, nas matas de Goiás, junto ao rio dos Bois. Gravura de uma revista francesa de fevereiro de 1866, feita a partir de um desenho enviado do Brasil durante a marcha.', a: 'P. Blanchard, a partir de croqui de José Maria da Silva Paranhos Júnior · _L’Illustration_, Paris, 17 de fevereiro de 1866 · domínio público, via Wikimedia Commons' },
    { f: 'img/paraguai/taunay.jpg', fr: 'figurinha', tl: 'Alfredo Taunay', c: 'Alfredo d’Escragnolle Taunay num desenho de 1870, já com as medalhas da guerra. Na retirada, ele tinha 24 anos. Seu livro, publicado primeiro em francês, em 1871, é a principal fonte sobre o que aconteceu.', a: 'Angelo Agostini, _A Vida Fluminense_, 1870 · domínio público, via Wikimedia Commons' }
   ],
+  lay: ['rios'],
   cam: [-52, -20.5, 3.4],
   hl: [{ id: 'MS', k: 'r', b: 0 }],
   lines: [
@@ -1018,6 +1035,7 @@ window.STORIES = [
    { f: 'img/paraguai/campogrande.jpg', fr: 'quadro', tl: 'Campo Grande, ou Acosta Ñu', c: 'A batalha de Campo Grande, ou Acosta Ñu, pintada por Pedro Américo em 1871. No centro, no cavalo branco, o conde d’Eu. O quadro foi feito para celebrar a vitória e quase não mostra quem lutava do outro lado: em boa parte, meninos.', a: 'Pedro Américo, _Batalha de Campo Grande_, 1871 · Museu Imperial, Petrópolis · domínio público, via Wikimedia Commons' },
    { f: 'img/paraguai/cerrocora.jpg', fr: 'quadro', tl: 'A morte de López', c: 'A morte de Francisco Solano López à beira do riacho Aquidabán, em Cerro Corá, numa aquarela de 1870 do pintor Adolf Methfessel, que vivia em Buenos Aires. Ele não viu a cena, que só teve tropas brasileiras: ela foi imaginada a partir das notícias.', a: 'Adolf Methfessel, 1870 · Museo Roca, Buenos Aires · domínio público, via Wikimedia Commons' }
   ],
+  lay: ['rios'],
   cam: [-57.2, -25.4, 35],
   zones: [{ poly: [[-57.25, -25.22], [-56.75, -25.12], [-56.6, -25.62], [-57.15, -25.68]], k: 's', ol: 0, n: 'Cordilheira', lab: [-56.75, -25.68], b: 1 }],
   lines: [
@@ -1048,6 +1066,7 @@ window.STORIES = [
    { f: 'img/paraguai/methfessel.jpg', fr: 'quadro', tl: 'O Paraguai depois da guerra', c: 'Um menino magro, quase sem roupa, ao lado de um tambor com as palavras “Viva la República del Paraguay” e “Vencer o morir”; no chão, um quepe e um fuzil. Com essa aquarela, o pintor Adolf Methfessel, que vivia em Buenos Aires, simbolizou o estado em que o Paraguai ficou depois da guerra. É uma imagem simbólica, não o retrato de uma pessoa real.', a: 'Aquarela de Adolf Methfessel, antes de 1909, Museo Udaondo (Luján, Argentina) · domínio público, via Wikimedia Commons' },
    { f: 'img/paraguai/familias.jpg', fr: 'foto', tl: 'Famílias paraguaias, 1867', c: 'Mulheres e crianças paraguaias sem casa, fotografadas em 1867, durante a guerra. Repare em quantas crianças há e em como quase não há homens adultos: eles estavam na guerra ou já tinham morrido.', a: 'Autor desconhecido, 1867 · Arquivo Nacional, fundo Polidoro da Fonseca Quintanilha Jordão · domínio público, via Wikimedia Commons' }
   ],
+  lay: ['rios'],
   cam: [-51, -24, 1.9],
   hl: [{ id: 'BRA', k: 'r', b: 1, out: 2 }, { id: 'PRY', k: 's', b: 2 }],
   zones: [{ poly: [[-57.92, -21.1], [-56.9, -21.15], [-56.0, -21.6], [-55.6, -22.25], [-56.5, -22.12], [-57.95, -22.08]], k: 'r', n: 'Para o Brasil', lab: [-56.4, -20.75], b: 3, out: 4 },

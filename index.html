@@ -40,7 +40,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-v
 #cv.drag{cursor:grabbing}#cv.pick{cursor:crosshair}
 #legend{position:absolute;right:16px;top:16px;z-index:2;max-width:min(560px,calc(100% - 32px));background:var(--glass);backdrop-filter:blur(6px);color:#eef4f9;border-radius:14px;padding:9px 12px;font-size:12.5px;border:1px solid rgba(255,255,255,.12)}#legend .lgc button{all:unset;display:flex;align-items:center;gap:7px;cursor:pointer;border-radius:6px;padding:1px 4px}#legend .lgc button:hover,#legend .lgc button.on{background:rgba(255,255,255,.14)}#legend .lgc button.on{font-weight:600}
 #legend b{font:600 11px Inter,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#a9bccc;display:block;margin-bottom:5px}#legend p{margin:5px 0 0;color:#c5d3df;font-size:12px}#legend .lgb+.lgb{margin-top:9px;padding-top:9px;border-top:1px solid rgba(255,255,255,.12)}
-.lgr{display:flex;gap:0}.lgr span{display:flex;flex-direction:column;gap:3px;font-size:11.5px;min-width:52px}.lgr i{height:10px;display:block}.lgr span:first-child i{border-radius:5px 0 0 5px}.lgr span:last-child i{border-radius:0 5px 5px 0}
+.lgr{display:flex;gap:0}.lgr span{display:flex;flex-direction:column;gap:3px;font-size:11.5px;min-width:0;flex:1}.lgr i{height:10px;display:block}.lgr span:first-child i{border-radius:5px 0 0 5px}.lgr span:last-child i{border-radius:0 5px 5px 0}
 .lgc{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 12px}.lgc span{display:flex;align-items:center;gap:7px}.lgc i{width:14px;height:14px;border-radius:4px;flex:none}
 #aziBox{position:absolute;right:16px;top:16px;z-index:3;width:300px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:14px;line-height:1.45}#aziBox>b{font:600 16px Outfit,Inter,sans-serif}#aziBox p{margin:4px 0}#aziBox .hint{margin-top:8px}
 @media(max-width:760px){#aziBox{left:10px;right:10px;top:10px;width:auto;padding:9px 11px;font-size:13px}#aziBox p{display:none}#aziBox>b{font-size:14px}#aziBox .tags{flex-wrap:nowrap;overflow-x:auto;margin:4px 0 0}#aziBox .tags button{min-height:30px;padding:2px 9px;font-size:13px}}
@@ -1052,12 +1052,12 @@ function climLegend(){return `<div class="lgb"><b>Clima (Köppen, 1991–2020)</
 // legenda das camadas ligadas, no canto do mapa
 let legKey='';
 function legendUI(){
- const k=['relevo','clima'].filter(layOn).join(',')+'|'+sty();if(k===legKey)return;legKey=k;const el=$('#legend');
+ const k=(S.mode==='story'&&W<760?'':['relevo','clima'].filter(layOn).join(','))+'|'+sty();if(k===legKey)return;legKey=k;const el=$('#legend');
  const base=d3.color(sty()==='natural'?'#86a65a':sty()==='noite'?'#2e425a':'#ebe7de');
  const stack=n=>{const c=d3.rgb(base),t=sty()==='noite'?[170,205,240,.06]:[105,70,35,.1];let a=0;for(let i=0;i<n;i++)a=1-(1-a)*(1-t[3]);return d3.rgb(c.r*(1-a)+t[0]*a,c.g*(1-a)+t[1]*a,c.b*(1-a)+t[2]*a).formatHex()};
  let h='';
- if(layOn('relevo'))h+=`<div class="lgb"><b>Altitude</b><div class="lgr">${['0','200','500','1.000','2.000','3.000','4.500 m'].map((v,i)=>`<span><i style="background:${stack(i)}"></i>${v}</span>`).join('')}</div><p>Mar mais claro: a plataforma continental, com menos de 200 m de profundidade.</p></div>`;
- if(layOn('clima')&&PHY.clim)h+=climLegend();
+ if(k.split('|')[0].includes('relevo'))h+=`<div class="lgb"><b>Altitude</b><div class="lgr">${['0','200','500','1.000','2.000','3.000','4.500 m'].map((v,i)=>`<span><i style="background:${stack(i)}"></i>${v}</span>`).join('')}</div><p>Mar mais claro: a plataforma continental, com menos de 200 m de profundidade.</p></div>`;
+ if(k.split('|')[0].includes('clima')&&PHY.clim)h+=climLegend();
  el.innerHTML=h;el.hidden=!h;const az=$('#aziBox');el.style.top=(az.hidden?16:az.offsetHeight+28)+'px';
 }
 function drawLines(){
@@ -2089,7 +2089,7 @@ const IC_CHEV='<svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
  IC_GLOBE='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>',
  IC_TARGET='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>';
 // a janela inicial é um menu
-const APP_VER='20',APP_DATE='dezembro de 2026';
+const APP_VER='21',APP_DATE='dezembro de 2026';
 const IC_RULER='<svg class="i" viewBox="0 0 24 24"><path d="M3 16.5 16.5 3 21 7.5 7.5 21z"/><path d="m7 12.5 2 2M9.8 9.7l2.6 2.6M12.6 6.9l2 2"/></svg>',
  IC_BR='<svg class="i" viewBox="0 0 24 24"><path d="M4 9.5 9 4l6 1.5 5 4.5-2 6-6.5 4.5L6 17z"/><path d="M9 4.2 11 11l-5 6M11 11l7.8-1M11 11l1.5 9.4"/></svg>',
  IC_PAL='<svg class="i" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.1" fill="currentColor"/><circle cx="10" cy="7.5" r="1.1" fill="currentColor"/><circle cx="14.6" cy="7.5" r="1.1" fill="currentColor"/></svg>';
