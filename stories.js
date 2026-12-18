@@ -1434,6 +1434,145 @@ window.STORIES = [
   marks: [{ p: [-60.135, -12.74], n: 'Vilhena', k: 'city', at: 'l' }, { p: [-61.95, -10.885], n: 'Ji-Paraná', k: 'city', at: 'l', b: 1 }, { p: [-63.04, -9.913], n: 'Ariquemes', k: 'city', at: 'l', b: 1 }]
  }
  ]
+},
+{
+ id: 'africa', cover: 'img/capas/africa.jpg', thumb: 'img/capas/africa-p.jpg', group: 'Mundo', y0: 1884,
+ title: 'A partilha da África',
+ period: '1884–1914',
+ place: 'África',
+ lead: 'Em trinta anos, potências europeias tomaram quase todo o continente africano e riscaram fronteiras que existem até hoje, sem consultar os africanos.',
+ ask: 'Como a Europa passou a controlar quase toda a África em trinta anos, e por que as fronteiras daquela época continuam no mapa?',
+ legend: { d: 'Fronteira em linha reta', m: 'Trajeto' },
+ sources: 'Thomas Pakenham, _The Scramble for Africa_ (1991); Daniel R. Headrick, _The Tools of Empire_ (1981); Adam Hochschild, _O fantasma do rei Leopoldo_ (1998); Raymond Jonas, _The Battle of Adwa_ (2011); Ata Geral da Conferência de Berlim (1885); Resolução AHG/Res. 16(I) da Organização da Unidade Africana (Cairo, 1964).',
+ steps: [
+ {
+  kind: 'intro', y: 'hoje', t: 'Linhas retas no mapa',
+  beats: [
+   { t: 'A África tem hoje 54 países. Entre o Egito e o Sudão, a fronteira segue por centenas de quilômetros uma linha reta: o paralelo de 22 graus norte.', cam: [28, 22, 5], at: [31, 22], s: 'b' },
+   { t: 'Entre o Egito e a Líbia, outra reta, um meridiano. Retas assim não seguem rios nem montanhas, nem os lugares onde cada povo vive.', at: [25, 27], s: 'l' },
+   { np: 1, t: 'Muitas dessas linhas foram traçadas por europeus entre 1884 e 1914, quando potências da Europa tomaram quase todo o continente e o repartiram entre si, sem consultar os africanos.', cam: [17, -5, 1.5], at: [20, 3], s: 'r' },
+   { ask: 1 }
+  ],
+  cam: [28, 22, 5],
+  hl: [{ id: 'EGY', k: 'o' }, { id: 'SDN', k: 'r' }, { id: 'LBY', k: 'r', b: 1 }],
+  lines: [{ k: 'd', n: 'Paralelo 22° N', arrow: false, at: .2, p: par(22, 25, 36.9) }, { k: 'd', n: 'Meridiano 25° L', arrow: false, at: .6, b: 1, p: [[25, 31.5], [25, 22]] }]
+ },
+ {
+  tt: 1880, y: '1880', t: 'A África em 1880', hist: 1880,
+  beats: [
+   { t: 'Em 1880, a maior parte da África ainda era governada por africanos, em reinos, impérios e sultanatos como o califado de Sokoto, o reino axânti e o reino de Buganda.', cam: [15, -5, 1.5], at: [5.24, 13.06], s: 'r' },
+   { t: 'Os europeus ocupavam sobretudo trechos do litoral. A França governava a Argélia desde 1830. O Reino Unido tinha a Colônia do Cabo, no sul. Portugal mantinha cidades na costa de Angola e de Moçambique.', at: [-12, -12], s: 'l' },
+   { np: 1, t: 'O interior era mal conhecido pelos europeus, e muitos dos que tentavam entrar morriam de doenças como a malária. Em trinta anos, esse mapa mudaria quase por inteiro.', at: [22, -3], s: 'r' }
+  ],
+  cam: [15, -5, 1.5],
+  marks: [{ p: [5.24, 13.06], n: 'Sokoto', k: 'city', at: 'r' }, { p: [-1.62, 6.69], n: 'Kumasi (axântis)', k: 'city', at: 'l' }, { p: [32.58, 0.35], n: 'Buganda', k: 'city', at: 'r' },
+   { p: [3.06, 36.75], n: 'Argel', k: 'city', at: 'r', b: 1 }, { p: [18.42, -33.92], n: 'Cidade do Cabo', k: 'city', at: 'r', b: 1 }, { p: [13.23, -8.84], n: 'Luanda', k: 'city', at: 'l', b: 1 }, { p: [40.73, -15.03], n: 'Ilha de Moçambique', k: 'city', at: 'r', b: 1 }]
+ },
+ {
+  tt: [1867, 1884], y: '1867–1884', t: 'Por que a corrida começou',
+  beats: [
+   { t: 'Algumas mudanças facilitaram a entrada no interior. O [[quinino|remédio tirado da casca de uma árvore sul-americana, a quina]] passou a ser usado para prevenir a malária, e barcos a vapor e armas de fogo novas davam vantagem aos europeus.', cam: [17, -5, 1.5], at: [22, -3], s: 'r' },
+   { t: 'A Europa, cheia de fábricas, queria matérias-primas, como borracha e óleo de palma, e novos mercados. Em 1867, foram achados diamantes perto de Kimberley, no sul.', cam: [24, -20, 3.2], at: [24.77, -28.74], s: 'r' },
+   { np: 1, t: 'As potências também disputavam entre si. Em 1869 foi aberto o canal de Suez, que encurtou a viagem da Europa para a Índia. Em 1882, o Reino Unido ocupou o Egito.', cam: [17, -5, 1.5], at: [32.35, 30.6], s: 'r' },
+   { t: 'E o rei Leopoldo II, da Bélgica, contratou o explorador Henry Morton Stanley para fazer acordos com chefes locais ao longo do rio Congo.', at: [20, -1], s: 'r' }
+  ],
+  cam: [17, -5, 1.5],
+  hl: [{ id: 'EGY', k: 'r', b: 2 }],
+  zones: [{ c: [21, -2], r: 7, n: 'Bacia do rio Congo (aprox.)', k: 'o', b: 3 }],
+  marks: [{ p: [24.77, -28.74], n: 'Kimberley, 1867', k: 'star', at: 'r', b: 1 }, { p: [32.35, 30.6], n: 'Canal de Suez, 1869', k: 'star', at: 'r', b: 2 }]
+ },
+ {
+  tt: [1884, 1885], y: '1884–1885', t: 'Uma mesa em Berlim',
+  beats: [
+   { t: 'Em 15 de novembro de 1884, representantes de 14 países, quase todos europeus, mais os Estados Unidos e o Império Otomano, se reuniram em Berlim, numa conferência organizada pelo chanceler alemão Otto von Bismarck.', cam: [13.4, 50, 5], at: [13.4, 52.52], s: 'r', img: { i: 0, at: [4, 47], s: 'l' } },
+   { t: 'Nenhum africano foi convidado.', at: [13.4, 52.52], s: 'r' },
+   { np: 1, t: 'Ao contrário do que muitos pensam, ali não se desenhou o mapa da África. Os países combinaram regras: quem tomasse um trecho da costa devia avisar os outros e manter ali uma autoridade de fato.', cam: [17, -5, 1.5], at: [8, 4], s: 'l', img: { off: 1 } },
+   { t: 'Também declararam os rios Congo e Níger livres para o comércio e reconheceram o Estado Livre do Congo, de Leopoldo II. A conferência terminou em 26 de fevereiro de 1885.', at: [21, -2], s: 'r' }
+  ],
+  img: [{ f: 'img/africa/berlim.jpg', fr: 'quadro', tl: 'A Conferência de Berlim, 1884', c: 'Os delegados em volta da mesa, diante de um grande mapa da África pendurado na parede. No centro, de uniforme, o chanceler Otto von Bismarck. A gravura saiu numa revista alemã no ano da conferência.', a: 'Adalbert von Rößler, 1884 · domínio público, via Wikimedia Commons' }],
+  cam: [13.4, 50, 5],
+  hl: [{ id: 'COD', k: 'o', b: 3 }],
+  lines: [{ k: 'w', n: 'Rio Congo', arrow: false, at: .5, b: 3, p: [[12.4, -6.0], [13.5, -5.8], [15.3, -4.3], [16.4, -2.2], [17.8, 0.5], [19.5, 1.8], [21.8, 1.6], [23.6, 0.9], [25.2, 0.5], [25.5, -1.2]] }, { k: 'w', n: 'Rio Níger', arrow: false, at: .3, b: 3, p: [[-10.5, 10.6], [-7.9, 12.6], [-4.2, 14.5], [-3, 16.8], [-0.04, 16.27], [1.5, 14.5], [3.5, 11.9], [5.6, 9.6], [6.7, 7.8], [6.4, 5.4]] }],
+  marks: [{ p: [13.4, 52.52], n: 'Berlim', k: 'cap', at: 'r' }]
+ },
+ {
+  tt: [1885, 1908], y: '1885–1908', t: 'O Congo de um rei',
+  beats: [
+   { t: 'O Estado Livre do Congo não era uma colônia da Bélgica: era propriedade pessoal de Leopoldo II, um território mais de 70 vezes maior que a própria Bélgica.', cam: [18, 0, 3.4], at: [23, -3], s: 'r', img: { i: 0, at: [8, -6], s: 'l' } },
+   { t: 'Nos anos 1890, a borracha virou um grande negócio, por causa dos pneus de bicicleta e, depois, de automóvel. Aldeias inteiras eram obrigadas a entregar cotas de borracha.', at: [20, 1], s: 'r', img: { off: 1 } },
+   { np: 1, t: 'Quem não cumpria era punido com violência: reféns, açoites, mortes e mãos cortadas. Quantas pessoas morreram é muito debatido, e as estimativas variam muito.', at: [24, -5], s: 'r' },
+   { t: 'Denúncias de missionários e do diplomata britânico Roger Casement, em 1904, provocaram uma campanha internacional. Em 1908, a Bélgica tirou o Congo de Leopoldo e o transformou numa colônia, o Congo Belga.', at: [-12, 36], s: 'l', cam: [12, 30, 2.2] }
+  ],
+  img: [{ f: 'img/africa/leopoldo.jpg', fr: 'foto', tl: 'Leopoldo II, c. 1881–1891', c: 'Leopoldo II, rei da Bélgica de 1865 a 1909. Ele nunca esteve no Congo.', a: 'London Stereoscopic and Photographic Company, c. 1881–1891 · domínio público, via Wikimedia Commons' }],
+  cam: [18, 0, 3.4],
+  hl: [{ id: 'COD', k: 'o' }, { id: 'BEL', k: 'r', b: 3 }],
+  marks: [{ p: [4.35, 50.85], n: 'Bruxelas', k: 'cap', at: 'r', b: 3 }]
+ },
+ {
+  tt: [1890, 1899], y: '1890–1899', t: 'Do Cabo ao Cairo',
+  beats: [
+   { t: 'No sul, o britânico Cecil Rhodes, que tinha enriquecido com diamantes, sonhava com uma faixa britânica de ponta a ponta da África, ligada por trem e telégrafo, da Cidade do Cabo ao Cairo.', cam: [22, -6, 1.5], at: [18.42, -33.92], s: 'r' },
+   { t: 'Em 1892, a revista inglesa _Punch_ o desenhou como um gigante com um pé em cada ponta do continente.', at: [31.24, 30.04], s: 'r', img: { i: 0, at: [-2, 2], s: 'l' } },
+   { np: 1, t: 'A companhia de Rhodes ocupou as terras ao norte do rio Limpopo, que em 1895 ganharam o nome de Rodésia. Hoje são o Zimbábue e a Zâmbia.', cam: [28, -16, 4.5], at: [30, -18], s: 'r', img: { off: 1 } },
+   { t: 'Os planos britânicos cruzavam os da França, que queria uma faixa de oeste a leste. Em 1898, tropas dos dois países se encontraram em Fachoda, no atual Sudão do Sul. A França recuou, e as fronteiras foram acertadas num acordo em 1899.', cam: [24, 6, 2.6], at: [32.11, 9.88], s: 'r' }
+  ],
+  img: [{ f: 'img/africa/colosso.jpg', fr: 'figurinha', tl: 'O Colosso de Rhodes, 1892', c: 'Rhodes de pé sobre a África, um pé na Cidade do Cabo e outro no Cairo, segurando um fio de telégrafo. A charge saiu na revista _Punch_ em 10 de dezembro de 1892, depois que ele anunciou o plano de uma linha de telégrafo e de trem entre as duas cidades.', a: 'Edward Linley Sambourne, revista _Punch_, 1892 · domínio público, via Wikimedia Commons' }],
+  cam: [22, -6, 1.5],
+  hl: [{ id: 'ZWE', k: 'r', b: 2 }, { id: 'ZMB', k: 'r', b: 2 }, { id: 'SSD', k: 'o', b: 3 }],
+  lines: [{ k: 'm', n: 'Do Cabo ao Cairo (plano)', at: .45, p: [[18.42, -33.92], [25, -25], [28.5, -16], [31, -8], [32.5, 0.3], [32.5, 9], [32.5, 15.6], [31.24, 30.04]] }, { k: 'm', n: 'De oeste a leste (plano francês)', at: .3, b: 3, p: [[-17, 14.7], [0, 13], [15, 12], [25, 10.5], [32.11, 9.88], [43.1, 11.6]] }],
+  marks: [{ p: [18.42, -33.92], n: 'Cidade do Cabo', k: 'city', at: 'r' }, { p: [31.24, 30.04], n: 'Cairo', k: 'city', at: 'r', b: 1 }, { p: [32.11, 9.88], n: 'Fachoda, 1898', k: 'star', at: 'r', b: 3 }]
+ },
+ {
+  tt: 1896, y: '1896', t: 'Adwa: a Etiópia resiste',
+  beats: [
+   { t: 'A Itália, que em 1890 tinha transformado a Eritreia, no mar Vermelho, em colônia, queria a Etiópia, um império antigo nas montanhas, governado pelo imperador Menelik II.', cam: [39, 11, 6], at: [38.74, 9.03], s: 'r' },
+   { t: 'Em 1º de março de 1896, perto da cidade de Adwa, o exército etíope derrotou o italiano. Foi uma das maiores derrotas de um exército europeu na África.', at: [38.9, 14.16], s: 'r', img: { i: 0, at: [30, 10], s: 'l' } },
+   { np: 1, t: 'No mesmo ano, a Itália reconheceu a independência da Etiópia. Com a Libéria, fundada por negros libertos vindos dos Estados Unidos, ela seria um dos dois únicos países africanos independentes em 1914.', cam: [14, 8, 2.4], at: [-9.4, 6.4], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/africa/adwa.jpg', fr: 'quadro', tl: 'A batalha de Adwa', c: 'Pintura etíope tradicional da batalha: à esquerda, o exército etíope; à direita, os italianos. No alto aparece São Jorge, e legendas em amárico identificam o imperador Menelik, a imperatriz Taytu e o general italiano Baratieri. Foi pintada muito depois, entre 1965 e 1975.', a: 'Autor desconhecido, c. 1965–1975 · Tropenmuseum, Amsterdã · CC BY-SA 3.0, via Wikimedia Commons' }],
+  cam: [39, 11, 6],
+  hl: [{ id: 'ETH', k: 'o' }, { id: 'ERI', k: 'r' }, { id: 'LBR', k: 'o', b: 2 }],
+  marks: [{ p: [38.74, 9.03], n: 'Adis Abeba', k: 'cap', at: 'r' }, { p: [38.9, 14.16], n: 'Adwa, 1896', k: 'battle', at: 'r', b: 1 }, { p: [-10.8, 6.3], n: 'Monróvia', k: 'cap', at: 'r', b: 2 }]
+ },
+ {
+  tt: [1904, 1908], y: '1904–1908', t: 'Revoltas esmagadas',
+  beats: [
+   { t: 'Em muitos lugares houve resistência armada. No Sudoeste Africano Alemão, a atual Namíbia, os hereros se revoltaram em 1904 contra a perda de suas terras e de seu gado.', cam: [24, -16, 3.6], at: [17.2, -20.5], s: 'r' },
+   { t: 'O general alemão Lothar von Trotha ordenou que nenhum herero fosse poupado. Muitos morreram no deserto, sem água, e depois em campos de prisioneiros. Os namas também foram perseguidos. Em 2021, a Alemanha reconheceu o massacre como genocídio.', at: [24, -19], s: 'r' },
+   { np: 1, t: 'Na África Oriental Alemã, a atual Tanzânia, a revolta Maji Maji, entre 1905 e 1907, reuniu vários povos contra o trabalho forçado nas plantações de algodão. Também foi esmagada.', at: [36, -8], s: 'r' }
+  ],
+  cam: [24, -16, 3.6],
+  hl: [{ id: 'NAM', k: 'o' }, { id: 'TZA', k: 'o', b: 2 }],
+  zones: [{ c: [20, -21.5], r: 1.6, n: 'Deserto de Omaheke', k: 'r', b: 1 }],
+  marks: [{ p: [17.2, -20.5], n: 'Waterberg, 1904', k: 'battle', at: 'l' }]
+ },
+ {
+  tt: 1914, y: '1914', t: 'O mapa de 1914', hist: 1914,
+  beats: [
+   { t: 'Em 1914, quase toda a África estava repartida entre sete países europeus: França, Reino Unido, Alemanha, Bélgica, Portugal, Itália e Espanha.', cam: [17, -5, 1.5], at: [14, 4], s: 'r' },
+   { t: 'Só a Etiópia e a Libéria continuavam independentes.', at: [38.74, 9.03], s: 'r' },
+   { np: 1, t: 'Naquele ano começou a Primeira Guerra Mundial, e as colônias alemãs na África foram invadidas pelos inimigos da Alemanha. Depois da guerra, foram repartidas entre os vencedores.', at: [35, -6], s: 'r' }
+  ],
+  cam: [17, -5, 1.5],
+  marks: [{ p: [38.74, 9.03], n: 'Adis Abeba', k: 'cap', at: 'r', b: 1 }, { p: [-10.8, 6.3], n: 'Monróvia', k: 'cap', at: 'l', b: 1 }]
+ },
+ {
+  kind: 'epi', y: 'depois', t: 'Países novos, linhas velhas',
+  beats: [
+   { t: 'As colônias se tornaram independentes sobretudo entre os anos 1950 e 1970. Só em 1960, 17 países africanos ficaram independentes.', cam: [17, -5, 1.5], at: [14, 4], s: 'r' },
+   { t: 'Em 1964, no Cairo, a Organização da Unidade Africana decidiu que os países manteriam as fronteiras herdadas das colônias, para evitar guerras por território.', at: [31.24, 30.04], s: 'r' },
+   { np: 1, t: 'Então, como a Europa tomou quase toda a África em trinta anos? Com vantagens técnicas, como o quinino e as armas novas, com a disputa entre potências, que corriam para não ficar sem nada, e com muita violência contra quem resistia. E as fronteiras ficaram porque os novos países decidiram mantê-las.', at: [22, -3], s: 'r' }
+  ],
+  quiz: [
+   { q: 'O que a Conferência de Berlim decidiu?', o: ['Desenhou todas as fronteiras atuais da África', 'Combinou regras para as potências tomarem a costa e reconheceu o Estado Livre do Congo', 'Deu independência à Etiópia e à Libéria'], a: 1, e: 'A conferência, de 1884 a 1885, não traçou o mapa. Ela criou regras para a ocupação, liberou os rios Congo e Níger ao comércio e reconheceu o Congo de Leopoldo II. As fronteiras vieram depois, em acordos entre as potências.' },
+   { q: 'Por que a Etiópia continuou independente?', o: ['Porque nenhum país europeu tentou invadi-la', 'Porque o exército de Menelik II derrotou a Itália em Adwa, em 1896', 'Porque era protegida por Portugal'], a: 1, e: 'Em Adwa, o exército etíope venceu o italiano, e a Itália reconheceu a independência da Etiópia no mesmo ano.' },
+   { q: 'Por que tantas fronteiras africanas são linhas retas?', o: ['Porque seguem rios e montanhas', 'Porque foram combinadas por europeus em mapas e acordos entre eles', 'Porque os reinos africanos já tinham fronteiras retas'], a: 1, e: 'Muitas linhas, como o paralelo 22 entre Egito e Sudão, foram acertadas entre potências europeias. Depois da independência, os novos países decidiram mantê-las.' }
+  ],
+  cam: [17, -5, 1.5],
+  lines: [{ k: 'd', n: 'Paralelo 22° N', arrow: false, at: .2, p: par(22, 25, 36.9) }, { k: 'd', n: 'Meridiano 25° L', arrow: false, at: .6, p: [[25, 31.5], [25, 22]] }],
+  marks: [{ p: [31.24, 30.04], n: 'Cairo, 1964', k: 'star', at: 'r', b: 1 }]
+ }
+ ]
 }
 ];
 
@@ -1463,8 +1602,6 @@ window.STORIES_SOON = [
    lead: 'Fernão de Magalhães partiu da Espanha com cinco navios e 239 homens. Três anos depois, um único navio voltou, com 18 sobreviventes: a Terra era redonda, e enorme.' },
  { id: 'napoleao', cover: 'img/capas/napoleao.jpg', thumb: 'img/capas/napoleao-p.jpg', group: 'Mundo', y0: 1812, title: 'Napoleão na Rússia', period: '1812', place: 'Do rio Neman a Moscou', at: [30, 55], zoom: 650, route: [[[23.9, 54.9], [25.3, 54.7], [30.2, 55.2], [32.05, 54.78], [35.9, 55.5], [37.62, 55.75]]],
    lead: 'Mais de 400 mil soldados entraram na Rússia; poucos milhares voltaram. Um famoso gráfico de 1869 conta essa tragédia numa única imagem.' },
- { id: 'africa', cover: 'img/capas/africa.jpg', thumb: 'img/capas/africa-p.jpg', group: 'Mundo', y0: 1884, title: 'A partilha da África', period: '1884–1914', place: 'África', at: [20, 2], zoom: 160,
-   lead: 'Reunidas em Berlim, potências europeias dividiram um continente inteiro entre si, riscando fronteiras sem nenhum africano à mesa.' },
  { id: 'muro', group: 'Mundo', y0: 1961, title: 'O Muro de Berlim', period: '1961–1989', place: 'Berlim', at: [13.38, 52.52], zoom: 2200,
    lead: 'Durante 28 anos, um muro cortou uma cidade ao meio e virou o símbolo da Guerra Fria. Em 9 de novembro de 1989, multidões o derrubaram.' }
 ];

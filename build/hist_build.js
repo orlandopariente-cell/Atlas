@@ -10,7 +10,11 @@ function dp(p,eps){if(p.length<3)return p;const keep=new Uint8Array(p.length);ke
  return p.filter((_,i)=>keep[i])}
 function dpRing(r,eps){let m=0,md=0;for(let i=1;i<r.length;i++){const d=Math.hypot(r[i][0]-r[0][0],r[i][1]-r[0][1]);if(d>md){md=d;m=i}}return m?dp(r.slice(0,m+1),eps).concat(dp(r.slice(m),eps).slice(1)):r}
 // erros do mapa de origem, corrigidos por ano: nome de origem -> [nome, domínio]
-const FIX={'1880':{'Kingdom of Brazil':['Império do Brasil',null]}};
+// erros da origem: [nome, soberano]; null no nome mantém o traduzido
+const UK='Reino Unido da Grã-Bretanha e Irlanda';
+const FIX={'1880':{'Kingdom of Brazil':['Império do Brasil',null]},
+ // em 1914 eram protetorados: Marrocos (1912) e Tunísia (1881) da França; Uganda, Basutolândia e Suazilândia do Reino Unido
+ '1914':{Morocco:[null,'França'],Tunisia:[null,'França'],Uganda:[null,UK],Lesotho:[null,UK],Swaziland:[null,UK]}};
 const idx=[];const miss={};
 for(const y of YEARS){
  const d=JSON.parse(fs.readFileSync(path.join(src,`world_${y}.geojson`),'utf8'));const out=[];
@@ -20,7 +24,7 @@ for(const y of YEARS){
     let P={type:'Polygon',coordinates:rings};if(d3.geoArea(P)>2*Math.PI)P.coordinates=rings.map(r=>r.slice().reverse());const a=d3.geoArea(P);return a>2e-6?[P.coordinates,a]:null}).filter(Boolean);
   if(!polys.length)continue;
   let n=pt(p.NAME),s=p.SUBJECTO&&p.SUBJECTO!==p.NAME?pt(p.SUBJECTO):null;
-  const fx=(FIX[y]||{})[p.NAME];if(fx)[n,s]=fx;
+  const fx=(FIX[y]||{})[p.NAME];if(fx){n=fx[0]||n;s=fx[1]}
   if(n===p.NAME&&/[A-Za-z]/.test(n)&&/ (Empire|Kingdom|Khanate|of|and|the|states|peoples|tribes)\b/i.test(n))miss[n]=(miss[n]||0)+1;
   out.push({n,s,o:p.NAME,pr:p.BORDERPRECISION||1,g:{type:'MultiPolygon',coordinates:polys.map(x=>x[0])}})}
  const s=JSON.stringify(out);fs.writeFileSync(path.join(OUT,y+'.json'),s);idx.push([y,(s.length/1024)|0,out.length]);

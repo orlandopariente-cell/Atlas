@@ -35,7 +35,7 @@ O dono do projeto não programa. O Claude faz o trabalho criativo e técnico; o 
 | `GUIA-DOS-CONTOS.md` | Método de escrita, lista de verificação e resumo técnico dos campos. |
 | `countries*.json`, `states.json`, `flags*` | Dados do mapa e das bandeiras, gerados pelos scripts em `build/`. |
 | `rivers.json`, `relief.json`, `climate.json` | Camadas de rios, relevo e clima (Natural Earth e Köppen), ligadas em Aparência. |
-| `hist/*.json` | Fronteiras históricas de 500 a.C. a 1994, de _historical-basemaps_ (André Ourednik, **GPL-3.0**; veja `hist/LEIAME.md`). Geradas por `node build/hist_build.js <pasta>`, com nomes traduzidos em `build/hist_nomes.js` e erros da origem corrigidos em `FIX` (ex.: 1880, Império do Brasil). A África de 1900 está incompleta na origem: use 1914. |
+| `hist/*.json` | Fronteiras históricas de 500 a.C. a 1994, de _historical-basemaps_ (André Ourednik, **GPL-3.0**; veja `hist/LEIAME.md`). Geradas por `node build/hist_build.js <pasta>`, com nomes traduzidos em `build/hist_nomes.js` e erros da origem corrigidos em `FIX` (ex.: 1880, Império do Brasil; 1914, Marrocos, Tunísia, Uganda, Lesoto e Suazilândia como protetorados). Se não houver a pasta de origem para refazer, corrija também o `hist/<ano>.json` direto. A África de 1900 está incompleta na origem: use 1914. |
 | `geo.json` | Indicadores do Banco Mundial (CC BY 4.0) e áreas em disputa (Natural Earth). Gerado por `python build/geo_build.py <pasta_wb> <disputed.geojson>`. |
 | `img/` | Capas (`img/capas/`, créditos em `CREDITOS.md`) e imagens de cada conto. |
 | `tests/` | Testes automáticos com Playwright (veja abaixo). |
