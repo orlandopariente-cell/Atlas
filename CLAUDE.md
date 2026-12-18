@@ -54,7 +54,7 @@ O dono do projeto não programa. O Claude faz o trabalho criativo e técnico; o 
   - **Linha do tempo** (`time`): `WEV` (acontecimentos do mundo) e os contos ordenados por século em `timeBox()`; clicar num acontecimento leva a câmera até ele (`TMK`);
   - **Geopolítica** (`geo`): três abas (`GEO.tab`): mapas temáticos (`GIND`, quintis em `geoClasses`), estreitos do petróleo (`GSTR`, dados da EIA) e disputas (`GDSP`, com hachura);
   - **Aparência:** estilos do mapa e as camadas de rios, relevo e clima; projeção azimutal; arrastar um país para comparar tamanhos;
-  - **Quiz** com repetição espaçada (o progresso fica em `S.srs`);
+  - **Quiz** com repetição espaçada (o progresso fica em `SRS`, salvo à parte no `localStorage` como `atlas-srs`);
   - a largura da janela vem de `pwFor()`: maior nos contos e, em telas largas (ultrawide), nos modos `hist`, `time` e `geo`;
   - as janelas ficam em `#wins`: a principal (`#panel`) e a do bloco (`#bwin`, embaixo). Sem posição livre (`S.pf`), viram uma coluna à esquerda (`placePanel`); o mapa ocupa o resto (`CX` desloca o centro);
   - o menu tem capa com logo e título, o "?" de ajuda (no hover), Aprender (Contos, Demonstração, Quiz), Ferramentas (Medir, Estados brasileiros, Aparência) e o rodapé com a versão (`APP_VER`: aumente a cada entrega);
