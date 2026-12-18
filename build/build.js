@@ -1,3 +1,4 @@
+const fixBR=require('./nomes_br.js').fix; // grafia do Brasil
 const topo=require("world-atlas/countries-110m.json");
 const tc=require("topojson-client");
 const C=require("world-countries/countries.json");
@@ -37,7 +38,7 @@ const out=fc.map((f,i)=>{
   const c=ex.cca3?by3[ex.cca3]:byN[f.id];
   let p;
   if(c){p={
-    id:c.cca3,pt:c.translations.por.common==="Ilha Formosa"?"Taiwan":c.translations.por.common,en:c.name.common,off:c.translations.por.official,
+    id:c.cca3,pt:fixBR(c.translations.por.common==="Ilha Formosa"?"Taiwan":c.translations.por.common),en:c.name.common,off:fixBR(c.translations.por.official),
     cap:(c.capital||[]).join(", "),reg:REG[c.region]||c.region,sub:SUB[c.subregion]||c.subregion||"",
     area:c.area,un:!!c.unMember,ind:c.independent,ll:!!c.landlocked,
     lang:Object.entries(c.languages||{}).map(([k,v])=>{let o;try{o=L.of(k)}catch(e){o=k}return o===k?v:o}),

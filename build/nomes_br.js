@@ -1,0 +1,8 @@
+// Nomes de países em português do Brasil. A fonte (restcountries, "por") usa a grafia de Portugal.
+// Uso: node build/nomes_br.js  (corrige countries.json no lugar; o build.js também aplica este mapa)
+const BR={'Quénia':'Quênia','Gronelândia':'Groenlândia','Perú':'Peru','Zimbabwe':'Zimbábue','Botswana':'Botsuana','Suazilândia':'Essuatíni','Madagáscar':'Madagascar','Vietname':'Vietnã','Irão':'Irã','Arménia':'Armênia','Bielorússia':'Bielorrússia','Polónia':'Polônia','Roménia':'Romênia','Letónia':'Letônia','Estónia':'Estônia','Caledónia':'Caledônia','Azerbeijão':'Azerbaijão','Eslovénia':'Eslovênia','Chéquia':'Tchéquia','Checa':'Tcheca','Iémen':'Iêmen','Macedónia':'Macedônia','Trinidade':'Trinidad','Djibouti':'Djibuti','Malawi':'Malaui','Holanda':'Países Baixos','Moçambique':'Moçambique','Benim':'Benin','Mónaco':'Mônaco','Bahrein':'Bahrein','Singapura':'Singapura','Ruanda':'Ruanda','Antígua':'Antígua','Helénica':'Helênica','Moscovo':'Moscou','Tóquio':'Tóquio','Varsóvia':'Varsóvia','Hanói':'Hanói','Teerão':'Teerã','Erevan':'Ierevan','Nairobi':'Nairóbi','Camberra':'Camberra','Islamabade':'Islamabad','Bacu':'Baku','Quieve':'Kiev','Minsque':'Minsk','Ancara':'Ancara','Riade':'Riad'};
+const fix=t=>typeof t==='string'?Object.entries(BR).reduce((s,[a,b])=>s.split(a).join(b),t):t;
+module.exports={BR,fix};
+if(require.main===module){const fs=require('fs'),p=require('path').join(__dirname,'..','countries.json');const F=JSON.parse(fs.readFileSync(p,'utf8'));let n=0;
+ for(const f of F)for(const k of ['pt','off','cap']){const v=fix(f.properties[k]);if(v!==f.properties[k]){f.properties[k]=v;n++}}
+ fs.writeFileSync(p,JSON.stringify(F));console.log('corrigidos',n)}

@@ -38,6 +38,8 @@ button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-v
 .stage{position:relative;overflow:hidden}
 #cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;display:block}
 #cv.drag{cursor:grabbing}#cv.pick{cursor:crosshair}
+#aziBox{position:absolute;right:16px;top:16px;z-index:3;width:300px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:14px;line-height:1.45}#aziBox>b{font:600 16px Outfit,Inter,sans-serif}#aziBox p{margin:4px 0}#aziBox .hint{margin-top:8px}
+@media(max-width:760px){#aziBox{left:10px;right:10px;top:10px;width:auto;padding:9px 11px;font-size:13px}#aziBox p{display:none}#aziBox>b{font-size:14px}#aziBox .tags{flex-wrap:nowrap;overflow-x:auto;margin:4px 0 0}#aziBox .tags button{min-height:30px;padding:2px 9px;font-size:13px}}
 #tip{position:absolute;pointer-events:none;background:var(--glass);backdrop-filter:blur(6px);color:#fff;padding:7px 11px;border-radius:10px;font-size:14px;line-height:1.3;transform:translate(14px,14px);display:none;max-width:260px}
 #tip small{display:block;color:#b8c8d6;font-size:13px}
 #tip .fl{vertical-align:-3px;margin-right:6px}
@@ -429,7 +431,7 @@ body.cine.cpaused .track .ln i,body.cine.cpaused .track button.done i,body.cine.
    <button id="vGlobe" aria-pressed="true">Globo</button><button id="vMap" aria-pressed="false">Mapa</button>
   </div>
   <div class="seg" id="projs" role="group" aria-label="Projeção do mapa" hidden>
-   <button data-proj="natural" aria-pressed="false">Natural Earth</button><button data-proj="equirect" aria-pressed="false">Equiretangular</button><button data-proj="mercator" aria-pressed="false">Mercator</button>
+   <button data-proj="natural" aria-pressed="false">Natural Earth</button><button data-proj="equirect" aria-pressed="false">Equiretangular</button><button data-proj="mercator" aria-pressed="false">Mercator</button><button data-proj="azi" aria-pressed="false" title="Azimutal equidistante: distâncias verdadeiras a partir do centro">Azimutal</button>
   </div>
   <div class="grow"></div>
   <input id="q" list="names" placeholder="Buscar país ou estado" autocomplete="off" aria-label="Buscar país ou estado">
@@ -487,6 +489,7 @@ body.cine.cpaused .track .ln i,body.cine.cpaused .track button.done i,body.cine.
   <h3>Destacar bloco</h3>
   <div class="tags" id="blocs"></div>
  </div>
+ <div id="aziBox" hidden aria-label="Projeção azimutal"></div>
  <div id="load">Carregando o mapa…</div>
  <div id="lb" role="dialog" aria-label="Foto ampliada"><img alt=""><p></p></div>
 </div>
@@ -588,15 +591,22 @@ const ortho=d3.geoOrthographicRaw;
 const merc=(l,p)=>d3.geoMercatorRaw(l,clamp(p,-LIM,LIM));merc.invert=d3.geoMercatorRaw.invert;
 // globe raw for the blend: the far hemisphere is pressed onto the rim, so the blend never folds
 const orthoU=(l,p)=>[Math.abs(l)<=Math.PI/2?Math.cos(p)*Math.sin(l):Math.sign(l)*Math.cos(p),Math.sin(p)];orthoU.invert=ortho.invert;
-const RAWS={globe:orthoU,equirect:d3.geoEquirectangularRaw,mercator:merc,natural:d3.geoNaturalEarth1Raw};
+// azimutal equidistante: distâncias e direções verdadeiras a partir do centro
+const aziR=d3.geoAzimuthalEquidistantRaw;
+// globo "radial" para a transição com a azimutal: o hemisfério de trás encosta na borda, na mesma direção, e o globo se abre como uma flor
+const orthoR=(l,p)=>{const x=Math.cos(p)*Math.sin(l),y=Math.sin(p);if(Math.cos(p)*Math.cos(l)>=0)return[x,y];const n=Math.hypot(x,y);return n<1e-9?[0,1]:[x/n,y/n]};orthoR.invert=ortho.invert;
+const RAWS={globe:orthoU,equirect:d3.geoEquirectangularRaw,mercator:merc,natural:d3.geoNaturalEarth1Raw,azi:aziR};
+// globo e azimutal giram com inclinação (centro em qualquer latitude) e não deslizam na vertical
+const ROT=k=>k==='globe'||k==='azi';
 const cv=$('#cv'),ctx=cv.getContext('2d');
 let W=0,H=0,WU=0,HU=0,DPR=1,CX=0,CY=0;
 const R0=()=>Math.min(WU,HU)*.42;
 const mapS=key=>{const r=RAWS[key];const xm=r(Math.PI,0)[0],ym=Math.abs(r(0,Math.PI/2)[1]);return Math.min(WU*.94/(2*xm),HU*.9/(2*ym))};
-const sc=key=>key==='globe'?R0():mapS(key);
+const sc=key=>key==='globe'?R0():key==='azi'?Math.min(WU,HU)*.46/Math.PI:mapS(key);
 let A={key:S.view==='globe'?'globe':S.proj},B=A,T=1;
-let sA=1,sB=1;
-const mix=(l,p)=>{const a=RAWS[A.key](l,p),b=RAWS[B.key](l,p);return[(1-T)*sA*a[0]+T*sB*b[0],(1-T)*sA*a[1]+T*sB*b[1]]};
+let sA=1,sB=1;if(A.key==='azi')spin=false;
+let rA=RAWS[A.key],rB=rA,RTW=1,ZW=0;
+const mix=(l,p)=>{const a=rA(l,p),b=rB(l,p);return[(1-T)*sA*a[0]+T*sB*b[0],(1-T)*sA*a[1]+T*sB*b[1]]};
 const pr=d3.geoProjection(mix).scale(1);
 const path=d3.geoPath(pr,ctx);
 let G=1,myA=0,myB=0;
@@ -604,22 +614,25 @@ function setup(){
  S.lon=((S.lon+180)%360+360)%360-180;
  sA=sc(A.key);sB=sc(B.key);
  G=(A.key==='globe'?1-T:0)+(B.key==='globe'?T:0);
- const my=(A.key==='globe'?0:myA)*(1-T)+(B.key==='globe'?0:myB)*T;
- pr.rotate([S.lon,S.tilt*G]).translate([CX,CY+my]).scale(S.k);
- pr.clipAngle(G>.999?90:null);
+ RTW=(ROT(A.key)?1-T:0)+(ROT(B.key)?T:0);ZW=(A.key==='azi'?1-T:0)+(B.key==='azi'?T:0);
+ const az=ZW>0;rA=A.key==='globe'&&az?orthoR:RAWS[A.key];rB=B.key==='globe'&&az?orthoR:RAWS[B.key];
+ const my=(ROT(A.key)?0:myA)*(1-T)+(ROT(B.key)?0:myB)*T;
+ pr.rotate([S.lon,S.tilt*RTW]).translate([CX,CY+my]).scale(S.k);
+ pr.clipAngle(G>.999?90:az&&RTW>.999?90+ZW*89.9:null);
  pr.precision(.5);
 }
 const resting=()=>T===1&&A===B;
 function unproj(px,py){
  if(!resting())return null;
- const s=sB,x=(px-CX)/S.k,y=-(py-(CY+(B.key==='globe'?0:myB)))/S.k;
+ const s=sB,x=(px-CX)/S.k,y=-(py-(CY+(ROT(B.key)?0:myB)))/S.k;
  let ll;
  if(B.key==='globe'){const a=x/s,b=y/s;if(a*a+b*b>1)return null;ll=ortho.invert(a,b)}
+ else if(B.key==='azi'){const a=x/s,b=y/s;if(Math.hypot(a,b)>Math.PI)return null;ll=aziR.invert(a,b)}
  else{ll=RAWS[B.key].invert(x/s,y/s);if(!ll||!isFinite(ll[0])||Math.abs(ll[0])>Math.PI+1e-9||Math.abs(ll[1])>(B.key==='mercator'?LIM:Math.PI/2))return null;
   if(B.key==='natural'){const back=RAWS.natural(ll[0],ll[1]);if(Math.abs(back[0]-x/s)>1e-3)return null}}
- return d3.geoRotation([S.lon,S.tilt*G]).invert([ll[0]*DEG,ll[1]*DEG]);
+ return d3.geoRotation([S.lon,S.tilt*RTW]).invert([ll[0]*DEG,ll[1]*DEG]);
 }
-const center=()=>[-S.lon,-S.tilt*G];
+const center=()=>[-S.lon,-S.tilt*RTW];
 const viewCenter=()=>(resting()&&unproj(CX,CY))||center();
 const visible=p=>{const c=pr.clipAngle();if(c)return d3.geoDistance(p,center())<c*RAD-.01;return G<.001||d3.geoDistance(p,center())<Math.PI/2*(2-G)-.05};
 
@@ -662,6 +675,7 @@ function draw(){
  if(hover&&hover!==S.sel&&(!Q.on||Q.state==='ask'))outline(hover,sty()==='noite'?'#9fd3f5':st.lab,1.5);
  if(S.tissot){ctx.fillStyle='rgba(255,90,54,.45)';ctx.strokeStyle='#fff';ctx.lineWidth=1;for(const c of tissot){ctx.beginPath();path(c);ctx.fill();ctx.stroke()}}
  if(S.lines)drawLines();
+ if(B.key==='azi'&&resting()&&S.mode!=='story')drawAzi();
  if(S.labels&&!Q.on)drawLabels(R);
  if(S.mode==='story')drawStory();
  if(S.mode==='demo')drawDemo();
@@ -693,6 +707,23 @@ function drawLabels(R){
   boxes.push(b);
   if(fw){flagDraw(p.id,xy[0]-11,b[1],22);text(name,xy[0],b[3]-size/2-2,size)}else text(name,xy[0],xy[1],size);
  }
+}
+/* ---------- azimutal: anéis de distância a partir do centro ---------- */
+const AZC=[['São Paulo',-46.63,-23.55],['Brasília',-47.88,-15.79],['Lisboa',-9.14,38.72],['Nova York',-74,40.71],['Tóquio',139.69,35.68],['Polo Norte',0,89.9]];
+function aziName(){const c=center(),z=AZC.find(z=>km(c,[z[1],z[2]])<60);if(z)return z[0];const f=hitIn(F,c);return f?f.properties.pt:ocean(c)}
+function drawAzi(){
+ const px=sB*S.k/EARTH,dark=sty()!=='minimal';
+ ctx.save();ctx.setLineDash([5,6]);ctx.lineWidth=1.3;ctx.strokeStyle=dark?'rgba(255,255,255,.75)':'rgba(30,50,70,.55)';
+ for(let d=5000;d<20000;d+=5000){ctx.beginPath();ctx.arc(CX,CY,d*px,0,7);ctx.stroke()}
+ ctx.setLineDash([]);ctx.restore();
+ for(let d=5000;d<20000;d+=5000){const r=d*px,a=-Math.PI*.3,x=CX+Math.cos(a)*r,y=CY+Math.sin(a)*r;if(x>20&&x<W-20&&y>12&&y<H-12)text(nf.format(d)+' km',x,y,12,700)}
+ ctx.beginPath();ctx.arc(CX,CY,6.5,0,7);ctx.fillStyle='#ff5a36';ctx.fill();ctx.lineWidth=2.5;ctx.strokeStyle='#fff';ctx.stroke();
+ if(S.mode!=='demo'){const t=aziName();ctx.font='700 13px Inter, system-ui, sans-serif';const w=ctx.measureText(t).width+18;ctx.fillStyle='#ff5a36';ctx.beginPath();ctx.roundRect(CX-w/2,CY+12,w,22,11);ctx.fill();ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(t,CX,CY+23.5)}
+ const rb=Math.PI*sB*S.k;if(CY+rb<H-8)text('Borda do disco: o lado oposto da Terra',CX,CY+rb+12,12,600);
+}
+function aziUI(){
+ const box=$('#aziBox'),on=B.key==='azi'&&resting()&&(S.mode==='explore'||S.mode==='measure');box.hidden=!on;if(!on)return;
+ if(!box.innerHTML)box.innerHTML=`<b>Azimutal equidistante</b><p>A partir do ponto central, as distâncias e as direções são verdadeiras: uma reta que sai do centro é o caminho mais curto, e cada anel marca 5.000 km. Longe do centro as formas se deformam, e a borda inteira é um único lugar, o lado oposto da Terra.</p><p class="hint">Escolha o centro, ou arraste o mapa:</p><div class="tags">${AZC.map((c,i)=>`<button data-az="${i}">${esc(c[0])}</button>`).join('')}</div>`;
 }
 function drawLines(){
  ctx.setLineDash([6,5]);ctx.lineWidth=1.6;
@@ -730,12 +761,20 @@ const DEMO=[
  {t:'O caminho mais curto',view:'globe',cam:[-105,60,1],routes:1,p:()=>['Um avião de longa distância voa pelo caminho mais curto entre duas cidades. No globo, esse caminho parece uma linha reta.','De Nova York a Tóquio, o avião sobe até o norte do Canadá e passa pelo Alasca. De Londres a Los Angeles, passa perto da Groenlândia e atravessa o Canadá. Parece uma volta, mas é o atalho.']},
  {t:'O mesmo voo, no mapa',view:'mercator',cam:[-110,38,1],routes:1,straight:1,p:()=>['Agora a Terra foi desenrolada no mapa de <b>Mercator</b>, o mais usado na internet e nos aplicativos de mapa. As mesmas rotas viraram curvas.','A linha reta tracejada parece o caminho mais curto, mas não é: na Terra de verdade ela é mais longa.']},
  {t:'Os tamanhos também mudam',view:'mercator',cam:[-25,28,1.15],hl:1,p:()=>{const a=areas();return [`No Mercator, a <b>Groenlândia</b> parece maior que o Brasil e não muito menor que a <b>África</b>. Na verdade, a África tem cerca de ${mkm(a.af)} milhões de km², ${nf.format(a.af/a.grl)} vezes mais que a Groenlândia (${mkm(a.grl)} milhões).`,`O <b>Brasil</b>, com ${mkm(a.bra)} milhões de km², é ${nf.format(a.bra/a.grl)} vezes maior que a Groenlândia, mas aqui parece menor que ela.`]}},
+ {t:'Arraste a Groenlândia',view:'mercator',cam:[-28,42,1.1],drag:1,p:()=>['A forma azul é a <b>Groenlândia</b> com o tamanho de verdade, no lugar dela. <b>Arraste-a</b> para perto da linha do Equador: no Mercator ela vai encolher, porque ali o mapa quase não estica.','Experimente também com a Rússia e com o Brasil. Leve o Brasil para perto do Polo Norte e ele vai parecer enorme. A área real da forma não muda: só muda o quanto o mapa a estica.']},
  {t:'Círculos do mesmo tamanho',view:'mercator',cam:[0,15,1],tissot:1,p:()=>['Cada círculo laranja tem o mesmo tamanho de verdade: cerca de 556 quilômetros de raio.','Perto da linha do Equador, o Mercator quase não distorce. Quanto mais perto dos polos, mais ele incha os círculos. Por isso a Groenlândia, o norte do Canadá e a Rússia parecem enormes.']},
- {t:'De volta ao globo',view:'globe',cam:[-35,30,1],tissot:1,routes:1,p:()=>['No globo, os círculos voltam a ter o mesmo tamanho, e as rotas voltam a parecer retas. Só o globo mostra a Terra sem distorção.','Cada mapa plano escolhe o que sacrificar. O Mercator conserva as formas e os ângulos, por isso servia aos navegadores, mas estica as áreas. O Natural Earth distorce um pouco de tudo para nada ficar exagerado.','Experimente: clique em <b>Mapa</b> na barra de cima e troque entre Natural Earth, Equiretangular e Mercator para ver os círculos mudarem.']}
+ {t:'Um mapa feito para as rotas',view:'azi',cam:[139.78,35.55,1],routes:1,straight:1,p:()=>['Este é o mapa <b>azimutal equidistante</b>, centrado em Tóquio. Ele é feito para medir a partir de um ponto: toda linha reta que sai do centro é o caminho mais curto, com a distância e a direção verdadeiras. Os anéis marcam 5.000, 10.000 e 15.000 km.','Por isso a rota que chega de Nova York, que no Mercator era uma curva, aqui é reta. Mas isso só vale a partir do centro: a rota de Londres a Los Angeles, longe de Tóquio, aparece curva, e a reta do mapa entre essas duas cidades é mais longa.','O emblema da ONU usa um mapa desse tipo, centrado no Polo Norte.']},
+ {t:'De volta ao globo',view:'globe',cam:[-35,30,1],tissot:1,routes:1,p:()=>['No globo, os círculos voltam a ter o mesmo tamanho, e as rotas voltam a parecer retas. Só o globo mostra a Terra sem distorção.','Cada mapa plano escolhe o que sacrificar. O Mercator conserva as formas e os ângulos, por isso servia aos navegadores, mas estica as áreas. O Natural Earth distorce um pouco de tudo para nada ficar exagerado.','Experimente: clique em <b>Mapa</b> na barra de cima e troque entre Natural Earth, Equiretangular, Mercator e Azimutal para ver os círculos mudarem.']}
 ];
 const DM={i:0,tissot:false};
+// arrastar um país: a forma é girada na esfera (sem mudar de tamanho) e redesenhada no lugar novo
+const DG={id:'GRL',at:null,r:null},DGN={GRL:'Groenlândia',RUS:'Rússia',BRA:'Brasil'};
+function ghostGeo(at){const f=byId[DG.id];if(!f)return null;const c=f.lp,to=at||DG.at||c;const r1=d3.geoRotation([-c[0],-c[1]]),r2=d3.geoRotation([-to[0],-to[1]]);
+ const tr=a=>typeof a[0]==='number'?r2.invert(r1(a)):a.map(tr);return {type:f.geometry.type,coordinates:tr(f.geometry.coordinates)}}
+function ghostHit(x,y){const ll=unproj(x,y),g=ghostGeo();if(!ll||!g||!d3.geoContains(g,ll))return false;const at=DG.at||byId[DG.id].lp;return [at[0]-ll[0],at[1]-ll[1]]}
+function ghostRatio(){if(!DG.at||!flatNow())return null;const gp=d3.geoPath(pr),a=gp.area(ghostGeo(byId[DG.id].lp)),b=gp.area(ghostGeo());return a>0?b/a:null}
 function demoStart(){DM.tissot=S.tissot;spin=false;demoGo(0)}
-function demoEnd(){S.tissot=DM.tissot;ui()}
+function demoEnd(){S.tissot=DM.tissot;cv.style.cursor='';ui()}
 function demoGo(i){
  if(S.mode!=='demo')return;DM.i=clamp(i,0,DEMO.length-1);const d=DEMO[DM.i];
  S.tissot=!!d.tissot;ui();panel();pc.scrollTop=0;req();
@@ -744,18 +783,19 @@ function demoGo(i){
  const fly=()=>{if(S.mode==='demo'&&DEMO[DM.i]===d)camTo(d.cam[0],d.cam[1],d.cam[2]*(W>760?1:.8),()=>{if(S.mode==='demo')panel()})};
  if(B.key!==d.view)switchTo(d.view,fly);else fly();
 }
-function demoHl(){const d=DEMO[DM.i];if(!d.hl)return null;const o={GRL:DMC.GRL,BRA:DMC.BRA};for(const f of F)if(f.properties.reg==='África')o[f.properties.id]=DMC.AF;return o}
+function demoHl(){const d=DEMO[DM.i];if(d.drag)return {[DG.id]:'#a9c8e4'};if(!d.hl)return null;const o={GRL:DMC.GRL,BRA:DMC.BRA};for(const f of F)if(f.properties.reg==='África')o[f.properties.id]=DMC.AF;return o}
 // a linha reta do mapa só existe com o mapa parado (no globo não há "reta do mapa")
 const flatNow=()=>G<.001&&resting();
 function demoTable(){
  if(!flatNow())return `<p class="hint">Calculando as distâncias…</p>`;
  return `<table class="dmt"><tr><th>Voo</th><th>Rota do avião</th><th>Reta do mapa</th></tr>${AIR.map(r=>{const g=km(r.a,r.b),st=straightKm(r.a,r.b);
-  return `<tr><td>${esc(r.n)}</td><td><b>${nf.format(g)} km</b></td><td>${st?`${nf.format(st)} km<br><small>${nf.format((st/g-1)*100)}% mais longa</small>`:'–'}</td></tr>`}).join('')}</table>`;
+  return `<tr><td>${esc(r.n)}</td><td><b>${nf.format(g)} km</b></td><td>${st?`${nf.format(st)} km<br><small>${st/g-1<.001?'igual à rota':(st/g-1<.02?nf1:nf).format((st/g-1)*100)+'% mais longa'}</small>`:'–'}</td></tr>`}).join('')}</table>`;
 }
 function demoBox(){
  const d=DEMO[DM.i],n=DEMO.length,last=DM.i===n-1;
  return `${backBtn()}<p class="kick">Demonstração · ${DM.i+1} de ${n}</p><h2>${esc(d.t)}</h2>${d.p().map(x=>`<p>${x}</p>`).join('')}
  ${d.straight?demoTable():''}
+ ${d.drag?(()=>{const r=ghostRatio();return `<div class="tags">${Object.keys(DGN).map(k=>`<button data-dg="${k}" class="${k===DG.id?'on':''}">${DGN[k]}</button>`).join('')}<button data-dg="reset">Voltar ao lugar</button></div>${r&&Math.abs(r-1)>.05?`<p class="note">No lugar novo, a forma azul ocupa <b>${nf1.format(r<1?1/r:r)} vezes ${r<1?'menos':'mais'}</b> espaço no mapa do que no lugar de verdade, embora a área real seja a mesma.</p>`:`<p class="hint">Arraste a forma azul pelo mapa.</p>`}`})():''}
  ${d.hl?`<div class="dkey"><span><i style="background:${DMC.AF}"></i>África</span><span><i style="background:${DMC.GRL}"></i>Groenlândia</span><span><i style="background:${DMC.BRA}"></i>Brasil</span></div>`:''}
  ${d.routes?`<div class="dkey"><span><i style="background:#ff5a36;height:4px"></i>Rota do avião (a mais curta)</span>${d.straight?`<span><i style="background:repeating-linear-gradient(90deg,#fff 0 5px,transparent 5px 9px);height:3px;box-shadow:0 0 0 1px rgba(0,0,0,.25)"></i>Reta do mapa</span>`:''}</div>`:''}
  <div class="dmd">${DEMO.map((x,j)=>`<button data-dj="${j}" class="${j===DM.i?'on':''}" aria-label="Passo ${j+1}: ${esc(x.t)}"></button>`).join('')}</div>
@@ -772,6 +812,8 @@ function drawDemo(){
  const d=DEMO[DM.i];
  if(d.hl){const a=areas(),lab=(p,t1,t2)=>{if(!visible(p))return;const q=pr(p);if(!q)return;text(t1,q[0],q[1]-9,16,700);text(t2,q[0],q[1]+10,13,600)};
   lab([-41,74],'Groenlândia',mkm(a.grl)+' mi km²');lab([20,6],'África',mkm(a.af)+' mi km²');lab([-52,-9],'Brasil',mkm(a.bra)+' mi km²')}
+ if(d.drag){const g=ghostGeo(),f=byId[DG.id];if(g&&f){ctx.beginPath();path(g);ctx.fillStyle='rgba(42,127,196,.82)';ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();
+  const at=DG.at||f.lp;if(visible(at)){const q=pr(at);if(q){text(DGN[DG.id],q[0],q[1]-9,16,700);text(mkm(f.properties.area)+' mi km² (sempre)',q[0],q[1]+10,13,600)}}}}
  if(!d.routes)return;
  const now=performance.now();ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
  AIR.forEach((r,k)=>{
@@ -1020,24 +1062,26 @@ function frame(now){
  else if(F.length)setTimeout(()=>{whereT=0;updateWhere(performance.now())},130);
 }
 const vRaw=key=>RAWS[key];
-const clampMy=(v,k=S.k,key=B.key)=>{if(key==='globe')return 0;const ym=k*sc(key)*Math.abs(RAWS[key](0,Math.PI/2)[1]),lim=Math.max(0,ym-HU*.46);return clamp(v,-lim,lim)};
-const myFor=(key,lat,k=S.k)=>key==='globe'?0:k*sc(key)*vRaw(key)(0,clamp(lat*RAD,-LIM,LIM))[1];
+const clampMy=(v,k=S.k,key=B.key)=>{if(ROT(key))return 0;const ym=k*sc(key)*Math.abs(RAWS[key](0,Math.PI/2)[1]),lim=Math.max(0,ym-HU*.46);return clamp(v,-lim,lim)};
+const myFor=(key,lat,k=S.k)=>ROT(key)?0:k*sc(key)*vRaw(key)(0,clamp(lat*RAD,-LIM,LIM))[1];
 function switchTo(key,done){
  if(!F.length||!resting())return;
  const cur=B.key;if(cur===key){done&&done();return}
+ // a azimutal nasce do globo: entre ela e um mapa plano, o caminho passa pelo globo
+ if((key==='azi'&&!ROT(cur))||(cur==='azi'&&!ROT(key))){switchTo('globe',()=>switchTo(key,done));return}
  spin=false;
- const lat=cur==='globe'?-S.tilt:viewCenter()[1];
- if(key==='globe')S.tilt=clamp(-lat,-70,70);
- myA=cur==='globe'?0:myB;
+ const lat=ROT(cur)?-S.tilt:viewCenter()[1];
+ if(ROT(key)&&!ROT(cur))S.tilt=clamp(-lat,-70,70);
+ myA=ROT(cur)?0:myB;
  A={key:cur};B={key:key};
  myB=clampMy(myFor(key,lat),S.k,key);
  T=0;
- run(cur==='globe'||key==='globe'?1700:1000,e=>{T=e},()=>{T=1;A=B;S.view=key==='globe'?'globe':'map';if(key!=='globe')S.proj=key;S.my=myB;save();ui();if(S.mode==='demo')panel();done&&done()});
+ run(cur==='azi'||key==='azi'?1500:cur==='globe'||key==='globe'?1700:1000,e=>{T=e},()=>{T=1;A=B;S.view=key==='globe'?'globe':'map';if(key!=='globe')S.proj=key;S.my=myB;save();ui();if(S.mode==='demo')panel();done&&done()});
  S.view=key==='globe'?'globe':'map';if(key!=='globe')S.proj=key;ui();
 }
 function setView(lon,lat,k){
  S.lon=-lon;S.k=k;
- if(B.key==='globe')S.tilt=clamp(-lat,-89,89);
+ if(ROT(B.key))S.tilt=clamp(-lat,-89,89);
  else{myB=clampMy(myFor(B.key,lat,k),k);S.my=myB}
 }
 // smooth "zoom out, travel, zoom in" camera (van Wijk & Nuij), like a virtual globe
@@ -1074,29 +1118,32 @@ cv.addEventListener('pointerdown',e=>{
  closeLayers();
  cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.offsetX,e.offsetY]);spin=false;
  if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),k:S.k};drag=null}
- else drag={x:e.offsetX,y:e.offsetY,sx:e.offsetX,sy:e.offsetY,moved:false};
+ else drag={x:e.offsetX,y:e.offsetY,sx:e.offsetX,sy:e.offsetY,moved:false,ghost:S.mode==='demo'&&DEMO[DM.i].drag&&resting()&&ghostHit(e.offsetX,e.offsetY)||null};
 });
 cv.addEventListener('pointermove',e=>{
  if(ptrs.has(e.pointerId))ptrs.set(e.pointerId,[e.offsetX,e.offsetY]);
  if(pinch&&ptrs.size===2){const [a,b]=[...ptrs.values()];zoomTo(pinch.k*Math.hypot(a[0]-b[0],a[1]-b[1])/pinch.d);return}
+ if(drag&&drag.ghost){const ll=unproj(e.offsetX,e.offsetY);if(ll){DG.at=[ll[0]+drag.ghost[0],clamp(ll[1]+drag.ghost[1],-72,80)];drag.moved=true;cv.classList.add('drag');req()}return}
  if(drag&&!anim){
   const dx=e.offsetX-drag.x,dy=e.offsetY-drag.y;drag.x=e.offsetX;drag.y=e.offsetY;
   if(Math.hypot(e.offsetX-drag.sx,e.offsetY-drag.sy)>5){drag.moved=true;cv.classList.add('drag')}
   if(drag.moved){
    const s=sB*S.k;S.lon+=dx/s*DEG;
-   if(B.key==='globe')S.tilt=clamp(S.tilt-dy/s*DEG,-89,89);
+   if(ROT(B.key)){S.tilt=clamp(S.tilt-dy/s*DEG,-89,89);}
    else{myB=clampMy(myB+dy);S.my=myB}
    tip.style.display='none';req();
   }
   return;
  }
+ if(S.mode==='demo'&&DEMO[DM.i].drag&&e.pointerType==='mouse')cv.style.cursor=ghostHit(e.offsetX,e.offsetY)?'grab':'';
  if(e.pointerType==='mouse'&&!anim){const f=hit(e.offsetX,e.offsetY);if(f!==hover){hover=f;req()}showTip(f,e.offsetX,e.offsetY)}
 });
 const end=e=>{
  ptrs.delete(e.pointerId);cv.classList.remove('drag');
  if(pinch){if(ptrs.size<2)pinch=null;drag=null;save();return}
  if(drag&&!drag.moved)click(e.offsetX,e.offsetY);
- if(drag&&drag.moved)save();
+ if(drag&&drag.ghost){const y=pc.scrollTop;panel();pc.scrollTop=y}
+ else if(drag&&drag.moved)save();
  drag=null;
 };
 cv.addEventListener('dblclick',e=>{
@@ -1113,7 +1160,8 @@ $('#zin').onclick=()=>zoomBy(1.6);$('#zout').onclick=()=>zoomBy(1/1.6);
 const tip=$('#tip');
 function showTip(f,x,y){
  if(!f||Q.on){tip.style.display='none';return}
- const p=f.properties;tip.innerHTML=`${flagHTML(p.id,20)}${esc(p.pt)}<small>${p.cap?'Capital: '+esc(p.cap):esc(p.sub)}</small>`;
+ const p=f.properties;let dz='';if(B.key==='azi'&&resting()){const ll=unproj(x,y);if(ll)dz=`<small>A ${nf.format(km(center(),ll))} km de ${esc(aziName())}</small>`}
+ tip.innerHTML=`${flagHTML(p.id,20)}${esc(p.pt)}<small>${p.cap?'Capital: '+esc(p.cap):esc(p.sub)}</small>${dz}`;
  tip.style.display='block';tip.style.left=Math.min(x,W-270)+'px';tip.style.top=y+'px';
 }
 
@@ -1274,7 +1322,7 @@ function blocBox(){
 function measureBox(){
  const P=S.pts;let tot=0,segs=[],str=0,strOk=G<.001&&resting()&&P.length>1;
  for(let i=1;i<P.length;i++){const d=km(P[i-1],P[i]);tot+=d;segs.push(d);if(strOk){const s=straightKm(P[i-1],P[i]);if(s==null)strOk=false;else str+=s}}
- const projName={natural:'Natural Earth',equirect:'equiretangular',mercator:'Mercator'}[S.proj];
+ const projName={natural:'Natural Earth',equirect:'equiretangular',mercator:'Mercator',azi:'azimutal equidistante'}[S.proj];
  return `${backBtn()}<h2>Medir distâncias</h2><p class="sub">Clique no ${B.key==='globe'?'globo':'mapa'} para marcar pontos. Eles continuam no lugar quando você troca entre globo e mapa.</p>
  ${P.length?`<ol>${P.map((p,i)=>`<li>${esc(p[2]||'Ponto')} <span class="hint">${nf1.format(Math.abs(p[1]))}°${p[1]>=0?'N':'S'}, ${nf1.format(Math.abs(p[0]))}°${p[0]>=0?'L':'O'}</span>${i?` <span class="hint">· +${nf.format(segs[i-1])} km</span>`:''}</li>`).join('')}</ol>`:''}
  ${P.length>1?`<p class="hint">Distância total pela rota mais curta</p><p class="big">${nf.format(tot)} km</p><p class="hint">Cerca de ${nf1.format(tot/850+.5)} h de voo comercial (850 km/h, sem escalas)</p>`:''}
@@ -1613,7 +1661,7 @@ cine.addEventListener('click',e=>{
  else if(d.c==='close'){cineExit(true);if(S.mode==='story')toggleMode('story')}
 });
 cine.addEventListener('change',e=>{const t=e.target;if(t.matches&&t.matches('[data-ttsv]')){S.ttsVoice=t.value;save();pickVoice();if(CIN.play){cineHush();cineSay()}else ttsSample()}});
-window.__atlas={ST,CIN,cineList,storyStep,Q,get byId(){return byId}}; // para testes automáticos
+window.__atlas={ST,CIN,cineList,storyStep,Q,DG,get byId(){return byId},xy:p=>pr(p),get key(){return B.key}}; // para testes automáticos
 const plain=t=>esc(t).replace(/_(.+?)_/g,'<i>$1</i>').replace(/\[\[(.+?)\|(.+?)\]\]/g,'$1');
 const IC_QZ='<svg class="i" viewBox="0 0 24 24"><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.6-3 4.5"/><circle cx="12" cy="18" r=".6" fill="currentColor"/><circle cx="12" cy="12" r="9.5"/></svg>';
 function quizHTML(qz){
@@ -1660,7 +1708,7 @@ const IC_CHEV='<svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
  IC_GLOBE='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>',
  IC_TARGET='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>';
 // a janela inicial é um menu
-const APP_VER='14',APP_DATE='dezembro de 2026';
+const APP_VER='15',APP_DATE='dezembro de 2026';
 const IC_RULER='<svg class="i" viewBox="0 0 24 24"><path d="M3 16.5 16.5 3 21 7.5 7.5 21z"/><path d="m7 12.5 2 2M9.8 9.7l2.6 2.6M12.6 6.9l2 2"/></svg>',
  IC_BR='<svg class="i" viewBox="0 0 24 24"><path d="M4 9.5 9 4l6 1.5 5 4.5-2 6-6.5 4.5L6 17z"/><path d="M9 4.2 11 11l-5 6M11 11l7.8-1M11 11l1.5 9.4"/></svg>',
  IC_PAL='<svg class="i" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.1" fill="currentColor"/><circle cx="10" cy="7.5" r="1.1" fill="currentColor"/><circle cx="14.6" cy="7.5" r="1.1" fill="currentColor"/></svg>';
@@ -1721,6 +1769,7 @@ pc.addEventListener('click',e=>{
  else if(d.open==='layers'){lay.style.display='block';lb.setAttribute('aria-expanded','true')}
  else if(d.dm){demoGo(DM.i+(d.dm==='next'?1:-1))}
  else if(d.dj!==undefined)demoGo(+d.dj);
+ else if(d.dg){if(d.dg==='reset')DG.at=null;else{DG.id=d.dg;DG.at=null}const y=pc.scrollTop;panel();pc.scrollTop=y;req()}
  else if(d.go)select(byId[d.go]);
  else if(d.bloc!==undefined){const y=pc.scrollTop;setBloc(d.bloc&&d.bloc===S.bloc?'':d.bloc);pc.scrollTop=y}
  else if(d.fly&&S.sel)flyTo(S.sel);
@@ -1777,6 +1826,7 @@ ph.addEventListener('pointerup',()=>{if(!pd)return;pd=null;ph.classList.remove('
 ph.addEventListener('dblclick',()=>{S.pf=null;save();placePanel();resize()});
 $('#dock').onclick=()=>{S.pf=S.pf?null:[12,12];save();placePanel();resize()};
 
+$('#aziBox').addEventListener('click',e=>{const b=e.target.closest('[data-az]');if(!b||!resting())return;const c=AZC[+b.dataset.az];camTo(c[1],c[2],1)});
 /* ---------- layers ---------- */
 const lay=$('#layers'),lb=$('#layersBtn');
 function closeLayers(){lay.style.display='none';lb.setAttribute('aria-expanded','false')}
@@ -1815,6 +1865,7 @@ function quizStart(){
  const c=QCAM[Q.scope];if(c&&resting())camTo(c[0],c[1],c[2]*(W>760?1:.75));
 }
 function ui(){
+ aziUI();
  $('#vGlobe').setAttribute('aria-pressed',S.view==='globe');$('#vMap').setAttribute('aria-pressed',S.view==='map');
  $('#projs').hidden=S.view!=='map';$('#projs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.proj===S.proj));
  for(const [id,m] of [['mExplore','explore'],['mMeasure','measure']])$('#'+id).setAttribute('aria-pressed',S.mode===m);
@@ -1852,7 +1903,7 @@ function resize(){
  $('#tl').style.right='16px';$('#tl').style.left=(wide?side+190:16)+'px';
  $('.rail').style.left=wide?(side+16)+'px':'';mini.style.left=wide?(side+78)+'px':'';
  where.style.left=wide?(side+WU/2)+'px':'';$('#qpill').style.left=wide?(side+WU/2)+'px':'';where.style.maxWidth=wide?(WU-32)+'px':'';
- if(B.key!=='globe'&&old>1){myB=clampMy(myB*sc(B.key)/old);S.my=myB}
+ if(!ROT(B.key)&&old>1){myB=clampMy(myB*sc(B.key)/old);S.my=myB}
  placePanel();if(ST.s)updTrack();
  req();
 }
@@ -1879,7 +1930,7 @@ async function load(){
  F.sort((a,b)=>b.sr-a.sr);SF.sort((a,b)=>b.sr-a.sr);
  $('#names').innerHTML=F.concat(SF).map(f=>f.properties.pt).sort((a,b)=>a.localeCompare(b,'pt')).map(n=>`<option value="${esc(n)}">`).join('');
  $('#load').remove();
- if(B.key!=='globe')myB=clampMy(S.my);
+ if(!ROT(B.key))myB=clampMy(S.my);
  const deep=STORIES.find(x=>x.id===location.hash.slice(1));
  if(deep){S.mode='story';S.story={id:deep.id,i:deep.id===S.story?.id?S.story.i:0}}
  const resume=S.mode==='story'&&S.story;

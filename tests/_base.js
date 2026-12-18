@@ -5,8 +5,9 @@ const ROOT=path.join(__dirname,'..'),URL=process.env.ATLAS_URL||'http://localhos
 const OUT=path.join(__dirname,'out');fs.mkdirSync(OUT,{recursive:true});
 // se o d3 estiver instalado em build/node_modules, usa a cópia local (não depende da internet)
 const D3=path.join(ROOT,'build/node_modules/d3/dist/d3.min.js');
-async function open(b,{mobile=false,scheme='light',hash=''}={}){
- const opt=mobile?{...devices['iPhone 13'],colorScheme:scheme}:{viewport:{width:1280,height:860},colorScheme:scheme};
+// wide: 'U' = monitor ultrawide (2560x1080)
+async function open(b,{mobile=false,scheme='light',hash='',wide=false}={}){
+ const opt=mobile?{...devices['iPhone 13'],colorScheme:scheme}:{viewport:wide?{width:2560,height:1080}:{width:1280,height:860},colorScheme:scheme};
  const pg=await b.newPage(opt);pg.errs=[];pg.on('pageerror',e=>pg.errs.push(e.message));
  await pg.addInitScript(()=>{window.__said=[];const S=window.speechSynthesis;if(!S)return;S.speak=u=>{__said.push(u.text);setTimeout(()=>{u.onstart&&u.onstart();setTimeout(()=>u.onend&&u.onend(),60)},5)};S.cancel=()=>{}});
  if(fs.existsSync(D3)){const body=fs.readFileSync(D3);await pg.route('**/d3.min.js',r=>r.fulfill({body,contentType:'application/javascript'}))}
