@@ -1073,6 +1073,199 @@ window.STORIES = [
    { poly: [[-62.3, -22.3], [-57.7, -25.3], [-58.6, -27.25], [-62.3, -24.4]], k: 'o', n: 'Para a Argentina (aprox.)', lab: [-60.6, -24.9], b: 3, out: 4 }]
  }
  ]
+},
+{
+ id: 'mamore', cover: 'img/capas/mamore.jpg', thumb: 'img/capas/mamore-p.jpg', group: 'Rondônia', y0: 1907,
+ title: 'Madeira-Mamoré, a ferrovia do diabo',
+ period: '1907–1912',
+ place: 'De Porto Velho a Guajará-Mirim',
+ lead: 'Para contornar as cachoeiras do rio Madeira, trabalhadores de dezenas de países abriram 364 km de trilhos no meio da floresta. Muitos morreram de doenças, e a ferrovia ficou pronta quando a borracha que ela devia levar já perdia valor.',
+ ask: 'Por que o Brasil construiu uma ferrovia no meio da floresta amazônica, e por que ela foi abandonada?',
+ pin: { p: [-63.903, -8.762], n: 'Porto Velho' },
+ legend: { r: 'Ferrovia', m: 'Trajeto' },
+ lay: ['rios'],
+ sources: 'Manoel Rodrigues Ferreira, _A ferrovia do diabo_; Francisco Foot Hardman, _Trem-fantasma: a ferrovia Madeira-Mamoré e a modernidade na selva_ (1988); Barbara Weinstein, _A borracha na Amazônia: expansão e decadência, 1850–1920_ (1993); Oswaldo Cruz, relatório sobre as condições sanitárias do rio Madeira (1910); fotografias de Dana B. Merrill, acervo do Museu Paulista da USP.',
+ steps: [
+ {
+  kind: 'intro', y: 'hoje', t: 'Trilhos que saem de uma estação parada',
+  beats: [
+   { t: 'Na beira do rio Madeira, em Porto Velho, a capital de Rondônia, há uma estação de trem antiga, com locomotivas a vapor paradas. Os trilhos saem dali para o sul.', cam: [-63.95, -8.8, 60], at: [-63.903, -8.762], s: 'r', img: { i: 0, at: [-64.15, -8.85], s: 'l' } },
+   { t: 'Eles acompanham o rio por 364 km, quase a distância em linha reta entre São Paulo e o Rio de Janeiro, até Guajará-Mirim, na fronteira com a Bolívia. É a Estrada de Ferro Madeira-Mamoré.', cam: [-64.6, -9.75, 11], at: [-65.34, -10.78], s: 'r', img: { off: 1 } },
+   { np: 1, t: 'Ela foi aberta no meio da floresta entre 1907 e 1912, por milhares de trabalhadores vindos de dezenas de países. Muitos morreram de doenças, e a ferrovia ganhou um apelido: “ferrovia do diabo”. Sessenta anos depois de pronta, foi desativada.', at: [-64.4, -9.26], s: 'r' },
+   { ask: 1 }
+  ],
+  img: [{ f: 'img/mamore/trem.jpg', fr: 'foto', tl: 'Trem na mata, c. 1910', c: 'Um trem passa sobre uma ponte de madeira, à direita, e a mata foi cortada para abrir caminho aos trilhos. A foto é de Dana Merrill, o fotógrafo americano que registrou a obra entre 1909 e 1912.', a: 'Dana B. Merrill, c. 1909–1912 · Acervo do Museu Paulista da USP, Coleção Dana Merrill · domínio público, via Wikimedia Commons' }],
+  cam: [-63.95, -8.8, 60],
+  hl: [{ id: 'BOL', k: 'o', b: 1 }],
+  lines: [{ k: 'r', n: 'Ferrovia (traçado aprox.)', v: 'trem', b: 1, at: .45, p: [[-63.903, -8.762], [-63.95, -8.8], [-64.06, -8.86], [-64.4, -9.26], [-64.93, -9.6], [-65.36, -9.7], [-65.45, -9.95], [-65.33, -10.35], [-65.34, -10.78]] }],
+  marks: [{ p: [-65.34, -10.78], n: 'Guajará-Mirim', k: 'city', at: 'r', b: 1 }]
+ },
+ {
+  tt: [1846, 1870], y: 'século XIX', t: 'Um rio com vinte cachoeiras', nopin: 1, lay: ['rios', 'relevo'],
+  beats: [
+   { t: 'No norte da Bolívia, os grandes rios correm para o leste, rumo à Amazônia. Para os bolivianos, eles eram uma saída para o oceano Atlântico muito mais fácil que atravessar a cordilheira dos Andes até o Pacífico.', cam: [-60, -9, 1.9], at: [-64.5, -14], s: 'l' },
+   { t: 'O caminho descia o rio Mamoré, depois o Madeira e o Amazonas, até Belém. Mas entre Guajará-Mirim e Santo Antônio, perto de onde hoje fica Porto Velho, o rio é cortado por umas 20 cachoeiras e corredeiras, conforme a contagem.', at: [-58.5, -6], s: 'r' },
+   { np: 1, t: 'Nesse trecho, a carga tinha de ser descarregada e levada por terra para contornar cada cachoeira, e os barcos eram arrastados. Era lento, caro e perigoso.', cam: [-64.6, -9.75, 11], at: [-64.4, -9.26], s: 'r', img: { i: 0, at: [-66.3, -9.3], s: 'l' } },
+   { t: 'Desde meados do século XIX, a ideia era sempre a mesma: construir uma ferrovia ao lado das cachoeiras.', at: [-64.4, -9.26], s: 'r' }
+  ],
+  img: [{ f: 'img/mamore/corredeiras.jpg', fr: 'foto', tl: 'Corredeiras do Madeira', c: 'Corredeiras do rio Madeira: repare nas pedras e na água branca de espuma. Barcos carregados não passavam por trechos assim, e a carga ia por terra. Foto de Dana Merrill, entre 1909 e 1912.', a: 'Dana B. Merrill, c. 1909–1912 · Acervo do Museu Paulista da USP, Coleção Dana Merrill · domínio público, via Wikimedia Commons' }],
+  cam: [-60, -9, 1.9],
+  hl: [{ id: 'BOL', k: 'o', b: 0 }],
+  lines: [{ k: 'm', n: 'Mamoré, Madeira e Amazonas', v: 'vapor', b: 1, at: .55, p: [[-64.9, -14.83], [-65.1, -12.6], [-65.34, -10.78], [-65.38, -10.37], [-65.36, -9.7], [-64.4, -9.26], [-63.94, -8.8], [-63.02, -7.51], [-61.3, -5.81], [-59.59, -4.39], [-58.7, -3.4], [-58.44, -3.14], [-55.52, -1.9], [-54.7, -2.42], [-51.64, -1.4], [-48.5, -1.45]] }],
+  zones: [{ poly: [[-65.55, -10.85], [-65.15, -10.85], [-65.18, -9.8], [-64.35, -9.12], [-63.85, -8.68], [-64.02, -8.62], [-64.48, -9.4], [-65.55, -9.85]], k: 'o', n: 'Trecho das cachoeiras', lab: [-65.9, -10.3], b: 2 }],
+  marks: [{ p: [-63.94, -8.8], n: 'Santo Antônio', k: 'city', at: 'r', b: 1 }, { p: [-65.34, -10.78], n: 'Guajará-Mirim', k: 'city', at: 'r', b: 1 }, { p: [-48.5, -1.45], n: 'Belém', k: 'city', at: 'r', b: 1 }]
+ },
+ {
+  tt: [1872, 1879], y: '1872–1879', t: 'A primeira tentativa', nopin: 1,
+  beats: [
+   { t: 'O primeiro a tentar foi George Earl Church, um engenheiro e militar americano. Ele conseguiu licenças da Bolívia e do Brasil e, em 1872, uma empresa inglesa começou a obra.', cam: [-64.3, -9.3, 9], at: [-63.94, -8.8], s: 'r' },
+   { t: 'No ano seguinte, a empresa desistiu, dizendo que a obra levaria muito mais tempo e dinheiro do que o previsto.', at: [-63.94, -8.8], s: 'r' },
+   { np: 1, t: 'Em 1878, Church tentou de novo, com uma firma da Filadélfia, nos Estados Unidos. Centenas de trabalhadores chegaram de navio a Santo Antônio.', cam: [-62, 12, 1.25], at: [-75.16, 39.95], s: 'r' },
+   { t: 'Mas a malária derrubou boa parte deles, o dinheiro acabou, e em 1879 a obra parou com poucos quilômetros de trilhos.', cam: [-64.3, -9.3, 9], at: [-63.94, -8.8], s: 'r' },
+   { t: 'Por quase 30 anos, ninguém mais tentou.', at: [-63.94, -8.8], s: 'r' }
+  ],
+  cam: [-64.3, -9.3, 9],
+  lines: [{ k: 'm', n: 'De navio, 1878', v: 'vapor', b: 2, out: 3, at: .25, p: [[-75.1, 39.9], [-72, 34], [-60, 15], [-49, 1.5], [-50.2, -0.6], [-52, -1.5], [-54.7, -2.42], [-55.52, -1.9], [-58.44, -3.14], [-58.7, -3.4], [-59.59, -4.39], [-61.3, -5.81], [-63.02, -7.51], [-63.94, -8.8]] }],
+  marks: [{ p: [-63.94, -8.8], n: 'Santo Antônio', k: 'star', at: 'r', b: 0 }, { p: [-75.16, 39.95], n: 'Filadélfia', k: 'city', at: 'r', b: 2, out: 3 }]
+ },
+ {
+  tt: [1877, 1903], y: '1877–1903', t: 'A borracha e o Acre',
+  beats: [
+   { t: 'Enquanto isso, o mundo passou a querer muita borracha, para fazer pneus de bicicleta e, depois, de automóvel. E a árvore que dava a melhor borracha, a seringueira, crescia na Amazônia.', cam: [-58, -6, 2.1], at: [-60.02, -3.12], s: 'r', img: { i: 0, at: [-52.5, -8.5], s: 'r' } },
+   { t: 'Para colher o [[látex|o líquido branco que escorre da casca da seringueira e vira borracha]], dezenas de milhares de nordestinos, muitos fugindo da grande seca de 1877 no Ceará, foram para a floresta como seringueiros.', cam: [-55, -6, 1.75], at: [-38.5, -3.72], s: 'b', img: { off: 1 } },
+   { np: 1, t: 'Muitos se instalaram no Acre, que então pertencia à Bolívia. Quando a Bolívia quis cobrar impostos ali e arrendar a região a uma empresa estrangeira, os seringueiros brasileiros se revoltaram, em 1902.', cam: [-67.5, -9.5, 5.5], at: [-68.4, -10.3], s: 'r' },
+   { t: 'Tropas do Brasil e da Bolívia foram para a região, e os dois países tiveram de negociar.', at: [-68.4, -10.3], s: 'r' }
+  ],
+  img: [{ f: 'img/mamore/vapor.jpg', fr: 'foto', tl: 'Vapor no rio Madeira', c: 'Um navio a vapor de carga no rio Madeira, com a roda de pás que o empurrava. Barcos assim levavam a borracha e as mercadorias pelos rios da Amazônia. Foto de Dana Merrill, entre 1909 e 1912.', a: 'Dana B. Merrill, c. 1909–1912 · Acervo do Museu Paulista da USP, Coleção Dana Merrill · domínio público, via Wikimedia Commons' }],
+  cam: [-58, -6, 2.1],
+  hl: [{ id: 'BOL', k: 'o', b: 2 }],
+  lines: [{ k: 'm', n: 'Nordestinos rumo aos seringais', v: 'vapor', b: 1, at: .3, p: [[-38.5, -3.72], [-41.5, -2.6], [-44.3, -2.0], [-48.5, -1.45], [-51.64, -1.4], [-54.7, -2.42], [-55.52, -1.9], [-58.44, -3.14], [-60.02, -3.12], [-61.4, -3.7], [-63.5, -5.5], [-64.8, -7.26], [-67.4, -8.75], [-67.81, -9.97]] }],
+  zones: [{ poly: [[-66.81, -9.81], [-66.99, -10.2], [-67.61, -10.56], [-68.33, -11.01], [-69.74, -10.97], [-70.62, -11.0], [-70.6, -9.61], [-71.21, -9.97], [-72.18, -9.78], [-73.08, -9.24], [-73.29, -8.62], [-73.77, -7.87], [-73.72, -7.33], [-72.66, -7.62], [-70.37, -8.14], [-68.62, -9.05]], k: 'o', n: 'Acre, então boliviano', lab: [-70.6, -8.6], b: 2 }],
+  marks: [{ p: [-38.5, -3.72], n: 'Ceará', k: 'city', at: 'r', b: 1 }]
+ },
+ {
+  tt: 1903, y: '17 nov. 1903', t: 'Um tratado com uma ferrovia dentro',
+  beats: [
+   { t: 'Quem negociou pelo Brasil foi o Barão do Rio Branco, o ministro das Relações Exteriores. Em 17 de novembro de 1903, em Petrópolis, perto do Rio de Janeiro, os dois países assinaram um tratado.', cam: [-53, -16, 1.9], at: [-43.18, -22.5], s: 'r' },
+   { t: 'A Bolívia passou o Acre para o Brasil. Em troca, o Brasil pagou 2 milhões de libras, a moeda inglesa, deu à Bolívia pequenas áreas de fronteira e prometeu construir uma ferrovia em volta das cachoeiras do Madeira.', cam: [-67.5, -9.7, 5.5], at: [-64.4, -9.26], s: 'r' },
+   { np: 1, t: 'Era o jeito de dar à Bolívia a saída para o Atlântico que ela buscava havia décadas. Desta vez, a obra teria de sair.', at: [-64.4, -9.26], s: 'r' },
+   { box: 1, at: [-68.4, -10.3], s: 'r' }
+  ],
+  box: { t: 'O Acre depois do tratado', p: 'O Acre virou território federal em 1904 e estado em 1962. O nome da capital, Rio Branco, homenageia o barão que negociou o tratado.' },
+  cam: [-53, -16, 1.9],
+  hl: [{ id: 'BOL', k: 'o', b: 1 }],
+  zones: [{ poly: [[-66.81, -9.81], [-66.99, -10.2], [-67.61, -10.56], [-68.33, -11.01], [-69.74, -10.97], [-70.62, -11.0], [-70.6, -9.61], [-71.21, -9.97], [-72.18, -9.78], [-73.08, -9.24], [-73.29, -8.62], [-73.77, -7.87], [-73.72, -7.33], [-72.66, -7.62], [-70.37, -8.14], [-68.62, -9.05]], k: 'r', n: 'Acre: passa ao Brasil', lab: [-70.6, -8.6], b: 1 }],
+  lines: [{ k: 'r', n: 'Ferrovia prometida', b: 1, at: .45, arrow: false, p: [[-63.903, -8.762], [-63.95, -8.8], [-64.06, -8.86], [-64.4, -9.26], [-64.93, -9.6], [-65.36, -9.7], [-65.45, -9.95], [-65.33, -10.35], [-65.34, -10.78]] }],
+  marks: [{ p: [-43.18, -22.5], n: 'Petrópolis', k: 'star', at: 'r', b: 0, out: 1 }]
+ },
+ {
+  tt: 1907, y: '1907', t: 'Uma cidade nasce do canteiro de obras', nopin: 1,
+  beats: [
+   { t: 'A obra ficou com uma empresa do americano Percival Farquhar, um investidor que tinha negócios de ferrovias e portos no Brasil.', cam: [-63.93, -8.79, 140], at: [-63.903, -8.762], s: 'r' },
+   { t: 'Em 1907, ela instalou seu porto e seus galpões num ponto do rio a 7 km de Santo Antônio. Ali nasceu Porto Velho.', at: [-63.903, -8.762], s: 'r' },
+   { np: 1, t: 'Para abrir a mata e assentar os trilhos, a empresa contratou mais de 20 mil trabalhadores, de cerca de 50 países: brasileiros, gente das ilhas do Caribe, como Barbados, espanhóis, portugueses, gregos e muitos outros.', cam: [-35, 5, 1.05], at: [-30, 20], s: 'r' },
+   { t: 'Eles viviam em acampamentos ao longo da linha, que avançava floresta adentro.', cam: [-64.3, -9.05, 16], at: [-64.2, -9.1], s: 'r', img: { i: 0, at: [-64.75, -9.1], s: 'l' } }
+  ],
+  img: [{ f: 'img/mamore/acampamento.jpg', fr: 'foto', tl: 'Acampamento na linha', c: 'Barracas de um acampamento de trabalhadores ao lado dos trilhos recém-assentados. Repare na mata derrubada dos dois lados e nos troncos pelo chão. Foto de Dana Merrill, entre 1909 e 1912.', a: 'Dana B. Merrill, c. 1909–1912 · Acervo do Museu Paulista da USP, Coleção Dana Merrill · domínio público, via Wikimedia Commons' }],
+  cam: [-63.93, -8.79, 140],
+  lines: [
+   { k: 'm', n: 'Barbados', v: 'vapor', c: 1, b: 2, out: 3, at: .1, p: [[-59.6, 13.1], [-52, 5], [-48.5, 0.2], [-54.7, -2.42], [-58.7, -3.4], [-63.9, -8.76]] },
+   { k: 'm', n: 'Espanha e Portugal', v: 'vapor', c: 1, b: 2, out: 3, at: .15, p: [[-9.1, 38.7], [-25, 20], [-45, 2], [-48.5, 0.2], [-54.7, -2.42], [-58.7, -3.4], [-63.9, -8.76]] },
+   { k: 'm', n: 'Grécia', v: 'vapor', c: 1, b: 2, out: 3, at: .1, p: [[23.7, 37.9], [5, 37.5], [-6, 36], [-25, 20], [-45, 2], [-48.5, 0.2], [-54.7, -2.42], [-58.7, -3.4], [-63.9, -8.76]] },
+   { k: 'm', n: 'Nordeste do Brasil', v: 'vapor', c: 1, b: 2, out: 3, at: .2, p: [[-38.5, -3.72], [-44.3, -2.0], [-48.5, -1.45], [-54.7, -2.42], [-58.7, -3.4], [-63.9, -8.76]] },
+   { k: 'r', n: 'Trilhos avançando', v: 'trem', b: 3, at: .7, p: [[-63.903, -8.762], [-63.95, -8.8], [-64.06, -8.86], [-64.4, -9.26]] }
+  ],
+  marks: [{ p: [-63.903, -8.762], n: 'Porto Velho, 1907', k: 'star', at: 'r', b: 1 }, { p: [-63.95, -8.8], n: 'Santo Antônio', k: 'city', at: 'l', b: 1 }]
+ },
+ {
+  tt: [1907, 1912], y: '1907–1912', t: 'Malária',
+  beats: [
+   { t: 'O maior inimigo era a [[malária|doença transmitida pela picada de mosquitos, que causa febre alta e pode matar]]. Havia também febre amarela, [[beribéri|doença causada pela falta de vitamina B1 na comida]] e outras doenças.', cam: [-63.925, -8.78, 380], at: [-63.92, -8.78], s: 'r' },
+   { t: 'A empresa montou um grande hospital, o da Candelária, entre Santo Antônio e Porto Velho. E trazia gente nova o tempo todo, porque muitos adoeciam, morriam ou iam embora.', at: [-63.925, -8.781], s: 'r', img: { i: 0, at: [-63.99, -8.74], s: 'l' } },
+   { np: 1, t: 'Quantos morreram? Ninguém sabe ao certo. Os registros do hospital contam cerca de 1.500 mortos; as estimativas para a obra toda vão de 6 mil a muito mais.', at: [-63.925, -8.781], s: 'r', img: { i: 1, at: [-63.99, -8.74], s: 'l' } },
+   { t: 'Daí veio a lenda de que cada [[dormente|a peça de madeira atravessada embaixo dos trilhos]] custou uma vida. A conta não fecha: são centenas de milhares de dormentes. Mas a lenda mostra como a obra ficou marcada.', at: [-63.925, -8.781], s: 'r', img: { i: 2, at: [-63.99, -8.74], s: 'l' } }
+  ],
+  img: [
+   { f: 'img/mamore/hospital.jpg', fr: 'foto', tl: 'Hospital da Candelária', c: 'Os prédios de madeira do Hospital da Candelária, que a empresa construiu entre Santo Antônio e Porto Velho. Foto de Dana Merrill, entre 1909 e 1912.', a: 'Dana B. Merrill, c. 1909–1912 · Acervo do Museu Paulista da USP, Coleção Dana Merrill · domínio público, via Wikimedia Commons' },
+   { f: 'img/mamore/enfermaria.jpg', fr: 'foto', tl: 'Uma enfermaria', c: 'Uma enfermaria do Hospital da Candelária, com duas fileiras de camas ocupadas por doentes. Repare nos homens de branco no corredor. Foto de Dana Merrill, entre 1909 e 1912.', a: 'Dana B. Merrill, c. 1909–1912 · Acervo do Museu Paulista da USP, Coleção Dana Merrill · domínio público, via Wikimedia Commons' },
+   { f: 'img/mamore/dormente.jpg', fr: 'foto', tl: 'Trilho e dormentes', c: 'Um trilho parafusado sobre os dormentes, as peças de madeira atravessadas embaixo dele. Cada quilômetro de ferrovia leva mais de mil dormentes. Foto de Dana Merrill, entre 1909 e 1912.', a: 'Dana B. Merrill, c. 1909–1912 · Acervo do Museu Paulista da USP, Coleção Dana Merrill · domínio público, via Wikimedia Commons' }
+  ],
+  cam: [-63.93, -8.79, 140],
+  marks: [{ p: [-63.925, -8.781], n: 'Hospital da Candelária', k: 'city', at: 'r', b: 1 }, { p: [-63.95, -8.8], n: 'Santo Antônio', k: 'city', at: 'l', b: 1 }]
+ },
+ {
+  tt: 1910, y: '1910', t: 'Oswaldo Cruz no rio Madeira',
+  beats: [
+   { t: 'Em 1910, a empresa chamou o médico Oswaldo Cruz, que tinha comandado o combate à febre amarela no Rio de Janeiro, a capital do país.', cam: [-53, -14, 1.8], at: [-43.17, -22.9], s: 'r' },
+   { t: 'Ele percorreu a obra e escreveu um relatório. Mandou dar [[quinino|remédio tirado da casca de uma árvore, usado para prevenir e tratar a malária]] todos os dias, em doses maiores, e usar mosquiteiros para afastar os mosquitos.', cam: [-64.6, -9.75, 11], at: [-64.4, -9.26], s: 'r' },
+   { np: 1, t: 'As medidas ajudavam, mas dependiam de cada trabalhador tomar o remédio todo dia, longe de tudo, no meio da mata. E, na época das cheias, o rio alagava o caminho dos trilhos.', at: [-64.4, -9.26], s: 'r', img: { i: 0, at: [-66.2, -9.4], s: 'l' } },
+   { mw: 1, t: 'Na América Central, os Estados Unidos construíam na mesma época o Canal do Panamá, aberto em 1914. Lá também, o combate aos mosquitos que transmitem a febre amarela e a malária foi decisivo: uma tentativa francesa, anos antes, tinha fracassado, com milhares de mortos.', cam: [-79.7, 9.1, 5], at: [-79.7, 9.1], s: 'r', mk: { p: [-79.7, 9.1], n: 'Canal do Panamá' } }
+  ],
+  img: [{ f: 'img/mamore/inundacao.jpg', fr: 'foto', tl: 'Cheia sobre o traçado', c: 'Na cheia do rio Madeira, a água cobriu o caminho dos trilhos. Repare nos troncos espalhados e na mata dos dois lados. Foto de Dana Merrill, entre 1909 e 1912.', a: 'Dana B. Merrill, c. 1909–1912 · Acervo do Museu Paulista da USP, Coleção Dana Merrill · domínio público, via Wikimedia Commons' }],
+  cam: [-53, -14, 1.8],
+  lines: [
+   { k: 'm', n: 'Viagem de Oswaldo Cruz (aprox.)', v: 'vapor', c: 1, b: 0, out: 1, at: .2, p: [[-43.17, -22.9], [-38.5, -13.5], [-34.8, -7], [-38.5, -3.5], [-44.3, -2.0], [-48.5, -1.45], [-54.7, -2.42], [-58.7, -3.4], [-61.3, -5.81], [-63.9, -8.76]] },
+   { k: 'r', n: 'Trilhos em 1910', b: 1, at: .6, arrow: false, p: [[-63.903, -8.762], [-63.95, -8.8], [-64.06, -8.86], [-64.4, -9.26], [-64.93, -9.6]] }
+  ],
+  marks: [{ p: [-43.17, -22.9], n: 'Rio de Janeiro', k: 'city', at: 'r', b: 0, out: 1 }]
+ },
+ {
+  tt: 1912, y: '1912', t: 'O último trilho',
+  beats: [
+   { t: 'Em 1912, depois de cinco anos de obra, os trilhos chegaram a Guajará-Mirim. No caminho ficaram muitas pontes de madeira sobre os [[igarapés|riachos da floresta amazônica]]. Do outro lado do rio Mamoré, já era a Bolívia.', cam: [-64.6, -9.75, 11], at: [-65.34, -10.78], s: 'r', img: { i: 0, at: [-66.6, -9.6], s: 'l' } },
+   { t: 'Agora, a borracha boliviana podia descer o Mamoré de barco até Guajará-Mirim, seguir de trem até Porto Velho e, de lá, ir de navio pelo Madeira e pelo Amazonas até o oceano.', cam: [-59, -7, 2.3], at: [-58.5, -5.2], s: 'r', img: { off: 1 } },
+   { np: 1, t: 'Só que, naquele mesmo ano, o preço da borracha já estava caindo. E a queda vinha de muito longe dali.', cam: [-64.6, -9.75, 11], at: [-63.903, -8.762], s: 'r', img: { i: 1, at: [-66.6, -9.6], s: 'l' } }
+  ],
+  img: [
+   { f: 'img/mamore/obras.jpg', fr: 'foto', tl: 'Uma ponte de madeira', c: 'Operários sobre a estrutura de uma ponte de madeira em construção. Pontes assim levavam os trilhos por cima dos igarapés. Foto de Dana Merrill, entre 1909 e 1912.', a: 'Dana B. Merrill, c. 1909–1912 · Acervo do Museu Paulista da USP, Coleção Dana Merrill · domínio público, via Wikimedia Commons' },
+   { f: 'img/mamore/autoridades.jpg', fr: 'foto', tl: 'Visita a um trecho pronto', c: 'Autoridades visitam um trecho pronto da ferrovia, sentadas num vagão aberto puxado por uma locomotiva a vapor. Foto de Dana Merrill, entre 1909 e 1912.', a: 'Dana B. Merrill, c. 1909–1912 · Acervo do Museu Paulista da USP, Coleção Dana Merrill · domínio público, via Wikimedia Commons' }
+  ],
+  cam: [-64.6, -9.75, 11],
+  hl: [{ id: 'BOL', k: 'o', b: 0 }],
+  lines: [
+   { k: 'r', n: 'Ferrovia pronta (traçado aprox.)', v: 'trem', b: 0, at: .45, p: [[-63.903, -8.762], [-63.95, -8.8], [-64.06, -8.86], [-64.4, -9.26], [-64.93, -9.6], [-65.36, -9.7], [-65.45, -9.95], [-65.33, -10.35], [-65.34, -10.78]] },
+   { k: 'm', n: 'De barco pelo Mamoré', v: 'vapor', b: 1, at: .4, p: [[-64.9, -14.83], [-65.1, -12.6], [-65.34, -10.78]] },
+   { k: 'm', n: 'De navio até o oceano', v: 'vapor', b: 1, at: .5, p: [[-63.903, -8.762], [-63.02, -7.51], [-61.3, -5.81], [-59.59, -4.39], [-58.7, -3.4], [-58.44, -3.14], [-55.52, -1.9], [-54.7, -2.42], [-51.64, -1.4], [-48.5, -1.45]] }
+  ],
+  marks: [{ p: [-65.34, -10.78], n: 'Guajará-Mirim, 1912', k: 'star', at: 'r', b: 0 }, { p: [-48.5, -1.45], n: 'Belém', k: 'city', at: 'r', b: 1 }]
+ },
+ {
+  tt: [1876, 1913], y: '1876–1913', t: 'Sementes do outro lado do mundo',
+  beats: [
+   { t: 'Décadas antes, em 1876, o inglês Henry Wickham tinha levado da Amazônia para Londres dezenas de milhares de sementes de seringueira.', cam: [-28, 24, 1.25], at: [-0.29, 51.48], s: 'b' },
+   { t: 'As mudas foram plantadas em colônias britânicas na Ásia, como o Ceilão, hoje Sri Lanka, e a Malásia.', cam: [62, 22, 1.25], at: [80.7, 7.3], s: 'b' },
+   { t: 'Lá, as seringueiras cresciam em fileiras, em grandes fazendas, e a colheita saía muito mais barata que na floresta, onde as árvores ficam espalhadas e longe umas das outras.', at: [95, 5], s: 'r' },
+   { np: 1, t: 'Por volta de 1913, a Ásia já produzia mais borracha que a Amazônia, e o preço despencou. A ferrovia nova ficou quase sem carga.', cam: [-64.6, -9.75, 11], at: [-64.4, -9.26], s: 'r' },
+   { t: 'Ela continuou funcionando, com prejuízo. Em 1931, o governo brasileiro assumiu a linha e, em 1972, com a chegada da rodovia BR-364, a desativou.', at: [-64.4, -9.26], s: 'r' }
+  ],
+  cam: [-28, 24, 1.25],
+  lines: [
+   { k: 'm', n: 'Sementes, 1876', v: 'vapor', b: 0, out: 3, at: .5, p: [[-54.7, -2.42], [-50, -0.2], [-35, 15], [-20, 38], [-8, 46], [-0.29, 51.48]] },
+   { k: 'm', n: 'Mudas para a Ásia', v: 'vapor', b: 1, out: 3, at: .6, p: [[-0.29, 51.48], [-6, 45], [-6, 36], [12, 37], [32.4, 30.3], [43.4, 12.6], [60, 12], [80.7, 7.3], [95, 6], [101.7, 3.1]] },
+   { k: 'r', n: 'Ferrovia (traçado aprox.)', b: 3, at: .45, arrow: false, p: [[-63.903, -8.762], [-63.95, -8.8], [-64.06, -8.86], [-64.4, -9.26], [-64.93, -9.6], [-65.36, -9.7], [-65.45, -9.95], [-65.33, -10.35], [-65.34, -10.78]] }
+  ],
+  marks: [{ p: [-54.7, -2.42], n: 'Santarém', k: 'city', at: 'l', b: 0, out: 3 }, { p: [-0.29, 51.48], n: 'Londres', k: 'city', at: 'r', b: 0, out: 3 }, { p: [80.7, 7.3], n: 'Ceilão', k: 'city', at: 'l', b: 1, out: 3 }, { p: [101.7, 3.1], n: 'Malásia', k: 'city', at: 'r', b: 1, out: 3 }]
+ },
+ {
+  kind: 'epi', y: '1912–hoje', t: 'O que a ferrovia deixou',
+  beats: [
+   { ask: 1 },
+   { t: 'Agora dá para responder. O Brasil construiu a Madeira-Mamoré porque tinha prometido à Bolívia, no tratado que trouxe o Acre para o Brasil. Ela devia levar a borracha boliviana e brasileira, contornando as cachoeiras do Madeira.', cam: [-64.6, -9.75, 11], at: [-64.4, -9.26], s: 'r' },
+   { t: 'E foi abandonada porque chegou tarde: quando ficou pronta, a borracha plantada na Ásia já derrubava os preços. Depois, as estradas tomaram o lugar dos trens.', at: [-64.4, -9.26], s: 'r' },
+   { np: 1, t: 'Mas a ferrovia deixou cidades. Porto Velho, nascida do canteiro de obras, virou a capital de Rondônia, e Guajará-Mirim cresceu na outra ponta da linha.', at: [-63.903, -8.762], s: 'r' },
+   { t: 'Em Porto Velho, a estação, os galpões e as locomotivas são hoje patrimônio protegido pelo [[IPHAN|Instituto do Patrimônio Histórico e Artístico Nacional, o órgão federal que cuida do patrimônio]]. E as fotos de Dana Merrill guardam o rosto de quem fez a obra, mesmo sem guardar seus nomes.', cam: [-63.95, -8.8, 60], at: [-63.903, -8.762], s: 'r', img: { i: 0, at: [-64.15, -8.85], s: 'l' } }
+  ],
+  quiz: [
+   { q: 'Por que o Brasil se comprometeu a construir a ferrovia?', o: ['Para cumprir o Tratado de Petrópolis, em que a Bolívia passou o Acre ao Brasil', 'Para levar soldados à Guerra do Paraguai', 'Para ligar Porto Velho ao oceano Pacífico'], a: 0, e: 'No tratado de 1903, a Bolívia cedeu o Acre. Em troca, o Brasil pagou 2 milhões de libras, cedeu pequenas áreas e prometeu a ferrovia, que daria à Bolívia uma saída para o Atlântico.' },
+   { q: 'Por que a ferrovia acompanha o rio Madeira em vez de os barcos usarem o próprio rio?', o: ['Porque o rio secava o ano inteiro', 'Porque umas 20 cachoeiras e corredeiras impediam a navegação naquele trecho', 'Porque a Bolívia proibia barcos brasileiros'], a: 1, e: 'Entre Guajará-Mirim e Santo Antônio, as cachoeiras obrigavam a descarregar a carga e arrastar os barcos por terra. O trem contornava esse trecho.' },
+   { q: 'Por que a ferrovia perdeu a razão de existir logo depois de pronta?', o: ['Porque a malária fechou Porto Velho', 'Porque a Bolívia devolveu o Acre', 'Porque a borracha plantada na Ásia derrubou o preço da borracha amazônica'], a: 2, e: 'Com sementes levadas da Amazônia, as plantações da Ásia passaram a produzir borracha mais barata. Por volta de 1913, já produziam mais que a Amazônia, e a ferrovia ficou quase sem carga.' }
+  ],
+  img: [{ f: 'img/mamore/trabalhadores.jpg', fr: 'foto', tl: 'Dois trabalhadores', c: 'Dois trabalhadores da ferrovia, fotografados por Dana Merrill entre 1909 e 1912. O arquivo não guardou os nomes deles nem de onde vinham: como a maioria dos que fizeram a obra, ficaram anônimos.', a: 'Dana B. Merrill, c. 1909–1912 · Acervo do Museu Paulista da USP, Coleção Dana Merrill · domínio público, via Wikimedia Commons' }],
+  cam: [-64.6, -9.75, 11],
+  lines: [{ k: 'r', n: 'Ferrovia (desativada em 1972)', b: 1, at: .45, arrow: false, p: [[-63.903, -8.762], [-63.95, -8.8], [-64.06, -8.86], [-64.4, -9.26], [-64.93, -9.6], [-65.36, -9.7], [-65.45, -9.95], [-65.33, -10.35], [-65.34, -10.78]] }],
+  marks: [{ p: [-65.34, -10.78], n: 'Guajará-Mirim', k: 'city', at: 'r', b: 3 }]
+ }
+ ]
 }
 ];
 
@@ -1091,8 +1284,6 @@ window.STORIES_SOON = [
    lead: 'No meio da floresta, à beira do Guaporé, Portugal ergueu a maior fortaleza que construiu no Brasil para vigiar a fronteira com as terras espanholas.' },
  { id: 'rondon', cover: 'img/capas/rondon.jpg', thumb: 'img/capas/rondon-p.jpg', group: 'Rondônia', y0: 1907, title: 'Rondon e a linha do telégrafo', period: '1907–1915', place: 'De Cuiabá a Porto Velho', at: [-61.0, -12.0], zoom: 700, route: [[[-56.1, -15.6], [-58.0, -14.0], [-60.15, -12.74], [-61.19, -11.67], [-61.95, -10.88], [-63.03, -9.91], [-63.9, -8.76]]],
    lead: 'A comissão chefiada por Cândido Rondon abriu caminho e estendeu fios de telégrafo pela floresta, fez contato com povos indígenas e acabou dando nome ao estado.' },
- { id: 'mamore', cover: 'img/capas/mamore.jpg', thumb: 'img/capas/mamore-p.jpg', group: 'Rondônia', y0: 1907, title: 'Madeira-Mamoré, a ferrovia do diabo', period: '1907–1912', place: 'De Porto Velho a Guajará-Mirim', at: [-64.6, -9.8], zoom: 1100, route: [[[-63.9, -8.76], [-64.4, -9.3], [-65.0, -9.6], [-65.35, -10.3], [-65.34, -10.78]]],
-   lead: 'Trabalhadores de dezenas de países abriram 366 km de trilhos para escoar a borracha da Bolívia, contornando as cachoeiras do rio Madeira. Milhares morreram de malária no caminho.' },
  { id: 'borracha', group: 'Rondônia', y0: 1942, title: 'Os Soldados da Borracha', period: '1942–1945', place: 'Do Nordeste à Amazônia', at: [-52, -5], zoom: 330, route: [[[-38.5, -3.7], [-48.5, -1.45], [-60.0, -3.1], [-63.9, -8.76]]],
    lead: 'Na Segunda Guerra, os Aliados precisavam de borracha. Dezenas de milhares de nordestinos foram levados para os seringais, e muitos nunca voltaram.' },
  { id: 'estado', group: 'Rondônia', y0: 1943, title: 'Do Território do Guaporé ao estado', period: '1943–1982', place: 'Rondônia', at: [-62.8, -10.9], zoom: 1000, thumb: 'flags/RO.png',
