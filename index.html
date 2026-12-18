@@ -2089,7 +2089,7 @@ const IC_CHEV='<svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
  IC_GLOBE='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>',
  IC_TARGET='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>';
 // a janela inicial é um menu
-const APP_VER='22',APP_DATE='dezembro de 2026';
+const APP_VER='23',APP_DATE='dezembro de 2026';
 const IC_RULER='<svg class="i" viewBox="0 0 24 24"><path d="M3 16.5 16.5 3 21 7.5 7.5 21z"/><path d="m7 12.5 2 2M9.8 9.7l2.6 2.6M12.6 6.9l2 2"/></svg>',
  IC_BR='<svg class="i" viewBox="0 0 24 24"><path d="M4 9.5 9 4l6 1.5 5 4.5-2 6-6.5 4.5L6 17z"/><path d="M9 4.2 11 11l-5 6M11 11l7.8-1M11 11l1.5 9.4"/></svg>',
  IC_PAL='<svg class="i" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.1" fill="currentColor"/><circle cx="10" cy="7.5" r="1.1" fill="currentColor"/><circle cx="14.6" cy="7.5" r="1.1" fill="currentColor"/></svg>';
@@ -2115,7 +2115,7 @@ function intro(){
  <div class="msec">Ferramentas</div>
  <div class="mtools"><button class="mtl" data-menu="measure">${IC_RULER}Medir distâncias<small>Rotas e quilômetros</small></button>
  <button class="mtl${S.states?' on':''}" data-tog="states" aria-pressed="${S.states}">${IC_BR}Estados brasileiros<small>${S.states?'Ligados':'Desligados'}</small></button>
- <button class="mtl" data-open="layers">${IC_PAL}Aparência<small>Estilo, nomes, bandeiras</small></button></div>
+ <button class="mtl" data-open="layers">${IC_PAL}Aparência<small>Estilo, rios, relevo, clima</small></button></div>
  <div class="msec">Para começar, visite</div><div class="tags">${['UKR','TWN','UNK','PSE','KAZ','BA'].map(id=>byId[id]).filter(Boolean).map(chip).join('')}</div>
  ${S.tissot?`<p class="note">Círculos de Tissot: cada um tem raio de 5° (cerca de 556 km) na superfície real. No globo todos parecem iguais; no mapa, a projeção os estica.</p>`:''}
  <div class="mfoot"><span class="ver">versão ${APP_VER}</span>${APP_DATE}<br>Mapas, rios e lagos: Natural Earth · Relevo: Terrain Tiles (ETOPO1, GMTED2010) · Clima: Beck et al. 2023, CC BY 4.0 · Imagens: Wikimedia Commons</div>`;
@@ -2295,7 +2295,10 @@ $('#q').addEventListener('keydown',e=>{if(e.key==='Enter')search()});
 const stage=$('#stage');
 // story panel grows with the screen: 540px on small laptops, up to 680px on wide monitors
 const listWide=()=>S.mode==='story'&&!ST.s&&(W||1280)>=980;
-function pwFor(){return listWide()?Math.round(Math.min(1060,(W||1280)*.74)):S.mode==='story'?Math.round(Math.min(680,Math.max(540,(W||1280)*.49))):400}
+function pwFor(){const w=W||1280;if(listWide())return Math.round(Math.min(1060,w*.74));if(S.mode==='story')return Math.round(Math.min(680,Math.max(540,w*.49)));
+ // telas largas (ultrawide): mais espaço para os modos de leitura e dados; o mapa continua com a maior parte
+ if(w>=1500&&(S.mode==='geo'||S.mode==='time'||S.mode==='hist'))return Math.round(Math.min(620,Math.max(460,w*.24)));
+ return w>=1700?460:400}
 function resize(){
  const r=stage.getBoundingClientRect();
  const old=W?sc(B.key):0;W=r.width;H=r.height;DPR=Math.min(2,devicePixelRatio||1);
