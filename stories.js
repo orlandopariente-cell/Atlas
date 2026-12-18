@@ -19,7 +19,9 @@
      no capítulo: nopin: 1 esconde, pinB = beat em que aparece, pinN = outro nome, pinAt = lado do rótulo.
    lay (no conto ou no capítulo): camadas de geografia física, ['rios', 'relevo', 'clima']; a do capítulo substitui a do conto.
    mw (num beat): trecho "Enquanto isso, no mundo…", com câmera (cam), lugar (at, s) e alfinete (mk: {p, n}) próprios; os beats seguintes voltam à câmera do conto.
-   hist (no conto ou no capítulo): ano do mapa de época usado como base, um dos da pasta hist/ (ex.: 1492, 1600, 'bc1'); a do capítulo substitui a do conto. */
+   hist (no conto ou no capítulo): ano do mapa de época usado como base, um dos da pasta hist/ (ex.: 1492, 1600, 'bc1'); a do capítulo substitui a do conto.
+   Também num trecho do roteiro (beats): hist: 1900 troca o mapa a partir dali, hist: 0 volta às fronteiras de hoje; num trecho mw, vale só durante ele.
+   Use pouco e só quando a fronteira antiga explica algo: o padrão é o mapa de hoje, para o leitor se situar. O leitor pode alternar pelo botão da legenda. */
 const TL = { k: 'd', n: 'Linha de Tordesilhas (aprox.)', arrow: false, at: .12, p: [[-48.6, 10], [-48.6, -36]] };
 // ajudas para o modo filme: um paralelo (linha leste-oeste) e um retângulo que segue os paralelos
 const par = (lat, a, b, n = 24) => Array.from({ length: n + 1 }, (_, i) => [a + (b - a) * i / n, lat]);
@@ -76,7 +78,7 @@ window.STORIES = [
    { np: 1, t: 'Portugal, um reino pequeno virado para o mar, apostou num caminho por água até a Ásia.', cam: [-6, 3, 1.18], at: [-9.14, 38.72], s: 'l' },
    { t: 'Durante décadas, seus navios desceram a costa da África, cabo por cabo.', at: [-17.5, 12], s: 'l' },
    { t: 'Em 1488, Bartolomeu Dias chegou à ponta sul do continente.', at: [18.47, -34.36], s: 'r' },
-   { np: 1, t: 'Castela, o vizinho maior, também queria o mar.', cam: [-12, 30, 2.1], at: [-3.7, 40.4], s: 'r' },
+   { np: 1, hist: 1492, t: 'Castela, o vizinho maior, também queria o mar.', cam: [-12, 30, 2.1], at: [-3.7, 40.4], s: 'r' },
    { t: 'Depois de uma guerra, os dois assinaram em 1479 o Tratado de Alcáçovas: as ilhas Canárias ficavam com Castela, e o mar ao sul delas, com Portugal.', at: [-15.5, 28.4], s: 'l' },
    { t: 'Parecia resolvido.' },
    { box: 1, at: [-3.7, 40.4], s: 'r' }
@@ -190,14 +192,15 @@ window.STORIES = [
    { t: 'O destino era a Índia, do outro lado do mundo, onde os portugueses iam buscar especiarias. Ninguém esperava achar terra no caminho.', at: [-12, 30], s: 'l' },
    { t: 'Como de costume, a frota fez a grande curva para oeste no meio do Atlântico, para aproveitar os ventos.', at: [-28, 2], s: 'l' },
    { t: 'Só que, em 22 de abril, os marinheiros avistaram algo que não estava em mapa nenhum: um monte, que chamaram de Pascoal. Era terra, no sul da atual Bahia.', cam: [-39.5, -16, 6], at: [-39.0, -16.4], s: 'r' },
-   { np: 1, t: 'Ali viviam os tupiniquins, que vieram até a praia ver os estrangeiros.', at: [-39.2, -16.1], s: 'l' },
+   { np: 1, t: 'Ali viviam os tupiniquins, que vieram até a praia ver os estrangeiros.', at: [-39.2, -16.1], s: 'l', img: { i: 0, at: [-37.4, -16.6], s: 'r' } },
    { t: 'O escrivão da frota, Pero Vaz de Caminha, contou tudo numa carta ao novo rei de Portugal, Dom Manuel.', at: [-39.0, -16.4], s: 'r' },
    { q: 1, at: [-39.0, -16.4], s: 'r' },
-   { np: 1, t: 'Foi mesmo por acaso? Até hoje os historiadores discutem. Alguns acham que Portugal já desconfiava dessas terras, mas ninguém conseguiu provar.', cam: [-44, -12, 2.3], at: [-39.0, -16.4], s: 'r' },
+   { np: 1, t: 'Foi mesmo por acaso? Até hoje os historiadores discutem. Alguns acham que Portugal já desconfiava dessas terras, mas ninguém conseguiu provar.', cam: [-44, -12, 2.3], at: [-39.0, -16.4], s: 'r', img: { off: 1 } },
    { t: 'Fosse como fosse, a terra ficava a leste da linha. Pelo tratado, era de Portugal.', at: [-38, -10], s: 'r' },
    { t: 'Cabral mandou um navio de volta a Lisboa com a notícia e, dez dias depois, seguiu viagem para a Índia, contornando a África.', cam: [22, -8, 1.12], at: [18.5, -36], s: 'bl' },
    { t: 'Para os portugueses, a terra nova parecia só uma parada no caminho.', at: [75.78, 11.25], s: 'tl' }
   ],
+  img: [{ f: 'img/tordesilhas/cabral.jpg', fr: 'quadro', tl: 'Cabral em Porto Seguro', c: 'O desembarque de Cabral, numa pintura de 1922, mais de 400 anos depois. À esquerda, os tupiniquins na praia; no barco, os portugueses. Repare na cruz vermelha das velas: é a cruz da Ordem de Cristo, que as naus portuguesas levavam. A cena é imaginada: ninguém desenhou o encontro na época.', a: 'Oscar Pereira da Silva, _Desembarque de Pedro Álvares Cabral em Porto Seguro em 1500_, 1922 · Museu Paulista da USP · domínio público, via Wikimedia Commons' }],
   q: { t: 'Águas são muitas, infindas. E em tal maneira é graciosa que, querendo-a aproveitar, dar-se-á nela tudo.', a: 'Pero Vaz de Caminha, carta ao rei Dom Manuel, 1º de maio de 1500' },
   cam: [-22, -8, 1.25], hl: [PT(0)],
   zones: [ZPT(8)],
@@ -218,13 +221,14 @@ window.STORIES = [
    { np: 1, t: 'Os portugueses chegaram lá primeiro, em 1512, pelo caminho que já conheciam: contornando a África e passando pela Índia, sempre para o leste.', cam: [62, -4, 1.02], at: [85, 4], s: 'b' },
    { t: 'Castela, que pelo tratado devia navegar para o oeste, tentou chegar às mesmas ilhas pelo lado oposto do mundo.', cam: [-45, -18, 1.05], at: [-6.35, 36.78], s: 'r' },
    { t: 'Em 1519, mandou uma frota comandada por Fernão de Magalhães, um navegador português a serviço do rei de Castela.', at: [-30, -2], s: 'l' },
-   { t: 'Ele contornou o sul da América por um estreito e cruzou o oceano Pacífico, imenso e desconhecido.', cam: [-150, -8, 1.02], at: [-140, 10], s: 't' },
-   { t: 'Em 1521, a expedição chegou às Molucas, vinda do leste. Magalhães não estava mais nela: tinha morrido meses antes, numa luta nas Filipinas.', cam: [128, 4, 2.2], at: [127.38, 0.79], s: 'r' },
+   { t: 'Ele contornou o sul da América por um estreito e cruzou o oceano Pacífico, imenso e desconhecido.', cam: [-150, -8, 1.02], at: [-140, 10], s: 't', img: { i: 0, at: [-150, -30], s: 'b' } },
+   { t: 'Em 1521, a expedição chegou às Molucas, vinda do leste. Magalhães não estava mais nela: tinha morrido meses antes, numa luta nas Filipinas.', cam: [128, 4, 2.2], at: [127.38, 0.79], s: 'r', img: { off: 1 } },
    { t: 'Agora, os dois reinos diziam que as ilhas eram suas. Como ninguém sabia medir a longitude, cada um puxava a linha para o seu lado.', at: [131.4, -6], s: 'r' },
    { np: 1, t: 'Em 1529, no Tratado de Saragoça, Castela vendeu a Portugal seus direitos sobre as Molucas por 350 mil [[ducados|moedas de ouro usadas na Europa da época]], e uma segunda linha foi traçada no Pacífico.', cam: [138, 5, 1.6], at: [144.5, 20], s: 'r' },
    { t: 'Mesmo assim, anos depois, a Espanha ocupou as Filipinas, que ficavam do lado português.', at: [120.98, 14.6], s: 'l' },
-   { mw: 1, t: 'Do outro lado do Pacífico, em agosto de 1521, os espanhóis e milhares de aliados indígenas tomaram Tenochtitlán, a capital do Império Asteca, onde hoje fica a Cidade do México. Meses antes, a frota de Magalhães tinha chegado às Filipinas.', cam: [-96, 17, 3], at: [-99.13, 19.43], s: 'r', mk: { p: [-99.13, 19.43], n: 'Tenochtitlán, 1521' } }
+   { mw: 1, hist: 1500, t: 'Do outro lado do Pacífico, em agosto de 1521, os espanhóis e milhares de aliados indígenas tomaram Tenochtitlán, a capital do Império Asteca, onde hoje fica a Cidade do México. Meses antes, a frota de Magalhães tinha chegado às Filipinas.', cam: [-96, 17, 3], at: [-99.13, 19.43], s: 'r', mk: { p: [-99.13, 19.43], n: 'Tenochtitlán, 1521' } }
   ],
+  img: [{ f: 'img/tordesilhas/ortelius.jpg', fr: 'mapa', tl: 'O Pacífico em 1589', c: 'O oceano Pacífico num mapa de 1589, quase 70 anos depois de Magalhães. Embaixo, no meio, está o navio _Victoria_, o único da frota que conseguiu voltar à Espanha. À direita, a costa da América já bem desenhada; na borda esquerda, as Molucas. A Austrália ainda não aparece: embaixo há só uma “terra do sul” imaginada.', a: 'Abraham Ortelius, _Maris Pacifici_, Antuérpia, 1589 · domínio público, via Wikimedia Commons' }],
   cam: [138, 5, 1.6],
   lines: [
    { k: 'd', n: 'A mesma linha, do outro lado', arrow: false, np: [131.4, 28], c: 1, b: 0, out: 3, p: [[-48.6, 80], [-48.6, -80], [131.4, -80], [131.4, 80], [-48.6, 80]] },
@@ -241,10 +245,11 @@ window.STORIES = [
    { t: 'O rei da França, Francisco I, teria perguntado onde estava a cláusula do testamento de Adão que o deixava fora da partilha do mundo.', at: [2.35, 48.85], s: 'r' },
    { np: 1, t: 'Os franceses tentaram se fixar no Rio de Janeiro e no Maranhão.', cam: [-42, -13, 3.2], at: [-43.17, -22.91], s: 'r' },
    { t: 'Os holandeses, atraídos pelo açúcar, dominaram boa parte do Nordeste a partir de Recife por 24 anos.', at: [-34.88, -8.05], s: 'r' },
-   { t: 'Todos acabaram expulsos, por tropas que reuniam portugueses, indígenas e africanos.', at: [-36, -12], s: 'r' },
-   { np: 1, t: 'E houve quem nunca foi perguntado: os povos indígenas, que viviam naquelas terras havia milhares de anos.', cam: [-52, -12, 2.2], at: [-55, -8], s: 'l' },
+   { t: 'Todos acabaram expulsos, por tropas que reuniam portugueses, indígenas e africanos.', at: [-36, -12], s: 'r', img: { i: 0, at: [-33.5, -16.5], s: 'r' } },
+   { np: 1, t: 'E houve quem nunca foi perguntado: os povos indígenas, que viviam naquelas terras havia milhares de anos.', cam: [-52, -12, 2.2], at: [-55, -8], s: 'l', img: { off: 1 } },
    { t: 'Para eles, a linha não significava nada, até o dia em que os colonos chegaram.', at: [-48.6, -18], s: 'r' }
   ],
+  img: [{ f: 'img/tordesilhas/guararapes.jpg', fr: 'quadro', tl: 'Batalha dos Guararapes', c: 'A Batalha dos Guararapes, perto de Recife, numa pintura terminada em 1879, mais de 200 anos depois. Houve duas batalhas ali, em 1648 e 1649, e as duas derrotaram os holandeses. O pintor pôs lado a lado colonos portugueses, africanos e indígenas, como os comandantes Henrique Dias e Filipe Camarão.', a: 'Victor Meirelles, _Batalha dos Guararapes_, 1875–1879 · Museu Nacional de Belas Artes, Rio de Janeiro · domínio público, via Wikimedia Commons' }],
   cam: [-42, -13, 3.2], hl: [{ id: 'FRA', k: 'o', c: 1, b: 0 }, { id: 'GBR', k: 'o', c: 1, b: 0 }, { id: 'NLD', k: 'o', c: 1, b: 0 }, { id: 'BRA', b: 2 }],
   zones: [{ poly: [[-37.0, -10.6], [-36.4, -10.4], [-35.3, -9.4], [-34.8, -7.5], [-35.2, -5.4], [-36.5, -5.1], [-38.5, -3.7], [-41.5, -2.9], [-44.3, -2.5], [-44.6, -3.6], [-42, -6], [-39, -8.5], [-37.8, -10.2]], k: 'o', n: 'Nordeste holandês (aprox.)', lab: [-42.5, -4.4], c: 1, b: 3 }],
   lines: [TL],
@@ -256,12 +261,12 @@ window.STORIES = [
   beats: [
    { t: 'Em 1580, o rei de Portugal morreu sem deixar herdeiro, e o rei da Espanha, Filipe II, herdou também a coroa portuguesa.', cam: [-5, 40, 4.2], at: [-3.7, 40.4], s: 'r' },
    { t: 'Durante 60 anos, na chamada União Ibérica, os dois reinos tiveram o mesmo rei, e a linha quase perdeu o sentido.', at: [-8, 39.5], s: 'b' },
-   { np: 1, t: 'Com isso, por mais de um século, os [[bandeirantes|grupos armados que saíam de São Paulo para explorar o interior]] avançaram para oeste.', cam: [-53, -16, 2.4], at: [-46.63, -23.55], s: 'b', img: { i: 0, at: [-44, -21], s: 'r' } },
+   { np: 1, hist: 1650, t: 'Com isso, por mais de um século, os [[bandeirantes|grupos armados que saíam de São Paulo para explorar o interior]] avançaram para oeste.', cam: [-53, -16, 2.4], at: [-46.63, -23.55], s: 'b', img: { i: 0, at: [-44, -21], s: 'r' } },
    { t: 'Caçavam indígenas para escravizar e procuravam ouro e pedras preciosas.', at: [-52, -19], s: 'l' },
    { t: 'Atrás deles surgiram vilas como Cuiabá e Vila Boa de Goiás, muito além da linha.', at: [-56.1, -15.6], s: 'l' },
-   { np: 1, t: 'Em 1750, o Tratado de Madri substituiu o de Tordesilhas.', cam: [-55, -14, 2.0], at: [-62, -8], s: 'l' },
+   { np: 1, hist: 0, t: 'Em 1750, o Tratado de Madri substituiu o de Tordesilhas.', cam: [-55, -14, 2.0], at: [-62, -8], s: 'l' },
    { t: 'O diplomata Alexandre de Gusmão, nascido em Santos, defendeu uma regra simples: a terra fica com quem a ocupa.', at: [-46.33, -23.96], s: 'b' },
-   { t: 'Com ela, o Brasil ganhou um contorno parecido com o de hoje.', at: [-62, -8], s: 'l' }
+   { hist: 1783, t: 'Com ela, o Brasil ganhou um contorno parecido com o de hoje. As cores mostram as fronteiras de 1783, uma geração depois.', at: [-62, -8], s: 'l' }
   ],
   img: [{ f: 'img/tordesilhas/bandeirantes.jpg', fr: 'quadro', tl: 'Bandeirantes (pintura de 1903)', c: 'O bandeirante Domingos Jorge Velho (à frente), numa pintura feita em 1903, mais de 200 anos depois. Repare nas armas: pistola, faca, espada e espingarda. As bandeiras eram expedições de guerra, não só de exploração.', a: 'Benedito Calixto, _Domingos Jorge Velho e o loco-tenente Antônio Fernandes de Abreu_, 1903 · Museu Paulista · domínio público, via Wikimedia Commons' }],
   cam: [-53, -14, 2.4], hl: [{ id: 'PRT', k: 'o', c: 1, b: 0 }, { id: 'ESP', k: 'o', c: 1, b: 0 }, { id: 'BRA', b: 5 }],
@@ -324,10 +329,11 @@ window.STORIES = [
   beats: [
    { t: 'Antônio Vicente Mendes Maciel nasceu em 1830 em Quixeramobim, no interior do Ceará.', cam: [-39.2, -7.6, 6], at: [-39.29, -5.2], s: 'r' },
    { t: 'Foi [[caixeiro|empregado de loja]], professor e [[rábula|advogado sem diploma, que defendia pessoas nos tribunais]]. Só que a vida foi dura com ele: perdeu a mãe ainda criança, os negócios não deram certo e a mulher o deixou.', at: [-39.29, -5.2], s: 'r' },
-   { np: 1, t: 'Então ele largou tudo e passou a andar pelo sertão como [[beato|homem que vivia de rezar e pregar, sem ser padre]], de barba longa, túnica azul e cajado.', at: [-39.6, -6.6], s: 'l' },
-   { t: 'Por cerca de vinte anos, percorreu o Ceará, Pernambuco, Sergipe e a Bahia, sempre seguido por mais fiéis.', at: [-38.3, -9.2], s: 'r' },
+   { np: 1, t: 'Então ele largou tudo e passou a andar pelo sertão como [[beato|homem que vivia de rezar e pregar, sem ser padre]], de barba longa, túnica azul e cajado.', at: [-39.6, -6.6], s: 'l', img: { i: 0, at: [-37.6, -6.9], s: 'r' } },
+   { t: 'Por cerca de vinte anos, percorreu o Ceará, Pernambuco, Sergipe e a Bahia, sempre seguido por mais fiéis.', at: [-38.3, -9.2], s: 'r', img: { off: 1 } },
    { t: 'Por onde passava, reconstruía igrejas, cemitérios e [[açudes|pequenas represas que guardam água para a seca]]. E, como dava conselhos a quem o procurava, o povo passou a chamá-lo de Conselheiro.', at: [-38.23, -11.31], s: 'r' }
   ],
+  img: [{ f: 'img/canudos/conselheiro.jpg', fr: 'doc', tl: 'Caricatura, 1897', c: 'O Conselheiro numa caricatura de revista do Rio de Janeiro, de 1897: de túnica e cajado, ele barra a passagem da República, desenhada como uma moça. Embaixo está escrito: “Alto lá! d’aqui não passarás...”. É o olhar da capital, que via nele um inimigo do novo regime. Não se conhece nenhum retrato dele feito em vida.', a: 'Angelo Agostini, _Revista Illustrada_, c. 1897 · domínio público, via Wikimedia Commons' }],
   lay: ['clima'],
   cam: [-39.2, -8.4, 6], hl: [{ id: 'CE', b: 0 }, { id: 'PE', b: 3 }, { id: 'SE', b: 3 }, { id: 'BA', b: 3 }],
   lines: [{ k: 's', v: 'pe', n: 'Andanças (trajeto ilustrativo)', b: 3, p: [[-39.29, -5.20], [-39.6, -6.6], [-38.6, -8.0], [-37.7, -9.4], [-37.6, -10.6], [-38.23, -11.31], [-38.6, -10.7]] }],
@@ -374,7 +380,7 @@ window.STORIES = [
    { np: 1, t: 'Só que nem todo mundo gostou. Os fazendeiros da região perdiam trabalhadores baratos, que iam embora para Belo Monte.', at: [-39.16, -9.945], s: 'l' },
    { t: 'A Igreja via um beato fora do seu controle. E os republicanos desconfiavam de um ninho de [[monarquistas|pessoas que queriam a volta do imperador]].', at: [-39.16, -9.945], s: 'l' },
    { box: 1, at: [-39.15, -9.95], s: 'l' },
-   { mw: 1, t: 'Na África, em 1º de março de 1896, o exército da Etiópia, comandado pelo imperador Menelik II, derrotou um exército italiano na batalha de Adwa. Enquanto potências europeias repartiam quase toda a África entre si, a Etiópia continuou independente.', cam: [37, 11, 4], at: [38.9, 14.16], s: 'l', mk: { p: [38.9, 14.16], n: 'Adwa, 1896' } }
+   { mw: 1, t: 'Na África, em 1º de março de 1896, o exército da Etiópia, comandado pelo imperador Menelik II, derrotou um exército italiano na batalha de Adwa. Enquanto potências europeias repartiam quase toda a África entre si, a Etiópia, que os europeus chamavam de Abissínia, continuou independente. O mapa mostra a África em 1914.', hist: 1914, cam: [27, 6, 1.5], at: [38.9, 14.16], s: 'l', mk: { p: [38.9, 14.16], n: 'Adwa, 1896' } }
   ],
   box: { t: 'Era mesmo um estado paralelo?', p: 'Belo Monte tinha regras próprias e não obedecia à República. Mas nunca declarou independência nem tentou crescer à força. A imagem de uma ameaça armada foi criada por jornais e políticos de Salvador e do Rio. Hoje os historiadores a descrevem como uma comunidade religiosa de sertanejos.' },
   img: [
@@ -382,9 +388,9 @@ window.STORIES = [
    { f: 'img/canudos/planta.jpg', fr: 'mapa', tl: 'Planta da cidade, 1897', c: 'Planta do arraial desenhada pelo coronel Siqueira Menezes em 1897. O rio Vaza-Barris contorna a cidade; embaixo fica o Morro da Favela.', a: 'Siqueira Menezes, 1897 · domínio público, via Wikimedia Commons' }
   ],
   cam: [-39.15, -9.958, 1300], hl: ['BA'],
-  zones: [{ c: [-39.15, -9.95], r: .022, n: 'Belo Monte (ilustração, área aproximada)', town: 1 }],
-  lines: [{ k: 'w', n: 'Rio Vaza-Barris', at: .15, arrow: false, p: [[-39.22, -9.948], [-39.19, -9.962], [-39.15, -9.976], [-39.11, -9.986], [-39.07, -9.998]] }],
-  marks: [{ p: [-39.153, -9.952], n: 'Igreja de Santo Antônio', k: 'church', at: 'l' }, { p: [-39.147, -9.953], n: 'Igreja Nova (Bom Jesus)', k: 'church', at: 'r' }]
+  zones: [{ c: [-39.15, -9.95], r: .022, n: 'Belo Monte (ilustração, área aproximada)', town: 1, out: 6 }],
+  lines: [{ k: 'w', n: 'Rio Vaza-Barris', at: .15, arrow: false, out: 6, p: [[-39.22, -9.948], [-39.19, -9.962], [-39.15, -9.976], [-39.11, -9.986], [-39.07, -9.998]] }],
+  marks: [{ p: [-39.153, -9.952], n: 'Igreja de Santo Antônio', k: 'church', at: 'l', out: 6 }, { p: [-39.147, -9.953], n: 'Igreja Nova (Bom Jesus)', k: 'church', at: 'r', out: 6 }]
  },
  {
   tt: 1896.88, y: 'nov. 1896', t: 'A madeira que não chegou',
@@ -421,13 +427,14 @@ window.STORIES = [
  {
   tt: 1897.2, y: 'mar. 1897', t: 'A queda de Moreira César',
   beats: [
-   { t: 'Duas derrotas para sertanejos pobres viraram escândalo no país inteiro. Por isso, o governo federal mandou o coronel Antônio Moreira César.', cam: [-39.26, -10.2, 48], at: [-39.33, -10.44], s: 'r' },
+   { t: 'Duas derrotas para sertanejos pobres viraram escândalo no país inteiro. Por isso, o governo federal mandou o coronel Antônio Moreira César.', cam: [-39.26, -10.2, 48], at: [-39.33, -10.44], s: 'r', img: { i: 1, at: [-39.62, -10.12], s: 'l' } },
    { t: 'Ele era famoso pela violência com que tinha esmagado uma revolta em Santa Catarina. Trazia cerca de 1.300 homens, com artilharia.', at: [-39.3, -10.25], s: 'r' },
-   { np: 1, t: 'Em 3 de março de 1897, atacou a cidade de frente. Só que, nas ruelas de Belo Monte, os soldados se perderam e foram atacados de todos os lados.', at: [-39.15, -9.95], s: 'r' },
+   { np: 1, img: { off: 1 }, t: 'Em 3 de março de 1897, atacou a cidade de frente. Só que, nas ruelas de Belo Monte, os soldados se perderam e foram atacados de todos os lados.', at: [-39.15, -9.95], s: 'r' },
    { t: 'Moreira César foi ferido de morte. A tropa fugiu e largou armas e munição, que foram parar nas mãos dos sertanejos.', at: [-39.15, -9.95], s: 'r', img: { i: 0, at: [-39.32, -10.05], s: 'l' } },
    { np: 1, t: 'A notícia chocou o país. No Rio de Janeiro, multidões atacaram jornais monarquistas, pois achavam que eles apoiavam Canudos num plano para trazer o imperador de volta.', at: [-39.2, -10.3], s: 'r' }
   ],
-  img: [{ f: 'img/canudos/combate.jpg', fr: 'doc', tl: 'Gravura de revista, 1897', c: 'A morte do capitão Salomão da Rocha, defendendo um canhão na retirada da terceira expedição. Gravura publicada no Rio de Janeiro em 1897, pelo lado do governo: os sertanejos aparecem como _fanáticos_.', a: 'Angelo Agostini, revista _Don Quixote_ nº 82, 1897 · domínio público, via Wikimedia Commons' }],
+  img: [{ f: 'img/canudos/combate.jpg', fr: 'doc', tl: 'Gravura de revista, 1897', c: 'A morte do capitão Salomão da Rocha, defendendo um canhão na retirada da terceira expedição. Gravura publicada no Rio de Janeiro em 1897, pelo lado do governo: os sertanejos aparecem como _fanáticos_.', a: 'Angelo Agostini, revista _Don Quixote_ nº 82, 1897 · domínio público, via Wikimedia Commons' },
+   { f: 'img/canudos/moreira.jpg', fr: 'doc', tl: 'O coronel Moreira César', c: 'O coronel Antônio Moreira César, num retrato publicado em 1897, o ano em que morreu em Canudos. Ele veste o uniforme de gala do Exército, com dragonas, os enfeites dos ombros.', a: 'Litografia assinada por P. Netto, 1897 · domínio público, via Wikimedia Commons' }],
   cam: [-39.26, -10.2, 48], hl: ['BA'],
   lines: [{ k: 'r', v: 'tropa', n: '3ª expedição: cerca de 1.300 soldados', b: 1, p: [[-39.33, -10.44], [-39.3, -10.2], [-39.17, -9.98]] }],
   marks: [{ p: [-39.33, -10.44], n: 'Monte Santo', k: 'city', at: 'r', b: 0 }, { p: [-39.2, -10.02], n: 'Derrota da 3ª expedição', k: 'battle', at: 'l', b: 2 }]
@@ -437,12 +444,13 @@ window.STORIES = [
   beats: [
    { t: 'Agora era uma guerra nacional. Batalhões de quase todo o país chegaram de navio a Salvador.', cam: [-38.6, -12.2, 11], at: [-38.5, -12.97], s: 'r' },
    { t: 'De lá, seguiram de trem até Queimadas.', at: [-39.63, -10.98], s: 'l' },
-   { np: 1, t: 'Sob o comando do general Artur Oscar, avançaram duas colunas: uma por Monte Santo, outra vinda de Sergipe, por Jeremoabo.', cam: [-38.6, -10.7, 15], at: [-38.47, -10.07], s: 'r' },
+   { np: 1, t: 'Sob o comando do general Artur Oscar, avançaram duas colunas: uma por Monte Santo, outra vinda de Sergipe, por Jeremoabo.', cam: [-38.6, -10.7, 15], at: [-38.47, -10.07], s: 'r', img: { i: 1, at: [-39.6, -9.9], s: 'l' } },
    { t: 'Ao todo, cerca de 10 mil soldados cercaram Belo Monte.', at: [-39.15, -9.95], s: 'tl', img: { i: 0, at: [-38.4, -10.9], s: 'br' } },
    { np: 1, t: 'O próprio ministro da Guerra, o marechal Bittencourt, foi a Monte Santo cuidar da comida e da munição da tropa.', at: [-39.33, -10.44], s: 'l' },
    { t: 'Enquanto isso, os canhões bombardeavam as igrejas da cidade, semana após semana.', at: [-39.15, -9.95], s: 'tl' }
   ],
-  img: [{ f: 'img/canudos/batalhao.jpg', fr: 'foto', tl: 'Soldados diante de Canudos', c: 'O 40º Batalhão de Infantaria, vindo do Pará, no acampamento diante de Canudos. Vieram tropas de quase todo o país.', a: 'Flávio de Barros, 1897 · domínio público, via Wikimedia Commons' }],
+  img: [{ f: 'img/canudos/batalhao.jpg', fr: 'foto', tl: 'Soldados diante de Canudos', c: 'O 40º Batalhão de Infantaria, vindo do Pará, no acampamento diante de Canudos. Vieram tropas de quase todo o país.', a: 'Flávio de Barros, 1897 · domínio público, via Wikimedia Commons' },
+   { f: 'img/canudos/altocomando.jpg', fr: 'foto', tl: 'O alto comando', c: 'Oficiais do alto comando da quarta expedição no acampamento, em 1897. Atrás deles, as barracas cobertas de galhos secos da caatinga.', a: 'Flávio de Barros, 1897 · domínio público, via Wikimedia Commons' }],
   cam: [-38.6, -11.3, 13], hl: ['BA', { id: 'SE', b: 2 }],
   lines: [
    { k: 'm', v: 'vapor', n: 'Por mar, de outros estados', b: 0, p: [[-38.6, -16.5], [-38.75, -14.6], [-38.5, -12.97]] },
@@ -458,12 +466,14 @@ window.STORIES = [
    { t: 'Em 22 de setembro de 1897, Antônio Conselheiro morreu, provavelmente de [[disenteria|infecção no intestino, com diarreia forte]].', cam: [-39.15, -9.958, 1300], at: [-39.15, -9.94], s: 'r' },
    { t: 'Mesmo assim, a cidade não se entregou. A luta continuou casa por casa, por mais duas semanas.', at: [-39.15, -9.952], s: 'r' },
    { q: 1, at: [-39.15, -9.952], s: 'r' },
-   { np: 1, t: 'Muitos prisioneiros foram degolados depois de se render. Mulheres e crianças foram levadas, e algumas foram entregues como criadas.', at: [-39.16, -9.95], s: 'l', img: { i: 0, at: [-39.13, -9.95], s: 'r' } },
+   { np: 1, t: 'Muitos prisioneiros foram degolados depois de se render.', at: [-39.16, -9.95], s: 'l', img: { i: 1, at: [-39.13, -9.95], s: 'r' } },
+   { t: 'Mulheres e crianças foram levadas, e algumas foram entregues como criadas.', at: [-39.16, -9.95], s: 'l', img: { i: 0, at: [-39.13, -9.95], s: 'r' } },
    { t: 'As estimativas falam em até 25 mil mortos, somando sertanejos e soldados.', at: [-39.16, -9.95], s: 'l' },
    { t: 'A cabeça do Conselheiro foi cortada e levada a Salvador, para que médicos procurassem nela sinais de loucura. Não encontraram nenhum.', at: [-39.16, -9.95], s: 'l' }
   ],
   q: { t: 'Canudos não se rendeu. Exemplo único em toda a história, resistiu até ao esgotamento completo. (...) Eram quatro apenas: um velho, dois homens feitos e uma criança, na frente dos quais rugiam raivosamente cinco mil soldados.', a: 'Euclides da Cunha, Os Sertões (1902)' },
-  img: [{ f: 'img/canudos/prisioneiros.jpg', fr: 'foto', tl: 'Prisioneiras, 1897', c: 'Mulheres e crianças sobreviventes, presas pelo Exército no fim da guerra. Ao fundo, os soldados.', a: 'Flávio de Barros, fotógrafo da 4ª expedição, 1897 · domínio público, via Wikimedia Commons' }],
+  img: [{ f: 'img/canudos/prisioneiros.jpg', fr: 'foto', tl: 'Prisioneiras, 1897', c: 'Mulheres e crianças sobreviventes, presas pelo Exército no fim da guerra. Ao fundo, os soldados.', a: 'Flávio de Barros, fotógrafo da 4ª expedição, 1897 · domínio público, via Wikimedia Commons' },
+   { f: 'img/canudos/cavalaria.jpg', fr: 'foto', tl: 'Sertanejos presos, 1897', c: 'Sertanejos presos por soldados da cavalaria, numa foto de 1897. Repare que todos estão parados, em pose: as câmeras da época precisavam de imobilidade, e a cena provavelmente foi montada para a foto.', a: 'Flávio de Barros, _Prisão de jagunços pela cavalaria_, 1897 · domínio público, via Wikimedia Commons' }],
   cam: [-39.15, -9.958, 1300], hl: ['BA'],
   zones: [{ c: [-39.15, -9.95], r: .022, n: 'Belo Monte incendiada (ilustração)', town: 2 }],
   lines: [{ k: 'w', n: 'Rio Vaza-Barris', at: .15, arrow: false, p: [[-39.22, -9.948], [-39.19, -9.962], [-39.15, -9.976], [-39.11, -9.986], [-39.07, -9.998]] }],
@@ -475,9 +485,9 @@ window.STORIES = [
    { ask: 1 },
    { t: 'Agora dá para responder. Para os fazendeiros, para a Igreja e para os republicanos, Belo Monte era uma ameaça: tirava trabalhadores, escapava dos padres e, diziam os jornais, conspirava pela volta do imperador.', cam: [-40.5, -12, 3.4], at: [-39.15, -9.95], s: 'r' },
    { t: 'Nunca apareceu prova dessa conspiração. Mas, a cada derrota, a honra do Exército e da jovem República ficava em jogo, e a guerra cresceu até destruir a cidade.', at: [-39.15, -9.95], s: 'r' },
-   { np: 1, t: 'Euclides da Cunha acompanhou o fim da guerra como repórter do jornal _O Estado de S. Paulo_. Em 1902, publicou _Os Sertões_, um dos livros mais importantes do Brasil.', cam: [-42.5, -16.5, 3.2], at: [-46.63, -23.55], s: 'l' },
+   { np: 1, t: 'Euclides da Cunha acompanhou o fim da guerra como repórter do jornal _O Estado de S. Paulo_. Em 1902, publicou _Os Sertões_, um dos livros mais importantes do Brasil.', cam: [-42.5, -16.5, 3.2], at: [-46.63, -23.55], s: 'l', img: { i: 1, at: [-37.5, -18], s: 'r' } },
    { t: 'O livro mudou o jeito como o litoral via o sertão: “O sertanejo é, antes de tudo, um forte.”', at: [-41, -12], s: 'r' },
-   { np: 1, t: 'E a palavra “favela”? Soldados que voltaram ao Rio, à espera do pagamento, ergueram barracos num morro da cidade e o apelidaram de Morro da Favela.', at: [-43.19, -22.9], s: 'r' },
+   { np: 1, img: { off: 1 }, t: 'E a palavra “favela”? Soldados que voltaram ao Rio, à espera do pagamento, ergueram barracos num morro da cidade e o apelidaram de Morro da Favela.', at: [-43.19, -22.9], s: 'r' },
    { t: 'Era o nome de um morro perto de Canudos, coberto por uma planta chamada favela.', at: [-39.15, -9.95], s: 'r' },
    { np: 1, t: 'Em 1969, as águas do açude de Cocorobó cobriram as ruínas de Belo Monte. Nas secas fortes, elas reaparecem. Hoje, a região é um parque estadual.', at: [-39.15, -9.95], s: 'r', img: { i: 0, at: [-37.5, -13], s: 'r' } }
   ],
@@ -486,7 +496,8 @@ window.STORIES = [
    { q: 'Por que a guerra cresceu até destruir a cidade?', o: ['Belo Monte tinha declarado independência do Brasil', 'Belo Monte atacou Salvador e o Rio de Janeiro', 'A cidade era vista como ameaça e, a cada derrota do Exército, a honra do governo ficava em jogo'], a: 2, e: 'Fazendeiros, Igreja e republicanos viam perigo em Belo Monte. Depois de três derrotas, o governo mandou 10 mil soldados.' },
    { q: 'De onde vem a palavra “favela”?', o: ['De um morro perto de Canudos, cujo nome os soldados levaram para o Rio', 'De um bairro antigo de Lisboa', 'De uma lei da República de 1889'], a: 0, e: 'O morro perto de Canudos era coberto pela planta favela. Os soldados que voltaram ao Rio deram esse nome ao morro onde foram morar.' }
   ],
-  img: [{ f: 'img/canudos/ruinas.jpg', fr: 'foto', tl: 'Ruínas da Igreja Nova', c: 'Ruínas da Igreja Nova (Bom Jesus), derrubada pelos canhões em 1897. Hoje o lugar está sob as águas do açude de Cocorobó.', a: 'Flávio de Barros, 1897 · domínio público, via Wikimedia Commons' }],
+  img: [{ f: 'img/canudos/ruinas.jpg', fr: 'foto', tl: 'Ruínas da Igreja Nova', c: 'Ruínas da Igreja Nova (Bom Jesus), derrubada pelos canhões em 1897. Hoje o lugar está sob as águas do açude de Cocorobó.', a: 'Flávio de Barros, 1897 · domínio público, via Wikimedia Commons' },
+   { f: 'img/canudos/euclides.jpg', fr: 'doc', tl: 'Euclides da Cunha', c: 'Euclides da Cunha num desenho da década de 1890. Engenheiro e ex-oficial do Exército, ele chegou a comparar Canudos a uma revolta de monarquistas. Depois de ver o fim da guerra, escreveu em _Os Sertões_ que a campanha tinha sido “um crime”.', a: 'Desenho atribuído a Laudelino Freire, década de 1890 · domínio público, via Wikimedia Commons' }],
   lay: ['clima'],
   cam: [-42.5, -15.5, 3.4], hl: [{ id: 'BA', c: 1, b: 1, out: 3 }],
   lines: [{ k: 'r', v: 'vapor', n: 'Soldados voltam ao Rio', b: 5, p: [[-39.15, -9.95], [-39.63, -10.98], [-38.5, -12.97], [-38.3, -14.8], [-38.6, -17.9], [-40.1, -21.4], [-41.9, -23.2], [-43.19, -22.90]] }],
@@ -596,12 +607,12 @@ window.STORIES = [
   beats: [
    { t: 'Em 1648, o mesmo Raposo Tavares que atacara o Guairá saiu de São Paulo com cerca de 200 paulistas e mais de mil indígenas, segundo as estimativas.', cam: [-56, -14, 1.75], at: [-46.63, -23.55], s: 'r', img: { i: 0, at: [-42, -16], s: 'r' } },
    { t: 'O que ele buscava? Indígenas para escravizar, prata ou terras para o rei de Portugal. Os historiadores ainda discutem.', at: [-46.63, -23.55], s: 'r' },
-   { np: 1, t: 'Primeiro, a bandeira foi até o rio Paraguai. Depois, chegou ao pé dos Andes, perto das terras espanholas da prata.', at: [-63.2, -17.8], s: 'l' },
+   { np: 1, hist: 1650, t: 'Primeiro, a bandeira foi até o rio Paraguai. Depois, chegou ao pé dos Andes, perto das terras espanholas da prata.', at: [-63.2, -17.8], s: 'l' },
    { t: 'Dali, desceu os rios Mamoré e Madeira até o Amazonas, e o Amazonas até Gurupá, perto de Belém, em 1651.', at: [-58, -3.5], s: 'b' },
    { np: 1, t: 'Foram mais de 10 mil quilômetros em três anos, mais que a distância de São Paulo a Lisboa.', at: [-56, -12], s: 'r' },
    { t: 'Dos que partiram, voltaram vivos só algumas dezenas, contam as fontes. Não acharam prata.', at: [-51.65, -1.4], s: 'r' },
    { t: 'Mas tinham dado uma volta enorme por dentro do continente, pelas beiradas do que hoje é o Brasil. E o rei de Portugal estava de olho no interior.', at: [-56, -12], s: 'r' },
-   { mw: 1, t: 'Na Europa, em 1648, os tratados da Paz de Vestfália encerraram a Guerra dos Trinta Anos, que tinha devastado boa parte da atual Alemanha. No mesmo ano, a Espanha reconheceu a independência dos Países Baixos.', cam: [9, 51, 4], at: [7.63, 51.96], s: 'tl', mk: { p: [7.63, 51.96], n: 'Münster, 1648' } }
+   { mw: 1, hist: 1650, t: 'Na Europa, em 1648, os tratados da Paz de Vestfália encerraram a Guerra dos Trinta Anos, que tinha devastado boa parte da atual Alemanha. No mesmo ano, a Espanha reconheceu a independência dos Países Baixos.', cam: [9, 51, 4], at: [7.63, 51.96], s: 'tl', mk: { p: [7.63, 51.96], n: 'Münster, 1648' } }
   ],
   img: [{ f: 'img/bandeiras/raposo.jpg', fr: 'figurinha', tl: 'Raposo Tavares em mármore', c: 'Estátua de Raposo Tavares feita nos anos 1920 pelo escultor Luigi Brizzolara para o Museu Paulista, quase 300 anos depois da viagem. O rosto é imaginado: a mão na testa, olhando ao longe, mostra como o século XX quis lembrar os bandeirantes.', a: 'Luigi Brizzolara, década de 1920 · Museu Paulista da USP · foto de Rodrigo Tetsuo Argenton, 2018 · licença CC BY-SA 4.0, via Wikimedia Commons' }],
   lay: ['rios', 'relevo'],
@@ -1051,8 +1062,8 @@ window.STORIES = [
    { ask: 1 },
    { t: 'Agora dá para responder. Riachuelo, Humaitá e Tuiuti são batalhas da maior guerra entre países da América do Sul, vencidas pelo Império do Brasil. Em 1870, as cidades festejaram a volta dos soldados, e muitas ruas ganharam nomes das vitórias e dos Voluntários da Pátria.', cam: [-51, -24, 1.9], at: [-43.17, -22.9], s: 'r' },
    { np: 1, t: 'Para o Paraguai, a guerra foi uma catástrofe. Quantos morreram, ninguém sabe: as estimativas vão de menos de 10% a quase 70% da população. Muitos historiadores acham que o país perdeu mais da metade dos habitantes.', cam: [-57.5, -25, 4.2], at: [-57.635, -25.282], s: 'l', img: { i: 0, at: [-54.2, -26.5], s: 'r' } },
-   { t: 'O Paraguai também abriu mão das terras que disputava com o Brasil e a Argentina, e tropas brasileiras ficaram em Assunção até 1876.', at: [-54.2, -21.5], s: 'r', img: { off: 1 } },
-   { np: 1, t: 'O Brasil perdeu de 50 a 60 mil homens, conforme a estimativa, e se endividou. Mas o exército saiu da guerra forte, e foram militares que, em 1889, derrubaram o imperador e proclamaram a República.', cam: [-49, -19, 2.0], at: [-43.17, -22.9], s: 'r', img: { off: 1 } },
+   { hist: 1880, t: 'O Paraguai também abriu mão das terras que disputava com o Brasil e a Argentina, e tropas brasileiras ficaram em Assunção até 1876.', at: [-54.2, -21.5], s: 'r', img: { off: 1 } },
+   { np: 1, hist: 0, t: 'O Brasil perdeu de 50 a 60 mil homens, conforme a estimativa, e se endividou. Mas o exército saiu da guerra forte, e foram militares que, em 1889, derrubaram o imperador e proclamaram a República.', cam: [-49, -19, 2.0], at: [-43.17, -22.9], s: 'r', img: { off: 1 } },
    { t: 'Para os [[abolicionistas|pessoas que lutavam pelo fim da escravidão]] da época, a guerra mostrou uma contradição: homens negros lutaram por um país que escravizava suas famílias. A escravidão só acabou em 1888.', at: [-43.17, -22.9], s: 'r' },
    { np: 1, t: 'Muitos livros escolares diziam que a Inglaterra provocou a guerra. Os historiadores que estudaram os documentos não acharam provas disso: ela nasceu das disputas entre os países do Prata, da invasão do Uruguai pelo Brasil e da decisão de López de responder com a guerra.', cam: [-55, -27, 2.2], at: [-49, -31], s: 'r' },
    { t: 'No Paraguai, o 1º de março, dia da morte de López, é o Dia dos Heróis. Lá, as ruas também lembram a guerra, com outros nomes e outros heróis.', cam: [-57.5, -25, 4.2], at: [-57.635, -25.282], s: 'r', img: { i: 1, at: [-59.8, -25.8], s: 'l' } }

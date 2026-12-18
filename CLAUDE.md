@@ -35,7 +35,7 @@ O dono do projeto não programa. O Claude faz o trabalho criativo e técnico; o 
 | `GUIA-DOS-CONTOS.md` | Método de escrita, lista de verificação e resumo técnico dos campos. |
 | `countries*.json`, `states.json`, `flags*` | Dados do mapa e das bandeiras, gerados pelos scripts em `build/`. |
 | `rivers.json`, `relief.json`, `climate.json` | Camadas de rios, relevo e clima (Natural Earth e Köppen), ligadas em Aparência. |
-| `hist/*.json` | Fronteiras históricas de 500 a.C. a 1994, de _historical-basemaps_ (André Ourednik, **GPL-3.0**; veja `hist/LEIAME.md`). Geradas por `node build/hist_build.js <pasta>`, com nomes traduzidos em `build/hist_nomes.js`. |
+| `hist/*.json` | Fronteiras históricas de 500 a.C. a 1994, de _historical-basemaps_ (André Ourednik, **GPL-3.0**; veja `hist/LEIAME.md`). Geradas por `node build/hist_build.js <pasta>`, com nomes traduzidos em `build/hist_nomes.js` e erros da origem corrigidos em `FIX` (ex.: 1880, Império do Brasil). A África de 1900 está incompleta na origem: use 1914. |
 | `geo.json` | Indicadores do Banco Mundial (CC BY 4.0) e áreas em disputa (Natural Earth). Gerado por `python build/geo_build.py <pasta_wb> <disputed.geojson>`. |
 | `img/` | Capas (`img/capas/`, créditos em `CREDITOS.md`) e imagens de cada conto. |
 | `tests/` | Testes automáticos com Playwright (veja abaixo). |
@@ -64,7 +64,8 @@ O dono do projeto não programa. O Claude faz o trabalho criativo e técnico; o 
 - **Contos:**
   - `ST` guarda o conto aberto (`ST.s`) e o capítulo atual (`ST.i`); `goStep(i)` troca de capítulo;
   - cada capítulo tem `cam`, `hl`, `zones`, `lines`, `marks`, `img`, `q`, `box` e `quiz`;
-  - `lay: ['rios','relevo','clima']` liga camadas no capítulo (ou no conto inteiro); `hist: 1492` põe o mapa político daquele ano por baixo;
+  - `lay: ['rios','relevo','clima']` liga camadas no capítulo (ou no conto inteiro);
+  - fronteiras de época: `hist: 1492` no conto, no capítulo ou num trecho do roteiro (`hist: 0` volta às de hoje). O mapa de hoje fica por baixo, com as fronteiras atuais tracejadas; a troca é gradual (`storyHistFrame`, `drawStoryHist`). A legenda diz o ano e tem um botão para alternar (`ST.hv`, até o próximo trecho). O padrão é o mapa de hoje: use só onde a fronteira antiga explica algo;
   - trechos `mw: 1` do roteiro são o "Enquanto isso, no mundo…": um acontecimento de outro lugar na mesma época, com `mk` (estrela no mapa).
 - **Modo filme ("Assistir"):**
   - só para contos com `beats` em todos os capítulos;
@@ -89,6 +90,7 @@ node tests/tempo.js U               # linha do tempo
 node tests/geo.js U                 # geopolítica
 node tests/camadas.js               # rios, relevo e clima (LAYS=tRelevo,... com os ids das caixas)
 node tests/proj.js; node tests/srs.js   # projeção azimutal e arrastar país; repetição espaçada
+node tests/fronteiras.js            # botão das fronteiras de época num conto
 ```
 
 Depois de mudar um roteiro (`beats`), **inspecione as capturas** de todos os trechos alterados no computador (`D`) e no celular (`M`). Nenhuma janela pode cobrir o lugar de que o texto fala nem outra janela. O usuário pediu essa conferência visual.
@@ -103,24 +105,10 @@ Depois de mudar um roteiro (`beats`), **inspecione as capturas** de todos os tre
 
 ## Pendências
 
-1. **Imagens que faltam.** Na nuvem, o Wikimedia bloqueava os downloads com erro 429.
-   - Rode `tools/baixar-imagens.sh` e **olhe cada imagem** em `img/_novas/` antes de usar. Reduza com `build/img_prep.py`, escreva a legenda pelo guia (o que olhar e quando foi feita) e ponha no roteiro (`beats`, com `img: {i, at, s}`), com moldura (`fr`) e título curto (`tl`).
-   - **Tordesilhas:**
-     - Cabral: desembarque em Porto Seguro, pintura de Oscar Pereira da Silva. Capítulo 7, moldura `quadro`.
-     - Primeira Missa no Brasil (Victor Meirelles, 1860): alternativa para o capítulo 7, mostra os tupiniquins.
-     - Batalha dos Guararapes (Victor Meirelles): capítulo 9, os holandeses.
-     - Ortelius, Maris Pacifici (1589): capítulo 8, as Molucas e o Pacífico, moldura `mapa`.
-   - **Canudos** (o usuário pediu mais imagens neste conto):
-     - desenho de Antônio Conselheiro da _Revista Illustrada_ (1897): capítulo 2;
-     - major Febrônio de Brito: capítulo 7;
-     - o canhão "Matadeira" e o alto comando da 4ª expedição: capítulo 9;
-     - jagunço preso e prisão de jagunços pela cavalaria: capítulo 10;
-     - chegada das tropas a Salvador: epílogo.
-   - **Procurar no Commons:**
-     - retrato do coronel Moreira César (capítulo 8);
-     - _Proclamação da República_, de Benedito Calixto (1893) (capítulo 3);
-     - foto da seca de 1877–1879 ("flagelados da seca") (capítulo 3);
-     - retrato de Euclides da Cunha (epílogo).
+1. **Imagens ainda possíveis** (as principais já entraram em Tordesilhas e Canudos). Busque com `tools/commons.py` e **olhe cada imagem** antes de usar; reduza com `build/img_prep.py`, escreva a legenda pelo guia e ponha no roteiro (`img: {i, at, s}`, com `fr` e `tl`).
+   - Canudos, capítulo 3: _Proclamação da República_, de Benedito Calixto (1893), e uma foto da seca de 1877–1879 (a busca do Commons estava sobrecarregada).
+   - Canudos: Febrônio de Brito, o canhão "Matadeira" e o "jagunço preso" só existem no Commons em versões pequenas (200 a 280 px). A foto "Chegada das forças… na Bahia" tem data (1902) e lugar duvidosos: não use sem confirmar.
+   - Tordesilhas: _Primeira Missa no Brasil_ (Victor Meirelles, 1860) ficou de fora; o capítulo 7 já tem o desembarque de Cabral.
 2. **Próximos contos:** estão em `STORIES_SOON`. Cada um precisa de texto pelo guia, roteiro `beats`, imagens e quiz.
 3. **Ideias do usuário ainda não feitas:**
    - mapa de satélite (Blue Marble), adiado por enquanto;

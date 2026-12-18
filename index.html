@@ -39,6 +39,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-v
 #cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;display:block}
 #cv.drag{cursor:grabbing}#cv.pick{cursor:crosshair}
 #legend{position:absolute;right:16px;top:16px;z-index:2;max-width:min(560px,calc(100% - 32px));background:var(--glass);backdrop-filter:blur(6px);color:#eef4f9;border-radius:14px;padding:9px 12px;font-size:12.5px;border:1px solid rgba(255,255,255,.12)}#legend .lgc button{all:unset;display:flex;align-items:center;gap:7px;cursor:pointer;border-radius:6px;padding:1px 4px}#legend .lgc button:hover,#legend .lgc button.on{background:rgba(255,255,255,.14)}#legend .lgc button.on{font-weight:600}
+#legend .lgt{all:unset;cursor:pointer;display:inline-block;margin-top:7px;padding:5px 11px;border-radius:999px;background:#2f7fd8;color:#fff;font:600 12px Inter,sans-serif}#legend .lgt:hover{background:#3d8fe8}#legend .lgt:focus-visible{outline:2px solid #fff;outline-offset:2px}
 #legend b{font:600 11px Inter,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#a9bccc;display:block;margin-bottom:5px}#legend p{margin:5px 0 0;color:#c5d3df;font-size:12px}#legend .lgb+.lgb{margin-top:9px;padding-top:9px;border-top:1px solid rgba(255,255,255,.12)}
 .lgr{display:flex;gap:0}.lgr span{display:flex;flex-direction:column;gap:3px;font-size:11.5px;min-width:0;flex:1}.lgr i{height:10px;display:block}.lgr span:first-child i{border-radius:5px 0 0 5px}.lgr span:last-child i{border-radius:0 5px 5px 0}
 .lgc{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 12px}.lgc span{display:flex;align-items:center;gap:7px}.lgc i{width:14px;height:14px;border-radius:4px;flex:none}
@@ -409,7 +410,7 @@ body.cine #wins,body.cine #show,body.cine #where{display:none!important}
 #cImg .qm{all:unset;flex:none;width:22px;height:22px;border-radius:50%;background:#fff;color:#122033;font:700 13px Inter,sans-serif;display:grid;place-items:center;cursor:help;box-shadow:0 2px 6px rgba(0,0,0,.35)}
 #cImg .cdesc{display:none;position:absolute;top:calc(100% + 8px);left:50%;translate:-50% 0;width:min(330px,86vw);background:#fff;color:#122033;border-radius:12px;padding:11px 13px;font:13.5px/1.45 Inter,sans-serif;box-shadow:0 12px 30px rgba(0,0,0,.45);z-index:2;text-align:left}
 #cImg .cdesc small{display:block;color:#5a6a7a;margin-top:6px;font-size:11.5px}
-#cImg .cap:hover .cdesc,#cImg .cap.open .cdesc{display:block}
+#cImg .cap.open .cdesc{display:block}@media (hover:hover){#cImg .cap:hover .cdesc{display:block}}
 /* molduras: quadro (pintura), foto, doc (manuscrito), mapa antigo, figurinha */
 .f-quadro .fr{padding:10px;border-radius:2px;background:linear-gradient(135deg,#5e3a0c,#d4a24a 16%,#7c5016 34%,#f0cf7f 52%,#8a5a1c 70%,#c99640 86%,#5e3a0c);box-shadow:0 16px 34px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,230,160,.55),inset 0 0 0 4px rgba(70,40,5,.35)}
 .f-quadro img{outline:2px solid #2a1805}
@@ -704,11 +705,12 @@ function draw(){
  VIS=f=>!cull||d3.geoDistance(cull.c,f.bc)<cull.vr+f.br;
  const dh=S.mode==='demo'?demoHl():null;
  const fillOf=f=>{if(S.mode==='geo')return GEO.tab==='map'?geoCol(f.properties.kind?'BRA':f.properties.id,st):st.off;let c=landOf(f,st);if(dh){const id=f.properties.kind?'BRA':f.properties.id;c=dh[id]||st.off}if(bl)c=bl.has(f.properties.kind?'BRA':f.properties.id)?'#ff5a36':st.off;if(Q.on&&Q.state!=='ask'&&f===Q.target)c='#ff5a36';if(S.mode==='quiz'&&Q.prog&&!Q.started)c=(Q.scope==='BR'?!!f.properties.kind:!f.properties.kind&&(!Q.scope||f.properties.reg===Q.scope))?PROGC[srsSt(srsKey(f))]:st.off;return c};
- const SL=storyHist();
- if(S.mode==='hist'||SL){for(const f of F){if(!VIS(f))continue;ctx.beginPath();path(geo(f));ctx.fillStyle=st.off;ctx.fill()}drawHist(st,SL)}
+ const SL=S.mode==='story'&&ST.s?storyHistFrame():null;SLA=!!SL;
+ if(S.mode==='hist'){for(const f of F){if(!VIS(f))continue;ctx.beginPath();path(geo(f));ctx.fillStyle=st.off;ctx.fill()}drawHist(st)}
  else for(const f of F){if(!VIS(f))continue;ctx.beginPath();path(geo(f));ctx.fillStyle=fillOf(f);ctx.fill();ctx.strokeStyle=st.border;ctx.lineWidth=.6;ctx.stroke()}
- if(S.states&&S.mode!=='hist'&&!SL)for(const f of SF){if(!VIS(f))continue;ctx.beginPath();path(f);ctx.fillStyle=fillOf(f);ctx.fill();ctx.strokeStyle=st.sborder;ctx.lineWidth=.8;ctx.stroke()}
+ if(S.states&&S.mode!=='hist')for(const f of SF){if(!VIS(f))continue;ctx.beginPath();path(f);ctx.fillStyle=fillOf(f);ctx.fill();ctx.strokeStyle=st.sborder;ctx.lineWidth=.8;ctx.stroke()}
  if(S.mode==='geo'&&GEO.tab==='map'&&GEO.selC&&byId[GEO.selC]){ctx.beginPath();path(geo(byId[GEO.selC]));ctx.strokeStyle='#fff';ctx.lineWidth=4;ctx.stroke();ctx.strokeStyle='#1d2b3a';ctx.lineWidth=1.8;ctx.stroke()}
+ if(SL)drawStoryHist(st,SL);
  if(layOn('clima'))drawClimate();
  if(layOn('relevo'))drawRelief();
  if(layOn('rios'))drawRivers();
@@ -719,7 +721,7 @@ function draw(){
  if(S.tissot){ctx.fillStyle='rgba(255,90,54,.45)';ctx.strokeStyle='#fff';ctx.lineWidth=1;for(const c of tissot){ctx.beginPath();path(c);ctx.fill();ctx.stroke()}}
  if(S.lines)drawLines();
  if(B.key==='azi'&&resting()&&S.mode!=='story')drawAzi();
- LBOX=[];if(S.mode==='hist'||SL)histLabels(R,SL);else if(S.labels&&!Q.on&&!(S.mode==='geo'&&GEO.tab!=='map'))drawLabels(R);
+ LBOX=[];if(S.mode==='hist')histLabels(R);else if(SL&&SL.cur&&SL.e>.5)histLabels(R,SL.cur);else if(S.labels&&!Q.on&&!(S.mode==='geo'&&GEO.tab!=='map'))drawLabels(R);
  if(layOn('rios')&&!Q.on)drawRivLabels();
  legendUI();
  if(S.mode==='story')drawStory();
@@ -816,20 +818,45 @@ function histGo(i){
 }
 function histHit(px,py){const ll=unproj(px,py);if(!ll||!HIST.cur)return null;
  for(let i=HIST.cur.length-1;i>=0;i--){const f=HIST.cur[i],b=f.bb;if(ll[1]<b[0][1]-.5||ll[1]>b[1][1]+.5)continue;if(b[0][0]<=b[1][0]&&(ll[0]<b[0][0]-.5||ll[0]>b[1][0]+.5))continue;if(d3.geoContains(f.g,ll))return f}return null}
-// conto com mapa de época (campo hist no capítulo ou no conto): a lista de territórios daquele ano, se já carregada
-function storyHist(){if(S.mode!=='story'||!ST.s)return null;const y=(storyStep()||{}).hist||ST.s.hist;if(!y)return null;const k=String(y).replace(/^-/,'bc');if(!HIST.data[k]){histLoad(k);return null}return HIST.data[k]}
-function drawHist(st,SL){
+// Contos com fronteiras de época: campo hist no conto, no capítulo ou num trecho do roteiro (hist: 0 volta às de hoje).
+// O mapa de hoje continua por baixo, com as fronteiras atuais em traço fino, para o leitor se situar; a troca é gradual.
+// O botão da legenda (ST.hv) alterna entre as fronteiras da época e as de hoje até o próximo trecho ou capítulo.
+const HS={k:null,pk:null,t0:0,a:0};let SLA=false;
+const hkey=y=>y?String(y).replace(/^-/,'bc'):null;
+function storyHistAuto(){const st=storyStep()||{};let y=st.hist!=null?st.hist:(ST.s.hist||0);
+ // um trecho "Enquanto isso" muda as fronteiras só durante ele, como a câmera
+ if(CIN.on){const L=cineList(st);for(let j=Math.min(CIN.k,L.length-1);j>=0;j--)if(L[j]&&L[j].hist!=null&&(!L[j].mw||j===CIN.k)){y=L[j].hist;break}}
+ return y}
+function storyHistOffer(){const st=storyStep()||{},a=storyHistAuto();if(a)return a;if(st.hist)return st.hist;for(const b of st.beats||[])if(b.hist)return b.hist;return ST.s.hist||0}
+function storyHistY(){if(S.mode!=='story'||!ST.s)return 0;if(ST.hv!=null)return ST.hv?storyHistOffer():0;return storyHistAuto()}
+function storyHistFrame(){
+ const k=hkey(storyHistY()),now=performance.now();if(k!==HS.k){HS.pk=HS.k;HS.k=k;HS.t0=now}
+ // enquanto o arquivo do ano carrega, a troca ainda não começou
+ if(k&&!HIST.data[k]){histLoad(k);HS.t0=now}
+ const e=clamp((now-HS.t0)/900,0,1);if(e<1)req();
+ const cur=k&&HIST.data[k],prev=e<1&&HS.pk&&HIST.data[HS.pk];
+ return cur||prev?{cur,prev,e}:null}
+function drawStoryHist(st,H){
+ const one=(L,a)=>{if(!L||a<=.01)return;ctx.globalAlpha=a;for(const f of L){if(!f.bb)continue;ctx.beginPath();path(f.g);ctx.fillStyle=histCol(f.k);ctx.fill()}
+  ctx.lineWidth=.8;ctx.strokeStyle=st.border;for(const f of L){ctx.beginPath();path(f.g);ctx.setLineDash(f.pr===1?[3,3]:[]);ctx.stroke()}ctx.setLineDash([]);ctx.globalAlpha=1};
+ const ee=H.e*H.e*(3-2*H.e);HS.a=H.cur?(H.prev?1:ee):1-ee;
+ if(H.prev)one(H.prev,.9*(1-ee));if(H.cur)one(H.cur,.9*ee);
+ // as fronteiras de hoje ficam por cima, em traço fino
+ const a=.6*(H.cur?(H.prev?1:ee):1-ee);if(a<=.02)return;
+ ctx.globalAlpha=a;ctx.setLineDash([2,3]);ctx.lineWidth=1;ctx.strokeStyle=sty()==='noite'?'#cfe3f5':'#34414e';
+ for(const f of F){if(!VIS(f))continue;ctx.beginPath();path(geo(f));ctx.stroke()}ctx.setLineDash([]);ctx.globalAlpha=1}
+function drawHist(st){
  const one=(L,a)=>{if(!L||a<=0)return;ctx.globalAlpha=a;for(const f of L){ctx.beginPath();path(f.g);ctx.fillStyle=histCol(f.k);ctx.fill()}
   ctx.lineWidth=.7;ctx.strokeStyle=st.border;for(const f of L){ctx.beginPath();path(f.g);ctx.setLineDash(f.pr===1?[3,3]:[]);ctx.stroke()}ctx.setLineDash([]);ctx.globalAlpha=1};
- if(SL){one(SL,.8);return}
  if(HIST.e<1)one(HIST.prev,1-HIST.e);one(HIST.cur,HIST.e);
  const ol=(f,c,w)=>{if(!f)return;ctx.beginPath();path(f.g);ctx.strokeStyle=c;ctx.lineWidth=w;ctx.stroke()};
  if(HIST.hover&&HIST.hover!==HIST.sel)ol(HIST.hover,sty()==='noite'?'#9fd3f5':st.lab,1.5);
  if(HIST.sel){ol(HIST.sel,'#fff',4.5);ol(HIST.sel,'#ff5a36',2.2)}
 }
 function histLabels(R,SL){
- const L=SL||HIST.cur;if(!L||(!SL&&HIST.e<.5))return;const r2=R*R;
- for(const f of L){const a=f.sr*r2;if(a<1400)continue;if(!visible(f.lp))continue;const xy=pr(f.lp);if(!xy||!isFinite(xy[0]))continue;
+ const L=SL||HIST.cur;if(!L||(!SL&&HIST.e<.5))return;const r2=R*R,amin=SL?5200:1400;
+ // nos contos, só os nomes dos territórios maiores: o texto e os alfinetes têm a prioridade
+ for(const f of L){const a=f.sr*r2;if(a<amin)continue;if(!visible(f.lp))continue;const xy=pr(f.lp);if(!xy||!isFinite(xy[0]))continue;
   const size=a>20000?14:a>6000?13:12;ctx.font=`500 ${size}px Inter, system-ui, sans-serif`;const w=ctx.measureText(f.n).width+6,h=size+4,b=[xy[0]-w/2,xy[1]-h/2,xy[0]+w/2,xy[1]+h/2];
   if(b[0]<0||b[2]>W||LBOX.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]))continue;LBOX.push(b);text(f.n,xy[0],xy[1],size)}
 }
@@ -1052,12 +1079,14 @@ function climLegend(){return `<div class="lgb"><b>Clima (Köppen, 1991–2020)</
 // legenda das camadas ligadas, no canto do mapa
 let legKey='';
 function legendUI(){
- const k=(S.mode==='story'&&W<760?'':['relevo','clima'].filter(layOn).join(','))+'|'+sty();if(k===legKey)return;legKey=k;const el=$('#legend');
+ const hy=S.mode==='story'&&ST.s?storyHistY():0,ho=S.mode==='story'&&ST.s?storyHistOffer():0;
+ const k=(S.mode==='story'&&W<760?'':['relevo','clima'].filter(layOn).join(','))+'|'+sty()+'|'+hy+'|'+ho;if(k===legKey)return;legKey=k;const el=$('#legend');
  const base=d3.color(sty()==='natural'?'#86a65a':sty()==='noite'?'#2e425a':'#ebe7de');
  const stack=n=>{const c=d3.rgb(base),t=sty()==='noite'?[170,205,240,.06]:[105,70,35,.1];let a=0;for(let i=0;i<n;i++)a=1-(1-a)*(1-t[3]);return d3.rgb(c.r*(1-a)+t[0]*a,c.g*(1-a)+t[1]*a,c.b*(1-a)+t[2]*a).formatHex()};
  let h='';
  if(k.split('|')[0].includes('relevo'))h+=`<div class="lgb"><b>Altitude</b><div class="lgr">${['0','200','500','1.000','2.000','3.000','4.500 m'].map((v,i)=>`<span><i style="background:${stack(i)}"></i>${v}</span>`).join('')}</div><p>Mar mais claro: a plataforma continental, com menos de 200 m de profundidade.</p></div>`;
  if(k.split('|')[0].includes('clima')&&PHY.clim)h+=climLegend();
+ if(ho){const yl=hyLabel(hkey(hy||ho));h+=`<div class="lgb lgh">${W<760?'':`<b>Fronteiras</b><p>${hy?`As cores mostram as fronteiras de ${esc(yl)}, aproximadas. O tracejado fino são as fronteiras de hoje.`:'O mapa mostra as fronteiras de hoje.'}</p>`}<button class="lgt" data-hv="${hy?0:1}">${hy?'Ver as fronteiras de hoje':'Ver as fronteiras de '+esc(yl)}</button></div>`}
  el.innerHTML=h;el.hidden=!h;const az=$('#aziBox');el.style.top=(az.hidden?16:az.offsetHeight+28)+'px';
 }
 function drawLines(){
@@ -1298,7 +1327,7 @@ function stepEls(st){
 }
 function drawEl(el,e,a){
  const o=el.o;ctx.globalAlpha=a;
- if(el.t==='hl'){const f=byId[o];if(!f)return;const col=HLC[el.col]||HLC.s,fa=clamp((180-S.k)/120,0,1)*(el.col&&el.col!=='s'?.24:.2);
+ if(el.t==='hl'){const f=byId[o];if(!f)return;const col=HLC[el.col]||HLC.s,fa=clamp((180-S.k)/120,0,1)*(el.col&&el.col!=='s'?.24:.2)*(SLA?1-.6*HS.a:1);
   ctx.beginPath();path(geo(f));if(fa>0){const c=d3.color(col);c.opacity=fa;ctx.fillStyle=c+'';ctx.fill()}ctx.strokeStyle=col;ctx.lineWidth=2.2;ctx.stroke();return}
  if(el.t==='z'){const z=o;
   ctx.beginPath();path(z.poly?polyOf(z):d3.geoCircle().center(z.c).radius(z.r).precision(3)());ctx.fillStyle=z.k?ZC[z.k][0]:z.poly?'rgba(214,47,31,.14)':z.town?'rgba(214,190,150,.45)':'rgba(255,90,54,.2)';ctx.fill();
@@ -1579,13 +1608,13 @@ function openStory(id,i=0){
  const s=STORIES.find(x=>x.id===id);if(!s)return;
  try{history.replaceState(null,'','#'+id)}catch(e){}
  if(S.mode!=='story'){S.mode='story';Q.on=false}
- ST.s=s;ST.qa={};ST.fresh=true;ST.prev=null;ST.keep=new Set();ST.e=0;ST.t0=Infinity;shadeC_reset();miniKey='';if(ST.st0==null)ST.st0=S.states;S.states=true;ui();buildTrack();goStep(i);
+ ST.s=s;ST.qa={};ST.fresh=true;HS.k=HS.pk=null;ST.prev=null;ST.keep=new Set();ST.e=0;ST.t0=Infinity;shadeC_reset();miniKey='';if(ST.st0==null)ST.st0=S.states;S.states=true;ui();buildTrack();goStep(i);
 }
 function goStep(i){
  const s=ST.s;if(!s)return;const was=ST.fresh?null:storyStep();ST.fresh=false;ST.i=clamp(i,0,s.steps.length-1);const st=storyStep();
  if(was===st)return;
  ST.prev=was;ST.prevT=performance.now();const pk=new Set(stepEls(was).map(x=>x.k));ST.keep=new Set(stepEls(st).map(x=>x.k).filter(k=>pk.has(k)));
- ST.e=0;ST.im=0;ST.t0=Infinity;S.sel=null;S.story={id:s.id,i:ST.i};save();showPanel();$('#pc').scrollTop=0;updTrack();
+ ST.e=0;ST.im=0;ST.t0=Infinity;ST.hv=null;S.sel=null;S.story={id:s.id,i:ST.i};save();showPanel();$('#pc').scrollTop=0;updTrack();
  const start=()=>{ST.t0=performance.now();req()};
  ttsStop();if(CIN.on){start();cineEnter();return}
  if(S.ttsAuto&&!cineOK(s))setTimeout(()=>{if(ST.s&&storyStep()===st)ttsPlay()},450);
@@ -1985,7 +2014,7 @@ function cineSay(){
 }
 function cineBeat(r){
  const st=storyStep();if(!st)return;const L=cineList(st);r=clamp(r,0,L.length-1);
- cineHush();CIN.hold=CIN.held=false;const now=performance.now();
+ cineHush();CIN.hold=CIN.held=false;ST.hv=null;const now=performance.now();
  for(let j=0;j<L.length;j++){if(j>r)CIN.bt[j]=null;else if(j<r&&CIN.bt[j]==null)CIN.bt[j]=-1e9}
  if(r===0&&CIN.k>0)cineHead();
  CIN.bt[r]=now;CIN.last=now;CIN.k=r;CIN.c=0;CIN.done=false;cEnd.hidden=true;
@@ -2089,7 +2118,7 @@ const IC_CHEV='<svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
  IC_GLOBE='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>',
  IC_TARGET='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>';
 // a janela inicial é um menu
-const APP_VER='23',APP_DATE='dezembro de 2026';
+const APP_VER='24',APP_DATE='dezembro de 2026';
 const IC_RULER='<svg class="i" viewBox="0 0 24 24"><path d="M3 16.5 16.5 3 21 7.5 7.5 21z"/><path d="m7 12.5 2 2M9.8 9.7l2.6 2.6M12.6 6.9l2 2"/></svg>',
  IC_BR='<svg class="i" viewBox="0 0 24 24"><path d="M4 9.5 9 4l6 1.5 5 4.5-2 6-6.5 4.5L6 17z"/><path d="M9 4.2 11 11l-5 6M11 11l7.8-1M11 11l1.5 9.4"/></svg>',
  IC_PAL='<svg class="i" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.1" fill="currentColor"/><circle cx="10" cy="7.5" r="1.1" fill="currentColor"/><circle cx="14.6" cy="7.5" r="1.1" fill="currentColor"/></svg>';
@@ -2224,7 +2253,7 @@ ph.addEventListener('dblclick',()=>{S.pf=null;save();placePanel();resize()});
 $('#dock').onclick=()=>{S.pf=S.pf?null:[12,12];save();placePanel();resize()};
 
 $('#hbar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.hy)histGo(HIST.i+(+b.dataset.hy));else if(b.dataset.hj!=null)histGo(+b.dataset.hj)});
-$('#legend').addEventListener('click',e=>{const b=e.target.closest('[data-cl]');if(!b)return;climHl=climHl===b.dataset.cl?'':b.dataset.cl;legKey='';req()});
+$('#legend').addEventListener('click',e=>{const hv=e.target.closest('[data-hv]');if(hv){ST.hv=hv.dataset.hv==='1';legKey='';req();return}const b=e.target.closest('[data-cl]');if(!b)return;climHl=climHl===b.dataset.cl?'':b.dataset.cl;legKey='';req()});
 $('#aziBox').addEventListener('click',e=>{const b=e.target.closest('[data-az]');if(!b||!resting())return;const c=AZC[+b.dataset.az];camTo(c[1],c[2],1)});
 /* ---------- layers ---------- */
 const lay=$('#layers'),lb=$('#layersBtn');

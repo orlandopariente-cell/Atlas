@@ -64,6 +64,7 @@ Os princípios de multimídia de Richard Mayer se aplicam direto ao Atlas:
 - **Pelo menos uma imagem por capítulo**, sempre que houver uma boa. No modo filme cabem duas ou três, uma por beat, se cada uma mostrar algo que o texto conta naquele momento: o rosto do personagem, a cena, o documento, o mapa da época. O leitor pediu mais imagens: na dúvida entre uma imagem boa e nenhuma, use.
 - **A legenda diz o que olhar** e quando a imagem foi feita. Muitas pinturas famosas foram feitas séculos depois do fato: diga isso, porque é uma recriação, não uma fotografia ("pintada em 1860, 360 anos depois").
 - **Preferência por domínio público** (obras antigas, quase sempre o caso em história), com crédito completo. O repositório do projeto é público.
+- **Fronteiras de hoje por padrão.** O leitor se situa pelo mapa atual. Troque para as fronteiras da época (`hist` num beat) só no trecho em que a fronteira antiga explica algo (Castela e Aragão separadas, o Brasil português colado no litoral, a África repartida) e volte depois (`hist: 0`). Diga no texto de que ano é o mapa quando ele for muito diferente do ano da cena, e confira o que o mapa mostra ali: os dados são aproximados e, em alguns lugares, contradizem o texto (no Acre de 1900, por exemplo). Nesses casos, não use.
 
 ### O modo filme
 
@@ -174,6 +175,8 @@ Exemplo, antes: "Com a República, os municípios da Bahia passaram a cobrar nov
 | `b`, `out`, `c: 1` | elementos do mapa | Beat em que aparece, beat em que sai, só no modo filme |
 | `img: [{f, c, a, fr, tl}]` | capítulo | `fr`: moldura (quadro, foto, doc, mapa, figurinha); `tl`: título curto |
 | `v` | linhas | Veículo na ponta da seta: `nau`, `vapor`, `trem`, `tropa`, `pe`, `canoa`. Use em todo deslocamento |
+| `hist` | conto, capítulo ou beat | Fronteiras de época (um ano da pasta `hist/`). No beat, vale dali em diante; `hist: 0` volta às de hoje; num beat `mw`, só durante ele. A legenda ganha um botão para alternar |
+| `lay` | conto ou capítulo | Camadas: `rios`, `relevo`, `clima` |
 | `pin: {p, n}` | conto | Lugar principal, sempre visível com ícone de cidade. No capítulo: `nopin: 1`, `pinB`, `pinN`, `pinAt` |
 
 Os campos de mapa (`cam`, `hl`, `zones`, `lines`, `marks`) estão descritos no começo de `stories.js`.
