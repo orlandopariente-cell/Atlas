@@ -2,7 +2,7 @@
    cam: [longitude, latitude, zoom]
    hl: siglas de estados ou códigos de países em destaque
    zones: áreas circulares {c:[lon,lat], r: raio em graus, n: nome}
-   lines: {p:[[lon,lat],...], k:'s' sertanejos | 'r' República | 'w' rio | 'm' rota neutra, n: rótulo, d: atraso 0..1, arrow:false}
+   lines: {p:[[lon,lat],...], k:'s' sertanejos | 'r' República | 'w' rio | 'm' rota neutra | 't' linha de telégrafo (com postes), n: rótulo, d: atraso 0..1, arrow:false}
    marks: {p:[lon,lat], n: nome, k:'city'|'star'|'battle'|'cap'|'church', at:'r'|'l'|'t'|'b'}
    zones também aceitam town: 1 (casinhas) ou 2 (cidade incendiada); lines aceitam at (0..1, posição do rótulo) ou np:[lon,lat]
    kind: 'intro' | 'epi' (ficam fora do eixo do tempo); tt: ano decimal ou [início, fim] para posicionar na linha do tempo
@@ -1277,6 +1277,163 @@ window.STORIES = [
   marks: [{ p: [-65.34, -10.78], n: 'Guajará-Mirim', k: 'city', at: 'r', b: 3 }]
  }
  ]
+},
+{
+ id: 'rondon', cover: 'img/capas/rondon.jpg', thumb: 'img/capas/rondon-p.jpg', group: 'Rondônia', y0: 1907,
+ title: 'Rondon e a linha do telégrafo',
+ period: '1907–1915',
+ place: 'De Cuiabá a Porto Velho',
+ lead: 'A comissão chefiada por Cândido Rondon abriu caminho e estendeu fios de telégrafo pela floresta, fez contato com povos indígenas e acabou dando nome ao estado.',
+ ask: 'Por que o governo mandou estender um fio de telégrafo pela floresta, e o que ficou dele?',
+ pin: { p: [-63.9, -8.76], n: 'Porto Velho' },
+ legend: { t: 'Linha telegráfica', w: 'Rio', m: 'Trajeto' },
+ lay: ['rios'],
+ sources: 'Todd A. Diacon, _Stringing Together a Nation: Cândido Mariano da Silva Rondon and the Construction of a Modern Brazil, 1906–1930_ (2004); Larry Rohter, _Rondon: uma biografia_ (2019); Laura Antunes Maciel, _A nação por um fio: caminhos, práticas e imagens da Comissão Rondon_ (1998); Theodore Roosevelt, _Through the Brazilian Wilderness_ (1914); Claude Lévi-Strauss, _Tristes trópicos_ (1955).',
+ steps: [
+ {
+  kind: 'intro', y: 'hoje', t: 'Cidades na beira de um fio',
+  beats: [
+   { t: 'Quem cruza Rondônia hoje pela rodovia BR-364, de sul a norte, passa por Vilhena, Pimenta Bueno, Ji-Paraná, Jaru e Ariquemes, até chegar a Porto Velho, a capital, na beira do rio Madeira.', cam: [-62.2, -10.7, 12], at: [-60.5, -9.6], s: 'r' },
+   { t: 'Algumas dessas cidades, como Vilhena e Ji-Paraná, nasceram em volta de estações de [[telégrafo|aparelho que mandava mensagens por um fio elétrico, em pulsos curtos e longos: o código Morse]], casas simples no meio da mata, ligadas por um fio esticado em postes.', at: [-60.4, -11.5], s: 'r' },
+   { np: 1, t: 'Esse fio foi estendido entre 1907 e 1915 por uma comissão do Exército chefiada por Cândido Rondon. O nome do estado, Rondônia, é uma homenagem a ele.', at: [-60.2, -12.4], s: 'r', img: { i: 0, at: [-65.2, -11.6], s: 'l' } },
+   { ask: 1 }
+  ],
+  img: [{ f: 'img/rondon/retrato.jpg', fr: 'foto', tl: 'Cândido Rondon, c. 1910', c: 'Cândido Mariano da Silva Rondon, oficial do Exército, fotografado por volta de 1910, na época em que chefiava a comissão do telégrafo.', a: 'Autor desconhecido, c. 1910 · domínio público, via Wikimedia Commons' }],
+  cam: [-62.2, -10.7, 12],
+  hl: [{ id: 'RO', k: 'o' }],
+  lines: [{ k: 't', n: 'Linha telegráfica (traçado aprox.)', b: 2, at: .55, p: [[-60.135, -12.74], [-60.7, -12.2], [-61.19, -11.67], [-61.5, -11.3], [-61.95, -10.885], [-62.466, -10.439], [-63.04, -9.913], [-63.5, -9.3], [-63.95, -8.8]] }],
+  marks: [{ p: [-60.135, -12.74], n: 'Vilhena', k: 'city', at: 'l' }, { p: [-61.19, -11.67], n: 'Pimenta Bueno', k: 'city', at: 'l' }, { p: [-61.95, -10.885], n: 'Ji-Paraná', k: 'city', at: 'l' }, { p: [-62.466, -10.439], n: 'Jaru', k: 'city', at: 'l' }, { p: [-63.04, -9.913], n: 'Ariquemes', k: 'city', at: 'l' }]
+ },
+ {
+  tt: [1865, 1890], y: '1865–1890', t: 'Um menino de Mato Grosso', nopin: 1,
+  beats: [
+   { t: 'Cândido Mariano da Silva Rondon nasceu em 5 de maio de 1865 no povoado de Mimoso, perto de Cuiabá, em Mato Grosso. A mãe, Claudina, tinha antepassados [[terenas e bororos|dois povos indígenas de Mato Grosso e do atual Mato Grosso do Sul]].', cam: [-56, -15.9, 14], at: [-55.8, -16.2], s: 'r' },
+   { t: 'O pai morreu antes de ele nascer, e a mãe, quando ele tinha uns dois anos. O menino foi criado pelo avô e, a partir dos sete anos, por um tio, em Cuiabá.', at: [-56.1, -15.6], s: 'r' },
+   { np: 1, t: 'Já rapaz, foi estudar na escola militar do Rio de Janeiro, então a capital do país. Entrou por volta de 1883 (as fontes divergem) e saiu oficial do Exército, formado em matemática e ciências.', cam: [-50, -19.5, 2.6], at: [-43.2, -22.9], s: 'l' },
+   { t: 'Em 1890, voltou a Mato Grosso para trabalhar numa comissão que construía linhas de telégrafo. Era o começo de 24 anos explorando o oeste do Brasil.', cam: [-56, -15.6, 9], at: [-56.1, -15.6], s: 'r' }
+  ],
+  cam: [-56, -15.9, 14],
+  lines: [{ k: 'm', n: 'Para estudar no Rio, c. 1883', v: 'pe', b: 2, at: .5, p: [[-56.1, -15.6], [-52, -17.5], [-47.5, -20.5], [-43.2, -22.9]] }],
+  marks: [{ p: [-55.8, -16.2], n: 'Mimoso', k: 'star', at: 'r' }, { p: [-56.1, -15.6], n: 'Cuiabá', k: 'city', at: 'l', b: 1 }, { p: [-43.2, -22.9], n: 'Rio de Janeiro', k: 'cap', at: 'r', b: 2 }]
+ },
+ {
+  tt: [1903, 1907], y: '1903–1907', t: 'Um fio para a fronteira',
+  beats: [
+   { t: 'No começo do século XX, o telégrafo já ligava Cuiabá ao Rio de Janeiro. Por um fio, uma mensagem cruzava o país em minutos.', cam: [-55, -12, 2.1], at: [-56.1, -15.6], s: 'r' },
+   { t: 'Mais a noroeste, porém, ficava uma floresta enorme, sem estradas, onde o governo quase não chegava. Ali estava o Acre, que a Bolívia tinha passado ao Brasil em 1903, e o rio Madeira, onde começaria a ferrovia Madeira-Mamoré.', cam: [-65, -9.5, 5], at: [-63.5, -8.6], s: 'r' },
+   { np: 1, t: 'Em 1907, o governo criou a Comissão de Linhas Telegráficas Estratégicas de Mato Grosso ao Amazonas e pôs Rondon no comando. Estratégicas porque deviam ligar à capital uma fronteira distante.', cam: [-60, -12.2, 7], at: [-56.5, -13.5], s: 'r' },
+   { t: 'A tarefa era levar o fio de Cuiabá até Santo Antônio do Madeira, um povoado a uns 7 km de onde hoje fica Porto Velho, e mapear o caminho: rios, serras e distâncias que nenhum mapa do governo trazia.', at: [-63.95, -8.8], s: 'r' },
+   { box: 1, at: [-56.1, -15.6], s: 'r' }
+  ],
+  box: { t: 'Como funcionava o telégrafo', p: 'Num posto, o telegrafista apertava uma chave que ligava e desligava a corrente elétrica no fio. No outro posto, um aparelho marcava os pulsos, curtos e longos, que formavam letras no código Morse. Por isso a linha precisava de um fio contínuo, apoiado em postes, e de postos com gente para receber e repassar as mensagens.' },
+  cam: [-55, -12, 2.1],
+  hl: [{ id: 'AC', k: 'o', b: 1 }],
+  lines: [{ k: 'm', n: 'O fio a estender (aprox.)', b: 3, at: .45, p: [[-56.1, -15.6], [-58.28, -13.03], [-60.135, -12.74], [-61.95, -10.885], [-63.04, -9.913], [-63.95, -8.8]] }],
+  marks: [{ p: [-56.1, -15.6], n: 'Cuiabá', k: 'city', at: 'l' }, { p: [-43.2, -22.9], n: 'Rio de Janeiro', k: 'cap', at: 'r' }, { p: [-63.95, -8.8], n: 'Santo Antônio do Madeira', k: 'star', at: 'l', b: 3 }],
+  nopin: 1
+ },
+ {
+  tt: [1907, 1910], y: '1907–1910', t: 'Flechas no caminho',
+  beats: [
+   { t: 'No caminho para o noroeste, a comissão entrou nas terras dos nambiquaras, um povo indígena que vivia entre os rios Juruena e Guaporé e que tinha tido pouco contato com os brancos.', cam: [-58.3, -13.6, 20], at: [-58.3, -13.1], s: 'r' },
+   { t: 'Em 22 de outubro de 1907, uma parte da expedição foi atacada com flechas. Os relatos não concordam se uma delas acertou Rondon ou se cravou perto dele. A flecha foi guardada no Museu Nacional, no Rio de Janeiro.', at: [-59.0, -12.9], s: 'r' },
+   { np: 1, t: 'Rondon proibiu que os soldados revidassem. Ficou famosa uma frase atribuída a ele, que aparece com pequenas diferenças nas fontes:', at: [-59.6, -13.0], s: 'r' },
+   { q: 1, at: [-59.6, -13.0], s: 'r' },
+   { np: 1, t: 'Com o tempo, a comissão conseguiu contato pacífico com grupos nambiquaras. Em 1910, o governo criou o Serviço de Proteção aos Índios, o SPI, e escolheu Rondon como primeiro diretor.', at: [-60.9, -13.6], s: 'l' },
+   { box: 1, at: [-59.6, -13.0], s: 'r' }
+  ],
+  q: { t: 'Morrer, se preciso for; matar, nunca.', a: 'Lema atribuído a Rondon; a redação varia nas fontes' },
+  box: { t: 'O que foi o SPI', p: 'O Serviço de Proteção aos Índios devia proteger os povos indígenas e, ao mesmo tempo, aproximá-los da sociedade brasileira, uma ideia de integração hoje muito criticada. O SPI durou até 1967, quando foi fechado em meio a denúncias de violência e corrupção e substituído pela Funai.' },
+  cam: [-58.3, -13.6, 20],
+  zones: [{ c: [-59.6, -13.0], r: 1.3, n: 'Terras nambiquaras (aprox.)', k: 'o' }],
+  lines: [{ k: 'm', n: 'Caminho da comissão, 1907 (aprox.)', b: 1, at: .3, p: [[-56.1, -15.6], [-56.44, -14.41], [-57.5, -13.6], [-58.28, -13.03], [-59.0, -12.9]] }],
+  marks: [{ p: [-56.1, -15.6], n: 'Cuiabá', k: 'city', at: 'l' }, { p: [-59.0, -12.9], n: 'Ataque, 22 out. 1907 (lugar aprox.)', k: 'battle', at: 't', b: 1 }],
+  nopin: 1
+ },
+ {
+  tt: 1909, y: '1909', t: 'Natal no rio Madeira',
+  beats: [
+   { t: 'Em maio de 1909, Rondon começou a expedição mais longa da comissão, para achar por onde o fio poderia chegar ao rio Madeira.', cam: [-61.8, -10.5, 11], at: [-60.135, -12.74], s: 'l' },
+   { t: 'No caminho, cruzaram um rio grande que os mapas não mostravam. Como não sabiam para onde ele corria, Rondon o chamou de rio da Dúvida.', at: [-60.9, -11.0], s: 'r' },
+   { np: 1, t: 'Quando chegaram ao rio Ji-Paraná, a comida tinha acabado. Os homens fizeram canoas e desceram o rio até o Madeira, aonde chegaram no dia de Natal, 25 de dezembro de 1909.', at: [-62.3, -9.6], s: 'l' },
+   { t: 'A doença que mais pesou sobre a comissão, nessa e em outras viagens, foi a malária, transmitida por mosquitos. Muitos homens adoeceram, e muitos morreram.', at: [-62.88, -8.05], s: 't' }
+  ],
+  cam: [-61.8, -10.5, 11],
+  lines: [
+   { k: 'm', n: 'Expedição de 1909 (aprox.)', b: 0, at: .5, arrow: false, p: [[-58.28, -13.03], [-59.2, -12.85], [-60.135, -12.74], [-60.75, -12.05], [-61.4, -11.4], [-61.95, -10.885]] },
+   { k: 'w', n: 'Rio da Dúvida (aprox.)', b: 1, at: .35, arrow: false, p: [[-60.65, -12.05], [-60.85, -11.4], [-60.95, -10.6], [-60.9, -9.8], [-60.75, -9.0]] },
+   { k: 'm', n: 'De canoa, até o Natal (aprox.)', v: 'canoa', b: 2, at: .5, p: [[-61.95, -10.885], [-62.1, -10.2], [-62.25, -9.6], [-62.55, -8.9], [-62.88, -8.05]] }
+  ],
+  marks: [{ p: [-62.88, -8.05], n: 'Foz do Ji-Paraná no Madeira', k: 'star', at: 'r', b: 2 }],
+  nopin: 1
+ },
+ {
+  tt: [1910, 1914], y: '1910–1914', t: 'Postes, fio e estações',
+  beats: [
+   { t: 'Atrás dos exploradores vinham as turmas de construção. Abriam uma [[picada|caminho estreito aberto a facão no meio da mata]], fincavam postes e esticavam o fio entre eles, trecho por trecho.', cam: [-60.2, -12.2, 6.5], at: [-58.28, -13.03], s: 'b' },
+   { t: 'De tempos em tempos, a comissão erguia uma estação, uma casa onde morava um telegrafista. A de Vilhena foi aberta em 12 de outubro de 1911.', at: [-60.135, -12.74], s: 'l', img: { i: 0, at: [-58.6, -14.6], s: 'r' } },
+   { np: 1, t: 'Mais adiante surgiram as estações de Pimenta Bueno, Presidente Hermes, Presidente Pena, que hoje é Ji-Paraná, Jaru e Ariquemes. Afonso Pena e Hermes da Fonseca foram presidentes do Brasil.', cam: [-62.2, -10.6, 12], at: [-61.95, -10.885], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/rondon/estacao.jpg', fr: 'foto', tl: 'Estação de Vilhena, 1911', c: 'A estação telegráfica de Vilhena no ano em que foi aberta. Na frente da casa, de telhas e varanda de madeira, posam alguns homens e uma criança. À esquerda, ao fundo, aparecem postes.', a: 'Autor desconhecido, 1911 · domínio público, via Wikimedia Commons' }],
+  cam: [-60.2, -12.2, 6.5],
+  lines: [{ k: 't', n: 'Linha telegráfica (traçado aprox.)', at: .2, p: [[-56.1, -15.6], [-56.44, -14.41], [-57.5, -13.6], [-58.28, -13.03], [-58.75, -12.85], [-59.6, -12.75], [-60.135, -12.74], [-60.7, -12.2], [-61.19, -11.67], [-61.5, -11.3], [-61.95, -10.885], [-62.466, -10.439], [-63.04, -9.913], [-63.5, -9.3], [-63.95, -8.8]] }],
+  marks: [{ p: [-56.1, -15.6], n: 'Cuiabá', k: 'city', at: 'l' }, { p: [-60.135, -12.74], n: 'Vilhena, 1911', k: 'star', at: 'r', b: 1 }, { p: [-61.19, -11.67], n: 'Pimenta Bueno', k: 'city', at: 'l', b: 2 }, { p: [-61.95, -10.885], n: 'Presidente Pena (Ji-Paraná)', k: 'city', at: 'l', b: 2 }, { p: [-62.466, -10.439], n: 'Jaru', k: 'city', at: 'l', b: 2 }, { p: [-63.04, -9.913], n: 'Ariquemes', k: 'city', at: 'l', b: 2 }]
+ },
+ {
+  tt: 1914, y: '1913–1914', t: 'Um ex-presidente no rio da Dúvida',
+  beats: [
+   { t: 'No fim de 1913, Theodore Roosevelt, que tinha sido presidente dos Estados Unidos, chegou a Mato Grosso para uma expedição científica. Rondon foi encontrá-lo em Cáceres, no rio Paraguai.', cam: [-59.5, -12, 5.5], at: [-57.68, -16.07], s: 'r', img: { i: 0, at: [-53.5, -12.5], s: 'r' } },
+   { t: 'Em 27 de fevereiro de 1914, começaram a descer o rio da Dúvida em sete canoas, para descobrir aonde ele levava.', cam: [-60.7, -9.8, 7.5], at: [-60.65, -12.05], s: 'l', img: { off: 1 } },
+   { np: 1, t: 'Foram uns dois meses de corredeiras. Em muitas, as canoas tinham de ser arrastadas por terra. Um homem morreu afogado; outro foi morto por um companheiro, que fugiu para a mata.', at: [-60.95, -10.2], s: 'r', img: { i: 1, at: [-57.8, -9.5], s: 'r' } },
+   { t: 'Roosevelt pegou uma infecção grave na perna e quase morreu. O rio, de uns 760 km, ganhou o nome de rio Roosevelt.', at: [-60.65, -7.6], s: 'l', img: { i: 2, at: [-64.4, -7.2], s: 'l' } },
+   { mw: 1, hist: 1914, t: 'Na Europa, em 28 de julho de 1914, começou a Primeira Guerra Mundial. Um mês antes, o herdeiro do Império Austro-Húngaro tinha sido assassinado em Sarajevo. O mapa mostra a Europa em 1914.', cam: [15, 48, 4], at: [18.41, 43.86], s: 'r', mk: { p: [18.41, 43.86], n: 'Sarajevo, 1914' } }
+  ],
+  img: [
+   { f: 'img/rondon/roosevelt.jpg', fr: 'foto', tl: 'Roosevelt e Rondon, 1914', c: 'Theodore Roosevelt, à esquerda, de chapéu na mão, e Rondon, de uniforme branco, num barco. A foto é de Kermit, filho de Roosevelt, que participou da expedição.', a: 'Kermit Roosevelt, 1913–1914 · publicada em _The American Museum Journal_ (1914) · domínio público, via Wikimedia Commons' },
+   { f: 'img/rondon/canoas.jpg', fr: 'foto', tl: 'Canoas pela mata', c: 'Canoas puxadas sobre troncos por uma picada aberta na floresta, como a expedição fazia para contornar as corredeiras. Foto publicada no livro de Roosevelt sobre a viagem.', a: 'Expedição Roosevelt-Rondon, 1914 · Theodore Roosevelt, _Through the Brazilian Wilderness_ (1914) · domínio público, via Wikimedia Commons' },
+   { f: 'img/rondon/marco.jpg', fr: 'foto', tl: 'Marco do rio Roosevelt', c: 'Membros da expedição ao lado de um marco de madeira com a placa “Rio Roosevelt”, o novo nome do rio da Dúvida.', a: 'Expedição Roosevelt-Rondon, 1914 · Theodore Roosevelt, _Through the Brazilian Wilderness_ (1914) · domínio público, via Wikimedia Commons' }
+  ],
+  cam: [-59.5, -12, 5.5],
+  lines: [
+   { k: 't', n: 'Linha telegráfica', arrow: false, at: .1, p: [[-56.1, -15.6], [-56.44, -14.41], [-57.5, -13.6], [-58.28, -13.03], [-58.75, -12.85], [-59.6, -12.75], [-60.135, -12.74], [-60.7, -12.2], [-61.19, -11.67], [-61.5, -11.3], [-61.95, -10.885], [-62.466, -10.439], [-63.04, -9.913], [-63.5, -9.3], [-63.95, -8.8]] },
+   { k: 'm', n: 'De Cáceres ao rio, 1913–1914 (aprox.)', b: 0, at: .5, arrow: false, p: [[-57.68, -16.07], [-57.4, -14.6], [-57.6, -13.6], [-58.28, -13.03], [-59.6, -12.75], [-60.65, -12.05]] },
+   { k: 'm', n: 'Descida do rio da Dúvida (aprox.)', v: 'canoa', b: 1, at: .4, p: [[-60.65, -12.05], [-60.85, -11.4], [-60.95, -10.6], [-60.9, -9.8], [-60.75, -9.0], [-60.6, -8.2], [-60.65, -7.6]] }
+  ],
+  marks: [{ p: [-57.68, -16.07], n: 'Cáceres', k: 'city', at: 'l', b: 0 }],
+  nopin: 1
+ },
+ {
+  tt: 1915, y: '1915', t: 'O fio chega ao Madeira',
+  beats: [
+   { t: 'Em 1º de janeiro de 1915, a linha foi inaugurada em Santo Antônio do Madeira. Agora, uma mensagem saída da beira do Madeira podia chegar pelo fio ao Rio de Janeiro.', cam: [-59.8, -12.2, 5], at: [-63.95, -8.8], s: 'l' },
+   { t: 'No total, a comissão esticou mais de mil quilômetros de fio por uma região que, na época, se dividia entre Mato Grosso e o Amazonas: a atual Rondônia ainda não existia.', at: [-60.135, -12.74], s: 'r' },
+   { np: 1, t: 'Pelo caminho, a comissão também mapeou rios e terras e recolheu plantas, animais e objetos dos povos indígenas, que foram parar em museus como o Museu Nacional.', cam: [-50, -17, 2.2], at: [-43.2, -22.9], s: 'l' }
+  ],
+  cam: [-59.8, -12.2, 5],
+  hl: [{ id: 'RO', k: 'o', b: 1 }],
+  lines: [{ k: 't', n: 'Linha telegráfica, 1915 (traçado aprox.)', arrow: false, at: .3, p: [[-56.1, -15.6], [-56.44, -14.41], [-57.5, -13.6], [-58.28, -13.03], [-58.75, -12.85], [-59.6, -12.75], [-60.135, -12.74], [-60.7, -12.2], [-61.19, -11.67], [-61.5, -11.3], [-61.95, -10.885], [-62.466, -10.439], [-63.04, -9.913], [-63.5, -9.3], [-63.95, -8.8]] }],
+  marks: [{ p: [-63.95, -8.8], n: 'Santo Antônio, 1915', k: 'star', at: 'l' }, { p: [-56.1, -15.6], n: 'Cuiabá', k: 'city', at: 'l' }, { p: [-43.2, -22.9], n: 'Museu Nacional, Rio de Janeiro', k: 'cap', at: 'r', b: 2 }],
+  nopin: 1
+ },
+ {
+  kind: 'epi', y: 'depois', t: 'O fio caído e o nome que ficou',
+  beats: [
+   { t: 'Em 1938, o antropólogo francês Claude Lévi-Strauss viajou ao longo da linha. No livro _Tristes trópicos_, descreveu uma linha mal conservada, com o fio arriado até o chão em alguns trechos.', cam: [-62, -10.7, 10], at: [-60.135, -12.74], s: 'r' },
+   { t: 'As estações, porém, viraram povoados. Em 1943, o governo criou ali o Território Federal do Guaporé, que em 1956 passou a se chamar Rondônia, em homenagem a Rondon, ainda vivo.', at: [-62.5, -11.2], s: 'l' },
+   { t: 'Rondon morreu no Rio de Janeiro em 1958, aos 92 anos. Rondônia virou estado em 1981.', at: [-63.9, -8.76], s: 'r' },
+   { np: 1, t: 'Então, por que o fio? Para ligar ao resto do país uma fronteira distante, onde o governo quase não chegava. O que mais durou foi o caminho: os mapas, as estações que viraram cidades e um nome no mapa.', at: [-61.95, -10.885], s: 'r' }
+  ],
+  quiz: [
+   { q: 'Por que o governo quis um telégrafo de Cuiabá até o rio Madeira?', o: ['Para vender fios de telégrafo à Bolívia', 'Para ligar à capital uma fronteira distante, como o Acre e o Madeira, onde o governo quase não chegava', 'Para substituir a ferrovia Madeira-Mamoré'], a: 1, e: 'O nome da comissão dizia: linhas “estratégicas”. Elas deviam ligar ao Rio de Janeiro uma região de fronteira, perto do Acre, que o Brasil tinha acabado de receber da Bolívia.' },
+   { q: 'Por que Rondon chamou um rio de “rio da Dúvida”?', o: ['Porque não se sabia para onde ele corria', 'Porque os soldados duvidavam de Rondon', 'Porque o rio mudava de lugar a cada ano'], a: 0, e: 'Em 1909, a expedição cruzou um rio grande que os mapas não mostravam. Em 1914, a descida com Roosevelt mostrou que ele corria para o norte, e o rio ganhou o nome de rio Roosevelt.' },
+   { q: 'Por que várias cidades de Rondônia ficam ao longo de uma mesma linha?', o: ['Porque foram fundadas por bandeirantes no século XVII', 'Porque nasceram de portos no rio Guaporé', 'Porque surgiram em volta das estações do telégrafo'], a: 2, e: 'Vilhena e Ji-Paraná, por exemplo, começaram como estações da linha telegráfica. Hoje a rodovia BR-364 passa por elas.' }
+  ],
+  cam: [-62, -10.7, 10],
+  hl: [{ id: 'RO', k: 'o', b: 1 }],
+  lines: [{ k: 't', n: 'Antiga linha telegráfica (aprox.)', arrow: false, at: .2, p: [[-60.135, -12.74], [-60.7, -12.2], [-61.19, -11.67], [-61.5, -11.3], [-61.95, -10.885], [-62.466, -10.439], [-63.04, -9.913], [-63.5, -9.3], [-63.95, -8.8]] }],
+  marks: [{ p: [-60.135, -12.74], n: 'Vilhena', k: 'city', at: 'l' }, { p: [-61.95, -10.885], n: 'Ji-Paraná', k: 'city', at: 'l', b: 1 }, { p: [-63.04, -9.913], n: 'Ariquemes', k: 'city', at: 'l', b: 1 }]
+ }
+ ]
 }
 ];
 
@@ -1293,8 +1450,6 @@ window.STORIES_SOON = [
  /* Rondônia */
  { id: 'forte', group: 'Rondônia', y0: 1776, title: 'O Real Forte Príncipe da Beira', period: '1776–1783', place: 'Rio Guaporé, Costa Marques', at: [-64.42, -12.43], zoom: 1300, route: [[[-60.0, -15.0], [-62.5, -13.5], [-64.42, -12.43], [-65.3, -11.4]]],
    lead: 'No meio da floresta, à beira do Guaporé, Portugal ergueu a maior fortaleza que construiu no Brasil para vigiar a fronteira com as terras espanholas.' },
- { id: 'rondon', cover: 'img/capas/rondon.jpg', thumb: 'img/capas/rondon-p.jpg', group: 'Rondônia', y0: 1907, title: 'Rondon e a linha do telégrafo', period: '1907–1915', place: 'De Cuiabá a Porto Velho', at: [-61.0, -12.0], zoom: 700, route: [[[-56.1, -15.6], [-58.0, -14.0], [-60.15, -12.74], [-61.19, -11.67], [-61.95, -10.88], [-63.03, -9.91], [-63.9, -8.76]]],
-   lead: 'A comissão chefiada por Cândido Rondon abriu caminho e estendeu fios de telégrafo pela floresta, fez contato com povos indígenas e acabou dando nome ao estado.' },
  { id: 'borracha', group: 'Rondônia', y0: 1942, title: 'Os Soldados da Borracha', period: '1942–1945', place: 'Do Nordeste à Amazônia', at: [-52, -5], zoom: 330, route: [[[-38.5, -3.7], [-48.5, -1.45], [-60.0, -3.1], [-63.9, -8.76]]],
    lead: 'Na Segunda Guerra, os Aliados precisavam de borracha. Dezenas de milhares de nordestinos foram levados para os seringais, e muitos nunca voltaram.' },
  { id: 'estado', group: 'Rondônia', y0: 1943, title: 'Do Território do Guaporé ao estado', period: '1943–1982', place: 'Rondônia', at: [-62.8, -10.9], zoom: 1000, thumb: 'flags/RO.png',

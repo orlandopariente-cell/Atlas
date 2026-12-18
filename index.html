@@ -1197,7 +1197,12 @@ function drawDemo(){
 const ST={s:null,i:0,t0:Infinity,e:1,prev:null,prevT:0,keep:new Set()};
 const CIN={on:false,play:false,k:0,c:0,u:null,tm:0,wd:0,bt:[],last:0,cam:null,img:null,side:{},ta:null,ts:null,center:false,done:false,mute:false,resume:false,lead:''};
 const HLC={s:'#ff5a36',r:'#1f3b57',o:'#8a4fb0'},ZC={s:['rgba(255,90,54,.15)','#ff5a36'],r:['rgba(31,59,87,.17)','#1f3b57'],o:['rgba(138,79,176,.2)','#8a4fb0']};
-const LCOL={s:'#ff5a36',r:'#1f3b57',w:'#2a7fc4',m:'#ffffff',d:'#d62f1f'};
+const LCOL={s:'#ff5a36',r:'#1f3b57',w:'#2a7fc4',m:'#ffffff',d:'#d62f1f',t:'#7b4a1e'};
+// linha de telégrafo (k: 't'): postes com travessa a cada 24 px ao longo do traço
+function telePoles(pts,col){let acc=12,prev=null;ctx.save();ctx.strokeStyle=col;ctx.lineWidth=2;ctx.lineCap='round';ctx.beginPath();
+ for(const p of pts){if(!visible(p)){prev=null;continue}const q=pr(p);if(!q)continue;
+  if(prev){const dx=q[0]-prev[0],dy=q[1]-prev[1],L=Math.hypot(dx,dy);if(L>0){let d=acc;while(d<=L){const x=prev[0]+dx*d/L,y=prev[1]+dy*d/L,nx=-dy/L,ny=dx/L;ctx.moveTo(x-nx*6,y-ny*6);ctx.lineTo(x+nx*6,y+ny*6);d+=24}acc=d-L}}prev=q}
+ ctx.stroke();ctx.restore()}
 const storyStep=()=>ST.s?ST.s.steps[ST.i]:null;
 // a pontuação logo depois do termo fica grudada nele, para não cair sozinha na linha de baixo
 const rich=t=>esc(t).replace(/_(.+?)_/g,'<i>$1</i>').replace(/\[\[(.+?)\|(.+?)\]\]([.,;:!?)]*)/g,(m,a,b,c)=>`<span class="nw"><button type="button" class="gl" data-gl aria-expanded="false">${a}</button>${c}</span><span class="gx" role="note">${b}</span>`);
@@ -1340,9 +1345,10 @@ function drawEl(el,e,a){
   if(CIN.rec)for(let j=0;j<pts.length;j+=2)if(visible(pts[j])){const q=pr(pts[j]);CIN.obs.push({x:q[0]-8,y:q[1]-8,w:16,h:16,wt:4})}
   ctx.beginPath();path({type:'LineString',coordinates:pts});
   if(l.k==='w'){ctx.strokeStyle='rgba(255,255,255,.7)';ctx.lineWidth=6;ctx.stroke();ctx.strokeStyle=col;ctx.lineWidth=3;ctx.stroke()}
+  else if(l.k==='t'){ctx.strokeStyle='rgba(255,255,255,.85)';ctx.lineWidth=7;ctx.stroke();ctx.strokeStyle=col;ctx.lineWidth=2.6;ctx.stroke();telePoles(pts,col)}
   else if(l.k==='d'){ctx.strokeStyle='rgba(255,255,255,.85)';ctx.lineWidth=7;ctx.stroke();ctx.strokeStyle=col;ctx.lineWidth=3.5;ctx.setLineDash([12,7]);ctx.stroke();ctx.setLineDash([])}
   else{ctx.strokeStyle=l.k==='m'?LCOL.r:'#fff';ctx.lineWidth=7.5;ctx.stroke();ctx.strokeStyle=col;ctx.lineWidth=4.5;if(l.k==='m')ctx.setLineDash([9,8]);ctx.stroke();ctx.setLineDash([])}
-  if(l.arrow!==false&&l.k!=='w'&&l.k!=='d'){const tip=pts[pts.length-1];if(visible(tip)){const a2=pr(tip);let b=null;for(let j=pts.length-2;j>=0;j--){const q=pr(pts[j]);if(Math.hypot(q[0]-a2[0],q[1]-a2[1])>8){b=q;break}}if(b)arrowHead(a2,Math.atan2(a2[1]-b[1],a2[0]-b[0]),l.k==='m'?LCOL.r:col)}}
+  if(l.arrow!==false&&l.k!=='w'&&l.k!=='d'&&l.k!=='t'){const tip=pts[pts.length-1];if(visible(tip)){const a2=pr(tip);let b=null;for(let j=pts.length-2;j>=0;j--){const q=pr(pts[j]);if(Math.hypot(q[0]-a2[0],q[1]-a2[1])>8){b=q;break}}if(b)arrowHead(a2,Math.atan2(a2[1]-b[1],a2[0]-b[0]),l.k==='m'?LCOL.r:col)}}
   if(l.v&&VEH[l.v])vehicle(pts,l.v,l.k==='m'?LCOL.r:col);
   if(lp>.6&&l.n){const m=l.np||d[Math.floor(d.length*(l.at??.5))];if(visible(m)){const xy=pr(m);text(l.n,xy[0],xy[1]-16,13,600)}}
   return}
@@ -1983,7 +1989,8 @@ function cineLayout(){
  const f=n=>n.toFixed(1),dot=p=>`<circle cx="${f(p[0])}" cy="${f(p[1])}" r="5"/>`;
  const line=(p,R)=>{const q=[clamp(p[0],R.x,R.x+R.w),clamp(p[1],R.y,R.y+R.h)];return Math.hypot(q[0]-p[0],q[1]-p[1])>12?`<line x1="${f(p[0])}" y1="${f(p[1])}" x2="${f(q[0])}" y2="${f(q[1])}"/>`:''};
  const tap=CIN.ta&&!cTxt.hidden&&visible(CIN.ta)?pr(CIN.ta):null;
- const avoid=[relR($('.rail'),sr),relR(mini,sr),hd,...(CIN.obs||[]),tap&&{x:tap[0]-14,y:tap[1]-14,w:28,h:28,wt:20}];
+ const lg=relR($('#legend'),sr);if(lg)lg.wt=40;
+ const avoid=[relR($('.rail'),sr),relR(mini,sr),hd,lg,...(CIN.obs||[]),tap&&{x:tap[0]-14,y:tap[1]-14,w:28,h:28,wt:20}];
  let lead='',IR=null;
  if(!cImg.hidden&&CIN.img){const w=cImg.offsetWidth,h=cImg.offsetHeight,pl=cinePlace(w,h,CIN.img.at,CIN.img.s,avoid,A0,'img');
   IR={x:pl.x-10,y:pl.y-10,w:w+20,h:h+20,wt:60};cImg.style.transform=`translate(${f(pl.x)}px,${f(pl.y)}px)`;if(pl.p)lead+=line(pl.p,{x:pl.x,y:pl.y,w,h})+dot(pl.p)}
@@ -2104,7 +2111,7 @@ function storyBox(){
  ${st.box?`<div class="pent" data-pi="box"><b>${esc(st.box.t||'Para entender')}</b>${rich(st.box.p)}</div>`:''}
  ${s.ask&&st.kind==='intro'?`<div class="ask" data-pi="ask"><small>A pergunta deste conto</small>${esc(s.ask)}</div>`:''}
  ${st.quiz?quizHTML(st.quiz):''}
- ${kinds.length?`<div class="keys">${kinds.filter(k=>s.legend[k]).map(k=>`<span><i style="background:${k==='m'||k==='d'?`repeating-linear-gradient(90deg,${k==='d'?LCOL.d:LCOL.r} 0 6px,transparent 6px 10px)`:LCOL[k]}"></i>${esc(s.legend[k]||'')}</span>`).join('')}</div>`:''}
+ ${kinds.length?`<div class="keys">${kinds.filter(k=>s.legend[k]).map(k=>`<span><i style="background:${k==='t'?`linear-gradient(0deg,transparent 42%,${LCOL.t} 42% 58%,transparent 58%),repeating-linear-gradient(90deg,${LCOL.t} 0 2px,transparent 2px 6px)`:k==='m'||k==='d'?`repeating-linear-gradient(90deg,${k==='d'?LCOL.d:LCOL.r} 0 6px,transparent 6px 10px)`:LCOL[k]}"></i>${esc(s.legend[k]||'')}</span>`).join('')}</div>`:''}
  <div class="mdots">${s.steps.map((x,j)=>`<button data-sj="${j}" class="${j===ST.i?'on':''}" title="${esc(x.y)}: ${esc(x.t)}">${j+1}</button>`).join('')}</div>
  ${last?`<p class="src"><b>Para ir além:</b> ${rich(s.sources)}</p>`:''}
  <button class="lk" data-st="exit">Sair do conto</button></div>
@@ -2118,7 +2125,7 @@ const IC_CHEV='<svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
  IC_GLOBE='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>',
  IC_TARGET='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>';
 // a janela inicial é um menu
-const APP_VER='24',APP_DATE='dezembro de 2026';
+const APP_VER='25',APP_DATE='dezembro de 2026';
 const IC_RULER='<svg class="i" viewBox="0 0 24 24"><path d="M3 16.5 16.5 3 21 7.5 7.5 21z"/><path d="m7 12.5 2 2M9.8 9.7l2.6 2.6M12.6 6.9l2 2"/></svg>',
  IC_BR='<svg class="i" viewBox="0 0 24 24"><path d="M4 9.5 9 4l6 1.5 5 4.5-2 6-6.5 4.5L6 17z"/><path d="M9 4.2 11 11l-5 6M11 11l7.8-1M11 11l1.5 9.4"/></svg>',
  IC_PAL='<svg class="i" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.1" fill="currentColor"/><circle cx="10" cy="7.5" r="1.1" fill="currentColor"/><circle cx="14.6" cy="7.5" r="1.1" fill="currentColor"/></svg>';
