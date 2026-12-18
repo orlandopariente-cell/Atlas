@@ -96,7 +96,7 @@ dt{color:var(--muted)}dd{margin:0}
 .mi{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:16px;padding:12px 12px 12px 14px;cursor:pointer;transition:border-color .15s,background .15s}
 .mi:hover{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 6%,var(--panel))}
 .mi .mic{flex:none;width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:var(--accent);color:#fff}
-.mi .mic.h{background:#b0643a}.mi .mic.t{background:#7a5bb8}.mi .mic.b{background:#2a7fc4}.mi .mic.g{background:#2e9e5b}.mi .mic .i{width:25px;height:25px}
+.mi .mic.h{background:#b0643a}.mi .mic.t{background:#7a5bb8}.mi .mic.p{background:#c2453a}.mi .mic.b{background:#2a7fc4}.mi .mic.g{background:#2e9e5b}.mi .mic .i{width:25px;height:25px}
 .mi .mt{flex:1}.mi .mt b{display:block;font:600 17px/1.25 Outfit,Inter,sans-serif}.mi .mt small{display:block;color:var(--muted);font-size:13.5px;line-height:1.35;margin-top:2px}
 .mi .nbad{flex:none;min-width:26px;height:26px;border-radius:13px;background:var(--accent);color:#fff;font:700 13px/26px Inter,sans-serif;text-align:center;padding:0 8px}
 .mi>.i{color:var(--muted);width:18px;height:18px}
@@ -382,6 +382,13 @@ body.cine #wins,body.cine #show,body.cine #where{display:none!important}
 #cTxt.cq p{margin:0}#cTxt.cq cite{display:block;margin-top:8px;font:500 12.5px Inter,sans-serif;color:#5a6a7a;font-style:normal}
 #cTxt.cbox{background:#fff7e0;border-left-color:#e0a400}
 #cTxt.cmw{background:#eaf3fc;border-left-color:#2a7fc4}#cTxt.cmw small,.mwbox small{display:block;font:700 11.5px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#2a7fc4;margin-bottom:6px}
+.gtabs{margin:4px 0 14px;width:max-content}.gtabs button{border:0;background:none;color:var(--ink);font:600 13.5px Inter,sans-serif;padding:7px 16px;border-radius:999px;cursor:pointer}.gtabs button.on{background:var(--panel);box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.gind{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.gind button{border:1.5px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:6px 12px;font:600 13px Inter,sans-serif;cursor:pointer}.gind button:hover{border-color:var(--accent)}.gind button.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--panel))}
+.gleg{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;margin:10px 0 4px;font-size:13px}.gleg span{display:flex;align-items:center;gap:7px}.gleg i{width:18px;height:12px;border-radius:3px;flex:none;border:1px solid rgba(0,0,0,.12)}.gleg i.nd{background:var(--soft)}
+.gtop{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:4px 16px;margin:12px 0}.gtop small{display:block;font:700 11.5px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}.gtop ol{list-style:none;margin:0;padding:0}
+.gtop button{all:unset;cursor:pointer;display:flex;align-items:center;gap:6px;width:100%;padding:4px 6px;border-radius:8px;font-size:13px;box-sizing:border-box}.gtop button:hover{background:var(--soft)}.gtop button span.nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gtop button b{font-weight:600;white-space:nowrap}
+.gbars{list-style:none;margin:12px 0;padding:0}.gbars .note{margin:4px 0 10px}.gbars button{all:unset;cursor:pointer;display:grid;grid-template-columns:160px 1fr 38px;align-items:center;gap:8px;width:100%;padding:5px 6px;border-radius:8px;box-sizing:border-box;font-size:13.5px}.gbars button:hover,.gbars button.on{background:var(--soft)}.gbars i{height:12px;border-radius:6px;background:var(--accent)}.gbars i.cape{background:repeating-linear-gradient(90deg,var(--accent) 0 6px,transparent 6px 9px)}.gbars b{text-align:right}
+.gdl{list-style:none;margin:12px 0;padding:0}.gdl button{all:unset;cursor:pointer;display:block;width:100%;padding:7px 10px;border-radius:10px;box-sizing:border-box;border:1px solid transparent}.gdl button:hover{background:var(--soft)}.gdl button.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--panel))}.gdl b{display:block;font-size:15px}.gdl small{color:var(--muted);font-size:13px}.gdl button p{margin:8px 0 2px;font-size:14.5px;line-height:1.5}
 .tline{list-style:none;margin:10px 0;padding:0 0 0 2px;position:relative}.tline:before{content:'';position:absolute;left:62px;top:6px;bottom:6px;width:2px;background:var(--line)}
 .tline li{display:flex;gap:16px;align-items:flex-start;margin:0 0 8px;position:relative}.tline .ty{flex:none;width:50px;text-align:right;font:600 13px Inter,sans-serif;color:var(--muted);padding-top:8px}
 .tline li:not(.tcen):after{content:'';position:absolute;left:57px;top:11px;width:8px;height:8px;border-radius:50%;background:var(--panel);border:2px solid #7a5bb8}.tline li.tst:after{background:var(--accent);border-color:var(--accent);width:10px;height:10px;left:56px;top:10px}.tline li.soon:after{background:var(--panel);border-color:var(--muted)}
@@ -595,7 +602,7 @@ let S={view:'globe',proj:'natural',lon:45,tilt:8,k:1,my:0,mode:'explore',pts:[],
 try{Object.assign(S,JSON.parse(localStorage.getItem('atlas-v1')||'{}'))}catch(e){}
 const hot=window.claude?.hot?.data;if(hot&&hot.S)Object.assign(S,hot.S);
 S.sel=null;S.states=false;if(!STYLES[S.style])S.style='atlas'; // os estados do Brasil começam desligados
-const save=()=>{try{localStorage.setItem('atlas-v1',JSON.stringify({view:S.view,proj:S.proj,lon:S.lon,tilt:S.tilt,k:S.k,my:S.my,mode:S.mode,pts:S.pts,labels:S.labels,states:S.states,flags:S.flags,story:S.story,lines:S.lines,tissot:S.tissot,rios:S.rios,relevo:S.relevo,clima:S.clima,hy:S.hy,qtop:S.qtop,qdiff:Q.diff,bloc:S.bloc,style:S.style,pf:S.pf,ttsAuto:S.ttsAuto,ttsRate:S.ttsRate,ttsVoice:S.ttsVoice}))}catch(e){}};
+const save=()=>{try{localStorage.setItem('atlas-v1',JSON.stringify({view:S.view,proj:S.proj,lon:S.lon,tilt:S.tilt,k:S.k,my:S.my,mode:S.mode,pts:S.pts,labels:S.labels,states:S.states,flags:S.flags,story:S.story,lines:S.lines,tissot:S.tissot,rios:S.rios,relevo:S.relevo,clima:S.clima,hy:S.hy,gtab:S.gtab,gind:S.gind,qtop:S.qtop,qdiff:Q.diff,bloc:S.bloc,style:S.style,pf:S.pf,ttsAuto:S.ttsAuto,ttsRate:S.ttsRate,ttsVoice:S.ttsVoice}))}catch(e){}};
 window.claude?.hot?.snapshot?.(()=>({S:{...S,sel:null}}));
 
 let F=[],SF=[],byId={},hover=null,L50=null,spin=!reduce&&S.pts.length===0&&S.mode!=='story';
@@ -696,11 +703,12 @@ function draw(){
  if(S.k>2){const c=viewCenter();if(c)cull={c,vr:Math.min(Math.PI,Math.hypot(W,H)/2/R*1.5)}}
  VIS=f=>!cull||d3.geoDistance(cull.c,f.bc)<cull.vr+f.br;
  const dh=S.mode==='demo'?demoHl():null;
- const fillOf=f=>{let c=landOf(f,st);if(dh){const id=f.properties.kind?'BRA':f.properties.id;c=dh[id]||st.off}if(bl)c=bl.has(f.properties.kind?'BRA':f.properties.id)?'#ff5a36':st.off;if(Q.on&&Q.state!=='ask'&&f===Q.target)c='#ff5a36';if(S.mode==='quiz'&&Q.prog&&!Q.started)c=(Q.scope==='BR'?!!f.properties.kind:!f.properties.kind&&(!Q.scope||f.properties.reg===Q.scope))?PROGC[srsSt(srsKey(f))]:st.off;return c};
+ const fillOf=f=>{if(S.mode==='geo')return GEO.tab==='map'?geoCol(f.properties.kind?'BRA':f.properties.id,st):st.off;let c=landOf(f,st);if(dh){const id=f.properties.kind?'BRA':f.properties.id;c=dh[id]||st.off}if(bl)c=bl.has(f.properties.kind?'BRA':f.properties.id)?'#ff5a36':st.off;if(Q.on&&Q.state!=='ask'&&f===Q.target)c='#ff5a36';if(S.mode==='quiz'&&Q.prog&&!Q.started)c=(Q.scope==='BR'?!!f.properties.kind:!f.properties.kind&&(!Q.scope||f.properties.reg===Q.scope))?PROGC[srsSt(srsKey(f))]:st.off;return c};
  const SL=storyHist();
  if(S.mode==='hist'||SL){for(const f of F){if(!VIS(f))continue;ctx.beginPath();path(geo(f));ctx.fillStyle=st.off;ctx.fill()}drawHist(st,SL)}
  else for(const f of F){if(!VIS(f))continue;ctx.beginPath();path(geo(f));ctx.fillStyle=fillOf(f);ctx.fill();ctx.strokeStyle=st.border;ctx.lineWidth=.6;ctx.stroke()}
  if(S.states&&S.mode!=='hist'&&!SL)for(const f of SF){if(!VIS(f))continue;ctx.beginPath();path(f);ctx.fillStyle=fillOf(f);ctx.fill();ctx.strokeStyle=st.sborder;ctx.lineWidth=.8;ctx.stroke()}
+ if(S.mode==='geo'&&GEO.tab==='map'&&GEO.selC&&byId[GEO.selC]){ctx.beginPath();path(geo(byId[GEO.selC]));ctx.strokeStyle='#fff';ctx.lineWidth=4;ctx.stroke();ctx.strokeStyle='#1d2b3a';ctx.lineWidth=1.8;ctx.stroke()}
  if(layOn('clima'))drawClimate();
  if(layOn('relevo'))drawRelief();
  if(layOn('rios'))drawRivers();
@@ -711,10 +719,11 @@ function draw(){
  if(S.tissot){ctx.fillStyle='rgba(255,90,54,.45)';ctx.strokeStyle='#fff';ctx.lineWidth=1;for(const c of tissot){ctx.beginPath();path(c);ctx.fill();ctx.stroke()}}
  if(S.lines)drawLines();
  if(B.key==='azi'&&resting()&&S.mode!=='story')drawAzi();
- LBOX=[];if(S.mode==='hist'||SL)histLabels(R,SL);else if(S.labels&&!Q.on)drawLabels(R);
+ LBOX=[];if(S.mode==='hist'||SL)histLabels(R,SL);else if(S.labels&&!Q.on&&!(S.mode==='geo'&&GEO.tab!=='map'))drawLabels(R);
  if(layOn('rios')&&!Q.on)drawRivLabels();
  legendUI();
  if(S.mode==='story')drawStory();
+ if(S.mode==='geo')drawGeo(st);
  if(S.mode==='time'&&TMK&&visible(TMK.p)){const q=pr(TMK.p);if(q){drawMark({k:'star',n:yrTxt(TMK.y)+' · '+TMK.n,at:'r'},q,1)}}
  if(S.mode==='demo')drawDemo();
  // globe shading
@@ -838,6 +847,97 @@ function hbarUI(){
  if(!el.dataset.ok){el.dataset.ok=1;el.innerHTML=`<button data-hy="-1" aria-label="Mapa anterior"><svg class="i" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><div class="hticks">${HY.map((y,i)=>`<button data-hj="${i}"><i></i><span>${esc(hyLabel(y))}</span></button>`).join('')}</div><button data-hy="1" aria-label="Próximo mapa"><svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>`}
  el.querySelectorAll('[data-hj]').forEach((b,i)=>{b.classList.toggle('on',i===HIST.i);b.classList.toggle('done',i<HIST.i)});
 }
+/* ---------- geopolítica: mapas temáticos (Banco Mundial), estreitos (EIA) e territórios disputados (Natural Earth) ---------- */
+const GEO={tab:S.gtab||'map',ind:S.gind||'NY.GDP.PCAP.CD',data:null,sel:null,cs:null};
+const nf0=new Intl.NumberFormat('pt-BR',{maximumFractionDigits:0});
+const GIND={
+ 'NY.GDP.PCAP.CD':{n:'PIB por pessoa',f:v=>'US$ '+nf0.format(v),log:1,d:'Tudo o que o país produz num ano, dividido pelo número de habitantes, em dólares. É uma média: não mostra como a renda se divide entre as pessoas.'},
+ 'SP.DYN.LE00.IN':{n:'Expectativa de vida',f:v=>nf1.format(v)+' anos',d:'Quantos anos, em média, viveria um bebê nascido naquele ano se as taxas de mortalidade de então não mudassem.'},
+ 'SP.DYN.TFRT.IN':{n:'Filhos por mulher',f:v=>nf1.format(v),d:'Quantos filhos, em média, uma mulher teria ao longo da vida com as taxas daquele ano. Em países com baixa mortalidade, cerca de 2,1 filhos por mulher repõem a população.'},
+ 'SP.URB.TOTL.IN.ZS':{n:'População urbana',f:v=>nf0.format(v)+'%',d:'Parte da população que vive em cidades. Cada país define à sua maneira o que conta como área urbana.'},
+ 'SP.POP.TOTL':{n:'População',f:v=>v>=1e6?nf1.format(v/1e6)+' milhões':nf0.format(v),log:1,d:'Número de habitantes. Os números do ano mais recente são estimativas.'},
+ 'EN.POP.DNST':{n:'Densidade',f:v=>nf1.format(v)+' hab./km²',log:1,d:'Habitantes por quilômetro quadrado de terra. Um país grande e vazio pode ter uma cidade enorme: é uma média do território todo.'}};
+const GPAL=['#fdebc8','#f7c27c','#ee8f4d','#d35a2c','#9b2f1f'];
+function geoLoad(){if(GEO.data||GEO.ld)return;GEO.ld=1;fetch('geo.json').then(r=>r.json()).then(o=>{GEO.data=o;GEO.cs=null;if(S.mode==='geo'){panel();req()}}).catch(()=>{GEO.ld=0})}
+// classes por quintis: cada cor reúne um quinto dos países com dado
+function geoClasses(){const D=GEO.data&&GEO.data.ind[GEO.ind];if(!D)return null;if(GEO.cs&&GEO.cs.k===GEO.ind)return GEO.cs;
+ const v=Object.values(D).map(x=>x[0]).sort((a,b)=>a-b),q=[1,2,3,4].map(i=>v[Math.floor(i*v.length/5)]);
+ const rank=Object.entries(D).sort((a,b)=>b[1][0]-a[1][0]).map(x=>x[0]);
+ const ys=Object.values(D).map(x=>x[1]);return GEO.cs={k:GEO.ind,q,min:v[0],max:v[v.length-1],rank,n:v.length,y0:Math.min(...ys),y1:Math.max(...ys)}}
+function geoVal(id){const D=GEO.data&&GEO.data.ind[GEO.ind];return D&&D[id]}
+function geoCol(id,st){const c=geoClasses(),x=geoVal(id);if(!c||!x)return st.off;let i=0;while(i<4&&x[0]>=c.q[i])i++;return GPAL[i]}
+const GSTR=[
+ {n:'Estreito de Malaca',p:[100.4,3.2],v:22.5,v0:24.0,t:'Entre a península Malaia e a ilha de Sumatra, liga o oceano Índico ao mar da China Meridional. É o caminho mais curto entre os poços do Oriente Médio e os grandes compradores da Ásia Oriental, como China, Japão e Coreia do Sul. Perto de Singapura, o canal de navegação tem menos de 3 km de largura.'},
+ {n:'Estreito de Ormuz',p:[56.5,26.4],v:20.7,v0:21.8,t:'Entre o Irã e Omã, é a única saída do golfo Pérsico para o mar aberto. Por ele sai o petróleo da Arábia Saudita, do Iraque, dos Emirados Árabes Unidos, do Kuwait e do Irã. Também passa por ali mais de 20% do gás natural liquefeito vendido no mundo, boa parte dele do Catar.'},
+ {n:'Cabo da Boa Esperança',p:[18.47,-34.36],v:9.3,v0:6.2,cape:1,t:'Não é um estreito: é a volta pelo sul da África. Em 2024, com muitos navios evitando o mar Vermelho, o petróleo que passou por aqui subiu de 6,2 para 9,3 milhões de barris por dia. A viagem fica mais longa e mais cara.'},
+ {n:'Estreitos dinamarqueses',p:[11.4,55.9],v:4.9,v0:5.0,t:'Passagens entre as ilhas da Dinamarca e a costa da Suécia, que ligam o mar Báltico ao mar do Norte. Por elas sai o petróleo que a Rússia exporta pelos portos do Báltico.'},
+ {n:'Canal de Suez e oleoduto SUMED',p:[32.4,30.3],v:4.8,v0:8.8,t:'O canal, aberto no Egito em 1869, liga o mar Mediterrâneo ao mar Vermelho; ao lado dele corre o oleoduto SUMED. Em 2024, o movimento caiu quase à metade, porque muitos navios passaram a evitar o mar Vermelho depois dos ataques a navios feitos pelos houthis, um grupo armado do Iêmen, a partir do fim de 2023.'},
+ {n:'Bab el-Mandeb',p:[43.4,12.6],v:4.1,v0:9.3,t:'Entre o Iêmen, na Ásia, e o Djibuti e a Eritreia, na África, liga o mar Vermelho ao golfo de Áden. Quem vai ou vem do canal de Suez passa por aqui; por isso, com os ataques a navios, o movimento caiu de 9,3 para 4,1 milhões de barris por dia entre 2023 e 2024.'},
+ {n:'Estreitos turcos',p:[26.4,40.2],v:3.6,v0:3.5,t:'O Bósforo e o Dardanelos ligam o mar Negro ao Mediterrâneo. O Bósforo atravessa a cidade de Istambul e, no ponto mais estreito, tem menos de 1 km de largura. Mais de 45 mil navios passaram por eles em 2024. O número aqui é o do Dardanelos.'},
+ {n:'Canal do Panamá',p:[-79.7,9.1],v:2.0,v0:2.2,t:'Aberto em 1914, liga o Atlântico ao Pacífico pela América Central; os navios sobem e descem por eclusas. Em 2023 e 2024, uma seca baixou a água do lago que abastece as eclusas, e o canal limitou a passagem de navios. Os números do Panamá são por ano fiscal (outubro a setembro).'}];
+const GDSP=[
+ {k:'kash',n:'Caxemira',p:[76.4,34.6],w:'Índia, Paquistão e China',t:'Quando a Índia britânica se dividiu, em 1947, a Caxemira foi disputada pela Índia e pelo Paquistão, que já lutaram por ela em mais de uma guerra. Hoje a Índia administra a maior parte; o Paquistão, o noroeste; e a China, a região de Aksai Chin, a leste, que a Índia reivindica.',cam:4},
+ {k:'crim',n:'Crimeia',p:[34.3,45.2],w:'Ucrânia e Rússia',t:'Península no mar Negro que fazia parte da Ucrânia. Em 2014, a Rússia a ocupou e a anexou depois de um referendo que a Assembleia Geral da ONU declarou sem validade. Desde 2022, com a invasão russa da Ucrânia, outras áreas do leste e do sul do país também estão ocupadas; essas linhas mudam com a guerra e não estão desenhadas aqui.',cam:5},
+ {k:'PSE',n:'Palestina',p:[35.25,31.9],w:'Palestinos e Israel',t:'A Cisjordânia e a Faixa de Gaza foram ocupadas por Israel na Guerra dos Seis Dias, em 1967. Os palestinos reivindicam esses territórios, com Jerusalém Oriental, para o seu Estado. A maioria dos países da ONU, inclusive o Brasil (desde 2010), reconhece o Estado da Palestina, que não é membro pleno da ONU. Desde outubro de 2023, Gaza é palco de uma guerra entre Israel e o grupo Hamas.',cam:14},
+ {k:'gola',n:'Colinas de Golã',p:[35.78,33.0],w:'Síria e Israel',t:'Planalto sírio ocupado por Israel na Guerra dos Seis Dias, em 1967, e anexado em 1981. O Conselho de Segurança da ONU declarou a anexação nula, e quase todos os países consideram o Golã território sírio ocupado. Os Estados Unidos reconheceram a anexação em 2019.',cam:14},
+ {k:'N. Cyprus',n:'Chipre do Norte',p:[33.6,35.25],w:'Chipre e Turquia',t:'Em 1974, depois de um golpe que queria unir Chipre à Grécia, a Turquia invadiu o norte da ilha. Em 1983, os cipriotas turcos proclamaram ali uma república que só a Turquia reconhece. Uma faixa vigiada pela ONU separa as duas partes.',cam:12},
+ {k:'UNK',n:'Kosovo',p:[20.9,42.6],w:'Kosovo e Sérvia',t:'Província da Sérvia com maioria de população albanesa. Depois de uma guerra em 1998–1999 e de anos sob administração da ONU, declarou independência em 2008. Cerca de metade dos países reconhece o Kosovo; a Sérvia não reconhece, e o Brasil também não.',cam:12},
+ {k:'gibr',n:'Gibraltar',p:[-5.35,36.14],w:'Reino Unido e Espanha',t:'Pequeno território no sul da península Ibérica, britânico desde o Tratado de Utrecht, de 1713. A Espanha reivindica a soberania; nos referendos de 1967 e 2002, os moradores votaram por continuar britânicos.',cam:40},
+ {k:'ESH',n:'Saara Ocidental',p:[-12.9,24.4],w:'Marrocos e Frente Polisário',t:'Antiga colônia espanhola. Quando a Espanha saiu, em 1975–1976, o Marrocos ocupou o território, e a Frente Polisário, um movimento saaraui, lutou pela independência. Hoje o Marrocos controla a maior parte, a oeste de um longo muro de areia; a ONU ainda trata o território como não autônomo, à espera de uma solução.',cam:4},
+ {k:'TWN',n:'Taiwan',p:[121,23.7],w:'Taiwan e China',t:'Ilha para onde foi o governo da República da China depois de perder a guerra civil chinesa, em 1949. A República Popular da China, com capital em Pequim, considera Taiwan parte do seu território. A maioria dos países, inclusive o Brasil, não tem relações diplomáticas oficiais com Taiwan, mas muitos mantêm escritórios de comércio lá.',cam:7},
+ {k:'FLK',n:'Ilhas Malvinas (Falklands)',p:[-59.5,-51.7],w:'Reino Unido e Argentina',t:'Arquipélago no Atlântico Sul, sob domínio britânico desde 1833. A Argentina reivindica as ilhas, que chama de Malvinas. Em 1982, a Argentina as ocupou, e o Reino Unido as retomou numa guerra de 74 dias. Num referendo em 2013, quase todos os moradores votaram por continuar britânicos.',cam:7},
+ {k:'esse',n:'Essequibo',p:[-59.5,4.9],w:'Guiana e Venezuela',t:'A região a oeste do rio Essequibo, cerca de 70% da Guiana, é reivindicada pela Venezuela. Um tribunal de arbitragem fixou essa fronteira em 1899, quando a Guiana era colônia britânica; nos anos 1960, a Venezuela passou a dizer que a decisão não valia. Desde 2018, o caso está na Corte Internacional de Justiça. A região faz fronteira com Roraima.',cam:5},
+ {k:'arti',n:'Rincão de Artigas e Ilha Brasileira',p:[-56.8,-30.6],pins:[[-55.94,-30.98],[-57.63,-30.19]],w:'Brasil e Uruguai',cam:16,t:'Duas pequenas áreas na fronteira entre o Brasil e o Uruguai, administradas pelo Brasil e reivindicadas pelo Uruguai, que lê de outro jeito os tratados de fronteira do século XIX. No Rincão de Artigas, a dúvida é qual riacho é o arroio da Invernada citado no tratado; a Ilha Brasileira fica na foz do rio Quaraí no rio Uruguai, junto da Argentina. A disputa é tratada só pela diplomacia.'}];
+function geoDispGeo(d){if(d.gg)return d.gg;if(byId[d.k])return d.gg=geo(byId[d.k]);const P=GEO.data&&GEO.data.disp[d.k];if(!P)return null;return d.gg={type:'MultiPolygon',coordinates:P.map(x=>x.g)}}
+let GHATCH=null;
+function geoHatch(){if(GHATCH)return GHATCH;const c=document.createElement('canvas');c.width=c.height=8;const g=c.getContext('2d');g.strokeStyle='rgba(214,60,40,.85)';g.lineWidth=2;g.beginPath();g.moveTo(-2,10);g.lineTo(10,-2);g.moveTo(-2,2);g.lineTo(2,-2);g.moveTo(6,10);g.lineTo(10,6);g.stroke();return GHATCH=ctx.createPattern(c,'repeat')}
+function drawGeo(st){
+ if(GEO.tab==='disp'){
+  for(const d of GDSP){const g=geoDispGeo(d);if(!g)continue;ctx.beginPath();path(g);ctx.fillStyle=geoHatch();ctx.fill();ctx.strokeStyle=d===GEO.sel?'#ff5a36':'rgba(214,60,40,.9)';ctx.lineWidth=d===GEO.sel?2.5:1.2;ctx.stroke()}
+  for(const d of GDSP)for(const [j,pp] of (d.pins||[d.p]).entries()){if(!visible(pp))continue;const q=pr(pp);if(!q)continue;drawMark({k:d===GEO.sel?'star':'city',n:d.pins?['Rincão de Artigas','Ilha Brasileira'][j]:d.n,at:d.pins&&j?'l':'r'},q,1)}
+ }
+ if(GEO.tab==='str'){
+  const mx=GSTR[0].v;
+  for(const c of GSTR){if(!visible(c.p))continue;const q=pr(c.p);if(!q)continue;const r=6+22*Math.sqrt(c.v/mx),on=c===GEO.sel;
+   ctx.beginPath();ctx.arc(q[0],q[1],r,0,7);ctx.fillStyle=c.cape?'rgba(255,255,255,.25)':'rgba(255,90,54,.35)';ctx.fill();ctx.lineWidth=on?3:1.6;ctx.strokeStyle=on?'#fff':'#ff5a36';if(c.cape)ctx.setLineDash([4,3]);ctx.stroke();ctx.setLineDash([]);
+   text(c.n,q[0]+r+6,q[1]-7,13,700,null,'left');text(nf1.format(c.v)+' mi barris/dia',q[0]+r+6,q[1]+9,12,500,null,'left')}
+ }
+}
+function geoHit(x,y){
+ const L=GEO.tab==='str'?GSTR:GEO.tab==='disp'?GDSP:[];let best=null,bd=28;
+ for(const c of L){if(!visible(c.p))continue;const q=pr(c.p);if(!q)continue;const d=Math.hypot(q[0]-x,q[1]-y);if(d<bd){bd=d;best=c}}
+ if(!best&&GEO.tab==='disp'){const ll=unproj(x,y);if(ll)for(const d of GDSP){const g=geoDispGeo(d);if(g&&d3.geoContains(g,ll)){best=d;break}}}
+ return best}
+function geoBox(){
+ geoLoad();const T=GEO.tab;
+ let h=`${backBtn()}<p class="kick">Geopolítica</p><h2>${T==='map'?'O mundo em números':T==='str'?'Os estreitos do petróleo':'Territórios disputados'}</h2>
+ <div class="seg gtabs" role="tablist"><button data-gtab="map" class="${T==='map'?'on':''}">Mapas</button><button data-gtab="str" class="${T==='str'?'on':''}">Estreitos</button><button data-gtab="disp" class="${T==='disp'?'on':''}">Disputas</button></div>`;
+ if(!GEO.data)return h+'<p class="hint">Carregando os dados…</p>';
+ if(T==='map'){
+  const I=GIND[GEO.ind],c=geoClasses();
+  h+=`<div class="gind">${Object.entries(GIND).map(([k,v])=>`<button data-gind="${k}" class="${k===GEO.ind?'on':''}">${v.n}</button>`).join('')}</div><p>${I.d}</p>`;
+  if(c){const lab=i=>i===0?'até '+I.f(c.q[0]):i===4?I.f(c.q[3])+' ou mais':I.f(c.q[i-1])+' a '+I.f(c.q[i]);
+   h+=`<div class="gleg">${GPAL.map((col,i)=>`<span><i style="background:${col}"></i>${lab(i)}</span>`).join('')}<span><i class="nd"></i>sem dado</span></div><p class="hint">Cada cor reúne um quinto dos ${c.n} países com dado.</p>`;
+   const sel=GEO.selC&&byId[GEO.selC],row=id=>{const x=geoVal(id),f=byId[id];return f&&x?`<li><button data-gc="${id}">${flagHTML(id,18)}<span class="nm">${esc(f.properties.pt)}</span><b>${I.f(x[0])}</b></button></li>`:''};
+   const br=geoVal('BRA');
+   if(sel){const x=geoVal(GEO.selC);h+=`<div class="note"><b>${esc(sel.properties.pt)}</b><br>${x?`${I.f(x[0])} <small>(${x[1]})</small> · ${c.rank.indexOf(GEO.selC)+1}º de ${c.n}`:'Sem dado do Banco Mundial.'}</div>`}
+   if(br&&GEO.selC!=='BRA')h+=`<p class="hint">Brasil: <b>${I.f(br[0])}</b> (${br[1]}), ${c.rank.indexOf('BRA')+1}º de ${c.n}.</p>`;
+   h+=`<div class="gtop"><div><small>Os 5 maiores</small><ol>${c.rank.slice(0,5).map(row).join('')}</ol></div><div><small>Os 5 menores</small><ol>${c.rank.slice(-5).reverse().map(row).join('')}</ol></div></div>`;
+   h+=`<p class="hint">Passe o mouse sobre um país para ver o número; clique para ver a posição dele. Dados de ${c.y0===c.y1?c.y0:c.y0+' a '+c.y1} (o ano mais recente de cada país).</p><p class="hint">Fonte: Banco Mundial, <i>World Development Indicators</i> (licença CC BY 4.0), consultado em dezembro de 2026. Alguns territórios, como Taiwan e o Saara Ocidental, não aparecem nessa base.</p>`}
+ }else if(T==='str'){
+  const mx=GSTR[0].v;
+  h+=`<p>Quase todo o petróleo do mundo viaja de navio, e boa parte passa por alguns poucos corredores estreitos. Se um deles fecha, por guerra, ataque ou acidente, os navios precisam dar voltas enormes, e o preço sobe no mundo todo.</p>
+  <ul class="gbars">${GSTR.map((c,i)=>`<li><button data-gs="${i}" class="${c===GEO.sel?'on':''}"><span>${esc(c.n)}</span><i style="width:${c.v/mx*100}%"${c.cape?' class="cape"':''}></i><b>${nf1.format(c.v)}</b></button>${c===GEO.sel?`<div class="note">${c.t}<br><small>2023: ${nf1.format(c.v0)} · 2024: ${nf1.format(c.v)} milhões de barris por dia</small></div>`:''}</li>`).join('')}</ul>
+  <p class="hint">Petróleo e derivados que passaram em 2024, em milhões de barris por dia. Para comparar: o comércio de petróleo por mar foi de 79,7 milhões de barris por dia; Malaca sozinho levou ${nf0.format(GSTR[0].v/79.7*100)}% disso.</p>`;
+  h+=`<p class="hint">Fonte: EIA, a agência de informação de energia dos Estados Unidos, <i>World Oil Transit Chokepoints</i>, atualizado em 3 de março de 2026.</p>`;
+ }else{
+  h+=`<p>Em muitos lugares, dois ou mais governos dizem que o mesmo território é seu. As áreas listradas são algumas dessas disputas. Clique numa para saber a história.</p><ul class="gdl">${GDSP.map((d,i)=>`<li><button data-gd="${i}" class="${d===GEO.sel?'on':''}"><b>${esc(d.n)}</b><small>${esc(d.w)}</small></button></li>`).join('')}</ul>`;
+  if(GEO.sel&&GDSP.includes(GEO.sel)){const d=GEO.sel;h=h.replace(`data-gd="${GDSP.indexOf(d)}" class="on"><b>${esc(d.n)}</b><small>${esc(d.w)}</small></button>`,`data-gd="${GDSP.indexOf(d)}" class="on"><b>${esc(d.n)}</b><small>${esc(d.w)}</small></button><p>${d.t}</p>`)}
+  h+=`<p class="hint">O mapa desenha as fronteiras como estão na prática, isto é, quem administra cada área, seguindo o Natural Earth. Isso não quer dizer que o atlas tome partido. Situação em dezembro de 2026.</p>`;
+ }
+ return h;
+}
+function geoGo(o){GEO.sel=o;const y=pc.scrollTop;panel();pc.scrollTop=y;if(o)camTo(o.p[0],o.p[1],o.cam||(GEO.tab==='str'?3:4));req()}
 /* ---------- linha do tempo geral: os contos e o que acontecia no mundo ---------- */
 const WEV=[
  {y:-221,n:'A China é unificada',t:'O rei de Qin vence os outros reinos e se torna o primeiro imperador da China.',p:[108.9,34.3]},
@@ -1399,6 +1499,7 @@ const tip=$('#tip');
 function showTip(f,x,y){
  if(!f||Q.on){tip.style.display='none';return}
  const p=f.properties;let dz='';if(B.key==='azi'&&resting()){const ll=unproj(x,y);if(ll)dz=`<small>A ${nf.format(km(center(),ll))} km de ${esc(aziName())}</small>`}
+ if(S.mode==='geo'&&GEO.tab==='map'){const v=geoVal(p.kind?'BRA':p.id);dz=`<small>${GIND[GEO.ind].n}: ${v?GIND[GEO.ind].f(v[0])+' ('+v[1]+')':'sem dado'}</small>`}
  tip.innerHTML=`${flagHTML(p.id,20)}${esc(p.pt)}<small>${p.cap?'Capital: '+esc(p.cap):esc(p.sub)}</small>${dz}`;
  tip.style.display='block';tip.style.left=Math.min(x,W-270)+'px';tip.style.top=y+'px';
 }
@@ -1406,6 +1507,7 @@ function showTip(f,x,y){
 /* ---------- clicks by mode ---------- */
 function click(x,y){
  if(S.mode==='story'||S.mode==='demo')return;
+ if(S.mode==='geo'){if(GEO.tab==='map'){const f=hit(x,y);GEO.selC=f?(f.properties.kind?'BRA':f.properties.id):null;const t=pc.scrollTop;panel();pc.scrollTop=t;req()}else{const o=geoHit(x,y);GEO.sel=o;const t=pc.scrollTop;panel();pc.scrollTop=t;req()}return}
  if(S.mode==='hist'){HIST.sel=histHit(x,y);const t=pc.scrollTop;panel();pc.scrollTop=t;req();return}
  if(S.mode==='measure'){const ll=unproj(x,y);if(!ll)return;const f=hit(x,y);S.pts.push([ll[0],ll[1],f?(f.properties.kind?f.properties.pt+', Brasil':f.properties.pt):ocean(ll)]);save();showPanel();req();return}
  const f=hit(x,y);
@@ -1981,12 +2083,13 @@ function storyBox(){
  ${last?`<button class="btn" data-st="exit">Voltar aos contos</button>`:`<button class="btn" data-st="next">Próximo capítulo <svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>`}</div>`;
 }
 const IC_CHEV='<svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>',
+ IC_GEO='<svg class="i" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
  IC_TL='<svg class="i" viewBox="0 0 24 24"><path d="M3 12h18"/><circle cx="6" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="18" cy="12" r="2"/><path d="M6 10V6M12 14v4M18 10V6"/></svg>',
  IC_CLOCK='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>',
  IC_GLOBE='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>',
  IC_TARGET='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>';
 // a janela inicial é um menu
-const APP_VER='19',APP_DATE='dezembro de 2026';
+const APP_VER='20',APP_DATE='dezembro de 2026';
 const IC_RULER='<svg class="i" viewBox="0 0 24 24"><path d="M3 16.5 16.5 3 21 7.5 7.5 21z"/><path d="m7 12.5 2 2M9.8 9.7l2.6 2.6M12.6 6.9l2 2"/></svg>',
  IC_BR='<svg class="i" viewBox="0 0 24 24"><path d="M4 9.5 9 4l6 1.5 5 4.5-2 6-6.5 4.5L6 17z"/><path d="M9 4.2 11 11l-5 6M11 11l7.8-1M11 11l1.5 9.4"/></svg>',
  IC_PAL='<svg class="i" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.1" fill="currentColor"/><circle cx="10" cy="7.5" r="1.1" fill="currentColor"/><circle cx="14.6" cy="7.5" r="1.1" fill="currentColor"/></svg>';
@@ -2005,6 +2108,7 @@ function intro(){
  <button class="mi" data-menu="story"><span class="mic">${IC_BOOK}</span><span class="mt"><b>Contos históricos</b><small>Histórias reais narradas no mapa, com câmera, setas e imagens de época</small></span><span class="nbad" title="${n} contos prontos">${n}</span>${IC_CHEV}</button>
  <button class="mi" data-menu="time"><span class="mic t">${IC_TL}</span><span class="mt"><b>Linha do tempo</b><small>Os contos em ordem, e o que acontecia no mundo ao mesmo tempo</small></span>${IC_CHEV}</button>
  <button class="mi" data-menu="hist"><span class="mic h">${IC_CLOCK}</span><span class="mt"><b>Fronteiras na história</b><small>O mapa político de 500 a.C. até 1994, numa régua do tempo</small></span>${IC_CHEV}</button>
+ <button class="mi" data-menu="geo"><span class="mic p">${IC_GEO}</span><span class="mt"><b>Geopolítica</b><small>O mundo em números, os estreitos do petróleo e as fronteiras em disputa</small></span>${IC_CHEV}</button>
  <button class="mi" data-menu="demo"><span class="mic b">${IC_GLOBE}</span><span class="mt"><b>Demonstração: a distorção do mapa</b><small>Por que o mapa plano estica a Terra, e o globo não</small></span>${IC_CHEV}</button>
  <button class="mi" data-menu="quiz"><span class="mic g">${IC_TARGET}</span><span class="mt"><b>Quiz: encontre o país</b><small>Pelo nome ou pela bandeira, no mundo ou no Brasil</small></span>${IC_CHEV}</button>
  </nav>
@@ -2028,6 +2132,7 @@ function panel(){
  else if(S.mode==='demo')h=demoBox();
  else if(S.mode==='hist')h=histBox();
  else if(S.mode==='time')h=timeBox();
+ else if(S.mode==='geo')h=geoBox();
  else if(S.sel)h=S.sel.properties.kind?stateCard(S.sel):card(S.sel);
  else h=intro();
  pc.innerHTML=h;
@@ -2052,6 +2157,11 @@ pc.addEventListener('click',e=>{
  else if(d.dm){demoGo(DM.i+(d.dm==='next'?1:-1))}
  else if(d.dj!==undefined)demoGo(+d.dj);
  else if(d.hy)histGo(HIST.i+(+d.hy));
+ else if(d.gtab){GEO.tab=S.gtab=d.gtab;GEO.sel=null;save();panel();req()}
+ else if(d.gind){GEO.ind=S.gind=d.gind;save();const y=pc.scrollTop;panel();pc.scrollTop=y;req()}
+ else if(d.gc){GEO.selC=d.gc;const f=byId[d.gc];const y=pc.scrollTop;panel();pc.scrollTop=y;if(f)flyTo(f);req()}
+ else if(d.gs!==undefined)geoGo(GSTR[+d.gs]);
+ else if(d.gd!==undefined)geoGo(GDSP[+d.gd]);
  else if(d.tev!==undefined){TMK=WEV[+d.tev];const y=pc.scrollTop;panel();pc.scrollTop=y;if(resting())camTo(TMK.p[0],TMK.p[1],Math.max(2.2,Math.min(S.k,4)));req()}
  else if(d.dg){if(d.dg==='reset')DG.at=null;else{DG.id=d.dg;DG.at=null}const y=pc.scrollTop;panel();pc.scrollTop=y;req()}
  else if(d.go)select(byId[d.go]);
@@ -2136,6 +2246,7 @@ function leaveMode(){
  if(S.mode==='demo')demoEnd();
  if(S.mode==='hist'){HIST.sel=HIST.hover=null;setTimeout(hbarUI)}
  if(S.mode==='time')TMK=null;
+ if(S.mode==='geo'){GEO.sel=null;GEO.selC=null}
  Q.on=false;Q.started=false;Q.target=null;Q.prog=false;Q.rev=null;cv.classList.remove('pick');
 }
 function setMode(m){
@@ -2144,6 +2255,7 @@ function setMode(m){
  cv.classList.toggle('pick',m==='measure');S.panel=true;ui();panel();pc.scrollTop=0;resize();req();save();
  if(m==='demo')demoStart();
  if(m==='hist'){spin=false;histGo(HIST.i)}
+ if(m==='geo'){spin=false;geoLoad()}
  hbarUI();
 }
 function toggleMode(m){
@@ -2227,7 +2339,7 @@ async function load(){
  const deep=STORIES.find(x=>x.id===location.hash.slice(1));
  if(deep){S.mode='story';S.story={id:deep.id,i:deep.id===S.story?.id?S.story.i:0}}
  const resume=S.mode==='story'&&S.story;
- if(S.mode==='quiz'||S.mode==='demo'||S.mode==='hist'||S.mode==='time')S.mode='explore';
+ if(S.mode==='quiz'||S.mode==='demo'||S.mode==='hist'||S.mode==='time'||S.mode==='geo')S.mode='explore';
  if(S.mode==='explore'&&!S.bloc)S.panel=true;
  Q.on=false;cv.classList.toggle('pick',S.mode==='measure');ui();panel();resize();
  if(resume){spin=false;openStory(S.story.id,S.story.i)}
