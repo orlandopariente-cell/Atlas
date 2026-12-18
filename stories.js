@@ -17,7 +17,9 @@
    lines aceitam v: veículo que acompanha a ponta da seta: 'nau' | 'vapor' | 'trem' | 'tropa' | 'pe' | 'canoa'.
    pin (no conto): {p:[lon,lat], n} o lugar principal, com ícone de cidade, visível em todos os capítulos;
      no capítulo: nopin: 1 esconde, pinB = beat em que aparece, pinN = outro nome, pinAt = lado do rótulo.
-   lay (no conto ou no capítulo): camadas de geografia física, ['rios', 'relevo', 'clima']; a do capítulo substitui a do conto. */
+   lay (no conto ou no capítulo): camadas de geografia física, ['rios', 'relevo', 'clima']; a do capítulo substitui a do conto.
+   mw (num beat): trecho "Enquanto isso, no mundo…", com câmera (cam), lugar (at, s) e alfinete (mk: {p, n}) próprios; os beats seguintes voltam à câmera do conto.
+   hist (no conto ou no capítulo): ano do mapa de época usado como base, um dos da pasta hist/ (ex.: 1492, 1600, 'bc1'); a do capítulo substitui a do conto. */
 const TL = { k: 'd', n: 'Linha de Tordesilhas (aprox.)', arrow: false, at: .12, p: [[-48.6, 10], [-48.6, -36]] };
 // ajudas para o modo filme: um paralelo (linha leste-oeste) e um retângulo que segue os paralelos
 const par = (lat, a, b, n = 24) => Array.from({ length: n + 1 }, (_, i) => [a + (b - a) * i / n, lat]);
@@ -220,7 +222,8 @@ window.STORIES = [
    { t: 'Em 1521, a expedição chegou às Molucas, vinda do leste. Magalhães não estava mais nela: tinha morrido meses antes, numa luta nas Filipinas.', cam: [128, 4, 2.2], at: [127.38, 0.79], s: 'r' },
    { t: 'Agora, os dois reinos diziam que as ilhas eram suas. Como ninguém sabia medir a longitude, cada um puxava a linha para o seu lado.', at: [131.4, -6], s: 'r' },
    { np: 1, t: 'Em 1529, no Tratado de Saragoça, Castela vendeu a Portugal seus direitos sobre as Molucas por 350 mil [[ducados|moedas de ouro usadas na Europa da época]], e uma segunda linha foi traçada no Pacífico.', cam: [138, 5, 1.6], at: [144.5, 20], s: 'r' },
-   { t: 'Mesmo assim, anos depois, a Espanha ocupou as Filipinas, que ficavam do lado português.', at: [120.98, 14.6], s: 'l' }
+   { t: 'Mesmo assim, anos depois, a Espanha ocupou as Filipinas, que ficavam do lado português.', at: [120.98, 14.6], s: 'l' },
+   { mw: 1, t: 'Do outro lado do Pacífico, em agosto de 1521, os espanhóis e milhares de aliados indígenas tomaram Tenochtitlán, a capital do Império Asteca, onde hoje fica a Cidade do México. Meses antes, a frota de Magalhães tinha chegado às Filipinas.', cam: [-96, 17, 3], at: [-99.13, 19.43], s: 'r', mk: { p: [-99.13, 19.43], n: 'Tenochtitlán, 1521' } }
   ],
   cam: [138, 5, 1.6],
   lines: [
@@ -369,7 +372,8 @@ window.STORIES = [
    { np: 1, t: 'Os moradores plantavam, criavam cabras e vendiam couro nas vilas vizinhas. A cachaça era proibida, e a vida girava em torno das rezas.', at: [-39.153, -9.952], s: 'l', img: { i: 1, at: [-39.12, -9.962], s: 'r' } },
    { np: 1, t: 'Só que nem todo mundo gostou. Os fazendeiros da região perdiam trabalhadores baratos, que iam embora para Belo Monte.', at: [-39.16, -9.945], s: 'l' },
    { t: 'A Igreja via um beato fora do seu controle. E os republicanos desconfiavam de um ninho de [[monarquistas|pessoas que queriam a volta do imperador]].', at: [-39.16, -9.945], s: 'l' },
-   { box: 1, at: [-39.15, -9.95], s: 'l' }
+   { box: 1, at: [-39.15, -9.95], s: 'l' },
+   { mw: 1, t: 'Na África, em 1º de março de 1896, o exército da Etiópia, comandado pelo imperador Menelik II, derrotou um exército italiano na batalha de Adwa. Enquanto potências europeias repartiam quase toda a África entre si, a Etiópia continuou independente.', cam: [37, 11, 4], at: [38.9, 14.16], s: 'l', mk: { p: [38.9, 14.16], n: 'Adwa, 1896' } }
   ],
   box: { t: 'Era mesmo um estado paralelo?', p: 'Belo Monte tinha regras próprias e não obedecia à República. Mas nunca declarou independência nem tentou crescer à força. A imagem de uma ameaça armada foi criada por jornais e políticos de Salvador e do Rio. Hoje os historiadores a descrevem como uma comunidade religiosa de sertanejos.' },
   img: [
@@ -592,7 +596,8 @@ window.STORIES = [
    { t: 'Dali, desceu os rios Mamoré e Madeira até o Amazonas, e o Amazonas até Gurupá, perto de Belém, em 1651.', at: [-58, -3.5], s: 'b' },
    { np: 1, t: 'Foram mais de 10 mil quilômetros em três anos, mais que a distância de São Paulo a Lisboa.', at: [-56, -12], s: 'r' },
    { t: 'Dos que partiram, voltaram vivos só algumas dezenas, contam as fontes. Não acharam prata.', at: [-51.65, -1.4], s: 'r' },
-   { t: 'Mas tinham dado uma volta enorme por dentro do continente, pelas beiradas do que hoje é o Brasil. E o rei de Portugal estava de olho no interior.', at: [-56, -12], s: 'r' }
+   { t: 'Mas tinham dado uma volta enorme por dentro do continente, pelas beiradas do que hoje é o Brasil. E o rei de Portugal estava de olho no interior.', at: [-56, -12], s: 'r' },
+   { mw: 1, t: 'Na Europa, em 1648, os tratados da Paz de Vestfália encerraram a Guerra dos Trinta Anos, que tinha devastado boa parte da atual Alemanha. No mesmo ano, a Espanha reconheceu a independência dos Países Baixos.', cam: [9, 51, 4], at: [7.63, 51.96], s: 'tl', mk: { p: [7.63, 51.96], n: 'Münster, 1648' } }
   ],
   img: [{ f: 'img/bandeiras/raposo.jpg', fr: 'figurinha', tl: 'Raposo Tavares em mármore', c: 'Estátua de Raposo Tavares feita nos anos 1920 pelo escultor Luigi Brizzolara para o Museu Paulista, quase 300 anos depois da viagem. O rosto é imaginado: a mão na testa, olhando ao longe, mostra como o século XX quis lembrar os bandeirantes.', a: 'Luigi Brizzolara, década de 1920 · Museu Paulista da USP · foto de Rodrigo Tetsuo Argenton, 2018 · licença CC BY-SA 4.0, via Wikimedia Commons' }],
   cam: [-56, -14, 1.75],
@@ -841,7 +846,8 @@ window.STORIES = [
    { box: 1, at: [-58.38, -34.6], s: 'r' },
    { np: 1, t: 'No papel, era uma luta desigual. Só o Brasil tinha uns 9 milhões de habitantes; o Paraguai, entre 300 e 450 mil, conforme a estimativa.', at: [-47, -17], s: 'r' },
    { q: 1, at: [-58.38, -34.6], s: 'r' },
-   { t: 'A guerra duraria mais de cinco anos.', at: [-57.635, -25.282], s: 'r' }
+   { t: 'A guerra duraria mais de cinco anos.', at: [-57.635, -25.282], s: 'r' },
+   { mw: 1, t: 'Nos Estados Unidos, em 9 de abril de 1865, o principal exército do Sul se rendeu em Appomattox, na Virgínia: era o fim da Guerra Civil americana. No fim daquele ano, uma emenda à Constituição aboliu a escravidão em todo o país. No Brasil, ela duraria até 1888.', cam: [-84, 34, 3], at: [-78.8, 37.37], s: 'r', mk: { p: [-78.8, 37.37], n: 'Appomattox, 1865' } }
   ],
   box: { t: 'O tratado secreto', p: 'O tratado foi mantido em segredo. Os aliados prometiam não parar de lutar enquanto López estivesse no poder e já decidiam, antes da guerra, as fronteiras que o Paraguai teria de aceitar. Quando o texto vazou, em 1866, foi muito criticado.' },
   q: { t: 'Em 24 horas nos quartéis, em 15 dias em campanha, em três meses em Assunção!', a: 'Frase atribuída a Bartolomé Mitre, presidente da Argentina, em 1865. A redação varia entre as fontes.' },

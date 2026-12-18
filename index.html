@@ -96,7 +96,7 @@ dt{color:var(--muted)}dd{margin:0}
 .mi{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:16px;padding:12px 12px 12px 14px;cursor:pointer;transition:border-color .15s,background .15s}
 .mi:hover{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 6%,var(--panel))}
 .mi .mic{flex:none;width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:var(--accent);color:#fff}
-.mi .mic.h{background:#b0643a}.mi .mic.b{background:#2a7fc4}.mi .mic.g{background:#2e9e5b}.mi .mic .i{width:25px;height:25px}
+.mi .mic.h{background:#b0643a}.mi .mic.t{background:#7a5bb8}.mi .mic.b{background:#2a7fc4}.mi .mic.g{background:#2e9e5b}.mi .mic .i{width:25px;height:25px}
 .mi .mt{flex:1}.mi .mt b{display:block;font:600 17px/1.25 Outfit,Inter,sans-serif}.mi .mt small{display:block;color:var(--muted);font-size:13.5px;line-height:1.35;margin-top:2px}
 .mi .nbad{flex:none;min-width:26px;height:26px;border-radius:13px;background:var(--accent);color:#fff;font:700 13px/26px Inter,sans-serif;text-align:center;padding:0 8px}
 .mi>.i{color:var(--muted);width:18px;height:18px}
@@ -381,6 +381,15 @@ body.cine #wins,body.cine #show,body.cine #where{display:none!important}
 #cTxt.cq{font:italic 17.5px/1.55 Georgia,'Times New Roman',serif;border-left-color:#1f3b57}
 #cTxt.cq p{margin:0}#cTxt.cq cite{display:block;margin-top:8px;font:500 12.5px Inter,sans-serif;color:#5a6a7a;font-style:normal}
 #cTxt.cbox{background:#fff7e0;border-left-color:#e0a400}
+#cTxt.cmw{background:#eaf3fc;border-left-color:#2a7fc4}#cTxt.cmw small,.mwbox small{display:block;font:700 11.5px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#2a7fc4;margin-bottom:6px}
+.tline{list-style:none;margin:10px 0;padding:0 0 0 2px;position:relative}.tline:before{content:'';position:absolute;left:62px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tline li{display:flex;gap:16px;align-items:flex-start;margin:0 0 8px;position:relative}.tline .ty{flex:none;width:50px;text-align:right;font:600 13px Inter,sans-serif;color:var(--muted);padding-top:8px}
+.tline li:not(.tcen):after{content:'';position:absolute;left:57px;top:11px;width:8px;height:8px;border-radius:50%;background:var(--panel);border:2px solid #7a5bb8}.tline li.tst:after{background:var(--accent);border-color:var(--accent);width:10px;height:10px;left:56px;top:10px}.tline li.soon:after{background:var(--panel);border-color:var(--muted)}
+.tline .tcen{margin:16px 0 8px 76px;font:700 11.5px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tline button,.tline li>div{all:unset;flex:1;display:block;margin-left:12px;padding:7px 11px;border-radius:12px;cursor:pointer;border:1px solid transparent}.tline li>div{cursor:default;opacity:.6}
+.tline button:hover{background:var(--soft);border-color:var(--line)}.tline li.on button{background:color-mix(in srgb,#7a5bb8 12%,var(--panel));border-color:#7a5bb8}
+.tline b{display:block;font:600 15px Inter,sans-serif}.tline small{display:block;font-size:13.5px;color:var(--muted);line-height:1.4;margin-top:2px}.tline .tst button{background:color-mix(in srgb,var(--accent) 8%,var(--panel));border-color:color-mix(in srgb,var(--accent) 35%,transparent)}.tline .tst b{font-family:Outfit,Inter,sans-serif;font-size:17px}
+.mwbox{margin:14px 0;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,#2a7fc4 9%,var(--panel));border-left:4px solid #2a7fc4;font-size:15px;line-height:1.5}
 #cTxt.cbox b{display:block;font:700 12px Inter,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:#9a6b00;margin-bottom:4px}
 #cTxt.cask{width:min(470px,calc(100vw - 32px));font:600 22px/1.3 Outfit,Inter,sans-serif;border:2px solid var(--accent);text-align:center;padding:18px 22px}
 #cTxt.cask small{display:block;font:700 11.5px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
@@ -528,7 +537,7 @@ const BRASILIA=[-47.88,-15.79];
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const STORIES=window.STORIES||[];
 // contos com roteiro do modo filme: os parágrafos do modo leitura saem dos beats, assim o texto existe num lugar só
-for(const s of STORIES)for(const st of s.steps)if(st.beats&&!st.p){const p=[];for(const b of st.beats){if(!b.t)continue;if(b.np||!p.length)p.push(b.t);else p[p.length-1]+=' '+b.t}st.p=p}
+for(const s of STORIES)for(const st of s.steps)if(st.beats&&!st.p){const p=[];for(const b of st.beats){if(!b.t||b.mw)continue;if(b.np||!p.length)p.push(b.t);else p[p.length-1]+=' '+b.t}st.p=p}
 
 const BLOCS={
  OTAN:{y:1949,d:'Aliança militar do Atlântico Norte: um ataque a um membro é tratado como ataque a todos (artigo 5).',m:'ALB BEL BGR CAN HRV CZE DNK EST FIN FRA DEU GRC HUN ISL ITA LVA LTU LUX MNE NLD MKD NOR POL PRT ROU SVK SVN ESP SWE TUR GBR USA'},
@@ -688,9 +697,10 @@ function draw(){
  VIS=f=>!cull||d3.geoDistance(cull.c,f.bc)<cull.vr+f.br;
  const dh=S.mode==='demo'?demoHl():null;
  const fillOf=f=>{let c=landOf(f,st);if(dh){const id=f.properties.kind?'BRA':f.properties.id;c=dh[id]||st.off}if(bl)c=bl.has(f.properties.kind?'BRA':f.properties.id)?'#ff5a36':st.off;if(Q.on&&Q.state!=='ask'&&f===Q.target)c='#ff5a36';if(S.mode==='quiz'&&Q.prog&&!Q.started)c=(Q.scope==='BR'?!!f.properties.kind:!f.properties.kind&&(!Q.scope||f.properties.reg===Q.scope))?PROGC[srsSt(srsKey(f))]:st.off;return c};
- if(S.mode==='hist'){for(const f of F){if(!VIS(f))continue;ctx.beginPath();path(geo(f));ctx.fillStyle=st.off;ctx.fill()}drawHist(st)}
+ const SL=storyHist();
+ if(S.mode==='hist'||SL){for(const f of F){if(!VIS(f))continue;ctx.beginPath();path(geo(f));ctx.fillStyle=st.off;ctx.fill()}drawHist(st,SL)}
  else for(const f of F){if(!VIS(f))continue;ctx.beginPath();path(geo(f));ctx.fillStyle=fillOf(f);ctx.fill();ctx.strokeStyle=st.border;ctx.lineWidth=.6;ctx.stroke()}
- if(S.states&&S.mode!=='hist')for(const f of SF){if(!VIS(f))continue;ctx.beginPath();path(f);ctx.fillStyle=fillOf(f);ctx.fill();ctx.strokeStyle=st.sborder;ctx.lineWidth=.8;ctx.stroke()}
+ if(S.states&&S.mode!=='hist'&&!SL)for(const f of SF){if(!VIS(f))continue;ctx.beginPath();path(f);ctx.fillStyle=fillOf(f);ctx.fill();ctx.strokeStyle=st.sborder;ctx.lineWidth=.8;ctx.stroke()}
  if(layOn('clima'))drawClimate();
  if(layOn('relevo'))drawRelief();
  if(layOn('rios'))drawRivers();
@@ -701,10 +711,11 @@ function draw(){
  if(S.tissot){ctx.fillStyle='rgba(255,90,54,.45)';ctx.strokeStyle='#fff';ctx.lineWidth=1;for(const c of tissot){ctx.beginPath();path(c);ctx.fill();ctx.stroke()}}
  if(S.lines)drawLines();
  if(B.key==='azi'&&resting()&&S.mode!=='story')drawAzi();
- LBOX=[];if(S.mode==='hist')histLabels(R);else if(S.labels&&!Q.on)drawLabels(R);
+ LBOX=[];if(S.mode==='hist'||SL)histLabels(R,SL);else if(S.labels&&!Q.on)drawLabels(R);
  if(layOn('rios')&&!Q.on)drawRivLabels();
  legendUI();
  if(S.mode==='story')drawStory();
+ if(S.mode==='time'&&TMK&&visible(TMK.p)){const q=pr(TMK.p);if(q){drawMark({k:'star',n:yrTxt(TMK.y)+' · '+TMK.n,at:'r'},q,1)}}
  if(S.mode==='demo')drawDemo();
  // globe shading
  if(G>.01){const g2=ctx.createRadialGradient(CX-R*.35,CY-R*.4,R*.05,CX,CY,R);g2.addColorStop(0,`rgba(255,255,255,${.13*G})`);g2.addColorStop(.6,'rgba(255,255,255,0)');g2.addColorStop(1,`rgba(0,10,25,${.42*G})`);ctx.fillStyle=g2;ctx.beginPath();path({type:'Sphere'});ctx.fill()}
@@ -796,17 +807,20 @@ function histGo(i){
 }
 function histHit(px,py){const ll=unproj(px,py);if(!ll||!HIST.cur)return null;
  for(let i=HIST.cur.length-1;i>=0;i--){const f=HIST.cur[i],b=f.bb;if(ll[1]<b[0][1]-.5||ll[1]>b[1][1]+.5)continue;if(b[0][0]<=b[1][0]&&(ll[0]<b[0][0]-.5||ll[0]>b[1][0]+.5))continue;if(d3.geoContains(f.g,ll))return f}return null}
-function drawHist(st){
+// conto com mapa de época (campo hist no capítulo ou no conto): a lista de territórios daquele ano, se já carregada
+function storyHist(){if(S.mode!=='story'||!ST.s)return null;const y=(storyStep()||{}).hist||ST.s.hist;if(!y)return null;const k=String(y).replace(/^-/,'bc');if(!HIST.data[k]){histLoad(k);return null}return HIST.data[k]}
+function drawHist(st,SL){
  const one=(L,a)=>{if(!L||a<=0)return;ctx.globalAlpha=a;for(const f of L){ctx.beginPath();path(f.g);ctx.fillStyle=histCol(f.k);ctx.fill()}
   ctx.lineWidth=.7;ctx.strokeStyle=st.border;for(const f of L){ctx.beginPath();path(f.g);ctx.setLineDash(f.pr===1?[3,3]:[]);ctx.stroke()}ctx.setLineDash([]);ctx.globalAlpha=1};
+ if(SL){one(SL,.8);return}
  if(HIST.e<1)one(HIST.prev,1-HIST.e);one(HIST.cur,HIST.e);
  const ol=(f,c,w)=>{if(!f)return;ctx.beginPath();path(f.g);ctx.strokeStyle=c;ctx.lineWidth=w;ctx.stroke()};
  if(HIST.hover&&HIST.hover!==HIST.sel)ol(HIST.hover,sty()==='noite'?'#9fd3f5':st.lab,1.5);
  if(HIST.sel){ol(HIST.sel,'#fff',4.5);ol(HIST.sel,'#ff5a36',2.2)}
 }
-function histLabels(R){
- if(!HIST.cur||HIST.e<.5)return;const r2=R*R;
- for(const f of HIST.cur){const a=f.sr*r2;if(a<1400)continue;if(!visible(f.lp))continue;const xy=pr(f.lp);if(!xy||!isFinite(xy[0]))continue;
+function histLabels(R,SL){
+ const L=SL||HIST.cur;if(!L||(!SL&&HIST.e<.5))return;const r2=R*R;
+ for(const f of L){const a=f.sr*r2;if(a<1400)continue;if(!visible(f.lp))continue;const xy=pr(f.lp);if(!xy||!isFinite(xy[0]))continue;
   const size=a>20000?14:a>6000?13:12;ctx.font=`500 ${size}px Inter, system-ui, sans-serif`;const w=ctx.measureText(f.n).width+6,h=size+4,b=[xy[0]-w/2,xy[1]-h/2,xy[0]+w/2,xy[1]+h/2];
   if(b[0]<0||b[2]>W||LBOX.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]))continue;LBOX.push(b);text(f.n,xy[0],xy[1],size)}
 }
@@ -823,6 +837,62 @@ function hbarUI(){
  const el=$('#hbar'),on=S.mode==='hist';el.style.display=on?'flex':'none';where.style.visibility=on?'hidden':'';if(!on)return;
  if(!el.dataset.ok){el.dataset.ok=1;el.innerHTML=`<button data-hy="-1" aria-label="Mapa anterior"><svg class="i" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><div class="hticks">${HY.map((y,i)=>`<button data-hj="${i}"><i></i><span>${esc(hyLabel(y))}</span></button>`).join('')}</div><button data-hy="1" aria-label="Próximo mapa"><svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>`}
  el.querySelectorAll('[data-hj]').forEach((b,i)=>{b.classList.toggle('on',i===HIST.i);b.classList.toggle('done',i<HIST.i)});
+}
+/* ---------- linha do tempo geral: os contos e o que acontecia no mundo ---------- */
+const WEV=[
+ {y:-221,n:'A China é unificada',t:'O rei de Qin vence os outros reinos e se torna o primeiro imperador da China.',p:[108.9,34.3]},
+ {y:476,n:'Fim do Império Romano do Ocidente',t:'O último imperador do Ocidente é deposto; o Império do Oriente, com capital em Constantinopla, continua.',p:[12.5,41.9]},
+ {y:622,n:'A Hégira',t:'Maomé deixa Meca e vai para Medina; o calendário islâmico começa a contar daí.',p:[39.6,24.5]},
+ {y:800,n:'Carlos Magno, imperador',t:'O rei dos francos é coroado imperador em Roma.',p:[12.45,41.9]},
+ {y:1206,n:'Gengis Khan une os mongóis',t:'Começa a expansão que criará o maior império terrestre contínuo da história.',p:[106.9,47.9]},
+ {y:1347,n:'A peste negra chega à Europa',t:'Em poucos anos, a epidemia mata uma grande parte da população europeia.',p:[15.55,38.19]},
+ {y:1450,n:'A imprensa de Gutenberg',t:'Por volta deste ano, em Mainz, começa a impressão com tipos móveis de metal na Europa.',p:[8.27,50.0]},
+ {y:1453,n:'Os otomanos tomam Constantinopla',t:'Fim do Império Bizantino; a cidade vira a capital otomana.',p:[28.98,41.01]},
+ {y:1492,n:'Colombo chega à América',t:'A frota de Castela desembarca numa ilha das Bahamas, em outubro.',p:[-74.5,24.05]},
+ {y:1498,n:'Vasco da Gama chega à Índia',t:'Pela primeira vez, uma frota europeia chega à Índia contornando a África.',p:[75.78,11.25]},
+ {y:1517,n:'A Reforma Protestante',t:'Martinho Lutero divulga suas 95 teses contra práticas da Igreja Católica.',p:[12.65,51.87]},
+ {y:1521,n:'Queda de Tenochtitlán',t:'Os espanhóis e seus aliados indígenas tomam a capital asteca.',p:[-99.13,19.43]},
+ {y:1532,n:'Pizarro chega ao Império Inca',t:'Em Cajamarca, os espanhóis capturam o imperador Atahualpa.',p:[-78.5,-7.16]},
+ {y:1644,n:'Os manchus tomam Pequim',t:'Começa a dinastia Qing, a última da China.',p:[116.4,39.9]},
+ {y:1648,n:'Paz de Vestfália',t:'Os tratados que encerram a Guerra dos Trinta Anos reorganizam a Europa.',p:[7.63,51.96]},
+ {y:1776,n:'Independência dos Estados Unidos',t:'As Treze Colônias declaram a independência da Grã-Bretanha.',p:[-75.15,39.95]},
+ {y:1789,n:'Revolução Francesa',t:'Em julho, o povo de Paris toma a fortaleza da Bastilha.',p:[2.35,48.85]},
+ {y:1804,n:'Independência do Haiti',t:'Depois de uma revolução de escravizados, o Haiti se torna independente da França.',p:[-72.34,18.54]},
+ {y:1808,n:'A corte portuguesa no Brasil',t:'Fugindo das tropas de Napoleão, a família real portuguesa se instala no Rio de Janeiro.',p:[-43.2,-22.9]},
+ {y:1815,n:'Waterloo',t:'Napoleão é derrotado; o Congresso de Viena redesenha a Europa.',p:[4.41,50.68]},
+ {y:1822,n:'Independência do Brasil',t:'Em 7 de setembro, dom Pedro declara a independência, às margens do riacho Ipiranga.',p:[-46.6,-23.59]},
+ {y:1861,n:'Guerra Civil nos Estados Unidos',t:'O Norte e o Sul entram em guerra; em 1865, a escravidão é abolida no país.',p:[-79.87,32.75]},
+ {y:1868,n:'Restauração Meiji',t:'O Japão volta a ser governado pelo imperador e começa a se industrializar.',p:[135.76,35.01]},
+ {y:1869,n:'Canal de Suez',t:'O canal liga o mar Mediterrâneo ao mar Vermelho e encurta a viagem para a Ásia.',p:[32.3,30.6]},
+ {y:1871,n:'Unificação da Alemanha',t:'O Império Alemão é proclamado em Versalhes, na França.',p:[2.12,48.8]},
+ {y:1884,n:'Conferência de Berlim',t:'Potências europeias combinam regras para dividir a África entre si (1884–1885).',p:[13.4,52.52]},
+ {y:1888,n:'Lei Áurea',t:'O Brasil é o último país das Américas a abolir a escravidão.',p:[-43.17,-22.9]},
+ {y:1889,n:'Proclamação da República',t:'Um golpe militar derruba a monarquia no Brasil.',p:[-43.19,-22.91]},
+ {y:1896,n:'Primeiros Jogos Olímpicos modernos',t:'Atenas recebe a primeira edição dos Jogos Olímpicos da era moderna.',p:[23.73,37.98]},
+ {y:1896,n:'Batalha de Adwa',t:'O exército da Etiópia derrota a Itália e mantém o país independente.',p:[38.9,14.17]},
+ {y:1906,n:'O voo do 14-bis',t:'Santos Dumont voa com o 14-bis em Paris, diante de testemunhas.',p:[2.25,48.87]},
+ {y:1914,n:'Começa a Primeira Guerra Mundial',t:'O assassinato do herdeiro austríaco em Sarajevo desencadeia a guerra.',p:[18.41,43.86]},
+ {y:1917,n:'Revolução Russa',t:'Os bolcheviques tomam o poder em Petrogrado.',p:[30.3,59.94]},
+ {y:1929,n:'Quebra da Bolsa de Nova York',t:'Começa a Grande Depressão, a pior crise econômica do século.',p:[-74.01,40.71]},
+ {y:1939,n:'Começa a Segunda Guerra Mundial',t:'A Alemanha invade a Polônia.',p:[21.0,52.23]},
+ {y:1945,n:'Hiroshima e o fim da guerra',t:'Os Estados Unidos lançam bombas atômicas sobre Hiroshima e Nagasaki; o Japão se rende.',p:[132.46,34.39]},
+ {y:1947,n:'Independência da Índia',t:'A Índia britânica se divide em dois países independentes, Índia e Paquistão.',p:[77.2,28.6]},
+ {y:1957,n:'Sputnik',t:'A União Soviética põe em órbita o primeiro satélite artificial.',p:[63.3,45.9]},
+ {y:1969,n:'Chegada à Lua',t:'Os astronautas da Apollo 11 pisam na Lua; o foguete partiu da Flórida.',p:[-80.6,28.6]},
+ {y:1989,n:'Queda do Muro de Berlim',t:'A fronteira entre as duas Alemanhas se abre; o país se reunifica no ano seguinte.',p:[13.38,52.52]},
+ {y:1991,n:'Fim da União Soviética',t:'As repúblicas soviéticas se tornam países independentes.',p:[37.62,55.75]}];
+const TY0={seda:-130};
+const yrOf=s=>TY0[s.id]!=null?TY0[s.id]:s.y0!=null?s.y0:+((String(s.period||s.y||'').match(/\d{3,4}/)||[0])[0]);
+const yrTxt=y=>y<0?(-y)+' a.C.':String(y);
+let TMK=null;
+function timeBox(){
+ const items=[...STORIES.map(s=>({k:'s',y:yrOf(s),s})),...(window.STORIES_SOON||[]).map(s=>({k:'soon',y:yrOf(s),s})),...WEV.map(e=>({k:'e',y:e.y,e}))].sort((a,b)=>a.y-b.y||(a.k==='e')-(b.k==='e'));
+ let cen=null,h='';
+ for(const it of items){const c=it.y<0?'Antes de Cristo':`Século ${['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX','XXI'][Math.floor((it.y-1)/100)+1]}`;
+  if(c!==cen){cen=c;h+=`<li class="tcen">${c}</li>`}
+  if(it.k==='e'){const on=TMK===it.e;h+=`<li class="tev${on?' on':''}"><span class="ty">${esc(yrTxt(it.y))}</span><button data-tev="${WEV.indexOf(it.e)}"><b>${esc(it.e.n)}</b><small>${esc(it.e.t)}</small></button></li>`}
+  else{const s=it.s,soon=it.k==='soon';h+=`<li class="tst${soon?' soon':''}"><span class="ty">${esc(yrTxt(it.y))}</span>${soon?`<div><b>${esc(s.title||s.t)}</b><small>${esc(s.period||s.y||'')} · em breve</small></div>`:`<button data-story="${s.id}"><b>${esc(s.title)}</b><small>${esc(s.period)} · conto</small></button>`}</li>`}}
+ return `${backBtn()}<h2>Linha do tempo</h2><p class="sub">Os contos do atlas e, entre eles, o que acontecia no mundo. Clique num acontecimento para vê-lo no mapa, ou num conto para abri-lo.</p><ol class="tline">${h}</ol>`;
 }
 /* ---------- geografia física: rios, lagos, relevo e clima (cada arquivo só é baixado quando a camada é ligada) ---------- */
 const PHY={ld:{}};let LBOX=[];
@@ -1167,6 +1237,7 @@ function drawStory(){
  all.sort((a,b)=>ORDER[a[0].t]-ORDER[b[0].t]);
  CIN.obs=[];CIN.rec=CIN.on;
  for(const [x,ee,a] of all)if(a>0.15)drawEl(x,ee,a);else if(a>0){CIN.rec=false;drawEl(x,ee,a);CIN.rec=CIN.on}
+ if(CIN.on){const b=cineList(st)[CIN.k];if(b&&b.mw&&b.mk&&visible(b.mk.p)){const q=pr(b.mk.p);if(q)drawMark({k:'star',n:b.mk.n,at:b.mk.at||'r'},q,1)}}
  CIN.rec=false;ctx.restore();
 }
 
@@ -1705,6 +1776,7 @@ function cineTxt(st,b){
  if(b.title)return {h:'',s:st.t+'.'};
  if(b.q)return {cls:'cq',h:`<p>“${esc(st.q.t)}”</p><cite>${rich(st.q.a)}</cite>`,s:quoteSay(st.q)};
  if(b.box)return {cls:'cbox',h:`<b>${esc(st.box.t||'Para entender')}</b>${rich(st.box.p)}`,s:(st.box.t||'Para entender')+'. '+st.box.p};
+ if(b.mw)return {cls:'cmw',h:`<small>Enquanto isso, no mundo…</small>${rich(b.t)}`,s:'Enquanto isso, no mundo: '+b.t};
  if(b.ask){const e=st.kind==='epi';return {cls:'cask',h:`<small>${e?'Voltando à pergunta':'A pergunta deste conto'}</small>${esc(ST.s.ask)}`,s:(e?'Voltando à pergunta: ':'A pergunta deste conto: ')+ST.s.ask}}
  return {cls:'',h:rich(b.t),s:b.t};
 }
@@ -1729,10 +1801,10 @@ function cineCards(st,L,r){
  if(b.title){cTxt.hidden=true;CIN.ta=null}
  else{
   const x=cineTxt(st,b);cTxt.className='cc'+(x.cls?' '+x.cls:'');cTxt.innerHTML=x.h;cTxt.hidden=false;replay(cTxt);cTxt.scrollTop=0;
-  let at=null,s=null;if(!b.ask)for(let j=r;j>0;j--)if(L[j].at){at=L[j].at;s=L[j].s;break}
+  let at=null,s=null;if(!b.ask)for(let j=r;j>0;j--)if(L[j].at&&(!L[j].mw||j===r)){at=L[j].at;s=L[j].s;break}
   CIN.ta=at;CIN.ts=b.s||s;CIN.center=!!b.ask;
  }
- let im=null;for(let j=r;j>0;j--)if(L[j].img){im=L[j].img;break}
+ let im=null;if(!b.mw)for(let j=r;j>0;j--)if(L[j].img&&!L[j].mw){im=L[j].img;break}
  // mesma imagem com outra âncora: só muda de lugar; img: {off: 1} tira a imagem de cena
  if(im&&!im.off&&CIN.img&&im!==CIN.img&&(im.i||0)===(CIN.img.i||0)&&!cImg.hidden)CIN.img=im;
  else if(im!==CIN.img){
@@ -1815,7 +1887,8 @@ function cineBeat(r){
  for(let j=0;j<L.length;j++){if(j>r)CIN.bt[j]=null;else if(j<r&&CIN.bt[j]==null)CIN.bt[j]=-1e9}
  if(r===0&&CIN.k>0)cineHead();
  CIN.bt[r]=now;CIN.last=now;CIN.k=r;CIN.c=0;CIN.done=false;cEnd.hidden=true;
- let cam=null;for(let j=r;j>=0&&!cam;j--)cam=j?L[j].cam:st.cam;
+ // um trecho "Enquanto isso" leva a câmera para longe só durante ele; os seguintes voltam à câmera do conto
+ let cam=null;for(let j=r;j>=0&&!cam;j--)cam=j?(L[j].mw&&j!==r?null:L[j].cam):st.cam;
  // na tela estreita do celular, a câmera abre um pouco mais para não perder o contexto
  if(cam&&cam!==CIN.cam){CIN.cam=cam;camTo(cam[0],cam[1],cam[2]*(W>760?1:.8))}
  cineCards(st,L,r);cineBar();req();
@@ -1895,6 +1968,7 @@ function storyBox(){
  ${s.ask&&st.kind==='epi'?`<div class="ask back" data-pi="ask"><small>Voltando à pergunta</small>${esc(s.ask)}</div>`:''}
  ${figHTML(st)}
  ${st.p.map((x,j)=>`<p data-pi="${j}">${rich(x)}</p>`).join('')}
+ ${(st.beats||[]).filter(b=>b.mw).map(b=>`<aside class="mwbox"><small>Enquanto isso, no mundo…</small>${rich(b.t)}</aside>`).join('')}
  ${st.q?`<blockquote data-pi="q">“${esc(st.q.t)}”<cite>${rich(st.q.a)}</cite></blockquote>`:''}
  ${st.box?`<div class="pent" data-pi="box"><b>${esc(st.box.t||'Para entender')}</b>${rich(st.box.p)}</div>`:''}
  ${s.ask&&st.kind==='intro'?`<div class="ask" data-pi="ask"><small>A pergunta deste conto</small>${esc(s.ask)}</div>`:''}
@@ -1907,11 +1981,12 @@ function storyBox(){
  ${last?`<button class="btn" data-st="exit">Voltar aos contos</button>`:`<button class="btn" data-st="next">Próximo capítulo <svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>`}</div>`;
 }
 const IC_CHEV='<svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>',
+ IC_TL='<svg class="i" viewBox="0 0 24 24"><path d="M3 12h18"/><circle cx="6" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="18" cy="12" r="2"/><path d="M6 10V6M12 14v4M18 10V6"/></svg>',
  IC_CLOCK='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>',
  IC_GLOBE='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>',
  IC_TARGET='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>';
 // a janela inicial é um menu
-const APP_VER='18',APP_DATE='dezembro de 2026';
+const APP_VER='19',APP_DATE='dezembro de 2026';
 const IC_RULER='<svg class="i" viewBox="0 0 24 24"><path d="M3 16.5 16.5 3 21 7.5 7.5 21z"/><path d="m7 12.5 2 2M9.8 9.7l2.6 2.6M12.6 6.9l2 2"/></svg>',
  IC_BR='<svg class="i" viewBox="0 0 24 24"><path d="M4 9.5 9 4l6 1.5 5 4.5-2 6-6.5 4.5L6 17z"/><path d="M9 4.2 11 11l-5 6M11 11l7.8-1M11 11l1.5 9.4"/></svg>',
  IC_PAL='<svg class="i" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.1" fill="currentColor"/><circle cx="10" cy="7.5" r="1.1" fill="currentColor"/><circle cx="14.6" cy="7.5" r="1.1" fill="currentColor"/></svg>';
@@ -1928,6 +2003,7 @@ function intro(){
  <div class="msec">Aprender</div>
  <nav class="menu" aria-label="Atividades">
  <button class="mi" data-menu="story"><span class="mic">${IC_BOOK}</span><span class="mt"><b>Contos históricos</b><small>Histórias reais narradas no mapa, com câmera, setas e imagens de época</small></span><span class="nbad" title="${n} contos prontos">${n}</span>${IC_CHEV}</button>
+ <button class="mi" data-menu="time"><span class="mic t">${IC_TL}</span><span class="mt"><b>Linha do tempo</b><small>Os contos em ordem, e o que acontecia no mundo ao mesmo tempo</small></span>${IC_CHEV}</button>
  <button class="mi" data-menu="hist"><span class="mic h">${IC_CLOCK}</span><span class="mt"><b>Fronteiras na história</b><small>O mapa político de 500 a.C. até 1994, numa régua do tempo</small></span>${IC_CHEV}</button>
  <button class="mi" data-menu="demo"><span class="mic b">${IC_GLOBE}</span><span class="mt"><b>Demonstração: a distorção do mapa</b><small>Por que o mapa plano estica a Terra, e o globo não</small></span>${IC_CHEV}</button>
  <button class="mi" data-menu="quiz"><span class="mic g">${IC_TARGET}</span><span class="mt"><b>Quiz: encontre o país</b><small>Pelo nome ou pela bandeira, no mundo ou no Brasil</small></span>${IC_CHEV}</button>
@@ -1951,6 +2027,7 @@ function panel(){
  else if(S.mode==='story')h=storyBox();
  else if(S.mode==='demo')h=demoBox();
  else if(S.mode==='hist')h=histBox();
+ else if(S.mode==='time')h=timeBox();
  else if(S.sel)h=S.sel.properties.kind?stateCard(S.sel):card(S.sel);
  else h=intro();
  pc.innerHTML=h;
@@ -1975,6 +2052,7 @@ pc.addEventListener('click',e=>{
  else if(d.dm){demoGo(DM.i+(d.dm==='next'?1:-1))}
  else if(d.dj!==undefined)demoGo(+d.dj);
  else if(d.hy)histGo(HIST.i+(+d.hy));
+ else if(d.tev!==undefined){TMK=WEV[+d.tev];const y=pc.scrollTop;panel();pc.scrollTop=y;if(resting())camTo(TMK.p[0],TMK.p[1],Math.max(2.2,Math.min(S.k,4)));req()}
  else if(d.dg){if(d.dg==='reset')DG.at=null;else{DG.id=d.dg;DG.at=null}const y=pc.scrollTop;panel();pc.scrollTop=y;req()}
  else if(d.go)select(byId[d.go]);
  else if(d.bloc!==undefined){const y=pc.scrollTop;setBloc(d.bloc&&d.bloc===S.bloc?'':d.bloc);pc.scrollTop=y}
@@ -2057,6 +2135,7 @@ function leaveMode(){
  if(S.mode==='story'){if(CIN.on)cineExit(true);if(TTS.state!=='idle')ttsStop();ST.s=null;S.story=null;statesBack();shadeC_reset();miniKey='';try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
  if(S.mode==='demo')demoEnd();
  if(S.mode==='hist'){HIST.sel=HIST.hover=null;setTimeout(hbarUI)}
+ if(S.mode==='time')TMK=null;
  Q.on=false;Q.started=false;Q.target=null;Q.prog=false;Q.rev=null;cv.classList.remove('pick');
 }
 function setMode(m){
@@ -2148,7 +2227,7 @@ async function load(){
  const deep=STORIES.find(x=>x.id===location.hash.slice(1));
  if(deep){S.mode='story';S.story={id:deep.id,i:deep.id===S.story?.id?S.story.i:0}}
  const resume=S.mode==='story'&&S.story;
- if(S.mode==='quiz'||S.mode==='demo'||S.mode==='hist')S.mode='explore';
+ if(S.mode==='quiz'||S.mode==='demo'||S.mode==='hist'||S.mode==='time')S.mode='explore';
  if(S.mode==='explore'&&!S.bloc)S.panel=true;
  Q.on=false;cv.classList.toggle('pick',S.mode==='measure');ui();panel();resize();
  if(resume){spin=false;openStory(S.story.id,S.story.i)}
