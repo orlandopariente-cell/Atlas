@@ -4709,6 +4709,148 @@ window.STORIES = [
   hl: [{ id: 'USA', k: 'r', b: 4 }, { id: 'RUS', k: 's', b: 4 }]
  }
  ]
+},
+/* Chernobyl: números de vítimas de longo prazo são muito discutidos e aparecem como estimativas. Situação do arco de proteção conferida na web em dezembro de 2026 (relatório da AIEA de dezembro de 2025). */
+{
+ id: 'chernobyl', cover: 'img/capas/chernobyl.jpg', thumb: 'img/capas/chernobyl-p.jpg', group: 'Mundo', y0: 1986, lay: ['rios'],
+ som: ['misterio', 'calmo', 'tenso', 'triste', 'triste', 'tenso', 'tenso', 'triste', 'calmo', 'misterio'],
+ title: 'Chernobyl',
+ period: '26 abr. 1986',
+ place: 'Pripyat, Ucrânia',
+ lead: 'Um teste noturno numa usina nuclear soviética terminou na explosão de um reator. A nuvem radioativa cruzou a Europa, e uma cidade inteira foi abandonada.',
+ ask: 'Como um teste numa usina terminou no pior acidente nuclear da história, e por que uma região inteira continua vazia?',
+ pin: { p: [30.0997, 51.3894], n: 'Usina de Chernobyl' },
+ legend: { s: 'Contaminação e perigo', r: 'União Soviética', o: 'Zona de exclusão' },
+ sources: 'Serhii Plokhy, _Chernobyl: history of a tragedy_ (2018); Adam Higginbotham, _Meia-noite em Chernobyl_ (2019); AIEA, INSAG-7 (1992); UNSCEAR, relatórios de 2000 e 2008; OMS, _Health effects of the Chernobyl accident_ (2006); AIEA, comunicados sobre o arco de proteção (2025); reportagens da Reuters e da AP (2022–2025).',
+ steps: [
+ {
+  kind: 'intro', y: '26 de abril de 1986', t: 'Uma noite de abril', nopin: 1,
+  beats: [
+   { t: 'À 1h23 da madrugada de 26 de abril de 1986, o reator número 4 da usina nuclear de Chernobyl explodiu. A usina ficava no norte da Ucrânia, que na época fazia parte da União Soviética.', cam: [30.6, 50.9, 60], at: [30.0997, 51.3894], s: 'r' },
+   { t: 'Foi o pior acidente nuclear da história. Hoje, quase quarenta anos depois, uma área em volta da usina do tamanho de um país pequeno continua quase sem moradores. Segundo os relatos, a roda-gigante da cidade vizinha nunca chegou a funcionar para o público.', cam: [30.1, 51.35, 300], at: [30.054, 51.405], s: 'r', img: { i: 0 } },
+   { ask: 1 }
+  ],
+  img: [{ f: 'img/chernobyl/roda.jpg', fr: 'foto', tl: 'A roda-gigante de Pripyat', c: 'A roda-gigante do parque de diversões de Pripyat, que seria inaugurado em 1º de maio de 1986, cinco dias depois do acidente. A cidade foi esvaziada antes.', a: 'Hnapel, 2018 · CC BY-SA 4.0, via Wikimedia Commons' }],
+  cam: [30.6, 50.9, 60],
+  hl: [{ id: 'UKR', k: 'r' }],
+  zones: [{ c: [30.0997, 51.3894], r: .27, k: 'o', n: '', b: 1 }],
+  marks: [{ p: [30.0997, 51.3894], n: 'Usina de Chernobyl', k: 'star', at: 'r' }, { p: [30.52, 50.45], n: 'Kiev', k: 'cap', at: 'r', out: 1 }, { p: [30.054, 51.405], n: 'Pripyat', k: 'city', at: 't', b: 1 }]
+ },
+ {
+  tt: [1970, 1986], y: '1970–1986', hist: 1960, t: 'A cidade da usina', nopin: 1,
+  beats: [
+   { t: 'A União Soviética começou a construir a usina em 1970, à beira do rio Pripyat, uns 100 quilômetros ao norte de Kiev, a capital da Ucrânia. Ela tinha quatro reatores, que produziam eletricidade a partir da energia do urânio.', cam: [30.4, 51.0, 40], at: [30.0997, 51.3894], s: 'r' },
+   { t: 'Para os trabalhadores, foi construída uma cidade nova, Pripyat, a 3 quilômetros da usina. Em 1986, viviam lá cerca de 50 mil pessoas, muitas delas jovens casais com filhos. Era uma cidade moderna para os padrões soviéticos.', cam: [30.08, 51.39, 450], at: [30.054, 51.405], s: 'l', img: { i: 0 } },
+   { np: 1, t: 'Os reatores eram de um tipo soviético chamado RBMK. Ele tinha defeitos de projeto conhecidos por alguns especialistas, mas não pelos operadores das usinas.', at: [30.0997, 51.3894], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/chernobyl/placa.jpg', fr: 'foto', tl: 'Pripyat, 1970', c: 'O letreiro na entrada de Pripyat, com o ano de fundação da cidade, 1970, fotografado em 2010.', a: 'AIEA (IAEA Imagebank), 2010 · CC BY-SA 2.0, via Wikimedia Commons' }],
+  cam: [30.4, 51.0, 40],
+  marks: [{ p: [30.0997, 51.3894], n: 'Usina de Chernobyl', k: 'star', at: 'r' }, { p: [30.52, 50.45], n: 'Kiev', k: 'cap', at: 'r', out: 1 }, { p: [30.054, 51.405], n: 'Pripyat', k: 'city', at: 't', b: 1 }]
+ },
+ {
+  tt: [1986, 1986], y: '25 e 26 de abril de 1986', t: 'O teste que deu errado', nopin: 1,
+  beats: [
+   { t: 'Na noite de 25 para 26 de abril, a equipe do reator 4 fazia um teste de segurança: queria saber se, num corte de energia, as turbinas ainda girando conseguiriam alimentar as bombas de água por alguns segundos.', cam: [30.09, 51.39, 900], at: [30.0997, 51.3894], s: 'r' },
+   { t: 'O teste começou atrasado, com o reator em potência muito baixa e instável, e várias regras de segurança foram desrespeitadas. Quando a equipe tentou desligar o reator, um defeito das barras de controle fez a potência disparar em segundos.', at: [30.0997, 51.3894], s: 'r' },
+   { np: 1, t: 'Duas explosões arrancaram a enorme tampa de aço e concreto do reator e espalharam pedaços de combustível radioativo em volta. Por anos, o governo culpou só os operadores. Uma investigação internacional de 1992 deu peso maior aos defeitos do projeto.', at: [30.0997, 51.3894], s: 'r', img: { i: 0 } }
+  ],
+  img: [{ f: 'img/chernobyl/reator.jpg', fr: 'foto', tl: 'O reator destruído', c: 'O prédio do reator 4 de Chernobyl, destruído pelas explosões, numa foto aérea de 1986.', a: 'AIEA (IAEA Imagebank), acervo ucraniano, 1986 · CC BY-SA 2.0, via Wikimedia Commons' }],
+  cam: [30.09, 51.39, 900],
+  marks: [{ p: [30.0997, 51.3894], n: 'Reator 4', k: 'volcano', at: 't' }]
+ },
+ {
+  tt: [1986, 1986], y: 'abril a julho de 1986', t: 'Os primeiros a chegar', nopin: 1,
+  beats: [
+   { t: 'Bombeiros da usina e de Pripyat chegaram em minutos para apagar o fogo no teto. Quase ninguém sabia que o reator estava aberto. Eles trabalharam sem nenhuma proteção contra a radiação, uma energia invisível que destrói as células do corpo.', cam: [30.09, 51.39, 600], at: [30.0997, 51.3894], s: 'r' },
+   { t: 'Dois trabalhadores morreram naquela noite. Nos meses seguintes, 134 bombeiros e funcionários tiveram a doença aguda da radiação, e 28 deles morreram, a maioria num hospital de Moscou, para onde foram levados de avião.', cam: [34, 53.5, 6], at: [37.62, 55.75], s: 'r' },
+   { np: 1, t: 'Eles não tinham escolhido estar ali naquela noite. Muitos eram jovens, com pouco mais de vinte anos, e os nomes deles estão hoje em memoriais na Ucrânia e na Rússia.', at: [37.62, 55.75], s: 'r' }
+  ],
+  cam: [30.09, 51.39, 600],
+  lines: [{ k: 's', n: 'Feridos levados para Moscou', v: 'aviao', at: .5, b: 1, p: [[30.0997, 51.3894], [32.5, 53], [35, 54.6], [37.62, 55.75]] }],
+  marks: [{ p: [30.0997, 51.3894], n: 'Reator 4', k: 'volcano', at: 't' }, { p: [37.62, 55.75], n: 'Moscou, Hospital nº 6', k: 'church', at: 'r', b: 1 }]
+ },
+ {
+  tt: [1986, 1986], y: '27 de abril de 1986', t: 'Três dias que viraram para sempre', nopin: 1,
+  beats: [
+   { t: 'Em Pripyat, no dia 26, a vida seguiu quase normal: crianças foram à escola e houve casamentos. Só na tarde do dia 27, 36 horas depois da explosão, mais de mil ônibus levaram todos os moradores.', cam: [30.08, 51.39, 450], at: [30.054, 51.405], s: 'l', img: { i: 0 } },
+   { t: 'O aviso dizia que seria só por três dias. Por isso, as pessoas deixaram quase tudo em casa. Ninguém voltou para morar.', at: [30.054, 51.405], s: 'l' },
+   { np: 1, t: 'Nos dias seguintes, o governo esvaziou uma área de 30 quilômetros em volta da usina, incluindo a cidade de Chernobyl, que deu nome à usina. Em 1986, cerca de 116 mil pessoas foram retiradas. Nos anos seguintes, mais de 200 mil tiveram de se mudar na Ucrânia, na Belarus e na Rússia.', cam: [30.2, 51.3, 120], at: [30.22, 51.27], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/chernobyl/pripyat.jpg', fr: 'foto', tl: 'Pripyat hoje', c: 'Pripyat vista do alto de um prédio de 16 andares, em 2009: prédios vazios no meio do mato. Ao fundo, a usina.', a: 'Matti Paavonen, 2009 · CC BY-SA 3.0, via Wikimedia Commons' }],
+  cam: [30.08, 51.39, 450],
+  zones: [{ c: [30.0997, 51.3894], r: .27, k: 'o', n: 'Zona de 30 km', b: 2 }],
+  marks: [{ p: [30.054, 51.405], n: 'Pripyat', k: 'town', at: 't' }, { p: [30.0997, 51.3894], n: 'Usina', k: 'star', at: 'r' }, { p: [30.22, 51.27], n: 'Chernobyl (cidade)', k: 'town', at: 'l', b: 2 }]
+ },
+ {
+  tt: [1986, 1986], y: 'abril e maio de 1986', t: 'A nuvem que a Suécia viu', nopin: 1,
+  beats: [
+   { t: 'Por dez dias, o reator queimou e soltou poeira radioativa no ar. O vento levou a primeira nuvem para o norte, sobre a Belarus, a vizinha que recebeu a maior parte da contaminação.', cam: [25, 56, 4.5], at: [27.56, 53.9], s: 'r' },
+   { t: 'Na manhã de 28 de abril, na usina sueca de Forsmark, a mais de mil quilômetros, os alarmes de radiação dispararam nas roupas dos funcionários. A Suécia descobriu que a radiação vinha da União Soviética, e o governo soviético teve de admitir o acidente naquela noite.', at: [18.17, 60.4], s: 'r', img: { i: 0 } },
+   { np: 1, t: 'Depois, com a mudança do vento, a poeira caiu também sobre a Polônia, a Alemanha, a Áustria, a Itália e outros países. Em vários deles, foi proibido vender leite, verduras e carne de certas regiões.', cam: [20, 50, 3.4], at: [16.37, 48.2], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/chernobyl/satelite.jpg', fr: 'satélite', tl: 'Visto do espaço', c: 'A primeira imagem pública do acidente, feita pelo satélite francês SPOT-1 em 1º de maio de 1986: a usina fica à direita, ao lado do lago de resfriamento.', a: 'CNES, satélite SPOT-1, 1986 · Licence Ouverte, via Wikimedia Commons' }],
+  cam: [25, 56, 4.5],
+  hl: [{ id: 'BLR', k: 's' }, { id: 'POL', k: 's', b: 2 }, { id: 'DEU', k: 's', b: 2 }, { id: 'AUT', k: 's', b: 2 }, { id: 'ITA', k: 's', b: 2 }],
+  lines: [{ k: 'd', n: 'Primeira nuvem (aproximada)', at: .55, p: [[30.1, 51.39], [28.5, 53.5], [25, 56.5], [21, 59], [18.17, 60.4]] }, { k: 'd', n: 'Nuvens seguintes', at: .5, b: 2, p: [[30.1, 51.39], [24, 50.5], [18, 49.5], [13, 47.8], [11, 45]] }],
+  marks: [{ p: [30.0997, 51.3894], n: 'Chernobyl', k: 'volcano', at: 'r' }, { p: [18.17, 60.4], n: 'Forsmark, Suécia', k: 'star', at: 'r', b: 1 }, { p: [27.56, 53.9], n: 'Minsk', k: 'cap', at: 'r' }]
+ },
+ {
+  tt: [1986, 1990], y: '1986–1990', t: 'Os liquidadores', nopin: 1,
+  beats: [
+   { t: 'Para apagar o reator, helicópteros jogaram sobre ele milhares de toneladas de areia, argila, chumbo e boro. Os pilotos passavam segundos sobre a boca do reator, recebendo muita radiação.', cam: [30.09, 51.39, 600], at: [30.0997, 51.3894], s: 'r', img: { i: 0 } },
+   { t: 'Soldados, mineiros e trabalhadores de toda a União Soviética foram mandados para a limpeza: os liquidadores. Entre 1986 e 1990, foram cerca de 600 mil pessoas, segundo as estimativas. No teto da usina, homens corriam por menos de um minuto para jogar fora pedaços de grafite radioativo.', at: [30.0997, 51.3894], s: 'r' },
+   { np: 1, t: 'Em novembro de 1986, o reator foi fechado dentro de um enorme caixão de concreto e aço, o sarcófago. Ele foi feito às pressas, para durar uns trinta anos.', at: [30.0997, 51.3894], s: 'r', img: { i: 1 } }
+  ],
+  img: [{ f: 'img/chernobyl/helicoptero.jpg', fr: 'foto', tl: 'Um helicóptero sobre a usina', c: 'Um helicóptero espalha líquido de descontaminação perto do reator 4, em 13 de junho de 1986.', a: 'AIEA (IAEA Imagebank), acervo ucraniano, 1986 · CC BY-SA 2.0, via Wikimedia Commons' }, { f: 'img/chernobyl/sarcofago.jpg', fr: 'foto', tl: 'O sarcófago', c: 'O sarcófago de concreto em volta do reator 4 e o memorial aos que o construíram, em 2009.', a: 'Matti Paavonen, 2009 · CC BY-SA 3.0, via Wikimedia Commons' }],
+  cam: [30.09, 51.39, 600],
+  marks: [{ p: [30.0997, 51.3894], n: 'Reator 4', k: 'volcano', at: 't' }]
+ },
+ {
+  tt: [1986, 2006], y: '1986–2006', t: 'O preço', nopin: 1,
+  beats: [
+   { t: 'Muitas crianças beberam leite com iodo radioativo nas primeiras semanas. Na Ucrânia, na Belarus e na Rússia, milhares delas tiveram depois câncer de tireoide, que na maioria dos casos foi tratado com sucesso.', cam: [30, 52, 12], at: [30.98, 52.44], s: 'r' },
+   { t: 'Quantas pessoas morreram por causa do acidente ainda é discutido. A Organização Mundial da Saúde estimou que até 4 mil mortes por câncer poderiam acontecer entre os mais expostos; outros estudos chegam a números bem maiores.', at: [30.0997, 51.3894], s: 'r', img: { i: 0 } },
+   { np: 1, t: 'O acidente também abalou a confiança no governo soviético, que tinha escondido o perigo. Em 1991, a União Soviética acabou, e a Ucrânia ficou independente com a zona contaminada dentro do seu território.', cam: [30.6, 50.9, 30], at: [30.52, 50.45], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/chernobyl/floresta.jpg', fr: 'foto', tl: 'A Floresta Vermelha', c: 'Árvores secas na Floresta Vermelha, perto da usina, em 2019. Em 1986, os pinheiros dali morreram e ficaram avermelhados com a radiação.', a: 'ArticCynda, 2019 · CC BY-SA 4.0, via Wikimedia Commons' }],
+  cam: [30, 52, 12],
+  hl: [{ id: 'BLR', k: 's' }, { id: 'UKR', k: 'r', b: 2 }],
+  zones: [{ c: [30.4, 51.9], r: .9, k: 's', n: 'Áreas mais contaminadas (aproximadas)', out: 2 }],
+  marks: [{ p: [30.98, 52.44], n: 'Gomel', k: 'city', at: 'r', out: 2 }, { p: [30.0997, 51.3894], n: 'Chernobyl', k: 'volcano', at: 'l' }, { p: [30.52, 50.45], n: 'Kiev', k: 'cap', at: 'r', b: 2 }]
+ },
+ {
+  tt: [1986, 2026], y: '1986–hoje', t: 'A zona de exclusão', nopin: 1,
+  beats: [
+   { t: 'Sem gente, a zona de exclusão virou uma reserva natural sem querer. Lobos, alces, javalis e ursos voltaram. Em 1998, foram soltos ali cavalos-de-przewalski, uma espécie selvagem ameaçada.', cam: [30.0, 51.35, 120], at: [29.8, 51.5], s: 'l', img: { i: 0 } },
+   { t: 'A radiação ainda é alta em alguns pontos, e os animais carregam parte dela. Mas, segundo os cientistas, a ausência de pessoas pesou mais para a vida selvagem do que a radiação.', at: [29.8, 51.5], s: 'l', img: { off: 1 } },
+   { np: 1, t: 'Em 2016, um arco gigante de aço, o Novo Confinamento Seguro, foi deslizado por cima do velho sarcófago, para guardar o reator por cem anos. Foi pago por dezenas de países.', cam: [30.09, 51.39, 900], at: [30.0997, 51.3894], s: 'r', img: { i: 1 } }
+  ],
+  img: [{ f: 'img/chernobyl/cavalos.jpg', fr: 'foto', tl: 'Cavalos na zona', c: 'Cavalos-de-przewalski na zona de exclusão de Chernobyl, em 2022.', a: 'Quintin Soloviev, 2022 · CC BY 4.0, via Wikimedia Commons' }, { f: 'img/chernobyl/arco.jpg', fr: 'foto', tl: 'O novo arco', c: 'O Novo Confinamento Seguro, o arco de aço que cobre o reator 4, em agosto de 2016.', a: 'Cls14, 2016 · CC BY-SA 4.0, via Wikimedia Commons' }],
+  cam: [30.0, 51.35, 120],
+  zones: [{ c: [30.0997, 51.3894], r: .27, k: 'o', n: 'Zona de exclusão', out: 2 }],
+  marks: [{ p: [30.0997, 51.3894], n: 'Novo Confinamento Seguro', k: 'star', at: 'r', b: 2 }]
+ },
+ {
+  kind: 'epi', y: '2022–2026', t: 'A guerra chega à usina', nopin: 1,
+  beats: [
+   { t: 'Em 24 de fevereiro de 2022, no primeiro dia da invasão russa da Ucrânia, tropas russas vindas da Belarus tomaram a usina. Ficaram até o fim de março e cavaram trincheiras na Floresta Vermelha, um dos lugares mais contaminados.', cam: [30.2, 51.7, 40], at: [30.0997, 51.3894], s: 'r' },
+   { t: 'Em 14 de fevereiro de 2025, um drone atingiu o arco de proteção e abriu um buraco no teto. Segundo a Agência Internacional de Energia Atômica, não houve vazamento de radiação, mas o arco perdeu a função principal de isolar o reator. Consertos começaram a ser planejados para 2026.', cam: [30.09, 51.39, 900], at: [30.0997, 51.3894], s: 'r', img: { i: 0 } },
+   { ask: 1 },
+   { np: 1, t: 'O acidente aconteceu porque um reator com defeitos de projeto foi operado num teste mal planejado, com regras de segurança desrespeitadas, num país que escondia os riscos dos próprios técnicos.', at: [30.0997, 51.3894], s: 'r', img: { off: 1 } },
+   { t: 'E a região continua vazia porque parte da poeira radioativa, como o césio, leva décadas para perder a força, e alguns elementos levam milhares de anos. Partes da zona vão continuar perigosas para morar por muito tempo.', cam: [30.0, 51.35, 120], at: [30.054, 51.405], s: 'l' }
+  ],
+  img: [{ f: 'img/chernobyl/arco.jpg', fr: 'foto', tl: 'O arco de proteção', c: 'O arco do Novo Confinamento Seguro, atingido por um drone em fevereiro de 2025. A foto é de 2016.', a: 'Cls14, 2016 · CC BY-SA 4.0, via Wikimedia Commons' }],
+  quiz: [
+   { q: 'Por que a explosão aconteceu?', o: ['Porque um terremoto atingiu a usina', 'Porque o reator tinha defeitos de projeto e foi operado num teste arriscado, desrespeitando regras de segurança', 'Porque a usina foi bombardeada'], a: 1, e: 'A combinação de um projeto perigoso com um teste mal conduzido fez a potência disparar em segundos.' },
+   { q: 'Por que o mundo soube do acidente pela Suécia?', o: ['Porque os alarmes de uma usina sueca detectaram a radiação trazida pelo vento, e o governo soviético não tinha avisado ninguém', 'Porque a usina era sueca', 'Porque jornalistas suecos estavam em Pripyat'], a: 0, e: 'Só depois do alerta sueco, em 28 de abril, a União Soviética admitiu o acidente.' },
+   { q: 'Por que Pripyat nunca foi reocupada?', o: ['Porque a cidade foi destruída pela explosão', 'Porque o governo vendeu a cidade', 'Porque a contaminação radioativa demora décadas ou mais para diminuir'], a: 2, e: 'Elementos como o césio levam décadas para perder a força, e outros, muito mais.' }
+  ],
+  cam: [30.2, 51.7, 40],
+  hl: [{ id: 'BLR', k: 's', out: 1 }, { id: 'UKR', k: 'r', out: 1 }],
+  lines: [{ k: 's', n: 'Tropas russas, 2022', v: 'tropa', at: .5, out: 1, p: [[29.9, 52.3], [30.0, 51.9], [30.08, 51.5], [30.0997, 51.3894]] }],
+  marks: [{ p: [30.0997, 51.3894], n: 'Usina de Chernobyl', k: 'battle', at: 'r' }, { p: [30.03, 51.385], n: 'Floresta Vermelha', k: 'town', at: 'b', out: 1 }, { p: [30.054, 51.405], n: 'Pripyat', k: 'town', at: 'l', b: 4 }]
+ }
+ ]
 }
 ];
 
@@ -4744,8 +4886,6 @@ window.STORIES_SOON = [
    lead: 'Um tiro em Sarajevo arrastou as potências da Europa para uma guerra de trincheiras que matou cerca de 10 milhões de soldados e redesenhou o mapa.' },
  { id: 'india', group: 'Mundo', y0: 1947, title: 'A partilha da Índia', period: '1947', place: 'Índia e Paquistão', at: [76, 27], zoom: 650,
    lead: 'Quando os britânicos saíram, uma linha traçada em poucas semanas dividiu a Índia em dois países. Milhões de pessoas fugiram de um lado para o outro.' },
- { id: 'chernobyl', group: 'Mundo', y0: 1986, title: 'Chernobyl', period: '26 abr. 1986', place: 'Pripyat, Ucrânia', at: [30.1, 51.39], zoom: 2500,
-   lead: 'Um teste noturno numa usina nuclear soviética terminou na explosão de um reator. A nuvem radioativa cruzou a Europa, e uma cidade inteira foi abandonada.' },
  /* Geopolítica hoje */
  { id: 'marsul', group: 'Geopolítica hoje', y0: 2016, title: 'O mar do Sul da China', period: '1947–hoje', place: 'Mar do Sul da China', at: [114, 12], zoom: 700,
    lead: 'Uma linha de nove traços desenhada num mapa chinês reivindica quase um mar inteiro. Ilhas artificiais, pescadores e porta-aviões disputam recifes e rotas.' },

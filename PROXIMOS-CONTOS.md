@@ -73,3 +73,4 @@ Os contos são feitos nesta ordem. Ao terminar um, ele sai do "Em breve" (`STORI
 - Israel e Palestina (`israel`)
 - China e Taiwan (`taiwan`)
 - A corrida para a Lua (`lua`)
+- Chernobyl (`chernobyl`)

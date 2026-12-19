@@ -34,3 +34,4 @@ Recortes feitos com `build/capas.py` a partir de imagens do Wikimedia Commons.
 | Israel e Palestina | Jerusalém vista do sudeste, c. 1900 (foto) | Colônia Americana de Jerusalém | domínio público |
 | China e Taiwan | Taipé à noite, 2018 (foto) | Heeheemalu | CC BY-SA 4.0 |
 | A corrida para a Lua | Buzz Aldrin na Lua, 1969 (foto) | Neil Armstrong, NASA | domínio público |
+| Chernobyl | A roda-gigante de Pripyat, 2018 (foto) | Hnapel | CC BY-SA 4.0 |
