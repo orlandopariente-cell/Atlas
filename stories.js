@@ -2863,6 +2863,146 @@ window.STORIES = [
   zones: [{ poly: OCUPADO25, k: 's', n: 'Áreas controladas pela Rússia, fim de 2025 (aproximado)', lab: [37.4, 45.95] }]
  }
  ]
+},
+/* O estreito de Ormuz: números da EIA (agência de energia do governo dos EUA); 2026 segundo agências de notícias e a Organização Marítima Internacional, com a ressalva de que a crise continuava. */
+{
+ id: 'ormuz', cover: 'img/capas/ormuz.jpg', thumb: 'img/capas/ormuz-p.jpg', group: 'Geopolítica hoje', y0: 2019,
+ som: ['misterio', 'viagem', 'calmo', 'tenso', 'tenso', 'triste', 'tenso', 'mar', 'tenso', 'calmo'],
+ title: 'O estreito de Ormuz',
+ period: '1507–2026',
+ place: 'Golfo Pérsico',
+ lead: 'Por um canal de uns 40 km de largura sai um quinto do petróleo do mundo. Os portugueses já tiveram uma fortaleza ali; hoje, cada crise entre o Irã e os Estados Unidos mexe no preço da gasolina.',
+ ask: 'Por que um estreito de 40 km entre o Irã e Omã pode mexer no preço da gasolina do mundo inteiro?',
+ pin: { p: [56.4, 26.6], n: 'Estreito de Ormuz' },
+ legend: { r: 'Rotas dos navios', s: 'Ataques e ameaças', d: 'Oleodutos que evitam o estreito' },
+ sources: 'EIA (Administração de Informação de Energia dos EUA), “World Oil Transit Chokepoints” (2024); Daniel Yergin, _O petróleo_ (1990); Ervand Abrahamian, _O golpe_ (2013); Lee Allen Zatarain, _Tanker War_ (2008); ICAO, relatório sobre o voo Iran Air 655 (1988); Organização Marítima Internacional, comunicados de 2026; agências Reuters e AP.',
+ steps: [
+ {
+  kind: 'intro', y: 'hoje', t: 'Uma porta estreita', nopin: 1,
+  beats: [
+   { t: 'Este é o golfo Pérsico, que os árabes chamam de golfo Arábico. Em volta dele ficam o Irã, o Iraque, o Kuwait, a Arábia Saudita, o Bahrein, o Catar e os Emirados Árabes Unidos. Debaixo dessas terras está quase metade do petróleo conhecido do mundo.', cam: [52.5, 27.5, 11], at: [51.5, 27.3], s: 'r' },
+   { t: 'O golfo só tem uma saída para o oceano: o estreito de Ormuz, entre o Irã e um pedaço de Omã, a península de Musandam. Na parte mais estreita, tem uns 39 km.', cam: [56.4, 26.5, 55], at: [56.4, 26.62], s: 'r', img: { i: 0 } },
+   { np: 1, t: 'Em 2024, passavam por ali uns 20 milhões de barris de petróleo por dia, um quinto de todo o petróleo consumido no planeta, segundo a EIA, a agência de energia do governo americano. Os navios seguem duas faixas de 3 km de largura, uma para entrar e outra para sair.', at: [56.7, 26.2], s: 'r', img: { off: 1 } },
+   { ask: 1 }
+  ],
+  img: [{ f: 'img/ormuz/estreito.jpg', fr: 'foto', tl: 'O estreito visto do espaço', c: 'O estreito de Ormuz fotografado da Estação Espacial Internacional em 2022. À esquerda, o golfo de Omã; à direita, o golfo Pérsico; embaixo, a península de Musandam.', a: 'NASA, 2022 · domínio público, via Wikimedia Commons' }],
+  cam: [52.5, 27.5, 11], hl: ['IRN', 'OMN'],
+  zones: [{ c: [56.4, 26.62], r: .0001, ol: 0, n: '≈ 39 km', b: 1 }],
+  lines: [{ k: 'r', n: 'Saída dos petroleiros', v: 'vapor', at: .55, b: 2, p: [[50.6, 26.9], [53, 26.5], [55.5, 26.5], [56.35, 26.5], [56.75, 26.15], [57.3, 25.4], [58.6, 24.4]] }],
+  marks: [{ p: [56.27, 27.18], n: 'Bandar Abbas', k: 'city', at: 't', b: 1 }, { p: [56.25, 26.15], n: 'Musandam (Omã)', k: 'city', at: 'l', b: 1 }]
+ },
+ {
+  tt: [1507, 1622], y: '1507–1622', t: 'A fortaleza dos portugueses', nopin: 1,
+  beats: [
+   { t: 'Muito antes do petróleo, Ormuz já era rica. Na ilha de Ormuz ficava a capital de um pequeno reino que cobrava impostos de quem passava: cavalos da Pérsia e da Arábia, pérolas do golfo, especiarias e tecidos da Índia.', cam: [56.4, 26.8, 40], at: [56.46, 27.06], s: 'r' },
+   { t: 'Em 1507, o comandante português Afonso de Albuquerque atacou a ilha e obrigou o rei a pagar tributo a Portugal. Em 1515, voltou de Goa, na Índia, e terminou uma fortaleza. Por mais de cem anos, Portugal controlou a porta do golfo.', cam: [64, 22, 4], at: [73.8, 15.5], s: 'l', img: { i: 0 } },
+   { np: 1, t: 'Em 1622, o xá Abbas I, governante da Pérsia, atacou com a ajuda de navios da Companhia Inglesa das Índias Orientais, e os portugueses perderam Ormuz. O porto da costa em frente ganhou o nome do xá: Bandar Abbas, “o porto de Abbas”.', cam: [56.4, 26.8, 40], at: [56.27, 27.18], s: 'l', img: { i: 1 } }
+  ],
+  img: [{ f: 'img/ormuz/fortaleza.jpg', fr: 'gravura', tl: 'A fortaleza de Ormuz', c: 'A cidade e a fortaleza portuguesa de Ormuz no século XVI, num desenho das _Lendas da Índia_, do cronista Gaspar Correia.', a: 'Gaspar Correia, século XVI (edição de 1858–1864) · domínio público, via Wikimedia Commons' }, { f: 'img/ormuz/abbas.jpg', fr: 'desenho', tl: 'O xá Abbas I', c: 'O xá Abbas I, da Pérsia, num desenho atribuído ao pintor indiano Bishandas, por volta de 1617.', a: 'Atribuído a Bishandas, c. 1617 · domínio público, via Wikimedia Commons' }],
+  cam: [56.4, 26.8, 40],
+  lines: [{ k: 'r', n: 'Albuquerque volta de Goa, 1515', v: 'nau', at: .3, b: 1, out: 2, p: [[73.8, 15.5], [69, 19], [63, 22.6], [58.6, 24.6], [56.5, 26.6], [56.46, 27.0]] }],
+  marks: [{ p: [56.46, 27.06], n: 'Ilha de Ormuz', k: 'church', at: 'r' }, { p: [73.83, 15.5], n: 'Goa (portuguesa desde 1510)', k: 'city', at: 'r', b: 1, out: 2 }, { p: [56.27, 27.18], n: 'Bandar Abbas', k: 'city', at: 'l', b: 2 }]
+ },
+ {
+  tt: [1908, 1938], y: '1908–1938', t: 'O petróleo debaixo da areia', nopin: 1,
+  beats: [
+   { t: 'Em 1908, uma empresa britânica achou petróleo em Masjed Soleyman, no sudoeste da Pérsia, o Irã de hoje. Dela nasceu a Anglo-Persian Oil Company, a futura BP. Em 1914, o governo britânico comprou a maior parte da empresa: a sua marinha de guerra trocava o carvão pelo petróleo.', cam: [50, 28.5, 11], at: [49.29, 31.94], s: 'r' },
+   { t: 'Vieram depois o Bahrein, em 1932, e a Arábia Saudita e o Kuwait, em 1938. Empresas americanas e britânicas tinham o direito de explorar quase todos os campos, e os países do golfo recebiam uma parte pequena do lucro.', at: [50.1, 26.4], s: 'l', img: { i: 0 } },
+   { np: 1, t: 'Para chegar à Europa, aos Estados Unidos e, mais tarde, à Ásia, quase todo esse petróleo tinha de sair de navio pelo estreito de Ormuz.', at: [56.4, 26.6], s: 'l', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/ormuz/dammam.jpg', fr: 'foto', tl: 'O poço Dammam nº 7', c: 'O poço Dammam nº 7, o primeiro a dar petróleo em quantidade comercial na Arábia Saudita, em 4 de março de 1938.', a: 'Autor desconhecido, 1938 · domínio público, via Wikimedia Commons' }],
+  cam: [50, 28.5, 11],
+  marks: [{ p: [49.29, 31.94], n: 'Masjed Soleyman, 1908', k: 'star', at: 'r' }, { p: [50.55, 26.07], n: 'Bahrein, 1932', k: 'star', at: 'b', b: 1 }, { p: [50.1, 26.4], n: 'Dammam, 1938', k: 'star', at: 'l', b: 1 }, { p: [47.97, 28.97], n: 'Kuwait, 1938', k: 'star', at: 'l', b: 1 }, { p: [56.4, 26.6], n: 'Estreito de Ormuz', k: 'city', at: 'b', b: 2 }]
+ },
+ {
+  tt: [1951, 1979], y: '1951–1979', t: 'O Irã contra as potências', nopin: 1,
+  beats: [
+   { t: 'Em 1951, o primeiro-ministro do Irã, Mohammad Mossadegh, [[nacionalizou|passou para o governo do país uma empresa que pertencia a donos estrangeiros ou particulares]] o petróleo. A refinaria de Abadan, então uma das maiores do mundo, deixou de ser britânica.', cam: [51, 31, 9], at: [48.3, 30.34], s: 'r', img: { i: 0 } },
+   { t: 'Em 1953, um golpe organizado pelos serviços secretos dos Estados Unidos, a CIA, e do Reino Unido derrubou Mossadegh. A CIA reconheceu o seu papel em documentos liberados em 2013. O xá Mohammad Reza Pahlavi, rei do Irã, passou a governar como aliado próximo dos americanos.', at: [51.39, 35.69], s: 'r', img: { off: 1 } },
+   { np: 1, t: 'Em 1979, uma revolução derrubou o xá, e o líder religioso Ruhollah Khomeini criou a República Islâmica. Estudantes tomaram a embaixada americana em Teerã e mantiveram 52 americanos reféns por 444 dias. Desde então, o Irã e os Estados Unidos são inimigos.', at: [51.39, 35.69], s: 'r' }
+  ],
+  img: [{ f: 'img/ormuz/mossadegh.jpg', fr: 'foto', tl: 'Mohammad Mossadegh', c: 'Mohammad Mossadegh, primeiro-ministro do Irã, em 1951, ano em que nacionalizou o petróleo.', a: 'International News Photos, 1951 · domínio público, via Wikimedia Commons' }],
+  cam: [51, 31, 9], hl: ['IRN'],
+  marks: [{ p: [48.3, 30.34], n: 'Abadan', k: 'city', at: 'l' }, { p: [51.39, 35.69], n: 'Teerã', k: 'cap', at: 'l', b: 1 }]
+ },
+ {
+  tt: [1980, 1988], y: '1980–1988', t: 'A guerra dos petroleiros', nopin: 1,
+  beats: [
+   { t: 'Em 1980, o Iraque de Saddam Hussein invadiu o Irã. A guerra durou oito anos e matou centenas de milhares de pessoas. A partir de 1984, o Iraque passou a atacar os navios que levavam petróleo iraniano, como os do terminal da ilha de Kharg.', cam: [52, 28, 9], at: [50.32, 29.24], s: 'r' },
+   { t: 'O Irã respondeu atacando navios do Kuwait e da Arábia Saudita, que emprestavam dinheiro ao Iraque. Usou lanchas rápidas, mísseis e [[minas navais|bombas escondidas na água, que explodem quando um navio passa perto ou encosta nelas]]. Centenas de navios foram atingidos.', at: [52.5, 27], s: 'r' },
+   { np: 1, t: 'Em 1987, os Estados Unidos puseram a bandeira americana em petroleiros do Kuwait e passaram a escoltá-los com navios de guerra. Em abril de 1988, depois que uma mina iraniana danificou a fragata USS Samuel B. Roberts, a marinha americana destruiu plataformas de petróleo e afundou navios do Irã.', at: [52.1, 26.8], s: 'l', img: { i: 0 } }
+  ],
+  img: [{ f: 'img/ormuz/comboio.jpg', fr: 'foto', tl: 'Um comboio escoltado', c: 'Navios de guerra americanos escoltam o petroleiro _Gas King_ no golfo Pérsico, em 21 de outubro de 1987.', a: 'PH2 Elliot, Marinha dos EUA, 1987 · domínio público, via Wikimedia Commons' }],
+  cam: [52, 28, 9], hl: [{ id: 'IRQ', k: 's' }, 'IRN'],
+  lines: [{ k: 'r', n: 'Comboios americanos, 1987–1988', v: 'vapor', at: .2, b: 2, p: [[48.3, 29.3], [49.5, 28.3], [51.2, 27.2], [53.5, 26.5], [55.5, 26.45], [56.35, 26.5], [56.8, 26.0]] }],
+  marks: [{ p: [50.32, 29.24], n: 'Ilha de Kharg', k: 'battle', at: 'r' }, { p: [52.1, 26.8], n: 'Mina atinge o USS Samuel B. Roberts, 1988', k: 'battle', at: 'b', b: 2 }]
+ },
+ {
+  tt: 1988, y: '3 de julho de 1988', t: 'O voo 655', nopin: 1,
+  beats: [
+   { t: 'Em 3 de julho de 1988, um avião de passageiros da Iran Air decolou de Bandar Abbas rumo a Dubai, uma viagem de menos de meia hora. Lá embaixo, o cruzador americano USS Vincennes trocava tiros com lanchas iranianas.', cam: [55.9, 26.4, 40], at: [56.27, 27.18], s: 'l' },
+   { t: 'A tripulação do Vincennes confundiu o Airbus com um caça e o derrubou com dois mísseis. Morreram as 290 pessoas a bordo, entre elas dezenas de crianças.', at: [56.0, 26.68], s: 'r', img: { i: 0 } },
+   { np: 1, t: 'Os Estados Unidos lamentaram as mortes, mas não pediram desculpas. Em 1996, aceitaram pagar 61,8 milhões de dólares às famílias, sem admitir culpa. Semanas depois da tragédia, o Irã aceitou o cessar-fogo da ONU, e a guerra com o Iraque acabou em agosto de 1988.', at: [56.0, 26.68], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/ormuz/vincennes.jpg', fr: 'foto', tl: 'O USS Vincennes', c: 'O cruzador USS Vincennes no mar, em 1988.', a: 'Marinha dos EUA, 1988 · domínio público, via Wikimedia Commons' }],
+  cam: [55.9, 26.4, 40],
+  lines: [{ k: 'm', n: 'Rota do voo 655', v: 'aviao', at: .6, p: [[56.27, 27.18], [56.0, 26.68]] }, { k: 'm', arrow: false, b: 2, p: [[56.0, 26.68], [55.36, 25.25]] }],
+  marks: [{ p: [56.27, 27.18], n: 'Bandar Abbas', k: 'city', at: 'r' }, { p: [56.0, 26.68], n: 'Queda do voo 655', k: 'battle', at: 'l', b: 1 }, { p: [55.3, 25.25], n: 'Dubai, destino do voo', k: 'city', at: 'l', b: 2 }]
+ },
+ {
+  tt: [2015, 2019], y: '2015–2019', t: 'Minas, drones e navios tomados', nopin: 1,
+  beats: [
+   { t: 'Em 2015, o Irã fez um acordo com as grandes potências: limitaria o seu programa nuclear, que poderia servir para fazer uma bomba atômica, e em troca as [[sanções|punições econômicas, como proibir o comércio com um país]] seriam suspensas. Em 2018, o presidente americano Donald Trump tirou os Estados Unidos do acordo.', cam: [56, 26, 22], at: [56.27, 27.18], s: 'l' },
+   { t: 'Em 2019, explosões danificaram petroleiros perto de Fujairah e no golfo de Omã. Os Estados Unidos culparam o Irã, que negou. Em junho, o Irã derrubou um drone americano perto do estreito.', at: [57.2, 25.5], s: 'r', img: { i: 0 } },
+   { np: 1, t: 'Em julho, o Reino Unido apreendeu um petroleiro iraniano em Gibraltar. Duas semanas depois, o Irã tomou no estreito o petroleiro britânico Stena Impero e o levou para Bandar Abbas.', at: [56.4, 26.5], s: 'l', img: { i: 1 } },
+   { t: 'Em setembro, drones e mísseis atingiram Abqaiq, a maior usina de processamento de petróleo da Arábia Saudita, e cortaram por dias metade da produção do país. Os houthis, rebeldes do Iêmen aliados do Irã, assumiram o ataque; os Estados Unidos e os sauditas culparam o Irã.', cam: [52.5, 26, 10], at: [49.67, 25.94], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/ormuz/kokuka.jpg', fr: 'foto', tl: 'O Kokuka Courageous', c: 'O petroleiro japonês _Kokuka Courageous_ com o casco danificado, no golfo de Omã, em 13 de junho de 2019. As marcas em vermelho são da Marinha dos EUA, que divulgou a foto.', a: 'Marinha dos EUA, 2019 · domínio público, via Wikimedia Commons' }, { f: 'img/ormuz/stena.jpg', fr: 'foto', tl: 'O Stena Impero', c: 'O petroleiro britânico _Stena Impero_ ancorado perto de Bandar Abbas depois de ser tomado pelo Irã, em 21 de julho de 2019.', a: 'Abed Ghasemi, agência Fars, 2019 · CC BY 4.0, via Wikimedia Commons' }],
+  cam: [56, 26, 22],
+  lines: [{ k: 's', n: 'Stena Impero levado para Bandar Abbas', v: 'vapor', at: .5, b: 2, p: [[56.45, 26.45], [56.35, 26.8], [56.28, 27.1]] }],
+  marks: [{ p: [56.33, 25.12], n: 'Fujairah', k: 'city', at: 'l', b: 1 }, { p: [57.2, 25.5], n: 'Petroleiros atacados, 2019', k: 'battle', at: 'r', b: 1 }, { p: [56.27, 27.18], n: 'Bandar Abbas', k: 'city', at: 'r' }, { p: [49.67, 25.94], n: 'Abqaiq', k: 'battle', at: 'l', b: 3 }]
+ },
+ {
+  y: 'hoje', t: 'Quem depende da porta', nopin: 1,
+  beats: [
+   { t: 'Para onde vai esse petróleo? Segundo a EIA, mais de 80% do que passa pelo estreito vai para a Ásia, sobretudo para a China, a Índia, o Japão e a Coreia do Sul.', cam: [85, 18, 2.6], at: [100, 12], s: 'r' },
+   { t: 'Existem desvios, mas são pequenos. A Arábia Saudita tem um oleoduto que atravessa o deserto até Yanbu, no mar Vermelho. Os Emirados têm outro até Fujairah, já fora do estreito. Juntos, eles levariam só uma parte do que passa por Ormuz.', cam: [48, 25, 7], at: [43, 24.3], s: 'r' },
+   { np: 1, t: 'O Iraque, o Kuwait, o Catar e o Bahrein não têm outra saída. Também passa por ali cerca de um quinto do gás natural vendido em navios no mundo, quase todo do Catar.', at: [51.53, 25.9], s: 'r' },
+   { t: 'Como o petróleo tem um preço mundial, um susto em Ormuz encarece o combustível em toda parte, até em países que produzem o próprio petróleo, como o Brasil.', at: [56.4, 26.6], s: 'r' }
+  ],
+  cam: [85, 18, 2.6],
+  lines: [{ k: 'r', n: 'Para a Índia', v: 'vapor', at: .6, out: 1, p: [[56.6, 26.3], [58, 24.6], [63, 23.2], [69.6, 22.5]] }, { k: 'r', n: 'Para a China, o Japão e a Coreia', v: 'vapor', at: .45, out: 1, p: [[56.6, 26.3], [58.5, 24], [62, 21], [74, 8.5], [80.5, 5.5], [95, 6], [100.5, 3.5], [103.8, 1.3], [109, 8], [116, 20], [121.9, 29.9], [129, 33.5], [139.9, 35.4]] }, { k: 'd', n: 'Oleoduto Leste-Oeste', arrow: false, at: .5, b: 1, p: [[49.67, 25.94], [46.7, 24.8], [42.5, 24.4], [38.1, 24.1]] }, { k: 'd', n: 'Oleoduto até Fujairah', arrow: false, at: .5, b: 1, p: [[53.7, 23.8], [55.4, 24.5], [56.33, 25.12]] }],
+  marks: [{ p: [38.06, 24.09], n: 'Yanbu', k: 'city', at: 'l', b: 1 }, { p: [56.33, 25.12], n: 'Fujairah', k: 'city', at: 'r', b: 1 }, { p: [51.53, 25.9], n: 'Catar', k: 'city', at: 'b', b: 2, out: 3 }]
+ },
+ {
+  tt: [2025, 2026], y: '2025–2026', t: 'O estreito fechado', nopin: 1,
+  beats: [
+   { t: 'Em junho de 2025, Israel atacou o programa nuclear iraniano, e os Estados Unidos bombardearam a usina subterrânea de Fordow. O parlamento do Irã aprovou fechar o estreito, mas o governo não o fez, e a guerra parou em 12 dias.', cam: [53.5, 30, 8], at: [50.99, 34.88], s: 'r' },
+   { t: 'Em 28 de fevereiro de 2026, os Estados Unidos e Israel lançaram uma guerra contra o Irã. Os primeiros ataques mataram o líder supremo, o aiatolá Ali Khamenei. O Irã respondeu com mísseis e avisou aos navios que não passariam por Ormuz. Pela primeira vez, o estreito ficou praticamente fechado.', at: [56.4, 26.6], s: 'l' },
+   { np: 1, t: 'O tráfego quase parou e o preço do petróleo disparou. Navios foram atacados e minas foram lançadas na água. Segundo a Organização Marítima Internacional, até junho houve dezenas de ataques e mais de dez marinheiros mortos, e milhares de tripulantes ficaram presos no golfo por meses.', cam: [56.4, 26.4, 22], at: [56.7, 26.1], s: 'r' },
+   { t: 'Em abril, um cessar-fogo mediado pelo Paquistão parou parte dos combates, e a marinha americana bloqueou os portos iranianos. Houve acordos, reaberturas e novos fechamentos ao longo do ano. Quando este conto foi escrito, em dezembro de 2026, a passagem ainda não tinha voltado ao normal.', at: [56.4, 26.6], s: 'l' }
+  ],
+  cam: [53.5, 30, 8], hl: ['IRN'],
+  zones: [{ c: [56.4, 26.5], r: .55, k: 's', n: 'Passagem bloqueada, 2026', b: 1 }],
+  marks: [{ p: [50.99, 34.88], n: 'Fordow, 2025', k: 'battle', at: 'r' }, { p: [51.39, 35.69], n: 'Teerã', k: 'cap', at: 'l' }, { p: [56.27, 27.18], n: 'Bandar Abbas', k: 'city', at: 't', b: 2 }]
+ },
+ {
+  kind: 'epi', y: 'hoje', t: 'Uma porta que todos precisam',
+  beats: [
+   { ask: 1 },
+   { np: 1, t: 'Primeiro, pela geografia: o golfo guarda quase metade do petróleo conhecido do mundo e só tem esta saída. Os oleodutos que a evitam carregam só uma parte da carga.', cam: [54, 26.5, 14], at: [52, 27], s: 'r', img: { i: 0 } },
+   { t: 'Segundo, porque o Irã fica na margem norte. Com minas, lanchas, drones e mísseis lançados da costa, pode ameaçar navios sem ter uma grande marinha. E, desde 1979, o Irã e os Estados Unidos são inimigos.', at: [56.27, 27.18], s: 'l', img: { off: 1 } },
+   { t: 'Terceiro, porque o petróleo tem um preço mundial. Quando os navios param, ou só ameaçam parar, o seguro e o frete sobem, e o preço do combustível sobe no mundo todo. Foi assim em 1984, em 2019 e, mais forte que nunca, em 2026.', at: [56.4, 26.6], s: 'r' }
+  ],
+  img: [{ f: 'img/ormuz/noite.jpg', fr: 'foto', tl: 'O estreito à noite', c: 'O estreito de Ormuz à noite, visto da Estação Espacial Internacional em 2016. As luzes são das cidades dos Emirados Árabes Unidos e de Omã.', a: 'NASA / Tim Kopra, 2016 · domínio público, via Wikimedia Commons' }],
+  quiz: [
+   { q: 'Por que o estreito de Ormuz é tão importante para o petróleo do mundo?', o: ['Porque é a única saída do golfo Pérsico, onde está quase metade do petróleo conhecido', 'Porque é o lugar mais fundo do oceano Índico', 'Porque é onde o petróleo é refinado'], a: 0, e: 'Por ali sai um quinto do petróleo consumido no mundo. Os oleodutos que evitam o estreito só levam uma parte dessa carga.' },
+   { q: 'Por que o Irã e os Estados Unidos se tornaram inimigos?', o: ['Por causa de uma disputa de futebol', 'Pelo golpe de 1953, apoiado pelos americanos, e pela revolução de 1979, que tomou a embaixada americana', 'Porque os dois querem a mesma ilha no Caribe'], a: 1, e: 'Muitos iranianos nunca esqueceram o golpe que derrubou Mossadegh; os americanos, os 444 dias de reféns.' },
+   { q: 'Por que uma crise em Ormuz encarece a gasolina até em países que produzem petróleo, como o Brasil?', o: ['Porque o Brasil compra todo o seu petróleo do Irã', 'Porque o petróleo tem um preço mundial, que sobe quando falta oferta', 'Porque os navios brasileiros são proibidos de navegar'], a: 1, e: 'Se 20% do petróleo do mundo fica preso, o preço sobe em toda parte, e quase todos os países sentem.' }
+  ],
+  cam: [54, 26.5, 14], hl: ['IRN', 'OMN']
+ }
+ ]
 }
 ];
 
@@ -2921,8 +3061,6 @@ window.STORIES_SOON = [
  { id: 'chernobyl', group: 'Mundo', y0: 1986, title: 'Chernobyl', period: '26 abr. 1986', place: 'Pripyat, Ucrânia', at: [30.1, 51.39], zoom: 2500,
    lead: 'Um teste noturno numa usina nuclear soviética terminou na explosão de um reator. A nuvem radioativa cruzou a Europa, e uma cidade inteira foi abandonada.' },
  /* Geopolítica hoje */
- { id: 'ormuz', group: 'Geopolítica hoje', y0: 2019, title: 'O estreito de Ormuz', period: '1980–hoje', place: 'Golfo Pérsico', at: [56.4, 26.6], zoom: 1500,
-   lead: 'Por um canal de cerca de 40 km de largura passa um quinto do petróleo do mundo. Por isso cada crise entre o Irã e os Estados Unidos mexe no preço da gasolina.' },
  { id: 'israel', group: 'Geopolítica hoje', y0: 2023, title: 'Israel e Palestina', period: '1917–hoje', place: 'Terra Santa', at: [35.0, 31.6], zoom: 2400,
    lead: 'Duas nações reivindicam a mesma faixa de terra entre o rio Jordão e o mar. O mapa mudou em 1948, em 1967 e muitas vezes depois: o conto mostra como e por quê.' },
  { id: 'taiwan', group: 'Geopolítica hoje', y0: 2024, title: 'China e Taiwan', period: '1949–hoje', place: 'Estreito de Taiwan', at: [120.5, 24], zoom: 1300,

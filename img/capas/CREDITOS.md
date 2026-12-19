@@ -21,3 +21,4 @@ Recortes feitos com `build/capas.py` a partir de imagens do Wikimedia Commons.
 | Gêngis Khan e o império mongol | Batalha de Valiyan (1221), cópia da _Jami al-Tawarikh_ | Sayf al-Vahidi e outros, Herat, c. 1430 | Domínio público |
 | O Muro de Berlim | O muro em 16 de novembro de 1989 | Yann, 1989 | CC BY-SA 3.0 |
 | Rússia e Ucrânia | Soldados sem identificação em Perevalne, Crimeia (2014) | Anton Holoborodko, 2014 | CC BY-SA 3.0 |
+| O estreito de Ormuz | Comboio escoltado no golfo Pérsico (21 out. 1987) | PH2 Elliot, Marinha dos EUA | domínio público |
