@@ -43,6 +43,11 @@ Ottoman Empire|Império Otomano
 Ottoman Sultanate|Sultanato Otomano
 Mandatory Palestine|Mandato da Palestina
 Dutch Formosa|Formosa holandesa
+Austrian Netherlands|Países Baixos austríacos
+Ceylon (Dutch)|Ceilão (holandês)
+Netherlands Antilles|Antilhas Holandesas
+Portuguese Guinea|Guiné Portuguesa
+Republic of the Seven Zenden|República dos Sete Dízimos (Valais)
 French West Africa|África Ocidental Francesa
 French Equatorial Africa|África Equatorial Francesa
 Chinese Warlords|Senhores da guerra chineses

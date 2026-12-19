@@ -38,3 +38,4 @@ Recortes feitos com `build/capas.py` a partir de imagens do Wikimedia Commons.
 | O Real Forte Príncipe da Beira | O forte visto do alto, 2021 (foto) | Israelvalejr | CC BY-SA 4.0 |
 | Os Soldados da Borracha | Bolas de borracha diante do barracão de um seringal no rio Acre, c. 1910 (foto) | fotógrafo desconhecido | CC BY-SA 4.0 |
 | A Primeira Guerra Mundial | Maqueiros na lama de Passchendaele, 1917 (foto) | John Warwick Brooke, Imperial War Museums | domínio público |
+| A Revolução Francesa | A tomada da Bastilha, 1789 (pintura) | Jean-Pierre Houël | domínio público |

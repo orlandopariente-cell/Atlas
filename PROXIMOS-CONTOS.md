@@ -78,3 +78,4 @@ Os contos são feitos nesta ordem. Ao terminar um, ele sai do "Em breve" (`STORI
 - O Real Forte Príncipe da Beira (`forte`)
 - Os Soldados da Borracha (`borracha`)
 - A Primeira Guerra Mundial (`ww1`)
+- A Revolução Francesa (`revfrancesa`)

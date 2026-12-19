@@ -5380,6 +5380,136 @@ window.STORIES = [
   marks: [{ p: [2.9, 49.42], n: 'Compiègne', k: 'star', at: 'l' }, { p: [18.41, 43.86], n: 'Sarajevo', k: 'battle', at: 'r', b: 2 }, { p: [5.38, 49.16], n: 'Verdun', k: 'battle', at: 'r', b: 3 }]
  }
  ]
+},
+/* A Revolução Francesa: os números de vítimas do Terror e da guerra da Vendeia são estimativas e variam muito entre os historiadores. */
+{
+ id: 'revfrancesa', cover: 'img/capas/revfrancesa.jpg', thumb: 'img/capas/revfrancesa-p.jpg', group: 'Mundo', y0: 1789,
+ som: ['epico', 'calmo', 'tenso', 'epico', 'viagem', 'tenso', 'triste', 'misterio', 'calmo'],
+ title: 'A Revolução Francesa',
+ period: '1789–1799',
+ place: 'Paris',
+ lead: 'Um reino falido, o pão caro e ideias novas: em 1789, os franceses tomaram a Bastilha, declararam os direitos do homem e, quatro anos depois, guilhotinaram o rei.',
+ ask: 'Por que o povo da França se revoltou contra o rei em 1789, e por que a revolução terminou com um general no poder?',
+ pin: { p: [2.369, 48.853], n: 'A Bastilha' },
+ legend: { r: 'França', s: 'Repressão e guerra', o: 'Ideias que se espalharam' },
+ sources: 'Georges Lefebvre, _1789: o surgimento da Revolução Francesa_ (1939); François Furet e Mona Ozouf, _Dicionário crítico da Revolução Francesa_ (1988); Eric Hobsbawm, _A era das revoluções_ (1962); Peter McPhee, _The French Revolution, 1789–1799_ (2002); Declaração dos Direitos do Homem e do Cidadão (1789).',
+ steps: [
+ {
+  kind: 'intro', y: '14 de julho de 1789', t: 'O dia da Bastilha', nopin: 1,
+  beats: [
+   { t: 'Todo 14 de julho é feriado nacional na França. A data lembra o dia de 1789 em que uma multidão de Paris tomou a Bastilha, uma velha fortaleza usada como prisão, símbolo do poder absoluto do rei.', cam: [2.35, 48.86, 500], at: [2.369, 48.853], s: 'r', img: { i: 0 } },
+   { t: 'Foi o começo da Revolução Francesa. Em dez anos, ela acabou com a monarquia absoluta, proclamou que os homens nascem livres e iguais em direitos, executou um rei e espalhou ideias que mudaram o mundo, inclusive o Brasil.', cam: [2, 47, 8], at: [2.35, 48.86], s: 'r', img: { off: 1 } },
+   { ask: 1 }
+  ],
+  img: [{ f: 'img/revfrancesa/bastilha.jpg', fr: 'pintura', tl: 'A tomada da Bastilha', c: 'A tomada da Bastilha, em 14 de julho de 1789, pintada no mesmo ano por Jean-Pierre Houël. No centro, a prisão do governador da fortaleza.', a: 'Jean-Pierre Houël, 1789 · Biblioteca Nacional da França, domínio público, via Wikimedia Commons' }],
+  cam: [2.35, 48.86, 500],
+  hl: [{ id: 'FRA', k: 'r', b: 1 }],
+  marks: [{ p: [2.369, 48.853], n: 'A Bastilha', k: 'battle', at: 'r', out: 1 }, { p: [2.35, 48.86], n: 'Paris', k: 'cap', at: 'r', b: 1 }]
+ },
+ {
+  tt: [1774, 1789], y: '1774–1789', t: 'Um reino de privilégios', nopin: 1, hist: 1783,
+  beats: [
+   { t: 'A França era o país mais populoso da Europa ocidental, com cerca de 28 milhões de pessoas. O rei Luís XVI governava com poder absoluto, do palácio de Versalhes, perto de Paris.', cam: [2, 47, 8], at: [2.12, 48.8], s: 'r', img: { i: 0 } },
+   { t: 'A sociedade era dividida em três ordens, ou estados: o clero, a nobreza e o Terceiro Estado, todo o resto, mais de 95% da população. Clero e nobreza tinham privilégios e quase não pagavam impostos; os camponeses pagavam ao rei, à Igreja e aos senhores.', at: [2.35, 48.86], s: 'r', img: { i: 1 } },
+   { np: 1, t: 'O reino estava falido, endividado pelas guerras, inclusive a ajuda à independência dos Estados Unidos. Em 1788, uma colheita ruim fez o preço do pão disparar, e muitas famílias gastavam mais da metade do que ganhavam só com pão.', at: [2.35, 48.86], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/revfrancesa/luis16.jpg', fr: 'pintura', tl: 'Luís XVI', c: 'Luís XVI, rei da França, com o manto da coroação, num retrato de Antoine-François Callet de 1779.', a: 'Antoine-François Callet, 1779 · domínio público, via Wikimedia Commons' }, { f: 'img/revfrancesa/ordens.jpg', fr: 'gravura', tl: 'O peso dos privilégios', c: 'Caricatura de 1789: um camponês velho, o Terceiro Estado, carrega nas costas um padre e um nobre. A legenda diz, num francês de roça, que é preciso esperar que esse jogo acabe logo.', a: 'autor anônimo, 1789 · Museu Carnavalet, CC0, via Wikimedia Commons' }],
+  cam: [2, 47, 8],
+  hl: [{ id: 'FRA', k: 'r' }],
+  marks: [{ p: [2.12, 48.8], n: 'Versalhes', k: 'star', at: 'l' }, { p: [2.35, 48.86], n: 'Paris', k: 'cap', at: 'r', b: 1 }]
+ },
+ {
+  tt: [1789, 1789], y: 'maio e junho de 1789', t: 'O juramento do Jogo da Pela', nopin: 1, hist: 1783,
+  beats: [
+   { t: 'Sem dinheiro, o rei convocou os Estados Gerais, uma assembleia dos três estados que não se reunia desde 1614. Em maio de 1789, cerca de 1.200 deputados chegaram a Versalhes.', cam: [2.25, 48.83, 500], at: [2.12, 48.8], s: 'l' },
+   { t: 'Cada estado tinha um voto, e o clero e a nobreza sempre podiam vencer o Terceiro Estado por dois a um. Os deputados do Terceiro Estado se recusaram a aceitar isso e, em 17 de junho, declararam-se Assembleia Nacional, representante de toda a nação.', at: [2.12, 48.8], s: 'l' },
+   { np: 1, t: 'Em 20 de junho, encontraram a sala trancada e se reuniram numa quadra de jogo da pela, um antepassado do tênis. Ali juraram não se separar até dar à França uma Constituição, uma lei acima do próprio rei.', at: [2.123, 48.802], s: 'l', img: { i: 0 } }
+  ],
+  img: [{ f: 'img/revfrancesa/jeudepaume.jpg', fr: 'pintura', tl: 'O juramento', c: 'O juramento do Jogo da Pela, em 20 de junho de 1789, pintado por Jacques-Louis David. Os deputados erguem o braço; no centro, de pé, o presidente da assembleia lê o juramento.', a: 'Jacques-Louis David, década de 1790 · domínio público, via Wikimedia Commons' }],
+  cam: [2.25, 48.83, 500],
+  marks: [{ p: [2.12, 48.8], n: 'Palácio de Versalhes', k: 'star', at: 'l', out: 2 }, { p: [2.123, 48.802], n: 'Sala do Jogo da Pela', k: 'town', at: 'l', b: 2 }, { p: [2.35, 48.86], n: 'Paris', k: 'cap', at: 'r' }]
+ },
+ {
+  tt: [1789, 1789], y: 'julho e agosto de 1789', t: 'A Bastilha e os direitos', nopin: 1, hist: 1783,
+  beats: [
+   { t: 'O rei juntou tropas em volta de Paris, e o povo temeu que a Assembleia fosse dissolvida à força. Em 14 de julho, uma multidão em busca de armas e pólvora atacou a Bastilha. O governador foi morto, e a fortaleza, demolida nos meses seguintes.', cam: [2.35, 48.86, 500], at: [2.369, 48.853], s: 'r' },
+   { t: 'No campo, espalhou-se o Grande Medo: boatos de bandidos levaram camponeses a atacar castelos e queimar os papéis de suas dívidas com os senhores. Na noite de 4 de agosto, a Assembleia aboliu os privilégios da nobreza e do clero.', cam: [2, 47, 8], at: [3.5, 47], s: 'r' },
+   { np: 1, t: 'Em 26 de agosto, aprovou a Declaração dos Direitos do Homem e do Cidadão. O primeiro artigo diz que os homens nascem e permanecem livres e iguais em direitos. As mulheres e os escravizados das colônias, porém, ficaram de fora.', at: [2.35, 48.86], s: 'r', img: { i: 0 } }
+  ],
+  img: [{ f: 'img/revfrancesa/declaracao.jpg', fr: 'pintura', tl: 'A Declaração', c: 'A Declaração dos Direitos do Homem e do Cidadão, pintada como se fosse uma lei gravada em pedra, por Jean-Jacques Le Barbier, em 1789.', a: 'Jean-Jacques Le Barbier, 1789 · Museu Carnavalet, domínio público, via Wikimedia Commons' }],
+  cam: [2.35, 48.86, 500],
+  hl: [{ id: 'FRA', k: 'r', b: 1 }],
+  zones: [{ c: [3.5, 46.5], r: 2.2, k: 'o', n: 'O Grande Medo no campo', b: 1, out: 2 }],
+  marks: [{ p: [2.369, 48.853], n: 'A Bastilha', k: 'battle', at: 'r', out: 1 }, { p: [2.35, 48.86], n: 'Paris', k: 'cap', at: 'r', b: 1 }]
+ },
+ {
+  tt: [1789, 1791], y: '1789–1791', t: 'O rei levado a Paris', nopin: 1, hist: 1783,
+  beats: [
+   { t: 'Em 5 de outubro de 1789, milhares de mulheres de Paris, revoltadas com a falta de pão, marcharam até Versalhes. No dia seguinte, obrigaram o rei e a família a irem morar em Paris, no palácio das Tulherias, sob o olhar do povo.', cam: [2.25, 48.83, 500], at: [2.12, 48.8], s: 'l', img: { i: 0 } },
+   { t: 'Em junho de 1791, a família real fugiu disfarçada, rumo à fronteira, onde esperava a ajuda de tropas fiéis e da Áustria, terra da rainha Maria Antonieta. Foi reconhecida e presa na cidadezinha de Varennes.', cam: [3.6, 49.0, 30], at: [5.03, 49.23], s: 'r', img: { off: 1 } },
+   { np: 1, t: 'Desde então, muitos franceses deixaram de confiar no rei. Em setembro, ele jurou a primeira Constituição, que fazia da França uma monarquia com o poder do rei limitado.', at: [2.35, 48.86], s: 'r' }
+  ],
+  img: [{ f: 'img/revfrancesa/mulheres.jpg', fr: 'pintura', tl: 'A marcha das mulheres', c: 'A marcha das mulheres a Versalhes, imaginada pelo pintor inglês Valentine Prinsep, por volta de 1895.', a: 'Valentine Cameron Prinsep, c. 1895 · Museus de Sheffield, domínio público, via Wikimedia Commons' }],
+  cam: [2.25, 48.83, 500],
+  lines: [{ k: 'o', n: 'Marcha das mulheres', v: 'pe', at: .5, out: 1, p: [[2.33, 48.857], [2.25, 48.83], [2.17, 48.81], [2.12, 48.8]] }, { k: 's', n: 'A fuga do rei', v: 'tropa', at: .5, b: 1, out: 2, p: [[2.33, 48.86], [3.1, 48.9], [3.9, 48.97], [4.5, 49.0], [5.03, 49.23]] }],
+  marks: [{ p: [2.12, 48.8], n: 'Versalhes', k: 'star', at: 'l', out: 1 }, { p: [2.33, 48.862], n: 'Tulherias', k: 'town', at: 'r', out: 1 }, { p: [5.03, 49.23], n: 'Varennes', k: 'battle', at: 'r', b: 1, out: 2 }, { p: [2.35, 48.86], n: 'Paris', k: 'cap', at: 'l', b: 1 }]
+ },
+ {
+  tt: [1792, 1793], y: '1792–1793', t: 'Guerra e república', nopin: 1, hist: 1783,
+  beats: [
+   { t: 'Os reis da Europa temiam que a revolução se espalhasse. Em abril de 1792, a França declarou guerra à Áustria, logo apoiada pela Prússia. Voluntários de Marselha marcharam para Paris cantando um hino novo, que ficou conhecido como a Marselhesa.', cam: [6, 48, 4], at: [5.37, 43.3], s: 'r' },
+   { t: 'Em agosto, acusando o rei de trair o país em favor do inimigo, o povo de Paris invadiu as Tulherias. Em 20 de setembro, o exército francês deteve os prussianos em Valmy. No dia seguinte, a monarquia foi abolida e proclamou-se a República.', at: [4.77, 49.08], s: 'r' },
+   { np: 1, t: 'Luís XVI foi julgado por traição e condenado à morte. Em 21 de janeiro de 1793, foi guilhotinado numa praça de Paris, a atual praça da Concórdia, diante de uma multidão.', cam: [2.35, 48.86, 500], at: [2.321, 48.866], s: 'r', img: { i: 0 } }
+  ],
+  img: [{ f: 'img/revfrancesa/execucao.jpg', fr: 'gravura', tl: 'A execução do rei', c: 'A execução de Luís XVI, em 21 de janeiro de 1793, cercada pela tropa, numa gravura de 1794.', a: 'Isidore Stanislas Helman, segundo Charles Monnet, 1794 · domínio público, via Wikimedia Commons' }],
+  cam: [6, 48, 4],
+  hl: [{ id: 'AUT', k: 's', out: 2 }, { id: 'DEU', k: 's', out: 2 }],
+  lines: [{ k: 'o', n: 'Os voluntários de Marselha', v: 'pe', at: .5, out: 1, p: [[5.37, 43.3], [4.83, 45.76], [4.3, 47.0], [3.5, 48.2], [2.35, 48.86]] }, { k: 's', n: 'Invasão prussiana', v: 'tropa', at: .4, b: 1, out: 2, p: [[6.6, 49.8], [5.8, 49.5], [4.77, 49.08]] }],
+  marks: [{ p: [5.37, 43.3], n: 'Marselha', k: 'city', at: 'r', out: 1 }, { p: [2.35, 48.86], n: 'Paris', k: 'cap', at: 'l', out: 2 }, { p: [4.77, 49.08], n: 'Valmy', k: 'battle', at: 'r', b: 1, out: 2 }, { p: [2.321, 48.866], n: 'Praça da Revolução, hoje Concórdia', k: 'battle', at: 'r', b: 2 }]
+ },
+ {
+  tt: [1793, 1794], y: '1793–1794', t: 'O Terror', nopin: 1, hist: 1783,
+  beats: [
+   { t: 'Com guerra nas fronteiras e revoltas dentro do país, um pequeno grupo, o Comitê de Salvação Pública, tomou o poder. Seu líder mais conhecido era o advogado Maximilien Robespierre. Para eles, a república só sobreviveria eliminando os inimigos.', cam: [1.5, 47, 7], at: [2.35, 48.86], s: 'r', img: { i: 0 } },
+   { t: 'Começou o Terror. Bastava uma suspeita para ir à guilhotina. Cerca de 17 mil pessoas foram condenadas à morte por tribunais, e muitas outras morreram nas prisões. A rainha Maria Antonieta e Olympe de Gouges, que escrevera uma declaração dos direitos da mulher, estavam entre elas.', at: [2.35, 48.86], s: 'r', img: { off: 1 } },
+   { np: 1, t: 'Na Vendeia, no oeste, camponeses católicos se revoltaram contra a república. A repressão matou mais de 100 mil pessoas, muitas delas civis; em Nantes, presos foram afogados no rio Loire. Em julho de 1794, o próprio Robespierre foi derrubado e guilhotinado.', at: [-1.2, 46.7], s: 'r' }
+  ],
+  img: [{ f: 'img/revfrancesa/robespierre.jpg', fr: 'pintura', tl: 'Robespierre', c: 'Maximilien Robespierre, num retrato anônimo de cerca de 1790.', a: 'pintor anônimo, c. 1790 · Museu Carnavalet, CC0, via Wikimedia Commons' }],
+  cam: [1.5, 47, 7],
+  zones: [{ c: [-1.0, 46.8], r: .9, k: 's', n: 'Guerra da Vendeia', b: 2 }],
+  marks: [{ p: [2.35, 48.86], n: 'Paris', k: 'cap', at: 'r' }, { p: [4.83, 45.76], n: 'Lyon', k: 'battle', at: 'r', b: 1 }, { p: [-1.55, 47.22], n: 'Nantes', k: 'battle', at: 'l', b: 2 }]
+ },
+ {
+  tt: [1795, 1799], y: '1795–1799', t: 'O general', nopin: 1, hist: 1783,
+  beats: [
+   { t: 'Depois do Terror, a república passou a ser governada por um Diretório de cinco homens. O governo era fraco, havia corrupção e a guerra continuava. Os generais vitoriosos ganhavam cada vez mais prestígio.', cam: [6, 46, 3.2], at: [2.35, 48.86], s: 'r' },
+   { t: 'O mais famoso era Napoleão Bonaparte, um oficial da Córsega. Em 1796 e 1797, ele derrotou os austríacos no norte da Itália; em 1798, levou um exército ao Egito.', cam: [15, 38, 2.2], at: [9.19, 45.46], s: 'r' },
+   { np: 1, t: 'Em novembro de 1799, de volta à França, Napoleão deu um golpe de Estado com apoio da tropa. A Revolução terminava com um general no poder. Em 1804, ele se coroou imperador.', cam: [2.25, 48.83, 500], at: [2.22, 48.84], s: 'l', img: { i: 0 } }
+  ],
+  img: [{ f: 'img/revfrancesa/brumario.jpg', fr: 'pintura', tl: 'O golpe de Napoleão', c: 'Napoleão, de uniforme, cercado pelos deputados do Conselho dos Quinhentos em Saint-Cloud, durante o golpe de 1799, numa pintura de François Bouchot de 1840.', a: 'François Bouchot, 1840 · Palácio de Versalhes, domínio público, via Wikimedia Commons' }],
+  cam: [6, 46, 3.2],
+  lines: [{ k: 's', n: 'Campanhas de Napoleão', v: 'tropa', at: .5, b: 1, out: 2, p: [[7.26, 43.7], [8.4, 44.4], [9.19, 45.46], [11.0, 45.44]] }, { k: 's', v: 'nau', b: 1, out: 2, p: [[5.93, 43.12], [9.5, 41], [14.5, 36], [24, 33.6], [29.92, 31.2]] }],
+  marks: [{ p: [2.35, 48.86], n: 'Paris', k: 'cap', at: 'r', out: 1 }, { p: [9.19, 45.46], n: 'Milão', k: 'city', at: 'r', b: 1, out: 2 }, { p: [29.92, 31.2], n: 'Egito', k: 'town', at: 'r', b: 1, out: 2 }, { p: [2.22, 48.84], n: 'Saint-Cloud', k: 'star', at: 'l', b: 2 }]
+ },
+ {
+  kind: 'epi', y: 'hoje', t: 'Liberdade, igualdade, fraternidade', nopin: 1,
+  beats: [
+   { t: 'O lema “liberdade, igualdade, fraternidade” e a Marselhesa são hoje símbolos da França. A revolução também criou o sistema métrico, com o metro e o quilo. Em 1794 aboliu a escravidão nas colônias, depois da revolta do Haiti; Napoleão a restabeleceria em 1802.', cam: [-30, 25, 1.3], at: [2.35, 48.86], s: 'r' },
+   { t: 'As ideias chegaram ao Brasil. Em 1798, na Conjuração Baiana, alfaiates, soldados e escravizados de Salvador pediram uma república e o fim da escravidão; quatro deles foram enforcados em 1799.', at: [-38.5, -12.97], s: 'r' },
+   { ask: 1 },
+   { np: 1, t: 'O povo se revoltou porque o reino estava falido, o pão estava caro e os privilégios de poucos pesavam sobre a maioria, enquanto as ideias novas diziam que o poder vem da nação, não do rei.', cam: [2, 47, 8], at: [2.35, 48.86], s: 'r' },
+   { t: 'E terminou com um general porque a guerra contra os reis da Europa, as revoltas internas e o Terror deixaram o país cansado e dividido. Um governo fraco abriu espaço para quem tinha o exército e as vitórias.', at: [2.22, 48.84], s: 'l' }
+  ],
+  quiz: [
+   { q: 'Por que o rei convocou os Estados Gerais em 1789?', o: ['Porque o reino estava falido e ele precisava de novos impostos', 'Porque queria abdicar', 'Porque os Estados Unidos exigiram'], a: 0, e: 'As dívidas das guerras e a crise do pão levaram Luís XVI a chamar a assembleia, que não se reunia desde 1614.' },
+   { q: 'Por que o Terceiro Estado se declarou Assembleia Nacional?', o: ['Porque o rei mandou', 'Porque, com um voto por estado, o clero e a nobreza sempre o venceriam, embora ele representasse mais de 95% do povo', 'Porque queria a volta dos privilégios'], a: 1, e: 'Ao se declarar a assembleia da nação inteira, o Terceiro Estado desafiou o poder do rei e das ordens privilegiadas.' },
+   { q: 'Por que Napoleão conseguiu tomar o poder em 1799?', o: ['Porque era herdeiro do trono', 'Porque foi eleito pelo povo em 1789', 'Porque o governo era fraco e dividido, e ele tinha prestígio e o apoio do exército'], a: 2, e: 'Depois do Terror, o Diretório não tinha força; um general vitorioso, com tropas, deu o golpe.' }
+  ],
+  cam: [-30, 25, 1.3],
+  hl: [{ id: 'FRA', k: 'r', out: 1 }, { id: 'HTI', k: 'o', out: 1 }, { id: 'BA', k: 'o', b: 1, out: 2 }],
+  marks: [{ p: [2.35, 48.86], n: 'Paris', k: 'cap', at: 'r' }, { p: [-72.34, 18.54], n: 'Haiti', k: 'town', at: 'r', out: 1 }, { p: [-38.5, -12.97], n: 'Salvador, 1798', k: 'battle', at: 'r', b: 1, out: 2 }, { p: [2.22, 48.84], n: 'Saint-Cloud', k: 'star', at: 'l', b: 4 }]
+ }
+ ]
 }
 ];
 
@@ -5403,8 +5533,6 @@ window.STORIES_SOON = [
    lead: 'A Bíblia e as crônicas babilônicas contam a mesma história de lados opostos: Nabucodonosor tomou Jerusalém, destruiu o Templo e levou o povo de Judá para a Babilônia.' },
  { id: 'alexandria', group: 'Mundo', y0: -290, title: 'A Biblioteca de Alexandria', period: 'séc. III a.C. – séc. IV', place: 'Alexandria, Egito', at: [29.9, 31.2], zoom: 1500,
    lead: 'Os reis do Egito quiseram juntar todos os livros do mundo numa só cidade. Ali se mediu o tamanho da Terra. E o fim da biblioteca não foi um incêndio só.' },
- { id: 'revfrancesa', group: 'Mundo', y0: 1789, title: 'A Revolução Francesa', period: '1789–1799', place: 'Paris', at: [2.35, 48.86], zoom: 1500,
-   lead: 'Um reino falido, o pão caro e ideias novas: em 1789, os franceses tomaram a Bastilha, declararam os direitos do homem e, quatro anos depois, guilhotinaram o rei.' },
  { id: 'india', group: 'Mundo', y0: 1947, title: 'A partilha da Índia', period: '1947', place: 'Índia e Paquistão', at: [76, 27], zoom: 650,
    lead: 'Quando os britânicos saíram, uma linha traçada em poucas semanas dividiu a Índia em dois países. Milhões de pessoas fugiram de um lado para o outro.' },
  /* Geopolítica hoje */
