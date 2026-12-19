@@ -28,3 +28,4 @@ Recortes feitos com `build/capas.py` a partir de imagens do Wikimedia Commons.
 | Vikings na América | Leif Eriksson descobre a América (pintura) | Christian Krohg, 1893 | domínio público |
 | Tenochtitlan: astecas e espanhóis | A conquista de Tenochtitlan (pintura) | Artista desconhecido, século XVII (Biblioteca do Congresso, coleção Kislak) | domínio público |
 | Quem construiu as pirâmides | As pirâmides de Gizé (foto) | Ricardo Liberato, 2006 | CC BY-SA 2.0 |
+| O Dia D | “Into the Jaws of Death”, praia de Omaha (foto) | Robert F. Sargent, Guarda Costeira dos EUA, 1944 | domínio público |

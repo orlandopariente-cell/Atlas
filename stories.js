@@ -3852,6 +3852,148 @@ window.STORIES = [
   marks: [{ p: [31.134, 29.979], n: 'Gizé', k: 'town', at: 'r' }, { p: [31.216, 29.871], n: 'Saqqara', k: 'city', at: 'r', b: 1, out: 3 }, { p: [31.206, 29.79], n: 'Dahshur', k: 'city', at: 'r', b: 1, out: 3 }, { p: [31.157, 29.388], n: 'Meidum', k: 'city', at: 'r', b: 1, out: 3 }]
  }
  ]
+},
+/* Dia D: números de soldados, navios e baixas são os mais citados (Beevor, Wieviorka, Exército dos EUA); as baixas alemãs e as civis são só estimativas. */
+{
+ id: 'diad', cover: 'img/capas/diad.jpg', thumb: 'img/capas/diad-p.jpg', group: 'Mundo', y0: 1944,
+ som: ['tenso', 'tenso', 'misterio', 'misterio', 'tenso', 'tenso', 'epico', 'triste', 'triste', 'calmo'],
+ title: 'O Dia D',
+ period: '6 jun. 1944',
+ place: 'Normandia, França',
+ lead: 'Na maior invasão por mar da história, cerca de 156 mil soldados aliados desembarcaram em cinco praias da Normandia para abrir uma frente contra a Alemanha nazista.',
+ ask: 'Como os aliados conseguiram desembarcar na França ocupada pelos nazistas, e por que escolheram a Normandia?',
+ pin: { p: [-0.75, 49.35], n: 'Praias da Normandia' },
+ legend: { r: 'Aliados', s: 'Alemanha nazista e áreas ocupadas' },
+ sources: 'Antony Beevor, _O Dia D: a batalha pela Normandia_ (2009); Olivier Wieviorka, _Histoire du débarquement en Normandie_ (2007); Cornelius Ryan, _O mais longo dos dias_ (1959); Exército dos EUA, _Omaha Beachhead_ (1945); Mémorial de Caen e The D-Day Story (Portsmouth).',
+ steps: [
+ {
+  kind: 'intro', y: '6 jun. 1944', t: 'A maior invasão por mar', nopin: 1,
+  beats: [
+   { t: 'Na madrugada de 6 de junho de 1944, durante a Segunda Guerra Mundial, a maior frota de invasão da história atravessou o canal da Mancha, o braço de mar entre a Inglaterra e a França.', cam: [-1, 50.1, 30], at: [-1, 50.1], s: 'r', img: { i: 0 } },
+   { t: 'Ao fim do dia, cerca de 156 mil soldados americanos, britânicos, canadenses e de outros países aliados tinham chegado à costa da Normandia, no norte da França, por mar e pelo ar.', at: [-0.75, 49.35], s: 'b', img: { off: 1 } },
+   { ask: 1 }
+  ],
+  img: [{ f: 'img/diad/omaha.jpg', fr: 'foto', tl: '“Nas mandíbulas da morte”', c: 'Soldados americanos saem de um barco de desembarque e avançam pela água até a praia de Omaha, na manhã de 6 de junho de 1944.', a: 'Robert F. Sargent, Guarda Costeira dos EUA, 1944 · domínio público, via Wikimedia Commons' }],
+  cam: [-1, 50.1, 30],
+  marks: [{ p: [-0.75, 49.35], n: 'Normandia', k: 'battle', at: 'b' }, { p: [-1.09, 50.8], n: 'Portsmouth', k: 'city', at: 'r' }],
+  zones: [{ c: [-1.3, 50.25], r: .0001, ol: 0, n: 'Canal da Mancha' }]
+ },
+ {
+  tt: [1940, 1943], y: '1940–1943', t: 'A Europa ocupada', nopin: 1,
+  beats: [
+   { t: 'Em 1940, a Alemanha nazista, governada pelo ditador Adolf Hitler, conquistou a França em seis semanas. O norte do país e toda a costa do oceano Atlântico ficaram ocupados por soldados alemães.', cam: [8, 51, 3.2], at: [2.35, 48.86], s: 'r', img: { i: 0 } },
+   { t: 'Em 1941, Hitler atacou a União Soviética. Os soviéticos enfrentavam a maior parte do exército alemão e pediam aos seus aliados, o Reino Unido e os Estados Unidos, que abrissem uma segunda frente de combate, no oeste.', at: [37.6, 55.75], s: 'l', img: { off: 1 } },
+   { np: 1, t: 'Para isso, era preciso atravessar o mar e desembarcar numa costa vigiada pelos alemães. Foram quase dois anos de preparação, com soldados e armas reunidos na Inglaterra.', at: [-1.5, 52], s: 'l' }
+  ],
+  img: [{ f: 'img/diad/hitler.jpg', fr: 'foto', tl: 'Hitler em Paris', c: 'Adolf Hitler diante da torre Eiffel, em Paris, em 23 de junho de 1940, logo depois da derrota da França.', a: 'Heinrich Hoffmann, 1940 · Bundesarchiv, CC BY-SA 3.0 DE, via Wikimedia Commons' }],
+  cam: [8, 51, 3.2],
+  hl: [{ id: 'DEU', k: 's' }, { id: 'FRA', k: 's' }, { id: 'GBR', k: 'r', b: 1 }],
+  marks: [{ p: [13.4, 52.52], n: 'Berlim', k: 'cap', at: 'r' }, { p: [2.35, 48.86], n: 'Paris', k: 'city', at: 'r' }, { p: [37.6, 55.75], n: 'Moscou, União Soviética', k: 'cap', at: 'l', b: 1 }, { p: [-0.13, 51.5], n: 'Londres', k: 'cap', at: 'l', b: 1 }]
+ },
+ {
+  tt: [1942, 1944], y: '1942–1944', t: 'A Muralha do Atlântico', nopin: 1,
+  beats: [
+   { t: 'Hitler mandou fortificar a costa ocupada, do norte da Noruega até a fronteira com a Espanha. Era a chamada Muralha do Atlântico: casamatas de concreto, canhões e ninhos de metralhadoras ao longo de milhares de quilômetros.', cam: [3, 55, 3.4], at: [-1.2, 46.2], s: 'l' },
+   { t: 'No começo de 1944, o marechal Erwin Rommel, um dos generais alemães mais conhecidos, foi encarregado de reforçar as defesas no norte da França. Mandou espalhar milhões de minas e plantar nas praias obstáculos de madeira e de ferro, para furar e virar os barcos.', cam: [0, 49.8, 14], at: [-0.75, 49.35], s: 'b', img: { i: 0 } },
+   { np: 1, t: 'Rommel achava que a invasão precisava ser derrotada logo na praia, antes que os aliados conseguissem trazer tanques e reforços.', at: [-0.75, 49.35], s: 'b', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/diad/rommel.jpg', fr: 'foto', tl: 'Os obstáculos de Rommel', c: 'Erwin Rommel, com outros oficiais, inspeciona obstáculos de madeira numa praia da Muralha do Atlântico, em abril de 1944.', a: 'Jesse, 1944 · Bundesarchiv, CC BY-SA 3.0 DE, via Wikimedia Commons' }],
+  cam: [3, 55, 3.4],
+  lines: [{ k: 's', n: 'Muralha do Atlântico', arrow: false, at: .3, p: [[-1.8, 43.4], [-1.3, 44.6], [-1.2, 46.2], [-2.2, 47.2], [-4.5, 48.4], [-1.6, 49.6], [0.2, 49.5], [1.6, 50.4], [2.5, 51.1], [4.2, 52.0], [4.8, 53.0], [7.0, 53.6], [8.6, 55.5], [8.1, 57.1], [5.5, 58.9], [5.0, 61.0], [10.0, 64.5], [14.0, 68.0], [18.5, 70.0]] }]
+ },
+ {
+  tt: [1943, 1944], y: '1943–1944', t: 'Onde desembarcar?', nopin: 1,
+  beats: [
+   { t: 'O lugar mais óbvio era Calais, onde o canal da Mancha tem só uns 33 quilômetros de largura. Por isso mesmo, era ali que os alemães mais esperavam a invasão e mais concentravam soldados.', cam: [1.3, 51, 70], at: [1.86, 50.95], s: 'r' },
+   { t: 'Os aliados escolheram a Normandia: mais longe, mas com praias largas, defesas mais fracas e perto do porto de Cherbourg, de que iriam precisar para trazer suprimentos.', cam: [0, 50.3, 20], at: [-0.75, 49.35], s: 'b' },
+   { np: 1, t: 'Para enganar Hitler, criaram um exército falso no sudeste da Inglaterra, bem em frente a Calais, com tanques de borracha, mensagens de rádio inventadas e espiões duplos que passavam informações falsas aos alemães. Foi a Operação Fortitude.', at: [0.9, 51.2], s: 'l', img: { i: 0 } }
+  ],
+  img: [{ f: 'img/diad/tanque.jpg', fr: 'foto', tl: 'Um tanque de borracha', c: 'Um tanque americano de mentira, inflável, como os usados para enganar os alemães durante a Segunda Guerra Mundial.', a: 'Exército dos EUA · domínio público, via Wikimedia Commons' }],
+  cam: [0, 50.3, 20],
+  lines: [{ k: 'd', n: '33 km', arrow: false, at: .5, p: [[1.31, 51.13], [1.86, 50.95]] }],
+  zones: [{ c: [0.9, 51.2], r: .25, k: 'o', n: 'Exército falso', b: 2 }],
+  marks: [{ p: [1.86, 50.95], n: 'Calais', k: 'city', at: 'r' }, { p: [1.31, 51.13], n: 'Dover', k: 'city', at: 't' }, { p: [-0.75, 49.35], n: 'Normandia', k: 'battle', at: 'b', b: 1 }, { p: [-1.62, 49.64], n: 'Cherbourg', k: 'city', at: 'l', b: 1 }]
+ },
+ {
+  tt: 1944, y: '4–5 jun. 1944', t: 'Uma brecha no mau tempo', nopin: 1,
+  beats: [
+   { t: 'O comandante das forças aliadas era o general americano Dwight Eisenhower. Nos portos do sul da Inglaterra, quase 7 mil navios e barcos e mais de 150 mil soldados estavam prontos, com milhares de aviões.', cam: [-1.2, 50.6, 60], at: [-1.09, 50.8], s: 'r' },
+   { t: 'A invasão estava marcada para 5 de junho, mas uma tempestade obrigou a adiar. O meteorologista britânico James Stagg previu uma pequena melhora para o dia 6. Eisenhower decidiu arriscar: o próximo período de marés certas só viria semanas depois.', at: [-1.11, 50.875], s: 'r' },
+   { np: 1, t: 'Na noite de 5 de junho, ele visitou paraquedistas americanos que iam saltar naquela madrugada. E escreveu um bilhete, para o caso de a invasão fracassar, assumindo sozinho toda a culpa.', at: [-1.11, 50.875], s: 'r', img: { i: 0 } }
+  ],
+  img: [{ f: 'img/diad/eisenhower.jpg', fr: 'foto', tl: 'Eisenhower e os paraquedistas', c: 'O general Eisenhower conversa com paraquedistas da 101.ª Divisão Aerotransportada dos EUA, na Inglaterra, em 5 de junho de 1944, horas antes do salto.', a: 'Exército dos EUA, 1944 · domínio público, via Wikimedia Commons' }],
+  cam: [-1.2, 50.6, 60],
+  zones: [{ c: [-1.4, 50.85], r: .3, k: 'r', n: '' }, { c: [-1.4, 50.45], r: .0001, ol: 0, n: 'Portos do sul da Inglaterra' }],
+  marks: [{ p: [-1.09, 50.8], n: 'Portsmouth', k: 'city', at: 'r' }, { p: [-1.11, 50.875], n: 'Quartel-general de Eisenhower', k: 'star', at: 'l', b: 1 }]
+ },
+ {
+  tt: 1944, y: 'noite de 5 para 6 jun.', t: 'Os primeiros a chegar', nopin: 1,
+  beats: [
+   { t: 'Pouco depois da meia-noite, planadores britânicos, aviões sem motor rebocados até ali, pousaram no escuro ao lado de uma ponte sobre o canal de Caen. Em minutos, os soldados tomaram a ponte, que depois ganhou o nome de Pegasus.', cam: [-0.8, 49.75, 32], at: [-0.274, 49.242], s: 'r', img: { i: 0 } },
+   { t: 'Ao mesmo tempo, mais de 20 mil paraquedistas e soldados de planadores, americanos no oeste e britânicos no leste, desceram atrás das praias para tomar pontes e cruzamentos. Muitos caíram longe do lugar certo, espalhados pelos campos.', at: [-1.316, 49.408], s: 'l', img: { off: 1 } },
+   { np: 1, t: 'Os paraquedistas americanos tomaram a vila de Sainte-Mère-Église, uma das primeiras da França a ser libertada.', at: [-1.316, 49.408], s: 'l' }
+  ],
+  img: [{ f: 'img/diad/pegasus.jpg', fr: 'foto', tl: 'A ponte Pegasus', c: 'A ponte de Bénouville, sobre o canal de Caen, em 9 de junho de 1944. Ela foi rebatizada de ponte Pegasus, por causa do símbolo dos paraquedistas britânicos.', a: 'Sgt. Christie, Unidade de Filme e Fotografia do Exército Britânico, 1944 · domínio público, via Wikimedia Commons' }],
+  cam: [-0.8, 49.75, 32],
+  lines: [{ k: 'r', n: 'Paraquedistas americanos', v: 'aviao', at: .5, p: [[-1.9, 50.6], [-1.7, 50.0], [-1.316, 49.408]] }, { k: 'r', n: 'Britânicos', v: 'aviao', at: .5, p: [[-0.6, 50.7], [-0.4, 50.0], [-0.274, 49.242]] }],
+  marks: [{ p: [-0.274, 49.242], n: 'Ponte Pegasus', k: 'star', at: 'r' }, { p: [-1.316, 49.408], n: 'Sainte-Mère-Église', k: 'town', at: 'l', b: 1 }]
+ },
+ {
+  tt: 1944, y: '6 jun. 1944, manhã', t: 'As cinco praias', nopin: 1,
+  beats: [
+   { t: 'Ao amanhecer, depois de bombardeios de aviões e navios, as tropas chegaram às praias. Cada uma tinha um nome em código: Utah e Omaha para os americanos, Gold e Sword para os britânicos e Juno para os canadenses.', cam: [-0.75, 49.45, 140], at: [-0.75, 49.35], s: 'b' },
+   { t: 'Os soldados iam em barcos de desembarque, com a frente que se abria como uma rampa. A travessia durou horas num mar agitado, e muitos chegaram enjoados e encharcados.', at: [-0.43, 49.33], s: 't', img: { i: 0 } },
+   { np: 1, t: 'Em Utah, a correnteza levou os barcos para um trecho menos defendido, e houve poucas perdas. Em Gold, Juno e Sword, os combates foram duros, mas as tropas avançaram vários quilômetros terra adentro.', at: [-0.29, 49.29], s: 't', img: { i: 1 } }
+  ],
+  img: [{ f: 'img/diad/juno.jpg', fr: 'foto', tl: 'A caminho de Juno', c: 'Soldados canadenses num barco de desembarque a caminho da praia de Juno, em 6 de junho de 1944.', a: 'Autor desconhecido, 1944 · domínio público, via Wikimedia Commons' }, { f: 'img/diad/sword.jpg', fr: 'foto', tl: 'Saindo de Sword', c: 'Soldados britânicos da Marinha Real avançam para o interior a partir da praia de Sword, em 6 de junho de 1944.', a: 'Capt. J. L. Evans, Unidade de Filme e Fotografia do Exército Britânico, 1944 · domínio público, via Wikimedia Commons' }],
+  cam: [-0.75, 49.45, 140],
+  lines: [{ k: 'r', v: 'nau', p: [[-1.05, 49.62], [-1.18, 49.43]] }, { k: 'r', v: 'nau', p: [[-0.86, 49.62], [-0.86, 49.38]] }, { k: 'r', v: 'nau', p: [[-0.57, 49.62], [-0.57, 49.35]] }, { k: 'r', v: 'nau', p: [[-0.43, 49.62], [-0.43, 49.34]] }, { k: 'r', v: 'nau', p: [[-0.27, 49.62], [-0.29, 49.3]] }],
+  marks: [{ p: [-1.18, 49.42], n: 'Utah', k: 'battle', at: 'l' }, { p: [-0.86, 49.37], n: 'Omaha', k: 'battle', at: 'b' }, { p: [-0.57, 49.34], n: 'Gold', k: 'battle', at: 'b' }, { p: [-0.43, 49.33], n: 'Juno', k: 'battle', at: 'b' }, { p: [-0.29, 49.29], n: 'Sword', k: 'battle', at: 'b' }, { p: [-0.37, 49.18], n: 'Caen', k: 'city', at: 'b' }]
+ },
+ {
+  tt: 1944, y: '6 jun. 1944', t: 'Omaha', nopin: 1,
+  beats: [
+   { t: 'Em Omaha, quase tudo deu errado. Por causa das nuvens, as bombas dos aviões caíram longe das defesas, e muitos tanques que flutuavam afundaram antes de chegar. Do alto das encostas, os alemães atiravam na praia aberta.', cam: [-0.9, 49.37, 500], at: [-0.86, 49.37], s: 'b', img: { i: 0 } },
+   { t: 'Durante horas, os soldados ficaram presos na areia, atrás dos obstáculos. Aos poucos, pequenos grupos subiram as encostas e, no fim do dia, os americanos tinham um pedaço de terra firme.', at: [-0.86, 49.37], s: 'b', img: { off: 1 } },
+   { np: 1, t: 'Só em Omaha, os americanos tiveram uns 2.400 mortos, feridos e desaparecidos. Somando tudo, os aliados tiveram mais de 10 mil baixas no Dia D, cerca de 4.400 delas mortos. Do lado alemão, os números são incertos: alguns milhares.', at: [-0.86, 49.37], s: 'b', img: { i: 1 } }
+  ],
+  img: [{ f: 'img/diad/barco.jpg', fr: 'foto', tl: 'Um barco em chamas', c: 'Um barco de desembarque solta fumaça diante da praia de Omaha, em 6 de junho de 1944.', a: 'Robert F. Sargent, Guarda Costeira dos EUA, 1944 · domínio público, via Wikimedia Commons' }, { f: 'img/diad/feridos.jpg', fr: 'foto', tl: 'Feridos em Omaha', c: 'Soldados americanos feridos esperam ao pé das falésias de Omaha, em 6 de junho de 1944.', a: 'Taylor, Exército dos EUA, 1944 · domínio público, via Wikimedia Commons' }],
+  cam: [-0.9, 49.37, 500],
+  zones: [{ c: [-0.86, 49.355], r: .0001, ol: 0, n: 'encostas defendidas' }],
+  marks: [{ p: [-0.86, 49.37], n: 'Omaha', k: 'battle', at: 'r' }, { p: [-0.989, 49.396], n: 'Pointe du Hoc', k: 'city', at: 'l' }]
+ },
+ {
+  tt: 1944, y: 'jun.–ago. 1944', t: 'Os moradores da Normandia', nopin: 1,
+  beats: [
+   { t: 'Os moradores da Normandia não escolheram estar no meio da batalha. Para impedir que os alemães trouxessem reforços, os aliados bombardearam estradas, pontes e cidades, como Caen, Saint-Lô e Lisieux.', cam: [-0.5, 49.15, 55], at: [-0.37, 49.18], s: 'r' },
+   { t: 'Estima-se que uns 3 mil civis franceses morreram só no Dia D e perto de 20 mil em toda a batalha da Normandia, que durou até o fim de agosto. Caen, que os aliados queriam tomar no primeiro dia, só foi conquistada em julho, quase toda destruída.', at: [-0.37, 49.18], s: 'r', img: { i: 0 } },
+   { np: 1, t: 'Milhares de famílias perderam a casa e viraram refugiadas dentro do próprio país, abrigadas em igrejas, porões e acampamentos.', at: [-0.6, 49.28], s: 'l', img: { i: 1 } }
+  ],
+  img: [{ f: 'img/diad/caen.jpg', fr: 'foto', tl: 'Caen em ruínas', c: 'Dois moradores olham uma escavadeira canadense limpando os escombros de casas destruídas na rua de Bayeux, em Caen, em 10 de julho de 1944. Ao fundo, as torres da abadia, que ficaram de pé.', a: 'Arquivos Nacionais do Canadá, 1944 · domínio público, via Wikimedia Commons' }, { f: 'img/diad/refugiados.jpg', fr: 'foto', tl: 'Refugiados', c: 'Um oficial canadense com uma menina francesa, entre famílias refugiadas abrigadas no setor canadense da Normandia, em 10 de junho de 1944.', a: 'Capt. Knight, Unidade de Filme e Fotografia do Exército Britânico, 1944 · domínio público, via Wikimedia Commons' }],
+  cam: [-0.5, 49.15, 55],
+  zones: [{ c: [-0.37, 49.18], r: .03, town: 2, n: '' }],
+  marks: [{ p: [-0.37, 49.18], n: 'Caen', k: 'city', at: 'r' }, { p: [-1.09, 49.12], n: 'Saint-Lô', k: 'city', at: 'l' }, { p: [0.23, 49.15], n: 'Lisieux', k: 'city', at: 'r' }]
+ },
+ {
+  kind: 'epi', y: '1944–1945', t: 'Da Normandia a Berlim', nopin: 1,
+  beats: [
+   { t: 'Para trazer comida, combustível e munição, os aliados rebocaram pela Mancha portos inteiros, feitos de grandes blocos de concreto: os portos Mulberry. O de Arromanches funcionou durante meses.', cam: [-0.75, 49.45, 140], at: [-0.62, 49.34], s: 'b', img: { i: 0 } },
+   { t: 'Em agosto, os aliados romperam as linhas alemãs na Normandia. Paris foi libertada em 25 de agosto de 1944. Em 8 de maio de 1945, cercada pelos aliados no oeste e pelos soviéticos no leste, a Alemanha se rendeu.', cam: [6, 50.5, 4], at: [2.35, 48.86], s: 'b', img: { off: 1 } },
+   { ask: 1 },
+   { np: 1, t: 'Os aliados conseguiram desembarcar porque reuniram uma força enorme durante anos, enganaram os alemães sobre o lugar e arriscaram uma brecha no mau tempo, que pegou o inimigo de surpresa.', cam: [-0.75, 49.45, 140], at: [-0.75, 49.35], s: 'b' },
+   { t: 'E escolheram a Normandia porque Calais, o ponto mais perto, era justamente o mais defendido. O preço foi alto: acima da praia de Omaha, um cemitério guarda mais de 9 mil soldados americanos.', at: [-0.855, 49.359], s: 'b', img: { i: 1 } }
+  ],
+  img: [{ f: 'img/diad/mulberry.jpg', fr: 'foto', tl: 'O porto artificial', c: 'O porto Mulberry de Arromanches visto do alto, em setembro de 1944, com os blocos de concreto, os cais flutuantes e os navios.', a: 'Sgt. Harrison, Unidade de Filme e Fotografia do Exército Britânico, 1944 · domínio público, via Wikimedia Commons' }, { f: 'img/diad/cemiterio.jpg', fr: 'foto', tl: 'O cemitério de Colleville', c: 'O cemitério americano da Normandia, em Colleville-sur-Mer, acima da praia de Omaha, em 2013.', a: 'Myrabella, 2013 · CC BY-SA 3.0, via Wikimedia Commons' }],
+  quiz: [
+   { q: 'Por que os aliados não desembarcaram em Calais, o ponto mais perto da Inglaterra?', o: ['Porque era onde os alemães mais esperavam a invasão e mais se defendiam', 'Porque o mar ali era fundo demais', 'Porque Calais ficava num país neutro'], a: 0, e: 'Justamente por ser o caminho mais curto, Calais era o lugar mais vigiado. A Normandia era mais longe, mas menos defendida.' },
+   { q: 'Para que servia o exército falso, com tanques de borracha, montado em frente a Calais?', o: ['Para treinar soldados novos', 'Para fazer os alemães acreditarem que o ataque principal seria em Calais', 'Para proteger Londres de bombardeios'], a: 1, e: 'A Operação Fortitude fez os alemães manterem tropas esperando em Calais mesmo depois do desembarque na Normandia.' },
+   { q: 'Por que Eisenhower arriscou desembarcar no dia 6, mesmo com mau tempo?', o: ['Porque os alemães já sabiam o lugar', 'Porque a Alemanha estava prestes a se render', 'Porque havia uma pequena melhora prevista, e a próxima época de marés certas só viria semanas depois'], a: 2, e: 'A previsão de James Stagg mostrou uma brecha. Esperar significava semanas de atraso e o risco de o segredo vazar.' }
+  ],
+  cam: [-0.75, 49.45, 140],
+  lines: [{ k: 'r', n: 'Avanço aliado', v: 'tropa', at: .5, b: 1, out: 3, p: [[-0.6, 49.2], [0.5, 49.0], [1.6, 48.9], [2.35, 48.86], [4.5, 49.6], [7.0, 50.5], [10.5, 51.8], [12.5, 52.4]] }],
+  marks: [{ p: [-0.62, 49.34], n: 'Arromanches', k: 'city', at: 't', out: 1 }, { p: [2.35, 48.86], n: 'Paris', k: 'cap', at: 'b', b: 1, out: 3 }, { p: [13.4, 52.52], n: 'Berlim', k: 'cap', at: 'r', b: 1, out: 3 }, { p: [-0.855, 49.359], n: 'Cemitério americano', k: 'church', at: 'b', b: 3 }]
+ }
+ ]
 }
 ];
 
@@ -3889,8 +4031,6 @@ window.STORIES_SOON = [
    lead: 'Na colônia mais rica do mundo, pessoas escravizadas se rebelaram, venceram os exércitos da França e fundaram o primeiro país livre da escravidão nas Américas.' },
  { id: 'ww1', group: 'Mundo', y0: 1914, title: 'A Primeira Guerra Mundial', period: '1914–1918', place: 'Europa', at: [12, 48], zoom: 450,
    lead: 'Um tiro em Sarajevo arrastou as potências da Europa para uma guerra de trincheiras que matou cerca de 10 milhões de soldados e redesenhou o mapa.' },
- { id: 'diad', group: 'Mundo', y0: 1944, title: 'O Dia D', period: '6 jun. 1944', place: 'Normandia, França', at: [-0.8, 49.35], zoom: 2200,
-   lead: 'Na maior invasão por mar da história, cerca de 156 mil soldados aliados desembarcaram em cinco praias da Normandia para abrir uma frente contra a Alemanha nazista.' },
  { id: 'india', group: 'Mundo', y0: 1947, title: 'A partilha da Índia', period: '1947', place: 'Índia e Paquistão', at: [76, 27], zoom: 650,
    lead: 'Quando os britânicos saíram, uma linha traçada em poucas semanas dividiu a Índia em dois países. Milhões de pessoas fugiram de um lado para o outro.' },
  { id: 'lua', group: 'Mundo', y0: 1969, title: 'A corrida para a Lua', period: '1957–1969', place: 'Baikonur e Cabo Canaveral', at: [-20, 38], zoom: 160,

@@ -67,3 +67,4 @@ Os contos são feitos nesta ordem. Ao terminar um, ele sai do "Em breve" (`STORI
 - Vikings na América (`vikings`)
 - Tenochtitlan: astecas e espanhóis (`tenochtitlan`)
 - Quem construiu as pirâmides (`piramides`)
+- O Dia D (`diad`)
