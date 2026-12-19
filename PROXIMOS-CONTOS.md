@@ -82,3 +82,4 @@ Os contos são feitos nesta ordem. Ao terminar um, ele sai do "Em breve" (`STORI
 - Gilgamesh e as primeiras cidades (`gilgamesh`)
 - Jerusalém e o exílio na Babilônia (`babilonia`)
 - A Biblioteca de Alexandria (`alexandria`)
+- As duas Coreias (`coreias`)

@@ -5845,6 +5845,124 @@ window.STORIES = [
   marks: [{ p: [29.91, 31.205], n: 'Alexandria', k: 'city', at: 'r' }, { p: [28.98, 41.01], n: 'Constantinopla', k: 'city', at: 'r', b: 1, out: 3 }, { p: [44.36, 33.31], n: 'Bagdá', k: 'city', at: 'r', b: 1, out: 3 }]
  }
  ]
+},
+/* As duas Coreias: números de mortos e de refugiados são estimativas e variam muito entre as fontes. Eventos recentes contados até meados de 2025. */
+{
+ id: 'coreias', cover: 'img/capas/coreias.jpg', thumb: 'img/capas/coreias-p.jpg', group: 'Geopolítica hoje', y0: 1953,
+ som: ['tenso', 'misterio', 'tenso', 'epico', 'triste', 'calmo', 'misterio', 'tenso'],
+ title: 'As duas Coreias',
+ period: '1945–hoje',
+ place: 'Península da Coreia',
+ lead: 'Um paralelo escolhido às pressas em 1945 virou uma das fronteiras mais vigiadas do mundo. A guerra de 1950 a 1953 nunca terminou com um tratado de paz.',
+ ask: 'Por que a Coreia continua dividida até hoje, se os combates pararam em 1953?',
+ pin: { p: [126.68, 37.956], n: 'Panmunjom' },
+ legend: { r: 'Norte e aliados', s: 'Linhas de divisão', o: 'Sul e aliados' },
+ sources: 'Bruce Cumings, _The Korean War: A History_ (2010); Don Oberdorfer e Robert Carlin, _The Two Koreas_ (3.ª ed., 2014); Dean Rusk, _As I Saw It_ (1990); Acordo de Armistício Coreano (27/7/1953); Stephan Haggard e Marcus Noland, _Famine in North Korea_ (2007); Agência Internacional de Energia Atômica; Reuters e Yonhap (2024–2025).',
+ steps: [
+ {
+  kind: 'intro', y: 'hoje', t: 'Cabanas azuis numa linha', nopin: 1,
+  beats: [
+   { t: 'Em Panmunjom, no meio da península da Coreia, há uma fileira de cabanas azuis. Uma linha de concreto no chão passa entre elas. De um lado ficam soldados da Coreia do Norte; do outro, soldados da Coreia do Sul e das Nações Unidas.', cam: [126.68, 37.956, 300], at: [126.68, 37.956], s: 'r', img: { i: 0 } },
+   { t: 'Em volta, uma faixa de 4 quilômetros de largura atravessa a península de um mar a outro, cheia de minas e cercas. É a Zona Desmilitarizada. Ela separa um mesmo povo, com a mesma língua e a mesma história, em dois países inimigos.', cam: [127.6, 37.9, 30], at: [127.6, 38.3], s: 'r', img: { off: 1 } },
+   { ask: 1 }
+  ],
+  img: [{ f: 'img/coreias/jsa.jpg', fr: 'foto', tl: 'Panmunjom', c: 'Soldados do Comando das Nações Unidas diante das cabanas azuis da Área de Segurança Conjunta, em Panmunjom, onde as duas Coreias se encontram.', a: 'Brendan Trembath, Comando das Nações Unidas · domínio público, via Wikimedia Commons' }],
+  cam: [126.68, 37.956, 300],
+  lines: [{ k: 's', n: 'Zona Desmilitarizada', arrow: false, b: 1, p: [[126.1, 37.75], [126.68, 37.956], [127.05, 38.25], [127.6, 38.32], [128.05, 38.27], [128.37, 38.61]] }],
+  marks: [{ p: [126.68, 37.956], n: 'Panmunjom', k: 'star', at: 'r' }, { p: [126.98, 37.57], n: 'Seul', k: 'cap', at: 'r', b: 1 }, { p: [125.75, 39.02], n: 'Pyongyang', k: 'cap', at: 'l', b: 1 }]
+ },
+ {
+  tt: [1910, 1948], y: '1910–1948', t: 'Uma linha em meia hora', nopin: 1,
+  beats: [
+   { t: 'De 1910 a 1945, a Coreia foi colônia do Japão. Os coreanos foram obrigados a usar nomes japoneses e a trabalhar para o império. Em agosto de 1945, o Japão perdeu a Segunda Guerra Mundial, e o Exército soviético entrou pelo norte da Coreia.', cam: [132, 38, 9], at: [127.5, 40], s: 'l', hist: 1938 },
+   { t: 'Em Washington, dois oficiais americanos, Dean Rusk e Charles Bonesteel, receberam a tarefa de propor onde dividir a ocupação. Com um mapa da revista National Geographic, escolheram em cerca de meia hora o paralelo 38: uma linha reta no mapa, que deixava a capital, Seul, do lado americano.', cam: [127.5, 38, 32], at: [126.98, 37.57], s: 'r', hist: 0 },
+   { np: 1, t: 'Os soviéticos aceitaram. Era para ser temporário, mas os dois lados não chegaram a acordo. Em 1948 nasceram dois países: no sul, a República da Coreia, de Syngman Rhee, apoiada pelos Estados Unidos; no norte, a República Popular Democrática da Coreia, de Kim Il-sung, apoiada pela União Soviética.', at: [125.75, 39.02], s: 'l' }
+  ],
+  cam: [132, 38, 9],
+  hl: [{ id: 'PRK', k: 'r', b: 2 }, { id: 'KOR', k: 'o', b: 2 }],
+  lines: [{ k: 's', n: 'Paralelo 38', arrow: false, b: 1, p: [[124.6, 38], [129.0, 38]] }],
+  marks: [{ p: [139.7, 35.7], n: 'Tóquio', k: 'cap', at: 'r', out: 1 }, { p: [126.98, 37.57], n: 'Seul', k: 'cap', at: 'r', b: 1 }, { p: [125.75, 39.02], n: 'Pyongyang', k: 'cap', at: 'l', b: 2 }]
+ },
+ {
+  tt: [1950, 1950], y: 'junho a setembro de 1950', t: 'A invasão', nopin: 1,
+  beats: [
+   { t: 'Em 25 de junho de 1950, com a aprovação de Stalin, o líder soviético, o exército norte-coreano cruzou o paralelo 38 com tanques. Em três dias tomou Seul. O exército do sul, mal armado, recuou.', cam: [127.5, 37, 30], at: [126.98, 37.57], s: 'r' },
+   { t: 'As Nações Unidas condenaram a invasão, e os Estados Unidos mandaram tropas. Outros 15 países enviaram soldados, entre eles Reino Unido, Turquia, Canadá, Austrália e Colômbia. Ainda assim, em agosto, as forças do sul só controlavam um canto da península, em volta do porto de Busan.', at: [129.04, 35.18], s: 'r' }
+  ],
+  cam: [127.5, 37, 30],
+  hl: [{ id: 'PRK', k: 'r' }, { id: 'KOR', k: 'o' }],
+  zones: [{ c: [128.7, 35.6], r: .65, k: 'o', n: 'O canto de Busan', b: 1 }],
+  lines: [{ k: 'r', n: 'Avanço do Norte', v: 'tropa', at: .55, p: [[126.8, 38.3], [126.98, 37.57], [127.3, 36.6], [127.9, 35.9]] }, { k: 'r', n: '', v: 'tropa', at: .5, b: 1, p: [[127.3, 36.6], [127.2, 35.3], [127.9, 35.0]] }],
+  marks: [{ p: [126.98, 37.57], n: 'Seul, tomada em 28/6', k: 'battle', at: 'l' }, { p: [129.04, 35.18], n: 'Busan', k: 'city', at: 'r', b: 1 }]
+ },
+ {
+  tt: [1950, 1951], y: 'setembro de 1950 – 1951', t: 'Inchon e a China', nopin: 1,
+  beats: [
+   { t: 'Em 15 de setembro de 1950, o general americano Douglas MacArthur desembarcou tropas em Inchon, perto de Seul, atrás das linhas do Norte. O exército norte-coreano foi cortado ao meio e desmoronou.', cam: [127.5, 37, 30], at: [126.62, 37.46], s: 'l', img: { i: 0 } },
+   { t: 'As tropas da ONU passaram o paralelo 38, tomaram Pyongyang e chegaram perto do rio Yalu, a fronteira com a China. Em outubro, a China comunista mandou centenas de milhares de soldados, que empurraram a ONU de volta para o sul.', cam: [127, 39, 22], at: [124.4, 40.1], s: 'r' },
+   { np: 1, t: 'Seul mudou de mãos quatro vezes. Em meados de 1951, a linha de combate parou perto do paralelo 38, onde tudo começou. Por mais dois anos, os exércitos lutaram por morros e trincheiras sem grandes avanços.', cam: [127.6, 37.9, 30], at: [127.6, 38.3], s: 'r' }
+  ],
+  img: [{ f: 'img/coreias/inchon.jpg', fr: 'foto', tl: 'O desembarque de Inchon', c: 'Navios de desembarque americanos na praia de Inchon, encalhados na maré baixa, em 16 de setembro de 1950, um dia depois do desembarque.', a: 'fuzileiro naval dos EUA, 1950 · Marinha dos EUA, domínio público, via Wikimedia Commons' }],
+  cam: [127.5, 37, 30],
+  lines: [{ k: 'o', n: 'Desembarque', v: 'nau', at: .5, out: 1, p: [[129.04, 35.18], [128.3, 34.4], [126.4, 34.3], [125.7, 35.6], [126.2, 37.0], [126.62, 37.46]] }, { k: 'o', n: 'Avanço da ONU', v: 'tropa', at: .5, b: 1, out: 2, p: [[126.98, 37.57], [125.75, 39.02], [125.2, 39.8], [124.6, 40.1]] }, { k: 'r', n: 'Entrada da China', v: 'tropa', at: .5, b: 1, out: 2, p: [[124.4, 40.6], [125.5, 39.6], [126.3, 38.6], [126.98, 37.57]] }, { k: 's', n: 'Linha de combate, 1951–1953', arrow: false, b: 2, p: [[126.1, 37.75], [126.68, 37.956], [127.05, 38.25], [127.6, 38.32], [128.05, 38.27], [128.37, 38.61]] }],
+  marks: [{ p: [126.62, 37.46], n: 'Inchon', k: 'battle', at: 'l' }, { p: [125.75, 39.02], n: 'Pyongyang', k: 'cap', at: 'l', b: 1 }, { p: [124.4, 40.1], n: 'Rio Yalu (China)', k: 'town', at: 'l', b: 1, out: 2 }]
+ },
+ {
+  tt: [1950, 1953], y: '1950–1953', t: 'Os que fugiam', nopin: 1,
+  beats: [
+   { t: 'A cada avanço e recuo, milhões de pessoas fugiam a pé pelas estradas geladas, carregando crianças e o que cabia nas costas. Os bombardeiros americanos destruíram a maior parte das cidades do Norte.', cam: [127.3, 37.7, 22], at: [126.83, 37.6], s: 'r', img: { i: 0 } },
+   { t: 'Os dois lados mataram civis acusados de apoiar o inimigo, em massacres que por décadas não puderam ser lembrados em público. As estimativas falam em cerca de 3 milhões de mortos na guerra, muitos deles civis.', at: [127.3, 38.3], s: 'r' },
+   { np: 1, t: 'Quando a linha se fechou, famílias ficaram separadas: pais de um lado, filhos do outro, sem cartas nem telefonemas. Só a partir de 1985 alguns puderam se reencontrar, por poucas horas, em encontros sorteados. A maioria morreu sem rever os parentes.', cam: [127.6, 37.9, 30], at: [127.6, 38.3], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/coreias/refugiada.jpg', fr: 'foto', tl: 'Uma menina e o irmão', c: 'Uma menina coreana com o irmão nas costas passa por um tanque americano parado em Haengju, perto de Seul, em 9 de junho de 1951.', a: 'Major R. V. Spencer, Marinha dos EUA, 1951 · domínio público, via Wikimedia Commons' }],
+  cam: [127.3, 37.7, 22],
+  lines: [{ k: 's', n: 'A linha que separou as famílias', arrow: false, b: 2, p: [[126.1, 37.75], [126.68, 37.956], [127.05, 38.25], [127.6, 38.32], [128.05, 38.27], [128.37, 38.61]] }],
+  marks: [{ p: [126.83, 37.6], n: 'Haengju', k: 'town', at: 'l' }]
+ },
+ {
+  tt: [1953, 1953], y: '27 de julho de 1953', t: 'Um armistício, não a paz', nopin: 1,
+  beats: [
+   { t: 'As conversas para parar a guerra duraram dois anos. O ponto mais difícil eram os prisioneiros: muitos chineses e norte-coreanos capturados não queriam voltar para casa. Por fim, decidiu-se que ninguém seria mandado de volta à força.', cam: [126.68, 37.956, 120], at: [126.68, 37.956], s: 'r' },
+   { t: 'Em 27 de julho de 1953, em Panmunjom, generais americanos, norte-coreanos e chineses assinaram um armistício: um acordo para parar os combates. O presidente do Sul, Syngman Rhee, que queria continuar a guerra, não assinou.', at: [126.68, 37.956], s: 'r', img: { i: 0 } },
+   { np: 1, t: 'A linha de combate virou fronteira, com 2 quilômetros de zona desmilitarizada de cada lado, ao longo de 248 quilômetros. Um tratado de paz nunca foi assinado. Oficialmente, as duas Coreias ainda estão em guerra.', cam: [127.6, 37.9, 30], at: [127.6, 38.3], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/coreias/armisticio.jpg', fr: 'foto', tl: 'A assinatura do armistício', c: 'O general americano William Harrison (sentado à esquerda) e o general norte-coreano Nam Il (sentado à direita) assinam o armistício em Panmunjom, em 27 de julho de 1953.', a: 'F. Kazukaitis, Marinha dos EUA, 1953 · domínio público, via Wikimedia Commons' }],
+  cam: [126.68, 37.956, 120],
+  lines: [{ k: 's', n: 'Linha do armistício', arrow: false, b: 2, p: [[126.1, 37.75], [126.68, 37.956], [127.05, 38.25], [127.6, 38.32], [128.05, 38.27], [128.37, 38.61]] }],
+  marks: [{ p: [126.68, 37.956], n: 'Panmunjom', k: 'star', at: 'r' }]
+ },
+ {
+  tt: [1953, 2017], y: '1953–2017', t: 'Dois países opostos', nopin: 1,
+  beats: [
+   { t: 'O Sul viveu ditaduras militares até 1987, quando protestos de estudantes e trabalhadores conquistaram eleições livres. Ao mesmo tempo, virou uma potência industrial, com empresas de carros, navios e celulares conhecidas no mundo inteiro.', cam: [127.5, 37.5, 22], at: [126.98, 37.57], s: 'r' },
+   { t: 'O Norte ficou nas mãos de uma só família: Kim Il-sung, depois o filho Kim Jong-il, a partir de 1994, e o neto Kim Jong-un, desde 2011. Nos anos 1990, uma fome matou centenas de milhares de pessoas, talvez mais. Quem critica o governo pode ir para campos de prisioneiros.', at: [125.75, 39.02], s: 'l', img: { i: 0 } },
+   { np: 1, t: 'Para não ser derrubado, o regime do Norte investiu em armas nucleares. Fez seis testes nucleares entre 2006 e 2017 e mísseis capazes, segundo especialistas, de chegar aos Estados Unidos. A ONU respondeu com sanções.', cam: [127.5, 39.5, 14], at: [129.08, 41.28], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/coreias/noite.jpg', fr: 'foto', tl: 'As Coreias à noite', c: 'A península da Coreia vista do espaço à noite, em 2016. O Sul brilha; no Norte, quase só aparece a capital, Pyongyang.', a: 'NASA Earth Observatory, Joshua Stevens, 2016 · domínio público, via Wikimedia Commons' }],
+  cam: [127.5, 37.5, 22],
+  hl: [{ id: 'KOR', k: 'o', out: 1 }, { id: 'PRK', k: 'r', b: 1 }],
+  marks: [{ p: [126.98, 37.57], n: 'Seul', k: 'cap', at: 'r' }, { p: [125.75, 39.02], n: 'Pyongyang', k: 'cap', at: 'l', b: 1 }, { p: [129.08, 41.28], n: 'Punggye-ri, testes nucleares', k: 'star', at: 'r', b: 2 }]
+ },
+ {
+  kind: 'epi', y: 'hoje', t: 'Uma guerra sem fim', nopin: 1,
+  beats: [
+   { t: 'Em 2018, os líderes das duas Coreias se abraçaram em Panmunjom, e Kim Jong-un se encontrou com o presidente americano Donald Trump. Mas as conversas não chegaram a um acordo sobre as armas nucleares.', cam: [126.68, 37.956, 120], at: [126.68, 37.956], s: 'r' },
+   { t: 'Em 2024, o Norte declarou o Sul um “Estado hostil”, desistiu oficialmente da reunificação e explodiu estradas que ligavam os dois lados. Também mandou soldados para lutar ao lado da Rússia contra a Ucrânia.', cam: [127.5, 38.5, 14], at: [125.75, 39.02], s: 'l' },
+   { ask: 1 },
+   { np: 1, t: 'O armistício de 1953 só parou os tiros; nunca resolveu a disputa. Cada Coreia diz ser o governo legítimo da península, e cada uma tem aliados poderosos: o Sul, os Estados Unidos; o Norte, a China e a Rússia.', cam: [127.6, 37.9, 30], at: [127.6, 38.3], s: 'r' },
+   { t: 'Com o tempo, os dois lados ficaram cada vez mais diferentes. O regime do Norte teme ser engolido pelo Sul, muito mais rico, e usa as armas nucleares como garantia. Por isso, a linha traçada em meia hora em 1945 continua ali.', at: [127.6, 38.3], s: 'r' }
+  ],
+  quiz: [
+   { q: 'Por que a Coreia foi dividida no paralelo 38 em 1945?', o: ['Porque havia um rio nessa linha', 'Porque americanos e soviéticos dividiram a ocupação depois da derrota do Japão, com uma linha reta escolhida às pressas', 'Porque os coreanos votaram pela divisão'], a: 1, e: 'Dois oficiais americanos escolheram a linha em cerca de meia hora, olhando um mapa.' },
+   { q: 'Por que a guerra de 1950 a 1953 ainda não acabou oficialmente?', o: ['Porque só foi assinado um armistício para parar os combates, e nunca um tratado de paz', 'Porque a ONU proibiu a paz', 'Porque o Japão não aceitou'], a: 0, e: 'O armistício de Panmunjom parou a luta, mas a disputa entre os dois governos continuou.' },
+   { q: 'Por que o Norte investe tanto em armas nucleares?', o: ['Para produzir energia barata', 'Porque o Sul pediu', 'Porque o regime teme ser derrubado e vê as armas como garantia contra o Sul e os Estados Unidos'], a: 2, e: 'Seis testes nucleares entre 2006 e 2017 trouxeram sanções, mas o regime os considera sua proteção.' }
+  ],
+  cam: [126.68, 37.956, 120],
+  hl: [{ id: 'PRK', k: 'r', b: 1 }, { id: 'KOR', k: 'o', b: 3 }],
+  lines: [{ k: 's', n: 'Zona Desmilitarizada', arrow: false, b: 3, p: [[126.1, 37.75], [126.68, 37.956], [127.05, 38.25], [127.6, 38.32], [128.05, 38.27], [128.37, 38.61]] }],
+  marks: [{ p: [126.68, 37.956], n: 'Panmunjom', k: 'star', at: 'r' }, { p: [125.75, 39.02], n: 'Pyongyang', k: 'cap', at: 'l', b: 1 }, { p: [126.98, 37.57], n: 'Seul', k: 'cap', at: 'r', b: 3 }]
+ }
+ ]
 }
 ];
 
@@ -5867,8 +5985,6 @@ window.STORIES_SOON = [
  /* Geopolítica hoje */
  { id: 'marsul', group: 'Geopolítica hoje', y0: 2016, title: 'O mar do Sul da China', period: '1947–hoje', place: 'Mar do Sul da China', at: [114, 12], zoom: 700,
    lead: 'Uma linha de nove traços desenhada num mapa chinês reivindica quase um mar inteiro. Ilhas artificiais, pescadores e porta-aviões disputam recifes e rotas.' },
- { id: 'coreias', group: 'Geopolítica hoje', y0: 1953, title: 'As duas Coreias', period: '1945–hoje', place: 'Península da Coreia', at: [127.5, 37.8], zoom: 1500,
-   lead: 'Um paralelo escolhido às pressas em 1945 virou uma das fronteiras mais vigiadas do mundo. A guerra de 1950 a 1953 nunca terminou com um tratado de paz.' },
  { id: 'marvermelho', group: 'Geopolítica hoje', y0: 2024, title: 'Mar Vermelho: o atalho do comércio', period: '1869–hoje', place: 'De Suez a Bab el-Mandeb', at: [40, 20], zoom: 700,
    lead: 'Navios entre a Ásia e a Europa cortam caminho pelo canal de Suez e pelo mar Vermelho. Desde o fim de 2023, ataques a navios obrigaram muitos a dar a volta na África.' },
  { id: 'artico', group: 'Geopolítica hoje', y0: 2025, title: 'A corrida pelo Ártico', period: '2007–hoje', place: 'Oceano Ártico', at: [0, 80], zoom: 400,
