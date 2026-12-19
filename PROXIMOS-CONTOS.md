@@ -62,3 +62,4 @@ Os contos são feitos nesta ordem. Ao terminar um, ele sai do "Em breve" (`STORI
 - Rússia e Ucrânia (`ucrania`)
 - O estreito de Ormuz (`ormuz`)
 - A Peste Negra (`peste`)
+- Aníbal e os elefantes nos Alpes (`anibal`)

@@ -3137,6 +3137,147 @@ window.STORIES = [
   lines: [{ k: 's', arrow: false, p: [[75, 42.8], [62, 43], [47.4, 46.6], [35.38, 45.03], [29, 41], [15.55, 38.19], [5.37, 43.3], [2.35, 48.85], [-0.1, 51.5], [5.32, 60.39]] }]
  }
  ]
+},
+/* Aníbal: as fontes antigas são Políbio (que conversou com quem viveu a guerra) e Tito Lívio (romano, escreveu dois séculos depois); números e o caminho nos Alpes são incertos. */
+{
+ id: 'anibal', cover: 'img/capas/anibal.jpg', thumb: 'img/capas/anibal-p.jpg', group: 'Mundo', y0: -218,
+ som: ['epico', 'mar', 'tenso', 'viagem', 'epico', 'tenso', 'triste', 'tenso', 'epico', 'calmo'],
+ title: 'Aníbal e os elefantes nos Alpes',
+ period: '218–202 a.C.',
+ place: 'Da Espanha à Itália',
+ lead: 'Para atacar Roma por onde ninguém esperava, um general de Cartago atravessou os Pireneus e os Alpes com um exército e dezenas de elefantes de guerra.',
+ ask: 'Como Aníbal levou um exército com elefantes até a Itália e venceu Roma tantas vezes, e por que, mesmo assim, perdeu a guerra?',
+ pin: { p: [10.32, 36.85], n: 'Cartago' },
+ legend: { s: 'Aníbal e Cartago', r: 'Roma' },
+ sources: 'Políbio, _Histórias_, livros III a XV (c. 150 a.C.); Tito Lívio, _História de Roma_, livros XXI a XXX (c. 25 a.C.); Adrian Goldsworthy, _The Fall of Carthage_ (2000); Dexter Hoyos, _Hannibal’s Dynasty_ (2003); Richard Miles, _Carthage Must Be Destroyed_ (2010).',
+ steps: [
+ {
+  kind: 'intro', y: '218 a.C.', t: 'Elefantes na neve', nopin: 1,
+  beats: [
+   { t: 'No outono de 218 a.C., um exército subiu as montanhas mais altas da Europa, os Alpes. Levava soldados da África e da Espanha, cavalos e 37 elefantes de guerra.', cam: [8, 45.5, 13], at: [7, 45.15], s: 'r' },
+   { t: 'O comandante era Aníbal, de 29 anos, general de Cartago, uma cidade rica do norte da África. O inimigo era Roma, que ficava do outro lado das montanhas.', cam: [10, 41, 5], at: [10.32, 36.85], s: 'r', img: { i: 0 } },
+   { np: 1, t: 'Quase tudo o que sabemos vem de dois historiadores antigos: o grego Políbio, que conversou com pessoas que viveram a guerra, e o romano Tito Lívio, que escreveu quase dois séculos depois. Os dois contam a história do lado de Roma.', at: [12.48, 41.89], s: 'r', img: { off: 1 } },
+   { ask: 1 }
+  ],
+  img: [{ f: 'img/anibal/busto.jpg', fr: 'escultura', tl: 'Um retrato de Aníbal?', c: 'Busto de mármore achado em Cápua, na Itália, que por muito tempo foi chamado de retrato de Aníbal. Não se sabe se é mesmo ele.', a: 'Foto de H. L. Havell, _Republican Rome_ (1914) · domínio público, via Wikimedia Commons' }],
+  cam: [8, 45.5, 13], lay: ['relevo'],
+  marks: [{ p: [7, 45.15], n: 'Alpes', k: 'city', at: 'b' }, { p: [10.32, 36.85], n: 'Cartago', k: 'cap', at: 'r', b: 1 }, { p: [12.48, 41.89], n: 'Roma', k: 'cap', at: 'r', b: 1 }]
+ },
+ {
+  tt: [-264, -241], y: '264–241 a.C.', t: 'Duas cidades, um mar', nopin: 1, hist: -323,
+  beats: [
+   { t: 'Cartago foi fundada por fenícios, um povo de navegadores do atual Líbano. Por volta de 300 a.C., dominava o norte da África, o sul da Espanha, a Sardenha e parte da Sicília. Vivia do comércio pelo mar e tinha a maior frota do Mediterrâneo.', cam: [9, 39, 5.5], at: [10.32, 36.85], s: 'r', img: { i: 0 } },
+   { t: 'Roma era uma cidade da Itália central que, pouco a pouco, tinha dominado quase toda a península. O mapa mostra 323 a.C., quando Roma ainda era pequena.', at: [12.48, 41.89], s: 'r', img: { off: 1 } },
+   { np: 1, t: 'Em 264 a.C., as duas brigaram pela Sicília, a ilha entre elas. Foi a Primeira Guerra Púnica (os romanos chamavam os cartagineses de _poeni_, “fenícios”). Durou 23 anos. Roma construiu uma frota do nada, venceu e tomou a ilha; pouco depois, tomou também a Sardenha e a Córsega.', at: [14.2, 37.5], s: 'r' }
+  ],
+  img: [{ f: 'img/anibal/cartago.jpg', fr: 'foto', tl: 'Os portos de Cartago', c: 'O que restou do porto militar de Cartago, que era redondo e guardava os navios de guerra, perto de Túnis, em 2024.', a: 'Sharon Hahn Darlin, 2024 · CC BY 2.0, via Wikimedia Commons' }],
+  cam: [9, 39, 5.5],
+  marks: [{ p: [10.32, 36.85], n: 'Cartago', k: 'cap', at: 'r' }, { p: [12.48, 41.89], n: 'Roma', k: 'cap', at: 'r', b: 1 }, { p: [14.2, 37.5], n: 'Sicília', k: 'battle', at: 'r', b: 2 }]
+ },
+ {
+  tt: [-237, -219], y: '237–219 a.C.', t: 'Um juramento na Espanha', nopin: 1,
+  beats: [
+   { t: 'Para compensar o que tinha perdido, o general cartaginês Amílcar Barca foi conquistar terras na Espanha, ricas em minas de prata. Levou junto o filho Aníbal, então com 9 anos.', cam: [-1, 39.5, 9], at: [-0.98, 37.6], s: 'r' },
+   { t: 'Segundo Políbio, o próprio Aníbal contou, muitos anos depois, que o pai o fez jurar diante de um altar que nunca seria amigo de Roma.', at: [-0.98, 37.6], s: 'r', img: { i: 0 } },
+   { np: 1, t: 'O cunhado dele fundou Cartago Nova, a Cartagena de hoje. Em 221 a.C., Aníbal, com 25 anos, assumiu o comando. Em 219, cercou por oito meses Sagunto, uma cidade aliada de Roma, e a tomou. Roma declarou guerra: começava a Segunda Guerra Púnica.', at: [-0.27, 39.68], s: 'l', img: { i: 1 } }
+  ],
+  img: [{ f: 'img/anibal/juramento.jpg', fr: 'pintura', tl: 'O juramento de Aníbal', c: '_O juramento de Aníbal_, como o imaginou o pintor Benjamin West em 1770, quase dois mil anos depois.', a: 'Benjamin West, 1770 · Royal Collection · domínio público, via Wikimedia Commons' }, { f: 'img/anibal/sagunto.jpg', fr: 'foto', tl: 'O morro de Sagunto', c: 'O castelo de Sagunto, perto de Valência, na Espanha, construído muito depois, no mesmo morro da cidade que Aníbal cercou.', a: 'Diego Delso, 2015 · CC BY-SA 4.0, via Wikimedia Commons' }],
+  cam: [-1, 39.5, 9],
+  marks: [{ p: [-0.98, 37.6], n: 'Cartago Nova', k: 'city', at: 'r' }, { p: [-0.27, 39.68], n: 'Sagunto, 219 a.C.', k: 'battle', at: 'r', b: 2 }]
+ },
+ {
+  tt: -218, y: 'primavera e verão de 218 a.C.', t: 'Pelos Pireneus e pelo Ródano', nopin: 1,
+  beats: [
+   { t: 'Roma esperava lutar na Espanha e na África, onde tinha a frota. Aníbal fez o contrário: em 218 a.C., foi por terra até a Itália. Políbio diz que ele saiu com cerca de 90 mil soldados de infantaria e 12 mil cavaleiros; o número talvez seja exagerado.', cam: [2.5, 42.5, 6], at: [-0.98, 37.6], s: 'r' },
+   { t: 'Atravessou o rio Ebro e os Pireneus, as montanhas entre a Espanha e a França de hoje, lutando com os povos do caminho e deixando tropas para trás.', at: [2.9, 42.45], s: 'r' },
+   { np: 1, t: 'No sul da Gália, a França de hoje, chegou ao largo rio Ródano. Os soldados cruzaram em barcos e canoas. Para os elefantes, construíram grandes jangadas cobertas de terra, para que parecessem chão firme.', at: [4.7, 43.95], s: 'r', img: { i: 0 } }
+  ],
+  img: [{ f: 'img/anibal/rodano.jpg', fr: 'gravura', tl: 'Elefantes no Ródano', c: 'A travessia dos elefantes pelo rio Ródano, numa gravura de Carl Emil Doepler de 1849.', a: 'Carl Emil Doepler, 1849 · domínio público, via Wikimedia Commons' }],
+  cam: [2.5, 42.5, 6], lay: ['relevo'],
+  lines: [{ k: 's', n: 'Marcha de Aníbal', v: 'tropa', at: .45, p: [[-0.98, 37.6], [-0.4, 39.4], [0.6, 40.7], [2.2, 41.6], [2.9, 42.45], [3.3, 43.2], [4.7, 43.95]] }],
+  marks: [{ p: [-0.98, 37.6], n: 'Cartago Nova', k: 'city', at: 'r' }, { p: [2.9, 42.45], n: 'Pireneus', k: 'city', at: 'r', b: 1 }, { p: [4.7, 43.95], n: 'Travessia do Ródano', k: 'star', at: 'r', b: 2 }]
+ },
+ {
+  tt: -218, y: 'outono de 218 a.C.', t: 'A travessia dos Alpes', nopin: 1,
+  beats: [
+   { t: 'Depois do Ródano vieram os Alpes. Não se sabe por qual passagem Aníbal subiu: os historiadores discutem isso há séculos, e o traçado no mapa é só uma hipótese.', cam: [7.5, 45.3, 15], at: [6.8, 45.1], s: 'r' },
+   { t: 'Era outono, e já nevava no alto. Povos da montanha atacavam a coluna nos desfiladeiros; homens, cavalos e animais de carga caíam nos precipícios. Lívio conta que uma rocha bloqueou o caminho e foi quebrada com fogo e vinagre; muitos historiadores duvidam.', at: [7.0, 45.15], s: 'r', img: { i: 0 } },
+   { np: 1, t: 'Cerca de 15 dias depois, o exército desceu para o vale do rio Pó, no norte da Itália. Segundo uma inscrição que o próprio Aníbal mandou gravar, chegaram uns 20 mil soldados a pé e 6 mil cavaleiros. Os elefantes sobreviveram à travessia.', at: [7.68, 45.07], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/anibal/alpes.jpg', fr: 'pintura', tl: 'Tempestade nos Alpes', c: '_Tempestade de neve: Aníbal e o seu exército atravessando os Alpes_, quadro do pintor inglês William Turner, de 1812. A tempestade escura quase esconde os soldados, lá embaixo.', a: 'J. M. W. Turner, 1812 · Tate, Londres · domínio público, via Wikimedia Commons' }],
+  cam: [7.5, 45.3, 15], lay: ['relevo'],
+  lines: [{ k: 's', n: 'Um caminho possível', v: 'tropa', at: .4, p: [[4.7, 43.95], [5.1, 44.4], [5.6, 44.85], [6.3, 45.1], [6.9, 45.2], [7.68, 45.07]] }],
+  marks: [{ p: [7.68, 45.07], n: 'Vale do Pó (atual Turim)', k: 'city', at: 'r', b: 2 }]
+ },
+ {
+  tt: [-218, -217], y: '218–217 a.C.', t: 'Trébia e Trasimeno', nopin: 1,
+  beats: [
+   { t: 'Em dezembro de 218 a.C., junto ao rio Trébia, Aníbal escondeu tropas numa vala e atraiu os romanos para uma travessia de água gelada. Atacados pelos lados e por trás, os romanos perderam milhares de homens. Muitos povos gauleses do norte da Itália passaram para o lado de Aníbal.', cam: [11.5, 43.5, 10], at: [9.6, 45.0], s: 'r' },
+   { t: 'O inverno, porém, matou quase todos os elefantes. Lívio conta que Aníbal, doente de um olho, atravessou os pântanos da Toscana montado no último deles.', at: [11, 43.8], s: 'r' },
+   { np: 1, t: 'Em junho de 217, junto ao lago Trasimeno, o exército do cônsul romano Flamínio marchava numa estrada estreita entre os morros e a água, na neblina. Aníbal o esperava escondido nos morros. Cerca de 15 mil romanos morreram, Flamínio entre eles.', at: [12.1, 43.15], s: 'r', img: { i: 0 } }
+  ],
+  img: [{ f: 'img/anibal/trasimeno.jpg', fr: 'foto', tl: 'O lago Trasimeno', c: 'O lago Trasimeno visto de Tuoro, perto de onde passava a estrada da emboscada, em 2021.', a: 'PROPOLI87, 2021 · CC BY-SA 4.0, via Wikimedia Commons' }],
+  cam: [11.5, 43.5, 10],
+  lines: [{ k: 's', n: 'Aníbal na Itália', v: 'tropa', at: .3, p: [[7.68, 45.07], [9.0, 45.1], [9.6, 45.0], [10.4, 44.5], [11, 43.8], [11.9, 43.3], [12.1, 43.15]] }],
+  marks: [{ p: [9.6, 45.0], n: 'Trébia, dez. 218', k: 'battle', at: 'l' }, { p: [12.1, 43.15], n: 'Trasimeno, jun. 217', k: 'battle', at: 'r', b: 2 }, { p: [12.48, 41.89], n: 'Roma', k: 'cap', at: 'r', b: 2 }]
+ },
+ {
+  tt: -216, y: '2 de agosto de 216 a.C.', t: 'Canas', nopin: 1,
+  beats: [
+   { t: 'Em 216 a.C., Roma juntou o maior exército da sua história, talvez 80 mil homens, e foi enfrentar Aníbal em Canas, no sul da Itália. Os cartagineses eram uns 50 mil.', cam: [15, 41.5, 12], at: [16.13, 41.3], s: 'r' },
+   { t: 'Aníbal pôs no centro as tropas mais fracas, que recuaram de propósito. Os romanos avançaram e entraram fundo na linha inimiga. Então os soldados africanos atacaram pelos lados, e a cavalaria fechou a saída por trás. Os romanos ficaram cercados, apertados demais para lutar.', at: [16.13, 41.3], s: 'r' },
+   { np: 1, t: 'Morreram dezenas de milhares de romanos num único dia: Políbio fala em 70 mil, Lívio em quase 50 mil. Quase toda família de Roma perdeu alguém. Até hoje, Canas é estudada nas escolas militares.', at: [16.13, 41.3], s: 'r', img: { i: 0 } }
+  ],
+  img: [{ f: 'img/anibal/canas.jpg', fr: 'foto', tl: 'O campo de Canas', c: 'A planície de Canas, na Apúlia, vista do morro onde ficava a cidade, com uma coluna que lembra a batalha, em 2010.', a: 'Jörg Schulz, 2010 · CC BY-SA 3.0, via Wikimedia Commons' }],
+  cam: [15, 41.5, 12],
+  lines: [{ k: 's', v: 'tropa', p: [[12.1, 43.15], [13.5, 42.4], [15, 41.8], [16.13, 41.3]] }],
+  marks: [{ p: [16.13, 41.3], n: 'Canas', k: 'battle', at: 'r' }, { p: [12.48, 41.89], n: 'Roma', k: 'cap', at: 'l' }]
+ },
+ {
+  tt: [-216, -203], y: '216–203 a.C.', t: 'Quinze anos na Itália', nopin: 1,
+  beats: [
+   { t: 'Depois de Canas, todos esperavam que Aníbal atacasse Roma. Ele não atacou: não tinha máquinas para derrubar muralhas tão grandes. Apostou que os aliados de Roma na Itália se rebelariam. Alguns passaram para o lado dele, como Cápua, mas a maioria continuou fiel a Roma.', cam: [14, 41.5, 7], at: [14.25, 41.08], s: 'r' },
+   { t: 'Roma não pediu paz. Seguiu o plano do general Fábio Máximo: evitar batalhas grandes e cansar o inimigo, cortando a comida dele.', at: [12.48, 41.89], s: 'b' },
+   { np: 1, t: 'Quem mais sofreu foram os camponeses do sul da Itália. Por 15 anos, os dois exércitos queimaram plantações, levaram o gado e destruíram aldeias para não deixar comida ao inimigo. Cidades que mudaram de lado foram punidas: quando Roma retomou Cápua, em 211 a.C., executou os seus líderes e vendeu muitos moradores como escravos.', at: [15.5, 40.8], s: 'r', img: { i: 0 } },
+   { t: 'Em 207 a.C., o irmão de Aníbal, Asdrúbal, também atravessou os Alpes com reforços, mas foi derrotado e morto no rio Metauro antes de encontrá-lo.', at: [12.95, 43.75], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/anibal/moeda.jpg', fr: 'moeda', tl: 'Uma moeda com elefante', c: 'Moeda de prata de Cartago, cunhada entre 213 e 210 a.C., durante a guerra, provavelmente para pagar os soldados. No verso, um elefante.', a: 'ArchaiOptix, 2022 · British Museum · CC BY-SA 4.0, via Wikimedia Commons' }],
+  cam: [14, 41.5, 7],
+  lines: [{ k: 's', n: 'Asdrúbal, 207 a.C.', v: 'tropa', at: .5, b: 3, p: [[7.68, 45.07], [9.7, 45.05], [11.3, 44.5], [12.95, 43.75]] }],
+  marks: [{ p: [14.25, 41.08], n: 'Cápua', k: 'city', at: 'r' }, { p: [12.48, 41.89], n: 'Roma', k: 'cap', at: 'l', b: 1 }, { p: [12.95, 43.75], n: 'Metauro, 207 a.C.', k: 'battle', at: 'r', b: 3 }]
+ },
+ {
+  tt: [-209, -202], y: '209–202 a.C.', t: 'Cipião vira o jogo', nopin: 1,
+  beats: [
+   { t: 'Roma encontrou um general à altura: Públio Cornélio Cipião, que tinha uns 25 anos. Em vez de perseguir Aníbal, ele atacou as bases de Cartago. Em 209 a.C., tomou Cartago Nova; em 206, expulsou os cartagineses da Espanha.', cam: [6, 39.5, 4.6], at: [-0.98, 37.6], s: 'r' },
+   { t: 'Em 204, Cipião desembarcou na África, perto de Cartago. Desesperada, Cartago chamou Aníbal de volta. Depois de 15 anos na Itália, ele embarcou com o seu exército em 203.', at: [10.06, 37.06], s: 'r' },
+   { np: 1, t: 'Em 202 a.C., os dois se enfrentaram em Zama, ao sul de Cartago. Aníbal tinha 80 elefantes, mas os romanos abriram corredores nas suas fileiras e deixaram os animais passar. A cavalaria de Masinissa, um rei da Numídia aliado de Roma, decidiu a batalha. Aníbal perdeu.', cam: [10, 36.7, 14], at: [9.45, 36.3], s: 'l', img: { i: 0 } }
+  ],
+  img: [{ f: 'img/anibal/zama.jpg', fr: 'gravura', tl: 'A batalha de Zama', c: 'A batalha de Zama, numa gravura de 1567 de Cornelis Cort, feita a partir de um desenho do pintor Giulio Romano. Os elefantes aparecem com torres nas costas.', a: 'Cornelis Cort, 1567 · Art Institute of Chicago · domínio público, via Wikimedia Commons' }],
+  cam: [6, 39.5, 4.6],
+  lines: [{ k: 'r', n: 'Cipião na Espanha, 209 a.C.', v: 'nau', at: .5, out: 1, p: [[12.48, 41.89], [9, 41], [4, 40], [0.5, 38.5], [-0.98, 37.6]] }, { k: 'r', n: 'Cipião na África, 204', v: 'nau', at: .5, b: 1, p: [[12.44, 37.8], [11.4, 37.5], [10.06, 37.06]] }, { k: 's', n: 'Aníbal volta, 203', v: 'nau', at: .5, b: 1, p: [[17.13, 39.08], [15, 37], [12.5, 36], [10.64, 35.83]] }],
+  marks: [{ p: [-0.98, 37.6], n: 'Cartago Nova, 209', k: 'battle', at: 'r', out: 1 }, { p: [10.32, 36.85], n: 'Cartago', k: 'cap', at: 'r', b: 1 }, { p: [10.06, 37.06], n: 'Útica', k: 'city', at: 'l', b: 1 }, { p: [9.45, 36.3], n: 'Zama, 202 a.C.', k: 'battle', at: 'r', b: 2 }]
+ },
+ {
+  kind: 'epi', y: 'depois', t: 'O fim de Cartago',
+  beats: [
+   { t: 'A paz de 201 a.C. foi dura: Cartago perdeu a Espanha e quase toda a frota, pagou uma enorme indenização por 50 anos e ficou proibida de fazer guerra sem a permissão de Roma.', cam: [12, 39, 4], at: [10.32, 36.85], s: 'r' },
+   { t: 'Aníbal ainda governou Cartago por um tempo, mas teve de fugir dos romanos e morreu no exílio, na atual Turquia, por volta de 183 a.C. Segundo os autores antigos, tomou veneno para não ser entregue.', at: [10.32, 36.85], s: 'r' },
+   { np: 1, t: 'Em 146 a.C., depois de uma terceira guerra, Roma destruiu Cartago e vendeu os sobreviventes como escravos. Roma passou a dominar o Mediterrâneo inteiro. O mapa mostra o ano 1 a.C.', hist: -1, at: [12.48, 41.89], s: 'r' },
+   { ask: 1 },
+   { np: 1, t: 'Aníbal chegou à Itália porque fez o que ninguém esperava: foi por terra, pelos Alpes. Venceu porque usava o terreno, as emboscadas e a cavalaria melhor do que os romanos.', hist: 0, at: [7, 45.15], s: 'r' },
+   { t: 'Mas perdeu porque Roma não se rendeu nem depois de Canas: tinha mais gente para recrutar, a maioria dos aliados italianos ficou do lado dela, e Cipião atacou as bases de Cartago em vez de perseguir Aníbal.', at: [12.48, 41.89], s: 'b' }
+  ],
+  quiz: [
+   { q: 'Por que Aníbal foi para a Itália por terra, atravessando os Alpes?', o: ['Porque Roma dominava o mar e esperava a guerra na Espanha e na África', 'Porque os elefantes não podiam viajar de navio', 'Porque o caminho pelos Alpes era o mais curto e fácil'], a: 0, e: 'Depois da primeira guerra, Roma tinha a frota mais forte. Pelos Alpes, Aníbal pegou os romanos de surpresa.' },
+   { q: 'Por que Aníbal não conseguiu vencer a guerra, mesmo depois de Canas?', o: ['Porque os elefantes fugiram', 'Porque Roma não se rendeu, a maioria dos aliados italianos ficou fiel a ela e Aníbal não tinha como derrubar as muralhas', 'Porque Cartago mandou reforços demais'], a: 1, e: 'Aníbal apostava numa rebelião dos aliados de Roma. Ela não aconteceu, e Roma continuou formando exércitos.' },
+   { q: 'Por que Aníbal deixou a Itália em 203 a.C.?', o: ['Porque Cipião desembarcou na África, e Cartago o chamou para defendê-la', 'Porque ficou doente', 'Porque conquistou Roma e voltou para casa'], a: 0, e: 'Cipião atacou as bases de Cartago: primeiro a Espanha, depois a própria África. Foi isso que tirou Aníbal da Itália.' }
+  ],
+  cam: [12, 39, 4],
+  lines: [{ k: 's', arrow: false, p: [[-0.98, 37.6], [0.6, 40.7], [2.9, 42.45], [4.7, 43.95], [6.3, 45.1], [7.68, 45.07], [9.6, 45.0], [12.1, 43.15], [16.13, 41.3]] }],
+  marks: [{ p: [12.48, 41.89], n: 'Roma', k: 'cap', at: 'r' }]
+ }
+ ]
 }
 ];
 
@@ -3170,8 +3311,6 @@ window.STORIES_SOON = [
    lead: 'A Bíblia e as crônicas babilônicas contam a mesma história de lados opostos: Nabucodonosor tomou Jerusalém, destruiu o Templo e levou o povo de Judá para a Babilônia.' },
  { id: 'alexandria', group: 'Mundo', y0: -290, title: 'A Biblioteca de Alexandria', period: 'séc. III a.C. – séc. IV', place: 'Alexandria, Egito', at: [29.9, 31.2], zoom: 1500,
    lead: 'Os reis do Egito quiseram juntar todos os livros do mundo numa só cidade. Ali se mediu o tamanho da Terra. E o fim da biblioteca não foi um incêndio só.' },
- { id: 'anibal', group: 'Mundo', y0: -218, title: 'Aníbal e os elefantes nos Alpes', period: '218–202 a.C.', place: 'Da Espanha à Itália', at: [5, 42], zoom: 700, route: [[[-0.98, 37.6], [0.6, 40.7], [3.0, 42.5], [4.8, 44.0], [6.9, 45.2], [7.7, 45.1], [9.2, 45.0], [12.0, 43.2], [16.1, 41.3]]],
-   lead: 'Para atacar Roma por onde ninguém esperava, um general de Cartago atravessou os Pireneus e os Alpes com um exército e dezenas de elefantes de guerra.' },
  { id: 'vikings', group: 'Mundo', y0: 1000, title: 'Vikings na América', period: 'c. 985–1021', place: 'Da Noruega à Terra Nova', at: [-30, 60], zoom: 300, route: [[[5.3, 60.4], [-7, 62], [-21.9, 64.1], [-45.5, 61.2], [-61, 57], [-55.5, 51.6]]],
    lead: 'Quinhentos anos antes de Colombo, navegadores nórdicos foram da Islândia à Groenlândia e chegaram à América. Uma madeira cortada em 1021 prova a data.' },
  { id: 'constantinopla', group: 'Mundo', y0: 1453, title: 'A queda de Constantinopla', period: '1451–1453', place: 'Istambul', at: [28.98, 41.01], zoom: 3000,
