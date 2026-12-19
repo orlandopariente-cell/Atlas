@@ -2718,12 +2718,12 @@ window.STORIES = [
  }
  ]
 },
-/* Rússia e Ucrânia: números da ONU (ACNUR e Alto Comissariado para os Direitos Humanos), da Equipe Conjunta de Investigação do MH17 e de jornais; o conto vai até 2025 e as áreas no mapa são aproximadas. */
+/* Rússia e Ucrânia: números da ONU (ACNUR e Alto Comissariado para os Direitos Humanos), da Equipe Conjunta de Investigação do MH17 e de jornais; o conto foi escrito em dezembro de 2026 e as áreas no mapa são aproximadas. */
 {
  id: 'ucrania', cover: 'img/capas/ucrania.jpg', thumb: 'img/capas/ucrania-p.jpg', group: 'Geopolítica hoje', y0: 2022,
  som: ['misterio', 'calmo', 'calmo', 'tenso', 'tenso', 'tenso', 'tenso', 'triste', 'tenso', 'calmo'],
  title: 'Rússia e Ucrânia',
- period: '1991–2025',
+ period: '1991–2026',
  place: 'Ucrânia',
  lead: 'Por que a Rússia anexou a Crimeia em 2014 e invadiu a Ucrânia em 2022? A resposta passa pelo fim da União Soviética, pela OTAN, pelo gás e pelo mar Negro.',
  ask: 'Por que a Rússia tomou a Crimeia em 2014 e invadiu a Ucrânia em 2022, e por que essa guerra é tão difícil de terminar?',
@@ -2736,7 +2736,7 @@ window.STORIES = [
   beats: [
    { t: 'A Ucrânia é o maior país que fica inteiro dentro da Europa. Antes de 2022, tinha uns 41 milhões de habitantes. A capital é Kiev, ou Kyiv, como se escreve em ucraniano.', cam: [32, 48.6, 9], at: [30.52, 50.45], s: 'l' },
    { t: 'Em 24 de fevereiro de 2022, a vizinha Rússia invadiu o país. Começava a maior guerra na Europa desde a Segunda Guerra Mundial.', at: [36, 50], s: 'r', img: { i: 0 } },
-   { np: 1, t: 'Este conto vai até o fim de 2025. Até ali, a guerra não tinha terminado e as conversas de paz continuavam; o que aconteceu depois pode ter mudado esta história.', at: [32, 48.6], s: 'r', img: { off: 1 } },
+   { np: 1, t: 'Este conto foi escrito em dezembro de 2026. Até ali, a guerra não tinha terminado e as conversas de paz continuavam; o que aconteceu depois pode ter mudado esta história.', at: [32, 48.6], s: 'r', img: { off: 1 } },
    { ask: 1 }
   ],
   img: [{ f: 'img/ucrania/maidan.jpg', fr: 'foto', tl: 'O centro de Kiev', c: 'A praça da Independência, o Maidan, no centro de Kiev, em 2018, quatro anos antes da invasão.', a: 'Andrew Milligan, 2018 · CC BY 2.0, via Wikimedia Commons' }],
@@ -2846,9 +2846,9 @@ window.STORIES = [
   marks: [{ p: [36.23, 49.99], n: 'Kharkiv', k: 'city', at: 'l' }, { p: [32.62, 46.64], n: 'Kherson', k: 'city', at: 'l' }, { p: [33.37, 46.78], n: 'Barragem de Nova Kakhovka', k: 'battle', at: 'r', b: 1 }, { p: [30.73, 46.48], n: 'Odessa', k: 'city', at: 'l', b: 3 }]
  },
  {
-  kind: 'epi', y: '2025', t: 'Uma paz difícil',
+  kind: 'epi', y: '2025–2026', t: 'Uma paz difícil',
   beats: [
-   { t: 'Em 2025, o novo governo dos Estados Unidos pressionou por um acordo. Houve conversas e até um encontro de Putin com o presidente americano Donald Trump, no Alasca, em agosto. Até o fim do ano, a guerra continuava.', cam: [33, 48.6, 9], at: [32, 48.6], s: 'r' },
+   { t: 'Em 2025, o novo governo dos Estados Unidos pressionou por um acordo. Houve conversas e até um encontro de Putin com o presidente americano Donald Trump, no Alasca, em agosto. Em 2026, vieram novas rodadas de negociação e trocas de prisioneiros, mas até dezembro não havia acordo de paz.', cam: [33, 48.6, 9], at: [32, 48.6], s: 'r' },
    { t: 'A Rússia queria ficar com as terras que tomou e que a Ucrânia nunca entrasse na OTAN. A Ucrânia não aceitava entregar o próprio território e pedia garantias de que não seria invadida de novo.', at: [36.5, 47.8], s: 'r' },
    { ask: 1 },
    { np: 1, t: 'Segundo o governo russo, a causa foi a aproximação da Ucrânia com a OTAN. Para o governo ucraniano e para a maioria dos historiadores, a Rússia quis impedir que um vizinho, que Putin vê como parte da história russa, seguisse o próprio caminho rumo à Europa. A Crimeia guardava, além disso, a principal base da frota russa.', at: [34.1, 45.3], s: 'r' },
@@ -3003,6 +3003,140 @@ window.STORIES = [
   cam: [54, 26.5, 14], hl: ['IRN', 'OMN']
  }
  ]
+},
+/* A Peste Negra: datas e números de Ole Benedictow e de Monica Green; o caminho no mapa é aproximado, como nos mapas dos historiadores. */
+{
+ id: 'peste', cover: 'img/capas/peste.jpg', thumb: 'img/capas/peste-p.jpg', group: 'Mundo', y0: 1347,
+ som: ['misterio', 'viagem', 'tenso', 'mar', 'misterio', 'triste', 'triste', 'viagem', 'calmo', 'calmo'],
+ title: 'A Peste Negra',
+ period: '1338–1353',
+ place: 'Da Ásia Central à Europa',
+ lead: 'Navios saídos do mar Negro levaram uma doença que matou talvez um terço dos europeus em cinco anos. Pulgas, ratos e rotas de comércio explicam o caminho.',
+ ask: 'Como uma doença que começou na Ásia Central chegou a quase toda a Europa em cinco anos, e o que ela mudou?',
+ pin: { p: [15.55, 38.19], n: 'Messina' },
+ legend: { s: 'Caminho da peste (aproximado)' },
+ sources: 'Ole J. Benedictow, _The Black Death 1346–1353: The Complete History_ (2004); Monica H. Green (org.), _Pandemic Disease in the Medieval World_ (2015); Maria Spyrou e outros, “The source of the Black Death in fourteenth-century central Eurasia”, _Nature_ (2022); Rosemary Horrox, _The Black Death_ (1994), com os relatos de época; Giovanni Boccaccio, _Decamerão_ (c. 1353).',
+ steps: [
+ {
+  kind: 'intro', y: '1347', t: 'Os navios de Messina', nopin: 1,
+  beats: [
+   { t: 'Em outubro de 1347, galés de Gênova, uma cidade de comerciantes do norte da Itália, chegaram ao porto de Messina, na ilha da Sicília. Vinham do mar Negro.', cam: [15.5, 40, 10], at: [15.55, 38.19], s: 'r' },
+   { t: 'Segundo um frade da cidade, Michele da Piazza, os marinheiros traziam uma doença que passava de um para outro e matava em poucos dias. Em seguida, os moradores começaram a morrer.', at: [15.55, 38.19], s: 'r' },
+   { np: 1, t: 'Era a peste, que a história chamaria de Peste Negra. Em cinco anos, ela mataria entre um terço e metade dos europeus, talvez mais de 25 milhões de pessoas, e milhões no norte da África e no Oriente Médio.', cam: [20, 46, 3.2], at: [12, 47], s: 'r' },
+   { ask: 1 }
+  ],
+  cam: [15.5, 40, 10],
+  marks: [{ p: [15.55, 38.19], n: 'Messina', k: 'town', at: 'r' }, { p: [8.93, 44.41], n: 'Gênova', k: 'city', at: 'l' }]
+ },
+ {
+  tt: [1338, 1346], y: '1338–1346', t: 'Uma doença do centro da Ásia', nopin: 1, hist: 1279,
+  beats: [
+   { t: 'Em 2022, cientistas acharam o [[DNA|a molécula que guarda as instruções de um ser vivo; cada espécie tem o seu, e ele pode durar séculos nos ossos]] da bactéria da peste em túmulos de 1338 e 1339 no vale do Chüy, no Quirguistão de hoje. As lápides, de cristãos da região, falam de mortos por uma “pestilência”.', cam: [58, 45, 4.2], at: [75, 42.8], s: 'l' },
+   { t: 'Para os cientistas, a doença vinha de roedores das montanhas da Ásia Central. Dali, ela seguiu para o oeste pelas rotas de comércio da Rota da Seda.', at: [62, 44], s: 'r' },
+   { np: 1, t: 'Essas rotas cortavam a Horda Dourada, um dos reinos criados pelos netos de Gêngis Khan. As caravanas levavam seda, especiarias e peles até os portos do mar Negro, e com elas iam ratos, pulgas e pessoas doentes. O mapa mostra as fronteiras de 1279.', at: [47.4, 46.6], s: 'r' }
+  ],
+  cam: [58, 45, 4.2],
+  lines: [{ k: 's', n: 'Caminho provável, 1338–1346', v: 'pe', at: .35, b: 1, p: [[75, 42.8], [69.2, 41.3], [62, 43], [55, 45.5], [47.4, 46.6], [41, 47.2], [35.38, 45.03]] }],
+  marks: [{ p: [75, 42.8], n: 'Vale do Chüy, 1338', k: 'church', at: 'l' }, { p: [47.4, 46.6], n: 'Sarai, capital da Horda Dourada', k: 'city', at: 't', b: 2 }, { p: [35.38, 45.03], n: 'Caffa', k: 'city', at: 'l', b: 1 }]
+ },
+ {
+  tt: 1346, y: '1346', t: 'O cerco de Caffa', nopin: 1,
+  beats: [
+   { t: 'Caffa, na península da Crimeia, era uma colônia de comércio de Gênova. Em 1346, o exército de Jani Beg, khan da Horda Dourada, cercava a cidade quando a peste atacou os sitiantes.', cam: [34, 44, 14], at: [35.38, 45.03], s: 'r', img: { i: 0 } },
+   { t: 'Um tabelião italiano, Gabriele de’ Mussi, escreveu que os mongóis jogaram corpos de doentes por cima das muralhas com catapultas. Ele provavelmente não estava lá, e não se sabe se isso aconteceu. A doença também pode ter entrado com os ratos e as pulgas.', at: [35.38, 45.03], s: 'r', img: { off: 1 } },
+   { np: 1, t: 'O certo é que navios genoveses saíram dos portos do mar Negro em 1347, passaram por Constantinopla, a grande capital do Império Bizantino, e espalharam a doença pelo mar Mediterrâneo.', cam: [24, 41, 6], at: [28.98, 41.01], s: 'r' }
+  ],
+  img: [{ f: 'img/peste/caffa.jpg', fr: 'foto', tl: 'A fortaleza de Caffa', c: 'Restos da fortaleza genovesa de Caffa, hoje Feodosia, na Crimeia, em foto de 2008.', a: 'Russianname, 2008 · CC BY 3.0, via Wikimedia Commons' }],
+  cam: [34, 44, 14],
+  lines: [{ k: 's', n: 'Galés genovesas, 1347', v: 'nau', at: .45, b: 2, p: [[35.38, 45.03], [32, 43.6], [29.2, 41.3], [28.98, 41.01], [26.3, 40.1], [24, 37.6], [20, 36.8], [15.6, 38.1]] }],
+  marks: [{ p: [35.38, 45.03], n: 'Caffa', k: 'battle', at: 'l' }, { p: [28.98, 41.01], n: 'Constantinopla', k: 'cap', at: 't', b: 2 }, { p: [15.55, 38.19], n: 'Messina', k: 'town', at: 'l', b: 2 }]
+ },
+ {
+  tt: [1347, 1348], y: '1347–1348', t: 'O Mediterrâneo doente', nopin: 1,
+  beats: [
+   { t: 'Do porto de Messina, a doença pulou para outros portos. Chegou a Alexandria, no Egito, no outono de 1347, e dali subiu o rio Nilo até o Cairo, então a maior cidade do mundo islâmico.', cam: [17, 39, 4.6], at: [29.92, 31.2], s: 'l' },
+   { t: 'Em novembro, estava em Marselha, no sul da França. Em janeiro de 1348, em Gênova, Pisa e Veneza. Os navios eram o caminho mais rápido: a peste andava de porto em porto mais depressa do que pelas estradas.', at: [5.37, 43.3], s: 'r' },
+   { np: 1, t: 'De Veneza a Damasco, as cidades portuárias tinham muita gente morando apertada, armazéns cheios de grãos e ratos, e navios chegando todo dia. Eram o lugar perfeito para a doença.', at: [12.33, 45.44], s: 'r' }
+  ],
+  cam: [17, 39, 4.6],
+  lines: [{ k: 's', n: 'Para o Egito', v: 'nau', at: .5, p: [[15.6, 38.1], [20, 34.5], [26, 32], [29.9, 31.3]] }, { k: 's', v: 'canoa', p: [[29.92, 31.2], [30.9, 30.6], [31.24, 30.05]] }, { k: 's', n: 'Para Marselha e Gênova', v: 'nau', at: .5, b: 1, p: [[15.6, 38.1], [12, 39.5], [9.5, 41.5], [7, 42.6], [5.4, 43.25]] }, { k: 's', v: 'nau', b: 1, p: [[9.5, 41.5], [9.2, 43.4], [8.93, 44.35]] }, { k: 's', n: 'Para Veneza', v: 'nau', at: .5, b: 1, p: [[15.6, 38.1], [17.5, 39.6], [18.6, 40.5], [16, 42.8], [12.4, 45.35]] }],
+  marks: [{ p: [15.55, 38.19], n: 'Messina', k: 'town', at: 'r' }, { p: [29.92, 31.2], n: 'Alexandria, 1347', k: 'city', at: 'l' }, { p: [31.24, 30.04], n: 'Cairo', k: 'city', at: 'r' }, { p: [5.37, 43.3], n: 'Marselha, 1347', k: 'city', at: 'l', b: 1 }, { p: [8.93, 44.41], n: 'Gênova, 1348', k: 'city', at: 't', b: 1 }, { p: [12.33, 45.44], n: 'Veneza, 1348', k: 'city', at: 'r', b: 1 }, { p: [36.3, 33.5], n: 'Damasco, 1348', k: 'city', at: 'r', b: 2 }]
+ },
+ {
+  tt: 1348, y: 'a doença', t: 'Pulgas, ratos e ar ruim', nopin: 1,
+  beats: [
+   { t: 'Hoje sabemos que a peste é causada por uma [[bactéria|um ser vivo de uma célula só, pequeno demais para ser visto sem microscópio]], a _Yersinia pestis_. Ela vive em roedores e passa para as pulgas que os picam.', cam: [10, 45, 5], at: [10, 45], s: 'r', img: { i: 0 } },
+   { t: 'Quando o rato morre, a pulga pica uma pessoa. Surgem febre e caroços doloridos, chamados [[bubões|ínguas inchadas, no pescoço, nas axilas ou na virilha; deles vem o nome peste bubônica]]. Quando a bactéria chega aos pulmões, a pessoa tosse sangue e passa a doença aos outros pelo ar. Os historiadores ainda discutem qual dos caminhos pesou mais.', at: [10, 45], s: 'r', img: { i: 1 } },
+   { np: 1, t: 'Em 1348, ninguém conhecia micróbios. Os médicos da Universidade de Paris disseram que a causa era um encontro dos planetas Saturno, Júpiter e Marte, em 1345, que teria estragado o ar. Muitos padres diziam que era um castigo de Deus.', at: [2.35, 48.85], s: 'l', img: { i: 2 } }
+  ],
+  img: [{ f: 'img/peste/pulga.jpg', fr: 'foto', tl: 'A pulga do rato', c: 'Uma pulga de rato, _Xenopsylla cheopis_, infectada com a bactéria da peste, em foto de laboratório de 1948. A mancha escura é o sangue com as bactérias.', a: 'CDC / Dr. Pratt, 1948 · domínio público, via Wikimedia Commons' }, { f: 'img/peste/doentes.jpg', fr: 'pintura', tl: 'Doentes cobertos de feridas', c: 'Pintura de 1411, da Bíblia de Toggenburg, na Suíça. Ela mostra as úlceras, uma das pragas do Egito contadas na Bíblia; o pintor não diz que pintou a peste, mas a imagem é muito usada para mostrar como eram os doentes.', a: 'Autor desconhecido, 1411 · domínio público, via Wikimedia Commons' }, { f: 'img/peste/clemente.jpg', fr: 'pintura', tl: 'O papa Clemente VI', c: 'O papa Clemente VI, que vivia em Avinhão, no sul da França, durante a peste, num afresco de Matteo Giovannetti no palácio dos papas.', a: 'Matteo Giovannetti, século XIV · domínio público, via Wikimedia Commons' }],
+  cam: [10, 45, 5],
+  marks: [{ p: [2.35, 48.85], n: 'Paris', k: 'cap', at: 'r', b: 2 }, { p: [4.81, 43.95], n: 'Avinhão, a cidade do papa', k: 'church', at: 'l', b: 2 }]
+ },
+ {
+  tt: 1348, y: '1348', t: 'O ano da grande mortandade', nopin: 1,
+  beats: [
+   { t: 'Em 1348, a peste subiu pela Itália e pela França. Em Florença, morreu talvez metade dos moradores. O escritor Giovanni Boccaccio, que estava lá, contou que os mortos eram tantos que eram enterrados em valas, uns por cima dos outros.', cam: [5, 47, 5], at: [11.25, 43.77], s: 'l' },
+   { t: 'No verão, chegou a Paris. Em junho, um navio a levou ao porto de Melcombe, no sul da Inglaterra, e no outono ela estava em Londres.', at: [-0.1, 51.5], s: 'l' },
+   { np: 1, t: 'Famílias abandonavam os doentes por medo, e faltavam padres para os enterros e médicos para os doentes. Em muitas aldeias, quase ninguém sobrou para colher o trigo.', at: [3.39, 50.6], s: 'r', img: { i: 0 } }
+  ],
+  img: [{ f: 'img/peste/tournai.jpg', fr: 'pintura', tl: 'Os enterros de Tournai', c: 'Moradores de Tournai, na atual Bélgica, enterram os mortos da peste, numa pintura da crônica do abade Gilles Li Muisis, que viveu a epidemia.', a: 'Autor desconhecido, c. 1350 · domínio público, via Wikimedia Commons' }],
+  cam: [5, 47, 5],
+  lines: [{ k: 's', n: 'Pela Itália', v: 'pe', at: .5, p: [[8.93, 44.41], [10.4, 43.72], [11.25, 43.77]] }, { k: 's', n: 'Subindo o rio Ródano', v: 'pe', at: .5, p: [[5.37, 43.3], [4.81, 43.95], [4.85, 45.75], [3.5, 47.5], [2.35, 48.85]] }, { k: 's', n: 'Para a Inglaterra', v: 'nau', at: .5, b: 1, p: [[-1.5, 46.5], [-4.5, 48.2], [-3.5, 49.8], [-2.46, 50.61]] }, { k: 's', v: 'pe', b: 1, p: [[-2.46, 50.61], [-1.3, 51.1], [-0.1, 51.5]] }, { k: 's', v: 'pe', b: 2, p: [[2.35, 48.85], [3.0, 49.7], [3.39, 50.6]] }],
+  marks: [{ p: [11.25, 43.77], n: 'Florença', k: 'city', at: 'r' }, { p: [2.35, 48.85], n: 'Paris', k: 'cap', at: 'r' }, { p: [-2.46, 50.61], n: 'Melcombe', k: 'city', at: 'l', b: 1 }, { p: [-0.1, 51.5], n: 'Londres', k: 'cap', at: 't', b: 1 }, { p: [3.39, 50.6], n: 'Tournai', k: 'city', at: 't', b: 2 }]
+ },
+ {
+  tt: 1349, y: '1348–1349', t: 'A culpa jogada nos outros', nopin: 1,
+  beats: [
+   { t: 'Com medo e sem explicação, muita gente procurou culpados. Correu o boato de que os judeus envenenavam os poços. Era mentira: os judeus morriam de peste como todo mundo.', cam: [8, 49, 12], at: [7.75, 48.58], s: 'r' },
+   { t: 'Mesmo assim, comunidades judaicas inteiras foram massacradas. Em Estrasburgo, em fevereiro de 1349, centenas de judeus foram queimados vivos; um cronista da cidade falou em 2 mil. Houve matanças em Basileia, Mainz, Colônia e muitas outras cidades.', at: [7.75, 48.58], s: 'r' },
+   { np: 1, t: 'Em 1348, o papa Clemente VI escreveu que os judeus não tinham culpa, já que morriam também e a peste chegava a lugares onde não vivia nenhum judeu. Poucos o ouviram.', at: [8.27, 50.0], s: 'r' },
+   { t: 'Outros andavam em procissão de cidade em cidade chicoteando as próprias costas, para pedir perdão a Deus. Eram os [[flagelantes|grupos que se chicoteavam em público como penitência; o papa os condenou em 1349]].', at: [3.39, 50.6], s: 'l', img: { i: 0 } }
+  ],
+  img: [{ f: 'img/peste/flagelantes.jpg', fr: 'pintura', tl: 'Os flagelantes', c: 'Flagelantes em Tournai, em 1349, numa pintura de Pierart dou Tielt para a crônica de Gilles Li Muisis.', a: 'Pierart dou Tielt, c. 1350 · domínio público, via Wikimedia Commons' }],
+  cam: [8, 49, 12],
+  marks: [{ p: [7.75, 48.58], n: 'Estrasburgo, fev. 1349', k: 'battle', at: 'l' }, { p: [7.59, 47.56], n: 'Basileia', k: 'battle', at: 'l', b: 1 }, { p: [8.27, 50.0], n: 'Mainz', k: 'battle', at: 'l', b: 1 }, { p: [6.96, 50.94], n: 'Colônia', k: 'battle', at: 'l', b: 1 }, { p: [3.39, 50.6], n: 'Tournai', k: 'city', at: 'l', b: 3 }]
+ },
+ {
+  tt: [1349, 1353], y: '1349–1353', t: 'Até o norte gelado', nopin: 1,
+  beats: [
+   { t: 'Em 1349, um navio inglês levou a peste a Bergen, na Noruega. Ela atravessou a Alemanha, a Escandinávia e o mar Báltico.', cam: [15, 54, 3.6], at: [5.32, 60.39], s: 'r' },
+   { t: 'Em 1351 e 1352, chegou ao noroeste da Rússia, a Pskov e Novgorod. Em 1353, matou em Moscou o grão-príncipe Simeão, o governante da cidade. Ela tinha dado quase uma volta inteira: começou a leste da Horda Dourada e voltou para as terras vizinhas, desta vez pelo norte.', at: [37.62, 55.75], s: 'l' },
+   { np: 1, t: 'Alguns lugares escaparam ou sofreram menos, como partes da Polônia e de Flandres; os historiadores discutem por quê. Mas, em cinco anos, quase toda a Europa tinha sido atingida.', at: [19, 51.5], s: 'r' }
+  ],
+  cam: [15, 54, 3.6],
+  lines: [{ k: 's', n: 'Para a Noruega, 1349', v: 'nau', at: .5, p: [[-0.1, 51.5], [2, 54], [4, 58], [5.3, 60.3]] }, { k: 's', n: 'Pela Alemanha e pelo Báltico', v: 'pe', at: .5, p: [[7.75, 48.58], [9.5, 51], [10.7, 53.9], [14, 54.5], [18.6, 54.4], [24.1, 56.9], [28.3, 57.8], [31.3, 58.5]] }, { k: 's', v: 'pe', b: 1, p: [[31.3, 58.5], [35, 57], [37.6, 55.8]] }],
+  marks: [{ p: [5.32, 60.39], n: 'Bergen, 1349', k: 'city', at: 'r' }, { p: [28.33, 57.82], n: 'Pskov, 1352', k: 'city', at: 'l', b: 1 }, { p: [31.27, 58.52], n: 'Novgorod', k: 'city', at: 'r', b: 1 }, { p: [37.62, 55.75], n: 'Moscou, 1353', k: 'city', at: 'r', b: 1 }]
+ },
+ {
+  tt: [1377, 1423], y: '1377–1423', t: 'Quarenta dias', nopin: 1,
+  beats: [
+   { t: 'A peste voltou muitas vezes. Em 1377, a cidade de Ragusa, a Dubrovnik de hoje, no mar Adriático, decidiu que quem chegasse de um lugar com peste ficaria 30 dias isolado fora da cidade antes de entrar.', cam: [16, 43.5, 14], at: [18.11, 42.64], s: 'r' },
+   { t: 'Veneza fez algo parecido: em 1423, abriu numa ilha um hospital só para os doentes de peste, o lazareto. Com o tempo, o isolamento passou a ser de 40 dias. Do italiano _quaranta giorni_, “quarenta dias”, vem a palavra quarentena.', at: [12.33, 45.44], s: 'l' },
+   { np: 1, t: 'Ninguém sabia por que funcionava, mas funcionava em parte: separar os recém-chegados dava tempo para a doença aparecer antes que eles entrassem na cidade.', at: [18.11, 42.64], s: 'r', img: { i: 0 } }
+  ],
+  img: [{ f: 'img/peste/lazareti.jpg', fr: 'foto', tl: 'Os lazaretos de Dubrovnik', c: 'Os lazaretos de Dubrovnik, prédios construídos nos séculos XVI e XVII para isolar quem chegava, em foto de 2009.', a: 'Lasta, 2009 · domínio público, via Wikimedia Commons' }],
+  cam: [16, 43.5, 14],
+  marks: [{ p: [18.11, 42.64], n: 'Ragusa (Dubrovnik), 1377', k: 'church', at: 'r' }, { p: [12.33, 45.44], n: 'Veneza, 1423', k: 'church', at: 'l', b: 1 }]
+ },
+ {
+  kind: 'epi', y: 'depois', t: 'Um mundo com menos gente',
+  beats: [
+   { ask: 1 },
+   { np: 1, t: 'A peste correu tão depressa porque a Europa e a Ásia estavam ligadas pelo comércio. Da Ásia Central, ela seguiu as caravanas até o mar Negro; dali, os navios genoveses a levaram de porto em porto. Pulgas, ratos e pessoas doentes viajavam juntos.', cam: [20, 46, 3.2], at: [35.38, 45.03], s: 'r' },
+   { t: 'E o que mudou? Com menos gente para trabalhar, os camponeses que sobreviveram passaram a pedir salários maiores. Na Inglaterra, uma lei de 1351 tentou proibir os aumentos. A raiva acumulada ajudou a causar a Revolta dos Camponeses de 1381.', at: [-0.1, 51.5], s: 'r', img: { i: 0 } },
+   { t: 'A peste voltou de tempos em tempos até o século XVIII. Só em 1894 o médico Alexandre Yersin descobriu a bactéria. Hoje a doença ainda existe em alguns lugares, mas é curada com antibióticos.', at: [12, 47], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/peste/tyler.jpg', fr: 'pintura', tl: 'A Revolta dos Camponeses', c: 'A morte de Wat Tyler, líder da Revolta dos Camponeses de 1381, diante do rei Ricardo II, numa pintura das _Crônicas_ de Jean Froissart feita por volta de 1483.', a: 'Crônicas de Froissart, c. 1483 · domínio público, via Wikimedia Commons' }],
+  quiz: [
+   { q: 'Por que a peste se espalhou tão depressa pelo Mediterrâneo?', o: ['Porque o vento levava a doença por cima do mar', 'Porque viajava nos navios de comércio, com ratos, pulgas e marinheiros doentes, de porto em porto', 'Porque os exércitos mongóis invadiram a Itália'], a: 1, e: 'Os navios genoveses saídos do mar Negro levaram a doença a Constantinopla, Messina, Alexandria, Marselha e Veneza em poucos meses.' },
+   { q: 'Por que comunidades judaicas foram massacradas em 1348 e 1349?', o: ['Porque um boato falso dizia que os judeus envenenavam os poços', 'Porque os judeus não pegavam a peste', 'Porque o papa mandou'], a: 0, e: 'Era mentira: os judeus morriam também. O próprio papa Clemente VI escreveu que eles não tinham culpa.' },
+   { q: 'Por que os camponeses que sobreviveram passaram a ganhar mais?', o: ['Porque os reis distribuíram ouro', 'Porque a peste deixou a terra mais fértil', 'Porque, com tantos mortos, faltava gente para trabalhar'], a: 2, e: 'Com menos trabalhadores, quem sobrou podia pedir salários maiores, apesar das leis que tentavam impedir.' }
+  ],
+  cam: [20, 46, 3.2],
+  lines: [{ k: 's', arrow: false, p: [[75, 42.8], [62, 43], [47.4, 46.6], [35.38, 45.03], [29, 41], [15.55, 38.19], [5.37, 43.3], [2.35, 48.85], [-0.1, 51.5], [5.32, 60.39]] }]
+ }
+ ]
 }
 ];
 
@@ -3040,8 +3174,6 @@ window.STORIES_SOON = [
    lead: 'Para atacar Roma por onde ninguém esperava, um general de Cartago atravessou os Pireneus e os Alpes com um exército e dezenas de elefantes de guerra.' },
  { id: 'vikings', group: 'Mundo', y0: 1000, title: 'Vikings na América', period: 'c. 985–1021', place: 'Da Noruega à Terra Nova', at: [-30, 60], zoom: 300, route: [[[5.3, 60.4], [-7, 62], [-21.9, 64.1], [-45.5, 61.2], [-61, 57], [-55.5, 51.6]]],
    lead: 'Quinhentos anos antes de Colombo, navegadores nórdicos foram da Islândia à Groenlândia e chegaram à América. Uma madeira cortada em 1021 prova a data.' },
- { id: 'peste', group: 'Mundo', y0: 1347, title: 'A Peste Negra', period: '1346–1353', place: 'Do mar Negro à Europa', at: [20, 45], zoom: 450, route: [[[35.4, 45.0], [29.0, 41.0], [15.1, 38.2], [5.4, 43.3], [2.35, 48.85], [-0.1, 51.5], [10.7, 59.9]]],
-   lead: 'Navios saídos do mar Negro levaram uma doença que matou talvez um terço da Europa em cinco anos. Pulgas, ratos e rotas de comércio explicam o caminho.' },
  { id: 'constantinopla', group: 'Mundo', y0: 1453, title: 'A queda de Constantinopla', period: '1451–1453', place: 'Istambul', at: [28.98, 41.01], zoom: 3000,
    lead: 'A cidade de muralhas que resistiu por mil anos caiu diante de canhões gigantes e de navios arrastados por terra. Acabava o Império Bizantino.' },
  { id: 'tenochtitlan', group: 'Mundo', y0: 1519, title: 'Tenochtitlan: astecas e espanhóis', period: '1519–1521', place: 'Vale do México', at: [-99.13, 19.43], zoom: 1500, route: [[[-96.13, 19.2], [-97.0, 19.5], [-98.2, 19.3], [-99.13, 19.43]]],

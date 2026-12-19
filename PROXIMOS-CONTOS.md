@@ -61,3 +61,4 @@ Os contos são feitos nesta ordem. Ao terminar um, ele sai do "Em breve" (`STORI
 - O Muro de Berlim (`muro`)
 - Rússia e Ucrânia (`ucrania`)
 - O estreito de Ormuz (`ormuz`)
+- A Peste Negra (`peste`)
