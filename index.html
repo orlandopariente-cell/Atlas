@@ -1227,7 +1227,7 @@ function drawDemo(){
 /* ---------- stories: drawing ---------- */
 const ST={s:null,i:0,t0:Infinity,e:1,prev:null,prevT:0,keep:new Set()};
 const CIN={on:false,play:false,k:0,c:0,u:null,tm:0,wd:0,bt:[],last:0,cam:null,img:null,side:{},ta:null,ts:null,center:false,done:false,mute:false,resume:false,lead:''};
-const HLC={s:'#ff5a36',r:'#1f3b57',o:'#8a4fb0'},ZC={s:['rgba(255,90,54,.15)','#ff5a36'],r:['rgba(31,59,87,.17)','#1f3b57'],o:['rgba(138,79,176,.2)','#8a4fb0']};
+const HLC={s:'#ff5a36',r:'#1f3b57',o:'#8a4fb0'},ZC={s:['rgba(255,90,54,.15)','#ff5a36'],r:['rgba(31,59,87,.17)','#1f3b57'],o:['rgba(138,79,176,.2)','#8a4fb0'],w:['','rgba(255,255,255,.55)']};
 const LCOL={s:'#ff5a36',r:'#1f3b57',w:'#2a7fc4',m:'#ffffff',d:'#d62f1f',t:'#7b4a1e'};
 // linha de telégrafo (k: 't'): postes com travessa a cada 24 px ao longo do traço
 function telePoles(pts,col){let acc=12,prev=null;ctx.save();ctx.strokeStyle=col;ctx.lineWidth=2;ctx.lineCap='round';ctx.beginPath();
@@ -1370,8 +1370,8 @@ function drawEl(el,e,a){
  if(el.t==='hl'){const f=byId[o];if(!f)return;const col=HLC[el.col]||HLC.s,fa=clamp((180-S.k)/120,0,1)*(el.col&&el.col!=='s'?.24:.2)*(SLA?1-.6*HS.a:1);
   ctx.beginPath();path(geo(f));if(fa>0){const c=d3.color(col);c.opacity=fa;ctx.fillStyle=c+'';ctx.fill()}ctx.strokeStyle=col;ctx.lineWidth=2.2;ctx.stroke();return}
  if(el.t==='z'){const z=o;
-  ctx.beginPath();path(z.poly?polyOf(z):d3.geoCircle().center(z.c).radius(z.r).precision(3)());ctx.fillStyle=z.k?ZC[z.k][0]:z.poly?'rgba(214,47,31,.14)':z.town?'rgba(214,190,150,.45)':'rgba(255,90,54,.2)';ctx.fill();
-  if(z.ol!==0){ctx.setLineDash([7,6]);ctx.strokeStyle=z.k?ZC[z.k][1]:'#ff5a36';ctx.lineWidth=2.2;ctx.stroke();ctx.setLineDash([])}
+  ctx.beginPath();path(z.poly?polyOf(z):d3.geoCircle().center(z.c).radius(z.r).precision(3)());ctx.fillStyle=z.k==='w'?STYLES[sty()].sea[0]:z.k?ZC[z.k][0]:z.poly?'rgba(214,47,31,.14)':z.town?'rgba(214,190,150,.45)':'rgba(255,90,54,.2)';ctx.fill();
+  if(z.ol!==0&&z.k!=='w'){ctx.setLineDash([7,6]);ctx.strokeStyle=z.k?ZC[z.k][1]:'#ff5a36';ctx.lineWidth=2.2;ctx.stroke();ctx.setLineDash([])}
   if(z.town)drawTown(z,e);
   const top=z.poly?(z.lab||d3.geoCentroid(polyOf(z))):[z.c[0],z.c[1]+z.r];if(z.n&&visible(top)){const xy=pr(top);text(z.n,xy[0],xy[1]-14,14,600)}return}
  if(el.t==='l'){const l=o;
@@ -2240,7 +2240,7 @@ const IC_CHEV='<svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
  IC_GLOBE='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>',
  IC_TARGET='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>';
 // a janela inicial é um menu
-const APP_VER='37',APP_DATE='dezembro de 2026';
+const APP_VER='38',APP_DATE='dezembro de 2026';
 const IC_RULER='<svg class="i" viewBox="0 0 24 24"><path d="M3 16.5 16.5 3 21 7.5 7.5 21z"/><path d="m7 12.5 2 2M9.8 9.7l2.6 2.6M12.6 6.9l2 2"/></svg>',
  IC_BR='<svg class="i" viewBox="0 0 24 24"><path d="M4 9.5 9 4l6 1.5 5 4.5-2 6-6.5 4.5L6 17z"/><path d="M9 4.2 11 11l-5 6M11 11l7.8-1M11 11l1.5 9.4"/></svg>',
  IC_PAL='<svg class="i" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.1" fill="currentColor"/><circle cx="10" cy="7.5" r="1.1" fill="currentColor"/><circle cx="14.6" cy="7.5" r="1.1" fill="currentColor"/></svg>';

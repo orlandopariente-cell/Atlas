@@ -14,6 +14,7 @@
      img: {i: índice em img, at, s} ou {off: 1} para tirar a imagem de cena}, {q: 1} citação, {box: 1} caixa, {ask: 1} pergunta]. Com beats, os parágrafos (p) saem dos próprios beats.
    Nos elementos (hl, zones, lines, marks): b = beat em que aparece, out = beat em que sai, c: 1 = só no modo filme.
    hl aceita {id, k: 's'|'r'|'o'} (cor de Portugal, Castela ou outros); zones aceitam k (cor) e ol: 0 (sem contorno); img aceita fr (moldura: quadro|foto|doc|mapa|figurinha) e tl (título curto).
+   zones com k: 'w' são água (cor do mar do estilo, sem contorno): para lagos que não existem mais, como o de Texcoco.
    lines aceitam v: veículo que acompanha a ponta da seta: 'nau' | 'vapor' | 'trem' | 'tropa' | 'pe' | 'canoa' | 'aviao'.
    pin (no conto): {p:[lon,lat], n} o lugar principal, com ícone de cidade, visível em todos os capítulos;
      no capítulo: nopin: 1 esconde, pinB = beat em que aparece, pinN = outro nome, pinAt = lado do rótulo.
@@ -3565,6 +3566,155 @@ window.STORIES = [
   marks: [{ p: [-74.5, 24], n: 'Colombo, 1492', k: 'star', at: 'r' }, { p: [-55.53, 51.6], n: "L'Anse aux Meadows", k: 'town', at: 'r' }]
  }
  ]
+},
+/* Tenochtitlan: as fontes são as cartas de Cortés, a crônica de Bernal Díaz del Castillo (soldado da expedição), o Códice Florentino (relatos mexicas reunidos por Bernardino de Sahagún) e o Lienzo de Tlaxcala; números de população e de mortos são estimativas muito incertas. */
+{
+ id: 'tenochtitlan', cover: 'img/capas/tenochtitlan.jpg', thumb: 'img/capas/tenochtitlan-p.jpg', group: 'Mundo', y0: 1519,
+ som: ['misterio', 'calmo', 'mar', 'tenso', 'misterio', 'tenso', 'triste', 'tenso', 'triste', 'calmo'],
+ title: 'Tenochtitlan: astecas e espanhóis',
+ period: '1519–1521',
+ place: 'Vale do México',
+ lead: 'Uma cidade construída sobre um lago era maior que qualquer cidade da Espanha. Em dois anos, uma aliança de espanhóis e povos inimigos dos astecas, e uma epidemia, a derrubaram.',
+ ask: 'Como algumas centenas de espanhóis derrubaram, em dois anos, a cidade mais poderosa da América?',
+ pin: { p: [-99.133, 19.434], n: 'Tenochtitlan' },
+ legend: { s: 'Espanhóis e aliados', r: 'Mexicas' },
+ sources: 'Hernán Cortés, _Cartas de relação_ (1519–1526); Bernal Díaz del Castillo, _História verdadeira da conquista da Nova Espanha_ (c. 1568); Bernardino de Sahagún, _Códice Florentino_, livro XII (c. 1577); Miguel León-Portilla, _A visão dos vencidos_ (1959); Hugh Thomas, _The Conquest of Mexico_ (1993); Matthew Restall, _When Montezuma Met Cortés_ (2018); Camilla Townsend, _Fifth Sun_ (2019).',
+ steps: [
+ {
+  kind: 'intro', y: '8 de novembro de 1519', t: 'Uma cidade no meio do lago', nopin: 1,
+  beats: [
+   { t: 'Em 8 de novembro de 1519, algumas centenas de soldados espanhóis atravessaram uma longa estrada de terra construída sobre a água. No fim dela estava Tenochtitlan, a capital dos mexicas, que costumamos chamar de astecas.', cam: [-99.08, 19.43, 160], at: [-99.13, 19.38], s: 'r' },
+   { t: 'A cidade ficava numa ilha no meio de um grande lago, onde hoje está a Cidade do México. Os espanhóis nunca tinham visto nada parecido. Dois anos depois, ela estava em ruínas.', at: [-99.133, 19.434], s: 'r', img: { i: 0 } },
+   { ask: 1 }
+  ],
+  img: [{ f: 'img/tenochtitlan/nuremberg.jpg', fr: 'mapa', tl: 'O primeiro mapa da cidade', c: 'Tenochtitlan no meio do lago, num mapa impresso na Alemanha em 1524, junto com uma carta de Cortés. Foi feito a partir de um desenho de alguém que tinha visto a cidade.', a: 'Friedrich Peypus, Nuremberg, 1524 · domínio público, via Wikimedia Commons' }],
+  cam: [-99.08, 19.43, 160],
+  zones: [{ poly: [[-99.17, 19.48], [-99.1, 19.6], [-99.02, 19.62], [-98.95, 19.57], [-98.9, 19.5], [-98.95, 19.42], [-99.02, 19.36], [-99.08, 19.33], [-99.13, 19.36], [-99.18, 19.4]], k: 'w', n: 'Lago de Texcoco', lab: [-98.98, 19.48] }, { poly: [[-99.15, 19.3], [-99.05, 19.33], [-98.95, 19.3], [-98.85, 19.27], [-98.87, 19.22], [-98.98, 19.24], [-99.1, 19.25], [-99.16, 19.27]], k: 'w' }, { c: [-99.133, 19.434], r: .022, town: 1, n: '' }],
+  lines: [{ k: 's', n: 'Estrada sobre a água', arrow: false, at: .4, p: [[-99.1, 19.355], [-99.13, 19.36], [-99.133, 19.415]] }],
+  marks: [{ p: [-99.133, 19.434], n: 'Tenochtitlan', k: 'cap', at: 'r', b: 1 }]
+ },
+ {
+  tt: [1325, 1519], y: '1325–1519', t: 'A cidade sobre o lago', nopin: 1,
+  beats: [
+   { t: 'Segundo a tradição dos mexicas, a cidade foi fundada em 1325, numa ilha pantanosa do lago de Texcoco. Eles ganharam terra no lago com as chinampas, canteiros feitos de lama e plantas, e ligaram a ilha às margens por três estradas elevadas.', cam: [-99.08, 19.43, 160], at: [-99.133, 19.434], s: 'r', img: { i: 0 } },
+   { t: 'Em 1519, Tenochtitlan talvez tivesse uns 200 mil habitantes, segundo estimativas incertas. Nenhuma cidade da Espanha chegava perto.', at: [-99.133, 19.434], s: 'r', img: { off: 1 } },
+   { np: 1, t: 'Os mexicas, aliados a duas outras cidades, dominavam boa parte do México central. Os povos dominados pagavam tributos e entregavam prisioneiros, que eram sacrificados aos deuses nos templos. Muitos desses povos odiavam os mexicas.', cam: [-98.3, 19.2, 14], at: [-97.5, 19], s: 'r' }
+  ],
+  img: [{ f: 'img/tenochtitlan/mendoza.jpg', fr: 'manuscrito', tl: 'A fundação da cidade', c: 'A fundação de Tenochtitlan no _Códice Mendoza_, um livro pintado por artistas indígenas por volta de 1541. No centro, a águia sobre o cacto, símbolo que hoje está na bandeira do México.', a: 'Códice Mendoza, c. 1541 · Biblioteca Bodleiana, Oxford · domínio público, via Wikimedia Commons' }],
+  cam: [-99.08, 19.43, 160],
+  zones: [{ poly: [[-99.17, 19.48], [-99.1, 19.6], [-99.02, 19.62], [-98.95, 19.57], [-98.9, 19.5], [-98.95, 19.42], [-99.02, 19.36], [-99.08, 19.33], [-99.13, 19.36], [-99.18, 19.4]], k: 'w', n: 'Lago de Texcoco', lab: [-98.98, 19.48] }, { poly: [[-99.15, 19.3], [-99.05, 19.33], [-98.95, 19.3], [-98.85, 19.27], [-98.87, 19.22], [-98.98, 19.24], [-99.1, 19.25], [-99.16, 19.27]], k: 'w' }, { c: [-99.133, 19.434], r: .022, town: 1, n: '' }, { c: [-98.6, 19.0], r: 2.1, k: 'r', n: 'Domínio dos mexicas (aproximado)', b: 2 }],
+  lines: [{ k: 'r', arrow: false, p: [[-99.133, 19.434], [-99.13, 19.36], [-99.1, 19.355]] }, { k: 'r', arrow: false, p: [[-99.133, 19.434], [-99.19, 19.455]] }, { k: 'r', arrow: false, p: [[-99.133, 19.434], [-99.12, 19.49]] }],
+  marks: [{ p: [-99.133, 19.434], n: 'Tenochtitlan', k: 'cap', at: 'r' }]
+ },
+ {
+  tt: 1519, y: 'fevereiro a agosto de 1519', t: 'Os que vieram de Cuba', nopin: 1,
+  beats: [
+   { t: 'Os espanhóis tinham chegado ao Caribe com Colombo, em 1492, e dominavam ilhas como Cuba. Em fevereiro de 1519, Hernán Cortés partiu de Cuba com 11 navios, uns 500 soldados e 16 cavalos, contra a ordem do governador da ilha.', cam: [-89, 20.5, 5], at: [-80, 22], s: 'r', img: { i: 0 } },
+   { t: 'No caminho, recebeu de presente dos maias uma jovem escravizada que falava a língua dos maias e a dos mexicas. Os espanhóis a chamavam de dona Marina; os mexicas, de Malintzin. Ela virou a intérprete de Cortés, e sem ela o resto não teria acontecido.', at: [-92.6, 18.5], s: 'r', img: { i: 1 } },
+   { np: 1, t: 'Em abril, a expedição desembarcou perto da atual Veracruz e fundou uma vila. Para que ninguém pensasse em voltar, Cortés mandou encalhar os navios.', at: [-96.4, 19.6], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/tenochtitlan/cortes.jpg', fr: 'pintura', tl: 'Hernán Cortés', c: 'Retrato de Hernán Cortés pintado no século XVIII, copiando um retrato que o próprio Cortés tinha enviado a um escritor italiano.', a: 'Artista desconhecido, século XVIII · domínio público, via Wikimedia Commons' }, { f: 'img/tenochtitlan/malinche.jpg', fr: 'manuscrito', tl: 'Malintzin e Cortés', c: 'Cortés, sentado, e Malintzin, de pé ao lado dele, recebem presentes de um povo do caminho. Desenho do _Lienzo de Tlaxcala_, pintado pelos tlaxcaltecas no século XVI.', a: 'Lienzo de Tlaxcala, cópia de Diego Muñoz Camargo, c. 1585 · domínio público, via Wikimedia Commons' }],
+  cam: [-89, 20.5, 5],
+  lines: [{ k: 's', n: 'Cortés, 1519', v: 'nau', at: .4, p: [[-80, 22], [-84.9, 21.8], [-86.95, 20.43], [-89.5, 21.6], [-91.5, 19.4], [-92.6, 18.5], [-94.5, 18.3], [-96.4, 19.6]] }],
+  marks: [{ p: [-80, 22], n: 'Cuba', k: 'city', at: 'b' }, { p: [-92.6, 18.5], n: 'Terra dos maias', k: 'city', at: 'b', b: 1 }, { p: [-96.4, 19.6], n: 'Veracruz', k: 'town', at: 'r', b: 2 }]
+ },
+ {
+  tt: 1519, y: 'agosto a outubro de 1519', t: 'Aliados contra os mexicas', nopin: 1,
+  beats: [
+   { t: 'Logo no começo, os totonacas, um povo da costa que pagava tributo aos mexicas, se aliaram aos espanhóis. Em agosto, Cortés marchou para o interior.', cam: [-97.6, 19.35, 22], at: [-96.41, 19.44], s: 'r' },
+   { t: 'No caminho ficava Tlaxcala, uma terra de povos que lutavam contra os mexicas havia décadas e nunca tinham sido vencidos por eles. Primeiro, os tlaxcaltecas atacaram os espanhóis; depois de várias batalhas, viraram os seus aliados mais importantes.', at: [-98.24, 19.32], s: 'r' },
+   { np: 1, t: 'Em outubro, na cidade sagrada de Cholula, aliada dos mexicas, espanhóis e tlaxcaltecas mataram milhares de pessoas desarmadas. Cortés disse que tinha descoberto uma emboscada; não se sabe se ela existia.', at: [-98.3, 19.06], s: 'b', img: { i: 0 } }
+  ],
+  img: [{ f: 'img/tenochtitlan/cholula.jpg', fr: 'manuscrito', tl: 'O massacre de Cholula', c: 'O massacre de Cholula no _Lienzo de Tlaxcala_. Malintzin aparece à direita; um cavaleiro espanhol ataca no centro.', a: 'Lienzo de Tlaxcala, século XVI · domínio público, via Wikimedia Commons' }],
+  cam: [-97.6, 19.35, 22],
+  lines: [{ k: 's', n: 'Marcha de Cortés', v: 'tropa', at: .3, p: [[-96.4, 19.6], [-96.41, 19.44], [-96.9, 19.53], [-97.5, 19.4], [-98.24, 19.32], [-98.3, 19.06]] }],
+  marks: [{ p: [-96.41, 19.44], n: 'Cempoala', k: 'city', at: 'b' }, { p: [-98.24, 19.32], n: 'Tlaxcala', k: 'city', at: 't', b: 1 }, { p: [-98.3, 19.06], n: 'Cholula', k: 'battle', at: 'l', b: 2 }]
+ },
+ {
+  tt: [1519, 1520], y: 'novembro de 1519', t: 'O encontro', nopin: 1,
+  beats: [
+   { t: 'Os espanhóis passaram entre dois vulcões, o Popocatépetl e o Iztaccíhuatl, e desceram para o vale. Em 8 de novembro de 1519, o governante dos mexicas, Moctezuma II, os recebeu na estrada do sul, à entrada da cidade.', cam: [-98.85, 19.25, 40], at: [-98.63, 19.1], s: 'r' },
+   { t: 'Moctezuma hospedou os espanhóis e os seus aliados num palácio e lhes deu comida e ouro. Ninguém sabe ao certo o que ele pretendia: os relatos foram escritos depois, pelos vencedores e pelos vencidos, e se contradizem.', cam: [-99.08, 19.43, 160], at: [-99.133, 19.434], s: 'r', img: { i: 0 } },
+   { np: 1, t: 'Poucos dias depois, Cortés prendeu Moctezuma no próprio palácio e passou a governar por meio dele.', at: [-99.133, 19.434], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/tenochtitlan/presentes.jpg', fr: 'manuscrito', tl: 'Comida para os visitantes', c: 'Enviados mexicas levam tortilhas, aves e outros alimentos para Cortés, os seus soldados e os cavalos. Cena do _Lienzo de Tlaxcala_.', a: 'Lienzo de Tlaxcala, século XVI · domínio público, via Wikimedia Commons' }],
+  cam: [-98.85, 19.25, 40],
+  zones: [{ poly: [[-99.17, 19.48], [-99.1, 19.6], [-99.02, 19.62], [-98.95, 19.57], [-98.9, 19.5], [-98.95, 19.42], [-99.02, 19.36], [-99.08, 19.33], [-99.13, 19.36], [-99.18, 19.4]], k: 'w', n: 'Lago de Texcoco', lab: [-98.98, 19.48] }, { poly: [[-99.15, 19.3], [-99.05, 19.33], [-98.95, 19.3], [-98.85, 19.27], [-98.87, 19.22], [-98.98, 19.24], [-99.1, 19.25], [-99.16, 19.27]], k: 'w' }, { c: [-99.133, 19.434], r: .022, town: 1, n: '' }],
+  lines: [{ k: 's', v: 'tropa', at: .5, out: 1, p: [[-98.3, 19.06], [-98.63, 19.1], [-98.8, 19.22], [-98.95, 19.29], [-99.1, 19.355], [-99.13, 19.36], [-99.133, 19.415]] }],
+  marks: [{ p: [-98.62, 19.02], n: 'Popocatépetl', k: 'volcano', at: 'r', out: 1 }, { p: [-98.64, 19.18], n: 'Iztaccíhuatl', k: 'volcano', at: 'r', out: 1 }, { p: [-99.133, 19.434], n: 'Tenochtitlan', k: 'cap', at: 'r' }]
+ },
+ {
+  tt: 1520, y: 'maio a julho de 1520', t: 'A noite triste', nopin: 1,
+  beats: [
+   { t: 'Em maio de 1520, Cortés saiu da cidade para lutar contra outros espanhóis, mandados de Cuba para prendê-lo. Na ausência dele, durante uma grande festa religiosa no Templo Maior, os espanhóis atacaram os mexicas desarmados e mataram muitos, talvez milhares, entre eles boa parte dos nobres.', cam: [-99.08, 19.43, 160], at: [-99.133, 19.434], s: 'r', img: { i: 0 } },
+   { t: 'A cidade se revoltou. Moctezuma morreu nesses dias. Os espanhóis disseram que ele foi atingido por pedras do próprio povo; relatos indígenas dizem que os espanhóis o mataram.', at: [-99.133, 19.434], s: 'r', img: { off: 1 } },
+   { np: 1, t: 'Na noite de 30 de junho, os espanhóis fugiram pela estrada do oeste, carregados de ouro. Atacados de canoas, centenas de espanhóis e milhares de aliados morreram, muitos afogados. Os espanhóis chamaram aquela noite de “noite triste”.', at: [-99.17, 19.45], s: 'r' }
+  ],
+  img: [{ f: 'img/tenochtitlan/templo.jpg', fr: 'foto', tl: 'O Templo Maior', c: 'Esculturas na escadaria do Templo Maior de Tenochtitlan, encontradas nas escavações no centro da Cidade do México, em 2007.', a: 'Simon Burchell, 2007 · CC BY-SA 4.0, via Wikimedia Commons' }],
+  cam: [-99.08, 19.43, 160],
+  zones: [{ poly: [[-99.17, 19.48], [-99.1, 19.6], [-99.02, 19.62], [-98.95, 19.57], [-98.9, 19.5], [-98.95, 19.42], [-99.02, 19.36], [-99.08, 19.33], [-99.13, 19.36], [-99.18, 19.4]], k: 'w', n: 'Lago de Texcoco', lab: [-98.98, 19.48] }, { poly: [[-99.15, 19.3], [-99.05, 19.33], [-98.95, 19.3], [-98.85, 19.27], [-98.87, 19.22], [-98.98, 19.24], [-99.1, 19.25], [-99.16, 19.27]], k: 'w' }, { c: [-99.133, 19.434], r: .022, town: 1, n: '' }],
+  lines: [{ k: 's', n: 'A fuga, 30 de junho', v: 'tropa', at: .5, b: 2, p: [[-99.133, 19.434], [-99.16, 19.445], [-99.19, 19.455], [-99.25, 19.47]] }],
+  marks: [{ p: [-99.133, 19.434], n: 'Templo Maior', k: 'church', at: 'r' }]
+ },
+ {
+  tt: 1520, y: 'outubro a dezembro de 1520', t: 'A doença', nopin: 1,
+  beats: [
+   { t: 'Os espanhóis sobreviventes se refugiaram em Tlaxcala. Pouco depois, chegou ao vale uma doença que ninguém ali conhecia: a varíola, trazida da Europa com os navios.', cam: [-98.7, 19.35, 30], at: [-98.24, 19.32], s: 'r' },
+   { t: 'Os povos da América nunca tinham tido contato com ela e não tinham nenhuma defesa. Um relato mexica, recolhido anos depois, conta que os doentes ficavam deitados, cobertos de feridas, sem conseguir se mexer, e que muitos morreram de fome porque não havia quem cuidasse deles.', at: [-99.133, 19.434], s: 'r', img: { i: 0 } },
+   { np: 1, t: 'Quem mais sofreu foram as pessoas comuns, que não tinham decidido nada. Uma parte enorme da população de Tenochtitlan morreu, entre ela o novo governante, Cuitláhuac, irmão de Moctezuma. Quem assumiu foi o seu primo Cuauhtémoc, ainda jovem.', at: [-99.133, 19.434], s: 'r' }
+  ],
+  img: [{ f: 'img/tenochtitlan/variola.jpg', fr: 'manuscrito', tl: 'A varíola', c: 'Doentes de varíola no _Códice Florentino_, livro feito por volta de 1577 com relatos mexicas reunidos pelo frade Bernardino de Sahagún.', a: 'Códice Florentino, c. 1577 · Biblioteca Medicea Laurenziana, Florença · domínio público, via Wikimedia Commons' }],
+  cam: [-98.7, 19.35, 30],
+  zones: [{ poly: [[-99.17, 19.48], [-99.1, 19.6], [-99.02, 19.62], [-98.95, 19.57], [-98.9, 19.5], [-98.95, 19.42], [-99.02, 19.36], [-99.08, 19.33], [-99.13, 19.36], [-99.18, 19.4]], k: 'w' }, { poly: [[-99.15, 19.3], [-99.05, 19.33], [-98.95, 19.3], [-98.85, 19.27], [-98.87, 19.22], [-98.98, 19.24], [-99.1, 19.25], [-99.16, 19.27]], k: 'w' }, { c: [-99.0, 19.42], r: .35, k: 's', n: 'A epidemia', b: 1 }],
+  marks: [{ p: [-98.24, 19.32], n: 'Tlaxcala', k: 'city', at: 'r' }, { p: [-99.133, 19.434], n: 'Tenochtitlan', k: 'cap', at: 'l', b: 1 }]
+ },
+ {
+  tt: 1521, y: 'abril a julho de 1521', t: 'Navios no lago', nopin: 1,
+  beats: [
+   { t: 'Cortés aprendeu com a noite triste: no lago, quem tinha canoas mandava. Em Tlaxcala, mandou construir 13 bergantins, pequenos navios a vela e remo. Milhares de carregadores tlaxcaltecas os levaram em pedaços, pelas montanhas, até Texcoco, na margem leste do lago.', cam: [-98.75, 19.42, 32], at: [-98.88, 19.51], s: 'r' },
+   { t: 'Em maio de 1521, começou o cerco. Os bergantins dominaram o lago, e os exércitos atacaram pelas três estradas. Do lado de Cortés lutavam talvez dezenas de milhares de guerreiros indígenas, de Tlaxcala, de Texcoco e de outras cidades: eram a maior parte do exército.', cam: [-99.08, 19.43, 160], at: [-99.04, 19.46], s: 'r', img: { i: 0 } },
+   { np: 1, t: 'Os sitiantes cortaram o aqueduto que trazia água doce do morro de Chapultepec. Dentro da cidade, faltavam comida e água potável, e a doença continuava.', at: [-99.19, 19.42], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/tenochtitlan/conquista.jpg', fr: 'pintura', tl: 'O cerco da cidade', c: 'O ataque a Tenochtitlan, com bergantins no lago e soldados nas estradas, num quadro pintado no México na segunda metade do século XVII.', a: 'Artista desconhecido, século XVII · Biblioteca do Congresso dos EUA (coleção Kislak) · domínio público, via Wikimedia Commons' }],
+  cam: [-98.75, 19.42, 32],
+  zones: [{ poly: [[-99.17, 19.48], [-99.1, 19.6], [-99.02, 19.62], [-98.95, 19.57], [-98.9, 19.5], [-98.95, 19.42], [-99.02, 19.36], [-99.08, 19.33], [-99.13, 19.36], [-99.18, 19.4]], k: 'w', n: 'Lago de Texcoco', lab: [-98.98, 19.56] }, { poly: [[-99.15, 19.3], [-99.05, 19.33], [-98.95, 19.3], [-98.85, 19.27], [-98.87, 19.22], [-98.98, 19.24], [-99.1, 19.25], [-99.16, 19.27]], k: 'w' }, { c: [-99.133, 19.434], r: .022, town: 1, n: '' }],
+  lines: [{ k: 's', n: 'Bergantins em pedaços', v: 'pe', at: .25, out: 1, p: [[-98.24, 19.32], [-98.45, 19.45], [-98.7, 19.5], [-98.88, 19.51]] }, { k: 's', n: 'Bergantins', v: 'nau', at: .5, b: 1, p: [[-98.9, 19.5], [-98.98, 19.47], [-99.06, 19.45], [-99.12, 19.437]] }, { k: 's', v: 'tropa', b: 1, p: [[-99.19, 19.455], [-99.145, 19.438]] }, { k: 's', v: 'tropa', b: 1, p: [[-99.1, 19.355], [-99.13, 19.36], [-99.133, 19.42]] }],
+  marks: [{ p: [-98.24, 19.32], n: 'Tlaxcala', k: 'city', at: 'r', out: 1 }, { p: [-98.88, 19.51], n: 'Texcoco', k: 'city', at: 't' }, { p: [-99.19, 19.42], n: 'Chapultepec', k: 'city', at: 'l', b: 2 }]
+ },
+ {
+  tt: 1521, y: '13 de agosto de 1521', t: 'A queda', nopin: 1,
+  beats: [
+   { t: 'O cerco durou uns 80 dias. Os sitiantes avançavam derrubando as casas, uma por uma, e usando as pedras para tapar os canais. Os defensores foram empurrados para Tlatelolco, a parte norte da ilha.', cam: [-99.12, 19.44, 420], at: [-99.137, 19.451], s: 'r' },
+   { t: 'Em 13 de agosto de 1521, Cuauhtémoc tentou fugir de canoa e foi capturado. A resistência acabou. Os cronistas falam em dezenas de milhares de mortos no cerco, pela fome, pela doença e pelas armas.', at: [-99.12, 19.455], s: 'r', img: { i: 0 } },
+   { np: 1, t: 'Os sobreviventes deixaram a cidade em ruínas. Os aliados indígenas de Cortés, que tinham lutado para se livrar dos mexicas, logo passariam a ser governados pelos espanhóis.', at: [-99.133, 19.434], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/tenochtitlan/tlatelolco.jpg', fr: 'foto', tl: 'As ruínas de Tlatelolco', c: 'Ruínas dos templos de Tlatelolco e a igreja de Santiago, construída pelos espanhóis em cima delas, na Cidade do México, em 2020.', a: 'Juan Carlos Fonseca Mata, 2020 · CC BY-SA 4.0, via Wikimedia Commons' }],
+  cam: [-99.12, 19.44, 420],
+  zones: [{ poly: [[-99.17, 19.48], [-99.1, 19.6], [-99.02, 19.62], [-98.95, 19.57], [-98.9, 19.5], [-98.95, 19.42], [-99.02, 19.36], [-99.08, 19.33], [-99.13, 19.36], [-99.18, 19.4]], k: 'w' }, { c: [-99.133, 19.434], r: .022, town: 2, n: '' }],
+  lines: [{ k: 's', v: 'canoa', n: 'Fuga de Cuauhtémoc', at: .5, b: 1, p: [[-99.135, 19.452], [-99.12, 19.455], [-99.1, 19.46]] }],
+  marks: [{ p: [-99.137, 19.451], n: 'Tlatelolco', k: 'battle', at: 'l' }]
+ },
+ {
+  kind: 'epi', y: 'depois', t: 'A cidade debaixo da cidade', nopin: 1,
+  beats: [
+   { t: 'Sobre as ruínas, os espanhóis construíram a Cidade do México, capital da Nova Espanha, a colônia que durou 300 anos. A catedral foi erguida ao lado de onde ficava o Templo Maior.', cam: [-99.08, 19.43, 160], at: [-99.133, 19.434], s: 'r', img: { i: 0 } },
+   { t: 'No século XVI, a população indígena do centro do México caiu muitíssimo, principalmente por novas epidemias; as estimativas variam muito. Ao longo dos séculos, o lago foi drenado e hoje quase não existe.', at: [-98.98, 19.48], s: 'r', img: { off: 1 } },
+   { np: 1, t: 'Em 1978, operários que cavavam no centro da cidade acharam uma enorme pedra esculpida. Era parte do Templo Maior, que foi escavado e hoje pode ser visitado.', at: [-99.133, 19.434], s: 'r', img: { i: 1 } },
+   { ask: 1 },
+   { np: 1, t: 'Os espanhóis não estavam sozinhos: a maior parte do exército era de povos indígenas que odiavam o domínio dos mexicas, como os tlaxcaltecas. Sem Malintzin, nem conseguiriam conversar com eles.', at: [-98.24, 19.32], cam: [-98.75, 19.4, 28], s: 'r', img: { off: 1 } },
+   { t: 'A varíola matou uma parte enorme da cidade, e até o seu governante. E os bergantins e o cerco cortaram a comida e a água. As armas de aço, os cavalos e os canhões ajudaram, mas não teriam bastado.', at: [-99.133, 19.434], s: 'r' }
+  ],
+  img: [{ f: 'img/tenochtitlan/templo3.jpg', fr: 'foto', tl: 'O Templo Maior e a catedral', c: 'As ruínas do Templo Maior, com a catedral da Cidade do México ao fundo, em 2007.', a: 'Simon Burchell, 2007 · CC BY-SA 4.0, via Wikimedia Commons' }, { f: 'img/tenochtitlan/biombo.jpg', fr: 'pintura', tl: 'A cidade nova', c: 'A Cidade do México no século XVII, ainda cortada por canais, num biombo (painel dobrável) pintado na época.', a: 'Artista desconhecido, século XVII · coleção particular · foto CC BY-SA 4.0, via Wikimedia Commons' }],
+  quiz: [
+   { q: 'Por que tantos povos indígenas lutaram ao lado dos espanhóis?', o: ['Porque os espanhóis os pagavam em ouro', 'Porque eram dominados pelos mexicas, ou eram seus inimigos, e queriam se livrar deles', 'Porque já eram cristãos'], a: 1, e: 'Os povos dominados pagavam tributos e entregavam prisioneiros para os sacrifícios. Tlaxcala lutava contra os mexicas havia décadas.' },
+   { q: 'Por que a varíola foi tão mortal em Tenochtitlan?', o: ['Porque os povos da América nunca tinham tido contato com ela e não tinham defesa', 'Porque os espanhóis a espalharam de propósito com flechas', 'Porque a cidade era suja'], a: 0, e: 'A doença veio da Europa. Sem defesas no corpo, uma parte enorme da população morreu, até o governante Cuitláhuac.' },
+   { q: 'Por que Cortés mandou construir bergantins para o cerco?', o: ['Para voltar a Cuba', 'Para levar ouro para a Espanha', 'Porque a cidade ficava num lago, e quem dominasse a água podia cercá-la'], a: 2, e: 'Na noite triste, as canoas mexicas derrotaram os espanhóis. Com os bergantins, o lago passou a ser dos sitiantes.' }
+  ],
+  cam: [-99.08, 19.43, 160],
+  zones: [{ poly: [[-99.17, 19.48], [-99.1, 19.6], [-99.02, 19.62], [-98.95, 19.57], [-98.9, 19.5], [-98.95, 19.42], [-99.02, 19.36], [-99.08, 19.33], [-99.13, 19.36], [-99.18, 19.4]], k: 'w', n: 'Onde era o lago', lab: [-98.98, 19.48], out: 2 }],
+  marks: [{ p: [-99.133, 19.434], n: 'Cidade do México', k: 'cap', at: 'r' }, { p: [-98.24, 19.32], n: 'Tlaxcala', k: 'city', at: 'r', b: 4 }]
+ }
+ ]
 }
 ];
 
@@ -3598,8 +3748,6 @@ window.STORIES_SOON = [
    lead: 'A Bíblia e as crônicas babilônicas contam a mesma história de lados opostos: Nabucodonosor tomou Jerusalém, destruiu o Templo e levou o povo de Judá para a Babilônia.' },
  { id: 'alexandria', group: 'Mundo', y0: -290, title: 'A Biblioteca de Alexandria', period: 'séc. III a.C. – séc. IV', place: 'Alexandria, Egito', at: [29.9, 31.2], zoom: 1500,
    lead: 'Os reis do Egito quiseram juntar todos os livros do mundo numa só cidade. Ali se mediu o tamanho da Terra. E o fim da biblioteca não foi um incêndio só.' },
- { id: 'tenochtitlan', group: 'Mundo', y0: 1519, title: 'Tenochtitlan: astecas e espanhóis', period: '1519–1521', place: 'Vale do México', at: [-99.13, 19.43], zoom: 1500, route: [[[-96.13, 19.2], [-97.0, 19.5], [-98.2, 19.3], [-99.13, 19.43]]],
-   lead: 'Uma cidade construída sobre um lago era maior que qualquer cidade da Espanha. Em dois anos, uma aliança de espanhóis e povos inimigos dos astecas, e uma epidemia, a derrubaram.' },
  { id: 'revfrancesa', group: 'Mundo', y0: 1789, title: 'A Revolução Francesa', period: '1789–1799', place: 'Paris', at: [2.35, 48.86], zoom: 1500,
    lead: 'Um reino falido, o pão caro e ideias novas: em 1789, os franceses tomaram a Bastilha, declararam os direitos do homem e, quatro anos depois, guilhotinaram o rei.' },
  { id: 'haiti', group: 'Mundo', y0: 1791, title: 'Haiti: a revolta que venceu', period: '1791–1804', place: 'Saint-Domingue (Haiti)', at: [-72.3, 19.0], zoom: 2000,
