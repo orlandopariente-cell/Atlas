@@ -4851,6 +4851,145 @@ window.STORIES = [
   marks: [{ p: [30.0997, 51.3894], n: 'Usina de Chernobyl', k: 'battle', at: 'r' }, { p: [30.03, 51.385], n: 'Floresta Vermelha', k: 'town', at: 'b', out: 1 }, { p: [30.054, 51.405], n: 'Pripyat', k: 'town', at: 'l', b: 4 }]
  }
  ]
+},
+/* Inconfidência Mineira: o que se sabe vem sobretudo dos Autos de Devassa, o processo aberto pela Coroa; os planos dos conjurados são conhecidos pelos depoimentos, dados sob prisão. Não há retrato de Tiradentes feito em vida. */
+{
+ id: 'inconfidencia', cover: 'img/capas/inconfidencia.jpg', thumb: 'img/capas/inconfidencia-p.jpg', group: 'Brasil', y0: 1789,
+ som: ['triste', 'calmo', 'tenso', 'viagem', 'misterio', 'tenso', 'triste', 'triste', 'calmo', 'calmo'],
+ title: 'Inconfidência Mineira',
+ period: '1789–1792',
+ place: 'Minas Gerais',
+ lead: 'Em Vila Rica, uma conspiração contra os impostos sobre o ouro foi denunciada antes de começar. Tiradentes foi enforcado no Rio de Janeiro.',
+ ask: 'Por que homens ricos de Minas conspiraram contra Portugal, e por que só Tiradentes foi executado?',
+ pin: { p: [-43.504, -20.386], n: 'Vila Rica (Ouro Preto)' },
+ legend: { r: 'Minas Gerais', s: 'Repressão e castigo', o: 'Planos dos conjurados' },
+ sources: 'Kenneth Maxwell, _A devassa da devassa_ (1977); João Pinto Furtado, _O manto de Penélope_ (2002); Autos de Devassa da Inconfidência Mineira (edição da Câmara dos Deputados e do Governo de Minas, 1976–1983); Lilia Schwarcz e Heloisa Starling, _Brasil: uma biografia_ (2015); José Murilo de Carvalho, _A formação das almas_ (1990).',
+ steps: [
+ {
+  kind: 'intro', y: '21 de abril de 1792', t: 'O feriado de 21 de abril', nopin: 1,
+  beats: [
+   { t: 'Todo 21 de abril é feriado no Brasil. Ele lembra o dia de 1792 em que Joaquim José da Silva Xavier, o Tiradentes, foi enforcado no Rio de Janeiro, condenado por tramar contra o governo de Portugal, que então mandava no Brasil.', cam: [-44, -21.5, 22], at: [-43.18, -22.905], s: 'r', img: { i: 0 } },
+   { t: 'A conspiração tinha nascido em Vila Rica, hoje Ouro Preto, a cidade mais rica da capitania de Minas Gerais por causa do ouro. Os portugueses a chamaram de Inconfidência, palavra que quer dizer traição ao rei.', at: [-43.504, -20.386], s: 'r', img: { off: 1 } },
+   { ask: 1 }
+  ],
+  img: [{ f: 'img/inconfidencia/tiradentes.jpg', fr: 'pintura', tl: 'Tiradentes imaginado', c: 'Tiradentes pintado por Oscar Pereira da Silva em 1922, com a corda no pescoço. Não existe nenhum retrato feito em vida: a barba e o cabelo longos são invenção dos pintores do século 19.', a: 'Oscar Pereira da Silva, 1922 · Museu Paulista da USP, domínio público, via Wikimedia Commons' }],
+  cam: [-44, -21.5, 22],
+  hl: [{ id: 'MG', k: 'r', b: 1 }],
+  marks: [{ p: [-43.18, -22.905], n: 'Rio de Janeiro', k: 'cap', at: 'r' }, { p: [-43.504, -20.386], n: 'Vila Rica (Ouro Preto)', k: 'city', at: 'r', b: 1 }]
+ },
+ {
+  tt: [1693, 1780], y: '1693–1780', t: 'A corrida do ouro', nopin: 1,
+  beats: [
+   { t: 'No fim do século 17, bandeirantes paulistas acharam ouro nos rios das montanhas de Minas. Dezenas de milhares de pessoas correram para lá, e em poucos anos nasceram vilas como Vila Rica, Mariana, Sabará e São João del-Rei.', cam: [-43.9, -20.6, 60], at: [-43.504, -20.386], s: 'r' },
+   { t: 'Quem fazia o trabalho pesado eram africanos escravizados, trazidos à força pelo Rio de Janeiro. Eles passavam o dia com água pela cintura, lavando o cascalho dos rios em busca de pepitas. Em 1786, quase metade dos moradores de Minas era de escravizados.', at: [-43.416, -20.378], s: 'r', img: { i: 0 } },
+   { np: 1, t: 'O ouro de Minas fez de Portugal, por algumas décadas, um dos reinos mais ricos da Europa. Ele também mudou o centro do Brasil: em 1763, a capital da colônia passou de Salvador para o Rio, o porto por onde o ouro saía.', cam: [-25, 6, 2.0], at: [-9.14, 38.72], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/inconfidencia/lavagem.jpg', fr: 'gravura', tl: 'Lavando ouro', c: 'Escravizados lavam cascalho em busca de ouro perto do pico do Itacolomi, ao lado de Vila Rica, numa gravura de Rugendas feita por volta de 1820.', a: 'Johann Moritz Rugendas, c. 1820–1825 · domínio público, via Wikimedia Commons' }],
+  cam: [-43.9, -20.6, 60],
+  hl: [{ id: 'MG', k: 'r' }],
+  lines: [{ k: 's', n: 'O ouro para Lisboa', v: 'nau', at: .5, b: 2, p: [[-43.504, -20.386], [-43.18, -22.905], [-35, -18], [-28, 5], [-20, 25], [-9.14, 38.72]] }],
+  marks: [{ p: [-43.504, -20.386], n: 'Vila Rica', k: 'city', at: 't' }, { p: [-43.416, -20.378], n: 'Mariana', k: 'city', at: 'b' }, { p: [-43.806, -19.886], n: 'Sabará', k: 'city', at: 'r' }, { p: [-44.262, -21.136], n: 'São João del-Rei', k: 'city', at: 'l' }, { p: [-9.14, 38.72], n: 'Lisboa', k: 'cap', at: 'l', b: 2 }, { p: [-38.5, -12.97], n: 'Salvador', k: 'city', at: 'r', b: 2 }]
+ },
+ {
+  tt: [1750, 1788], y: '1750–1788', t: 'O quinto e a derrama', nopin: 1,
+  beats: [
+   { t: 'A Coroa portuguesa ficava com um quinto de todo o ouro: era o imposto chamado quinto. A partir de 1750, Minas tinha de entregar pelo menos 100 arrobas por ano, cerca de 1.500 quilos.', cam: [-43.6, -20.5, 120], at: [-43.504, -20.386], s: 'r', img: { i: 0 } },
+   { t: 'Mas o ouro fácil dos rios foi acabando, e as entregas ficaram abaixo da meta. A dívida chegou a centenas de arrobas. Para cobrá-la, a lei previa a derrama: o governo podia dividir o que faltava entre todos os moradores e tomar seus bens.', at: [-43.504, -20.386], s: 'r', img: { off: 1 } },
+   { np: 1, t: 'Em 1788, chegou um novo governador, o visconde de Barbacena, com ordens da rainha Maria I de Portugal para cobrar a dívida. Os mais ricos da capitania, que deviam impostos e empréstimos à Coroa, seriam os mais atingidos.', at: [-43.504, -20.386], s: 'r', img: { i: 1 } }
+  ],
+  img: [{ f: 'img/inconfidencia/vilarica.jpg', fr: 'gravura', tl: 'Vila Rica', c: 'Vila Rica, a capital de Minas Gerais, entre os morros, numa gravura de Rugendas de cerca de 1820.', a: 'Johann Moritz Rugendas, c. 1820–1825 · domínio público, via Wikimedia Commons' }, { f: 'img/inconfidencia/maria1.jpg', fr: 'pintura', tl: 'A rainha Maria I', c: 'Maria I, rainha de Portugal de 1777 a 1816, num retrato de 1783 atribuído a Giuseppe Troni.', a: 'Giuseppe Troni (atribuído), 1783 · domínio público, via Wikimedia Commons' }],
+  cam: [-43.6, -20.5, 120],
+  marks: [{ p: [-43.504, -20.386], n: 'Vila Rica', k: 'city', at: 'r' }]
+ },
+ {
+  tt: [1776, 1788], y: '1776–1788', t: 'Notícias de liberdade', nopin: 1,
+  beats: [
+   { t: 'Em 1776, as treze colônias inglesas da América do Norte declararam independência e criaram os Estados Unidos, uma república sem rei. A notícia chegou ao Brasil pelos navios e pelos livros, apesar da censura portuguesa.', cam: [-40, 25, 1.6], at: [-75.16, 39.95], s: 'r' },
+   { t: 'Muitos filhos de famílias ricas do Brasil estudavam em Coimbra, em Portugal, e em outras cidades da Europa, onde liam autores que criticavam o poder absoluto dos reis. Em 1787, o estudante brasileiro José Joaquim da Maia encontrou-se na França com Thomas Jefferson, embaixador americano, para pedir apoio a uma revolta no Brasil.', cam: [-10, 38, 4], at: [4.36, 43.84], s: 'r' },
+   { np: 1, t: 'Jefferson não prometeu nada. Mas um jovem de Vila Rica, José Álvares Maciel, voltou da Europa em 1788 com essas ideias e as levou para as conversas de Minas.', cam: [-30, 0, 1.6], at: [-43.504, -20.386], s: 'r' }
+  ],
+  cam: [-40, 25, 1.6],
+  hl: [{ id: 'USA', k: 'o', out: 1 }],
+  lines: [{ k: 'r', n: 'Ideias que atravessaram o mar', v: 'nau', at: .5, b: 2, p: [[-8.43, 40.21], [-15, 30], [-25, 10], [-34, -8], [-39, -17], [-43.18, -22.905]] }],
+  marks: [{ p: [-75.16, 39.95], n: 'Filadélfia, 1776', k: 'star', at: 'r', out: 1 }, { p: [-8.43, 40.21], n: 'Coimbra', k: 'church', at: 'l', b: 1 }, { p: [4.36, 43.84], n: 'Nîmes, 1787', k: 'star', at: 'r', b: 1, out: 2 }, { p: [-43.504, -20.386], n: 'Vila Rica', k: 'city', at: 'r', b: 2 }]
+ },
+ {
+  tt: [1788, 1789], y: '1788–1789', t: 'Os conjurados', nopin: 1,
+  beats: [
+   { t: 'Em Vila Rica, um grupo começou a se reunir: os poetas Cláudio Manuel da Costa e Tomás Antônio Gonzaga, que era juiz, o poeta e minerador Alvarenga Peixoto, padres, fazendeiros e o comandante da tropa da capitania. Vários deles deviam muito dinheiro à Coroa.', cam: [-43.8, -20.9, 70], at: [-43.504, -20.386], s: 'r', img: { i: 0 } },
+   { t: 'O mais ativo era o alferes, um posto baixo de oficial, Joaquim José da Silva Xavier. Nascido perto de São João del-Rei, ele também arrancava e tratava dentes; por isso, o apelido Tiradentes. Era o único sem fortuna, e viajava espalhando a ideia de revolta.', at: [-44.18, -21.11], s: 'l' },
+   { np: 1, t: 'Pelos depoimentos, o plano era se levantar no dia da derrama e criar uma república, com capital em São João del-Rei e uma universidade em Vila Rica. A bandeira teria o lema em latim “Libertas quae sera tamen”, “liberdade ainda que tardia”. Falou-se em libertar só os escravizados nascidos no Brasil, mas não houve acordo.', at: [-44.262, -21.136], s: 'l', img: { i: 1 } }
+  ],
+  img: [{ f: 'img/inconfidencia/gonzaga.jpg', fr: 'gravura', tl: 'Tomás Antônio Gonzaga', c: 'O poeta e juiz Tomás Antônio Gonzaga, numa gravura do século 19.', a: 'autor desconhecido, século 19 · domínio público, via Wikimedia Commons' }, { f: 'img/inconfidencia/marilia.jpg', fr: 'livro', tl: 'Marília de Dirceu', c: 'Capa de uma edição de 1824 de “Marília de Dirceu”, os poemas de amor de Gonzaga, um dos livros mais lidos da língua portuguesa no século 19.', a: 'Tomás Antônio Gonzaga, edição de Lisboa, 1824 · domínio público, via Wikimedia Commons' }],
+  cam: [-43.8, -20.9, 70],
+  marks: [{ p: [-43.504, -20.386], n: 'Vila Rica', k: 'city', at: 'r' }, { p: [-44.18, -21.11], n: 'Pombal, onde nasceu Tiradentes', k: 'town', at: 'l', b: 1, out: 2 }, { p: [-44.262, -21.136], n: 'São João del-Rei, a capital planejada', k: 'star', at: 'b', b: 2 }]
+ },
+ {
+  tt: [1789, 1789], y: 'março a julho de 1789', t: 'A denúncia', nopin: 1,
+  beats: [
+   { t: 'Em 15 de março de 1789, o coronel Joaquim Silvério dos Reis, que também devia muito ao fisco e tinha participado das conversas, contou tudo ao governador. Em troca, recebeu o perdão das suas dívidas.', cam: [-43.6, -20.5, 120], at: [-43.504, -20.386], s: 'r' },
+   { t: 'O visconde de Barbacena suspendeu a derrama, e o plano ficou sem o motivo para a revolta. Tiradentes estava no Rio de Janeiro e foi preso lá, em 10 de maio. Em Minas, os outros foram presos nas semanas seguintes.', cam: [-43.8, -21.8, 30], at: [-43.18, -22.905], s: 'r' },
+   { np: 1, t: 'Cláudio Manuel da Costa foi levado para a Casa dos Contos, em Vila Rica, onde se cobravam os impostos. Em 4 de julho, foi encontrado morto na cela. A versão oficial foi suicídio; até hoje há dúvidas.', cam: [-43.6, -20.5, 120], at: [-43.504, -20.386], s: 'r', img: { i: 0 } }
+  ],
+  img: [{ f: 'img/inconfidencia/contos.jpg', fr: 'foto', tl: 'A Casa dos Contos', c: 'A Casa dos Contos, em Ouro Preto, vista do alto em 2026. Ali se recolhiam os impostos, e ali morreu preso Cláudio Manuel da Costa.', a: 'Rkieferbaum, 2026 · CC BY-SA 4.0, via Wikimedia Commons' }],
+  cam: [-43.6, -20.5, 120],
+  lines: [{ k: 's', n: 'Presos levados ao Rio', v: 'tropa', at: .5, b: 1, p: [[-43.504, -20.386], [-43.79, -20.66], [-43.77, -21.22], [-43.35, -21.76], [-43.29, -22.16], [-43.18, -22.905]] }],
+  marks: [{ p: [-43.504, -20.386], n: 'Vila Rica', k: 'city', at: 'l' }, { p: [-43.18, -22.905], n: 'Rio: prisão de Tiradentes', k: 'battle', at: 'r', b: 1, out: 2 }, { p: [-43.51, -20.383], n: 'Casa dos Contos', k: 'town', at: 'l', b: 2 }]
+ },
+ {
+  tt: [1789, 1792], y: '1789–1792', t: 'O processo', nopin: 1,
+  beats: [
+   { t: 'O processo, chamado devassa, durou quase três anos. Os presos foram interrogados muitas vezes no Rio de Janeiro. A maioria negou ou diminuiu sua participação. Tiradentes acabou assumindo toda a responsabilidade.', cam: [-43.18, -22.9, 300], at: [-43.18, -22.905], s: 'r', img: { i: 0 } },
+   { t: 'Em abril de 1792, a sentença foi lida: onze réus condenados à morte. Logo depois, leu-se uma carta da rainha Maria I que trocava a pena de todos, menos a de Tiradentes, por exílio perpétuo na África.', at: [-43.18, -22.905], s: 'r', img: { off: 1 } },
+   { np: 1, t: 'Gonzaga foi mandado para Moçambique, onde se casou e viveu até morrer. Alvarenga Peixoto morreu pouco depois em Angola. Os padres foram presos em Lisboa.', cam: [-8, 2, 1.25], at: [40.74, -15.03], s: 'l' }
+  ],
+  img: [{ f: 'img/inconfidencia/sentenca.jpg', fr: 'pintura', tl: 'A leitura da sentença', c: 'A leitura da sentença dos inconfidentes, numa pintura de Eduardo de Sá. Tiradentes aparece de pé, no centro.', a: 'Eduardo de Sá (atribuída), sem data · Museu Histórico Nacional, domínio público, via Wikimedia Commons' }],
+  cam: [-43.18, -22.9, 300],
+  lines: [{ k: 's', n: 'Exílio na África', v: 'nau', at: .4, b: 2, p: [[-43.18, -22.905], [-25, -20], [0, -14], [13.23, -8.84]] }, { k: 's', v: 'nau', b: 2, p: [[-43.18, -22.905], [-10, -30], [18.4, -36], [33, -30], [40.74, -15.03]] }, { k: 's', v: 'nau', b: 2, p: [[-43.18, -22.905], [-30, 5], [-15, 30], [-9.14, 38.72]] }],
+  marks: [{ p: [-43.18, -22.905], n: 'Rio de Janeiro', k: 'cap', at: 'r' }, { p: [13.23, -8.84], n: 'Angola', k: 'town', at: 'r', b: 2 }, { p: [40.74, -15.03], n: 'Moçambique', k: 'town', at: 'r', b: 2 }, { p: [-9.14, 38.72], n: 'Lisboa', k: 'town', at: 'r', b: 2 }]
+ },
+ {
+  tt: [1792, 1792], y: '21 de abril de 1792', t: 'A execução', nopin: 1,
+  beats: [
+   { t: 'Na manhã de 21 de abril de 1792, Tiradentes foi levado em cortejo até o Campo da Lampadosa, no centro do Rio, hoje praça Tiradentes, e enforcado diante da tropa e de uma multidão.', cam: [-43.18, -22.9, 300], at: [-43.183, -22.907], s: 'r', img: { i: 0 } },
+   { t: 'Para servir de exemplo, o corpo foi cortado em pedaços, que foram pendurados em postes ao longo do caminho para Minas. A cabeça foi exposta numa praça de Vila Rica. A casa dele foi derrubada, e o chão, salgado para que nada nascesse ali.', cam: [-43.6, -21.6, 30], at: [-43.77, -21.22], s: 'l', img: { off: 1 } },
+   { np: 1, t: 'A sentença declarou infames, isto é, desonrados, os seus filhos e netos. A mensagem da Coroa era clara: quem tramasse contra a rainha teria o mesmo fim.', at: [-43.504, -20.386], s: 'r' }
+  ],
+  img: [{ f: 'img/inconfidencia/martirio.jpg', fr: 'pintura', tl: 'O martírio de Tiradentes', c: 'O martírio de Tiradentes, de Aurélio de Figueiredo (1893): Tiradentes no cadafalso, ao lado de um frade e do carrasco.', a: 'Aurélio de Figueiredo, 1893 · Museu Histórico Nacional, domínio público, via Wikimedia Commons' }],
+  cam: [-43.18, -22.9, 300],
+  lines: [{ k: 's', n: 'O caminho dos restos', v: 'tropa', at: .55, b: 1, p: [[-43.18, -22.905], [-43.29, -22.16], [-43.35, -21.76], [-43.77, -21.22], [-43.79, -20.66], [-43.504, -20.386]] }],
+  marks: [{ p: [-43.183, -22.907], n: 'Campo da Lampadosa', k: 'battle', at: 'r', out: 1 }, { p: [-43.29, -22.16], n: '', k: 'town', b: 1 }, { p: [-43.35, -21.76], n: '', k: 'town', b: 1 }, { p: [-43.77, -21.22], n: 'Postes no caminho', k: 'town', at: 'l', b: 1 }, { p: [-43.504, -20.386], n: 'Vila Rica: a cabeça', k: 'town', at: 'r', b: 1 }]
+ },
+ {
+  tt: [1792, 1942], y: '1792–1942', t: 'Um herói inventado depois', nopin: 1,
+  beats: [
+   { t: 'Durante o Império, quando o Brasil já era independente, Tiradentes foi quase esquecido: os imperadores Pedro I e Pedro II eram netos e bisnetos da rainha que o condenara.', cam: [-44, -21.5, 22], at: [-43.18, -22.905], s: 'r' },
+   { t: 'Com a República, proclamada em 1889, tudo mudou. Os republicanos precisavam de um herói, e em 1890 o 21 de abril virou feriado. Os pintores passaram a mostrá-lo parecido com Jesus Cristo, como neste quadro de Pedro Américo, de 1893.', at: [-43.18, -22.905], s: 'r', img: { i: 0 } },
+   { np: 1, t: 'Em Vila Rica, que voltou a se chamar Ouro Preto, a antiga Câmara e cadeia virou o Museu da Inconfidência. Nos anos 1930, os restos de inconfidentes que morreram na África foram trazidos para lá.', cam: [-43.6, -20.5, 120], at: [-43.504, -20.386], s: 'r', img: { i: 1 } }
+  ],
+  img: [{ f: 'img/inconfidencia/esquartejado.jpg', fr: 'pintura', tl: 'Tiradentes esquartejado', c: 'Tiradentes esquartejado, de Pedro Américo (1893): os pedaços do corpo sobre o cadafalso, numa composição que lembra a de Cristo descido da cruz.', a: 'Pedro Américo, 1893 · Museu Mariano Procópio, domínio público, via Wikimedia Commons' }, { f: 'img/inconfidencia/museu.jpg', fr: 'foto', tl: 'O Museu da Inconfidência', c: 'O Museu da Inconfidência, na antiga Casa de Câmara e Cadeia de Ouro Preto.', a: 'Ministério da Cultura, 2006 · CC BY 2.0, via Wikimedia Commons' }],
+  cam: [-44, -21.5, 22],
+  marks: [{ p: [-43.18, -22.905], n: 'Rio de Janeiro', k: 'cap', at: 'r', out: 2 }, { p: [-43.504, -20.386], n: 'Museu da Inconfidência', k: 'church', at: 'r', b: 2 }]
+ },
+ {
+  kind: 'epi', y: 'hoje', t: 'Liberdade ainda que tardia', nopin: 1,
+  beats: [
+   { t: 'Ouro Preto foi a capital de Minas até 1897 e, em 1980, a UNESCO a declarou patrimônio da humanidade. Suas igrejas e ladeiras ainda lembram a cidade do ouro. O lema dos conjurados está hoje na bandeira de Minas Gerais.', cam: [-44, -19.5, 14], at: [-43.504, -20.386], s: 'r', img: { i: 0 } },
+   { ask: 1 },
+   { np: 1, t: 'Eles conspiraram porque o ouro estava acabando, a Coroa ameaçava cobrar as dívidas com a derrama, e as ideias de liberdade vindas dos Estados Unidos e da Europa mostravam que uma colônia podia virar república.', at: [-43.504, -20.386], s: 'r', img: { off: 1 } },
+   { t: 'E só Tiradentes foi executado porque assumiu a culpa, era o único sem fortuna nem parentes poderosos, e a rainha quis dar um exemplo com uma só morte, poupando os outros com o exílio.', cam: [-44, -21.5, 22], at: [-43.18, -22.905], s: 'r' }
+  ],
+  img: [{ f: 'img/inconfidencia/ouropreto.jpg', fr: 'foto', tl: 'Ouro Preto', c: 'Vista de Ouro Preto num cartão-postal do começo do século 20.', a: 'cartão-postal, início do século 20 · Museu Paulista da USP, domínio público, via Wikimedia Commons' }],
+  quiz: [
+   { q: 'O que era a derrama, que assustava os ricos de Minas?', o: ['A cobrança forçada, de todos os moradores, do ouro que faltava para completar o imposto', 'Uma festa religiosa', 'Uma lei que libertava os escravizados'], a: 0, e: 'Se a meta de 100 arrobas não fosse cumprida, o governo podia dividir a dívida entre a população e tomar bens.' },
+   { q: 'Por que a revolta nem chegou a começar?', o: ['Porque os conjurados desistiram por medo da chuva', 'Porque Joaquim Silvério dos Reis denunciou o plano, e o governador suspendeu a derrama', 'Porque Portugal deu independência ao Brasil em 1789'], a: 1, e: 'Sem a derrama, faltou o motivo para o levante, e as prisões começaram logo depois da denúncia.' },
+   { q: 'Por que Tiradentes virou herói nacional só cem anos depois?', o: ['Porque só então se descobriu o processo', 'Porque ele voltou do exílio', 'Porque a República, criada em 1889, precisava de um herói contra a monarquia'], a: 2, e: 'No Império, os imperadores descendiam da rainha que o condenou; a República fez de Tiradentes seu símbolo e do 21 de abril um feriado.' }
+  ],
+  cam: [-44, -19.5, 14],
+  hl: [{ id: 'MG', k: 'r' }],
+  marks: [{ p: [-43.504, -20.386], n: 'Ouro Preto', k: 'city', at: 'r' }, { p: [-43.18, -22.905], n: 'Rio de Janeiro', k: 'cap', at: 'r', b: 3 }]
+ }
+ ]
 }
 ];
 
@@ -4858,8 +4997,6 @@ window.STORIES = [
    at: [lon, lat] do alfinete e centro da miniatura; zoom: escala da miniatura; route: linhas opcionais */
 window.STORIES_SOON = [
  /* Brasil */
- { id: 'inconfidencia', cover: 'img/capas/inconfidencia.jpg', thumb: 'img/capas/inconfidencia-p.jpg', group: 'Brasil', y0: 1789, title: 'Inconfidência Mineira', period: '1789–1792', place: 'Minas Gerais', at: [-43.5, -20.4], zoom: 1500, route: [[[-43.5, -20.4], [-43.2, -22.9]]],
-   lead: 'Em Vila Rica, uma conspiração contra os impostos sobre o ouro foi denunciada antes de começar. Tiradentes foi enforcado no Rio de Janeiro.' },
  { id: 'farroupilha', cover: 'img/capas/farroupilha.jpg', thumb: 'img/capas/farroupilha-p.jpg', group: 'Brasil', y0: 1835, title: 'Revolução Farroupilha', period: '1835–1845', place: 'Rio Grande do Sul', at: [-51.2, -30.0], zoom: 1300,
    lead: 'Estancieiros gaúchos se rebelaram contra o Império, proclamaram a República Rio-Grandense e resistiram por dez anos.' },
  { id: 'brasilia', group: 'Brasil', y0: 1956, title: 'Brasília: uma capital no meio do mapa', period: '1956–1960', place: 'Planalto Central', at: [-47.9, -15.8], zoom: 700, route: [[[-43.2, -22.9], [-47.9, -15.8]]],
