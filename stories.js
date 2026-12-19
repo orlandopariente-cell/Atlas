@@ -2394,6 +2394,164 @@ window.STORIES = [
   marks: [{ p: [14.426, 40.821], n: 'Vesúvio', k: 'volcano', at: 't' }, { p: [14.25, 40.84], n: 'Nápoles', k: 'city', at: 't' }, { p: [14.348, 40.806], n: 'Herculano', k: 'city', at: 'l' }]
  }
  ]
+},
+/* Mongóis: campanhas de Gêngis Khan e dos netos, segundo a História Secreta dos Mongóis, Juvaini e Rashid al-Din; datas e números das fontes medievais marcados como incertos quando é o caso. */
+{
+ id: 'mongois', cover: 'img/capas/mongois.jpg', thumb: 'img/capas/mongois-p.jpg', group: 'Mundo', y0: 1206,
+ som: ['misterio', 'calmo', 'epico', 'epico', 'tenso', 'triste', 'calmo', 'epico', 'tenso', 'mar', 'calmo'],
+ title: 'Gêngis Khan e o império mongol',
+ period: '1206–1294',
+ place: 'Da Mongólia à Europa',
+ lead: 'Um chefe nômade unificou as tribos da Mongólia e, em duas gerações, seus cavaleiros formaram o maior império de terras contínuas da história, da Coreia à Hungria.',
+ ask: 'Como um povo de pastores nômades, de talvez 1 milhão de pessoas, formou o maior império de terras contínuas da história, e por que ele se partiu tão depressa?',
+ pin: { p: [102.83, 47.2], n: 'Karakorum' },
+ legend: { r: 'Campanhas mongóis', w: 'Frota contra o Japão' },
+ sources: '_História Secreta dos Mongóis_ (século XIII); Ata-Malik Juvaini, _História do Conquistador do Mundo_ (c. 1260); Rashid al-Din, _Jami al-Tawarikh_ (c. 1307); David Morgan, _The Mongols_ (2007); Timothy May, _The Mongol Conquests in World History_ (2012); Spyrou e outros, _Nature_ (2022).',
+ steps: [
+ {
+  kind: 'intro', y: 'hoje', t: 'Um túmulo que ninguém achou', nopin: 1,
+  beats: [
+   { t: 'Na Mongólia, um país de uns 3,5 milhões de habitantes entre a Rússia e a China, o rosto de um homem está nas notas de dinheiro, no aeroporto da capital e em estátuas enormes: Gêngis Khan.', cam: [104, 46.5, 5], at: [106.9, 47.9], s: 'r' },
+   { t: 'Ele morreu em 1227. Onde foi enterrado, ninguém sabe: o lugar foi mantido em segredo, e até hoje não foi achado.', at: [108.5, 48.5], s: 'r', img: { i: 0 } },
+   { np: 1, t: 'Em menos de 70 anos, ele e seus descendentes formaram um império de uns 24 milhões de km², quase três vezes o Brasil, da Coreia à Hungria. Foi o maior império de terras contínuas da história.', cam: [80, 45, 1.6], at: [90, 47], s: 'b', img: { off: 1 } },
+   { ask: 1 }
+  ],
+  img: [{ f: 'img/mongois/genghis.jpg', fr: 'quadro', tl: 'Gêngis Khan', c: 'Retrato de Gêngis Khan feito na China no século XIV, décadas depois da morte dele. Ninguém sabe se ele era parecido.', a: 'Álbum de retratos dos imperadores Yuan, século XIV · Museu do Palácio Nacional, Taipé · domínio público, via Wikimedia Commons' }],
+  cam: [104, 46.5, 5], hl: ['MNG'],
+  marks: [{ p: [106.9, 47.9], n: 'Ulan Bator (capital de hoje)', k: 'cap', at: 'b' }]
+ },
+ {
+  tt: [1162, 1206], y: 'c. 1162–1206', t: 'O menino Temujin', nopin: 1,
+  beats: [
+   { t: 'Nas [[estepes|planícies enormes cobertas de capim, quase sem árvores]] da Mongólia viviam tribos de pastores [[nômades|povos que não moram num lugar fixo e mudam com os rebanhos]], em tendas de feltro, montados a cavalo desde crianças.', cam: [108, 47.5, 10], at: [104, 47], s: 'r' },
+   { t: 'Perto do rio Onon, por volta de 1162 (a data é incerta), nasceu Temujin. Segundo a _História Secreta dos Mongóis_, escrita no século XIII, o pai dele foi envenenado por inimigos, os tártaros, quando ele tinha uns 9 anos.', at: [110.5, 48.8], s: 'r', img: { i: 0 } },
+   { np: 1, t: 'O clã abandonou a família. A mãe e os filhos sobreviveram de raízes, frutos e peixes. Já adulto, Temujin fez alianças, venceu um rival atrás do outro e juntou as tribos sob seu comando.', at: [110.5, 48.8], s: 'r', img: { off: 1 } },
+   { t: 'Em 1206, uma grande assembleia de chefes, perto da nascente do Onon, o aclamou com o título de Gêngis Khan. O sentido exato do nome é discutido: talvez “governante firme” ou “governante de todos”.', at: [108.9, 48.8], s: 'r' }
+  ],
+  img: [{ f: 'img/mongois/onon.jpg', fr: 'foto', tl: 'O rio Onon', c: 'O rio Onon no seu trecho russo, mais abaixo da região onde Temujin teria nascido. A ponte é moderna.', a: 'undugun, 2011 · CC BY-SA 2.0, via Wikimedia Commons' }],
+  cam: [108, 47.5, 10], hl: ['MNG'],
+  marks: [{ p: [110.5, 48.8], n: 'Rio Onon', k: 'city', at: 'b', b: 1 }, { p: [108.9, 48.8], n: 'Assembleia de 1206', k: 'star', at: 'l', b: 3 }]
+ },
+ {
+  tt: [1206, 1210], y: '1206–1210', t: 'Um exército contado em dezenas', nopin: 1,
+  beats: [
+   { t: 'Gêngis Khan reorganizou o povo inteiro para a guerra. Os homens foram divididos em grupos de 10, 100, 1.000 e 10.000, cada um com um chefe.', cam: [104, 46.5, 6], at: [104, 46.5], s: 'r' },
+   { t: 'As tribos derrotadas foram espalhadas por grupos novos, para quebrar as velhas lealdades. Muitos chefes subiam pela lealdade e pelo mérito, e não só por serem de família importante.', at: [104, 46.5], s: 'r' },
+   { np: 1, t: 'Cada guerreiro levava cavalos de reserva e um arco curto e forte, que dava para usar galopando. O exército andava muito depressa e vivia do que levava e do que tomava pelo caminho.', at: [104, 46.5], s: 'r', img: { i: 0 } },
+   { t: 'Ele também mandou escrever a língua mongol com a escrita de um povo vizinho, os uigures. Assim, as leis e as ordens podiam ser registradas.', at: [104, 46.5], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/mongois/cavaleiros.jpg', fr: 'quadro', tl: 'Cavaleiros mongóis', c: 'Cavaleiros mongóis com arcos numa batalha de 1221, no atual Afeganistão, numa pintura persa feita uns 200 anos depois.', a: 'Sayf al-Vahidi e outros, Herat, c. 1430 · cópia da _Jami al-Tawarikh_, de Rashid al-Din · domínio público, via Wikimedia Commons' }],
+  cam: [104, 46.5, 6], hl: ['MNG']
+ },
+ {
+  tt: [1209, 1215], y: '1209–1215', t: 'Além das muralhas', nopin: 1,
+  beats: [
+   { t: 'Ao sul ficavam reinos ricos, de cidades e campos cultivados. Primeiro, em 1209, os mongóis atacaram o reino de Xia Ocidental, que aceitou pagar tributo.', cam: [110, 43, 9], at: [106.27, 38.47], s: 'r' },
+   { t: 'Em 1211, foi a vez do império Jin, que governava o norte da China e tinha muralhas para se proteger dos nômades. Os cavaleiros passaram por elas.', at: [113, 42.5], s: 'r' },
+   { np: 1, t: 'Cavalos não derrubam muralhas. Os mongóis passaram a usar engenheiros chineses, capturados ou que mudaram de lado, para construir máquinas de cerco.', at: [116.4, 39.9], s: 'r', img: { i: 0 } },
+   { t: 'Em 1215, depois de um longo cerco, caiu Zhongdu, a capital dos Jin, onde hoje fica Pequim. A cidade foi saqueada e incendiada.', at: [116.4, 39.9], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/mongois/cerco.jpg', fr: 'quadro', tl: 'Um cerco mongol', c: 'Mongóis atacam uma cidade com uma catapulta, numa ilustração feita uns 90 anos depois das primeiras conquistas.', a: 'Rashid al-Din, _Jami al-Tawarikh_, c. 1307 · Biblioteca da Universidade de Edimburgo · domínio público, via Wikimedia Commons' }],
+  cam: [110, 43, 9],
+  lines: [{ k: 'r', n: 'Contra Xia Ocidental, 1209', v: 'tropa', at: .5, p: [[107, 46], [106.5, 42], [106.27, 38.47]] }, { k: 'r', n: 'Contra os Jin, 1211–1215', v: 'tropa', at: .5, b: 1, p: [[110.5, 47.5], [111.5, 45.5], [113, 42.5], [115.5, 40.8], [116.4, 39.9]] }],
+  marks: [{ p: [106.27, 38.47], n: 'Xia Ocidental', k: 'city', at: 'l' }, { p: [116.4, 39.9], n: 'Zhongdu (hoje Pequim), 1215', k: 'battle', at: 'r', b: 2 }]
+ },
+ {
+  tt: [1218, 1220], y: '1218–1220', t: 'A caravana de Otrar', nopin: 1,
+  beats: [
+   { t: 'A oeste ficava o império de Corásmia, do xá Maomé II, com cidades ricas na [[Rota da Seda|caminhos de comércio que ligavam a China ao Oriente Médio e à Europa]], como Bucara e Samarcanda.', cam: [67.5, 41, 20], at: [66.96, 39.65], s: 'r' },
+   { t: 'Em 1218, Gêngis Khan mandou uma caravana de uns 450 mercadores. Na cidade de Otrar, o governador acusou-os de espiões e mandou matá-los.', at: [68.3, 42.85], s: 'r', img: { i: 0 } },
+   { np: 1, t: 'Gêngis Khan mandou embaixadores pedir que o governador fosse punido. O xá mandou matar o chefe deles e humilhar os outros. A resposta foi a guerra.', at: [68.3, 42.85], s: 'r', img: { off: 1 } },
+   { t: 'Em 1219, os mongóis invadiram. Otrar caiu depois de meses de cerco; em 1220, caíram Bucara e Samarcanda. O xá fugiu e morreu numa ilha do mar Cáspio.', at: [64.42, 39.77], s: 'r' }
+  ],
+  img: [{ f: 'img/mongois/otrar.jpg', fr: 'foto', tl: 'As ruínas de Otrar', c: 'O que restou de Otrar, no atual Cazaquistão, visto do alto. A cidade foi reconstruída depois e abandonada séculos mais tarde.', a: 'Mikhail Gurulev, 2018 · CC BY 4.0, via Wikimedia Commons' }],
+  cam: [67.5, 41, 20],
+  lines: [{ k: 'r', n: 'Invasão, 1219–1220', v: 'tropa', at: .3, b: 3, p: [[76, 43.4], [72, 43.2], [68.3, 42.85], [64.42, 39.77], [66.96, 39.65]] }],
+  marks: [{ p: [68.3, 42.85], n: 'Otrar', k: 'town', at: 'r', b: 1 }, { p: [64.42, 39.77], n: 'Bucara', k: 'city', at: 'l' }, { p: [66.96, 39.65], n: 'Samarcanda', k: 'city', at: 'r' }]
+ },
+ {
+  tt: [1220, 1221], y: '1220–1221', t: 'Cidades em silêncio', nopin: 1,
+  beats: [
+   { t: 'Nos meses seguintes, os exércitos mongóis tomaram outras grandes cidades: Urgench, Merv e Nixapur, nos atuais Turcomenistão e Irã.', cam: [61.5, 39.3, 15], at: [61.83, 37.66], s: 'r' },
+   { t: 'Cidades que resistiam eram arrasadas. Em Nixapur, onde um genro de Gêngis Khan tinha morrido num ataque, quase todos os moradores foram mortos, segundo o historiador persa Juvaini.', at: [58.8, 36.2], s: 'r' },
+   { np: 1, t: 'Os cronistas da época falam em centenas de milhares de mortos em cada cidade. São números exagerados, mas a destruição foi real, e muitas cidades levaram séculos para se recuperar, ou nunca se recuperaram.', at: [61.83, 37.66], s: 'r', img: { i: 0 } },
+   { t: 'Os artesãos costumavam ser poupados e levados à força para longe, para trabalhar para os novos senhores. Camponeses, mulheres e crianças não tinham para onde ir.', at: [59.15, 42.33], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/mongois/merv.jpg', fr: 'foto', tl: 'As ruínas de Merv', c: 'Camelos pastam nas ruínas de Merv, no atual Turcomenistão. Ao fundo, o mausoléu do sultão Sanjar, do século XII.', a: 'octopuzz, 2010 · CC BY 2.0, via Wikimedia Commons' }],
+  cam: [61.5, 39.3, 15],
+  lines: [{ k: 'r', n: 'Para Urgench', v: 'tropa', at: .5, p: [[66.96, 39.65], [62.5, 40.6], [59.15, 42.33]] }, { k: 'r', n: 'Para Merv e Nixapur', v: 'tropa', at: .4, p: [[66.96, 39.65], [63.5, 38.6], [61.83, 37.66], [58.8, 36.2]] }],
+  marks: [{ p: [59.15, 42.33], n: 'Urgench', k: 'battle', at: 'l' }, { p: [61.83, 37.66], n: 'Merv', k: 'battle', at: 'r' }, { p: [58.8, 36.2], n: 'Nixapur', k: 'battle', at: 'l', b: 1 }, { p: [66.96, 39.65], n: 'Samarcanda', k: 'city', at: 'r' }]
+ },
+ {
+  tt: [1227, 1235], y: '1227–1235', t: 'Uma capital na estepe',
+  beats: [
+   { t: 'Em 1227, durante uma nova guerra contra Xia Ocidental, Gêngis Khan morreu. A causa não se sabe: a _História Secreta_ conta que ele caiu do cavalo e ficou doente.', cam: [104.5, 42.8, 9], at: [106.27, 38.47], s: 'r' },
+   { t: 'Antes de morrer, ele tinha escolhido o terceiro filho, Ogodei, como sucessor. Em 1229, uma assembleia confirmou Ogodei como Grande Khan.', at: [102.83, 47.2], s: 'r' },
+   { np: 1, t: 'Ogodei mandou construir uma capital fixa, Karakorum, no centro da Mongólia, com muralhas terminadas em 1235. Ali chegavam embaixadores, mercadores e artesãos de todo o império.', at: [102.83, 47.2], s: 'r', img: { i: 0 } }
+  ],
+  img: [{ f: 'img/mongois/karakorum.jpg', fr: 'foto', tl: 'Uma tartaruga de pedra de Karakorum', c: 'Tartaruga de pedra perto das ruínas de Karakorum. Os estudiosos acham que marcava um dos limites da cidade. Ao fundo, o muro de um mosteiro construído séculos depois com pedras da antiga capital.', a: 'Frithjof Spangenberg, 2003 · CC BY-SA 2.5, via Wikimedia Commons' }],
+  cam: [104.5, 42.8, 9],
+  marks: [{ p: [106.27, 38.47], n: 'Xia Ocidental, 1227', k: 'battle', at: 'r' }]
+ },
+ {
+  tt: [1236, 1242], y: '1236–1242', t: 'Até a Europa', nopin: 1,
+  beats: [
+   { t: 'Em 1236, um grande exército partiu para o oeste, comandado por Batu, neto de Gêngis Khan, e pelo general Subutai. Primeiro, venceram os povos do rio Volga.', cam: [36, 52, 6], at: [49.1, 54.98], s: 'r' },
+   { t: 'Depois vieram os principados da Rus, os antepassados da Rússia e da Ucrânia de hoje: Riazan caiu em 1237, Vladimir em 1238 e Kiev em 1240.', at: [39.74, 54.63], s: 'r' },
+   { np: 1, t: 'Em abril de 1241, com dois dias de diferença, os mongóis venceram um exército polonês e alemão em Legnica, na atual Polônia, e o exército do rei da Hungria em Mohi.', cam: [27, 50, 7], at: [16.16, 51.21], s: 'r', img: { i: 0 } },
+   { t: 'Em 1242, de repente, voltaram para o leste. A explicação tradicional é que Ogodei tinha morrido em dezembro de 1241 e os chefes precisavam escolher o sucessor. Os historiadores ainda discutem se foi só isso.', at: [20.9, 47.95], s: 'l', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/mongois/legnica.jpg', fr: 'quadro', tl: 'A batalha de Legnica', c: 'A batalha de Legnica, de 1241, desenhada mais de cem anos depois num livro sobre santa Edwiges, mãe do duque Henrique, que morreu na batalha.', a: '_Lenda de Santa Edwiges_, 1353 · Museu J. Paul Getty · domínio público, via Wikimedia Commons' }],
+  cam: [36, 52, 6],
+  lines: [{ k: 'r', n: 'Exército de Batu', v: 'tropa', at: .4, arrow: false, p: [[56, 52], [49.1, 54.98], [39.74, 54.63], [40.4, 56.13], [36, 53], [30.52, 50.45]] }, { k: 'r', n: 'Para a Polônia', v: 'tropa', at: .5, b: 2, p: [[30.52, 50.45], [24, 50.6], [16.16, 51.21]] }, { k: 'r', n: 'Para a Hungria', v: 'tropa', at: .5, b: 2, p: [[30.52, 50.45], [24.5, 48.5], [20.9, 47.95]] }],
+  marks: [{ p: [49.1, 54.98], n: 'Bulgária do Volga', k: 'city', at: 'r' }, { p: [39.74, 54.63], n: 'Riazan, 1237', k: 'battle', at: 'r', b: 1 }, { p: [40.4, 56.13], n: 'Vladimir, 1238', k: 'battle', at: 'r', b: 1 }, { p: [30.52, 50.45], n: 'Kiev, 1240', k: 'battle', at: 'r', b: 1 }, { p: [16.16, 51.21], n: 'Legnica, 1241', k: 'battle', at: 'l', b: 2 }, { p: [20.9, 47.95], n: 'Mohi, 1241', k: 'battle', at: 'b', b: 2 }]
+ },
+ {
+  tt: [1256, 1260], y: '1256–1260', t: 'O fim de Bagdá', nopin: 1,
+  beats: [
+   { t: 'Outro neto de Gêngis Khan, Hulegu, partiu para o Oriente Médio. Seu alvo era Bagdá, capital do [[califado|governo dos califas, considerados sucessores do profeta Maomé e chefes de muitos muçulmanos]] abássida e uma das maiores cidades do mundo.', cam: [50, 35, 6], at: [44.37, 33.31], s: 'r' },
+   { t: 'Em fevereiro de 1258, depois de um cerco curto, Bagdá caiu e foi saqueada por dias. O último califa foi morto; os relatos sobre como ele morreu são diferentes.', cam: [44.37, 33.6, 22], at: [44.37, 33.31], s: 'r', img: { i: 0 } },
+   { np: 1, t: 'Em 1260, um exército mongol entrou na Síria. Em Ain Jalut, no atual Israel, foi vencido pelos mamelucos, soldados que governavam o Egito. Foi a primeira grande derrota mongol, e o avanço para oeste parou.', cam: [42, 34, 8], at: [35.35, 32.55], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/mongois/bagda.jpg', fr: 'quadro', tl: 'O cerco de Bagdá', c: 'Os mongóis cercam Bagdá em 1258, numa pintura persa feita uns 170 anos depois.', a: 'Sayf al-Vahidi e outros, Herat, c. 1430 · domínio público, via Wikimedia Commons' }],
+  cam: [50, 35, 6],
+  lines: [{ k: 'r', n: 'Exército de Hulegu', v: 'tropa', at: .6, p: [[66.96, 39.65], [61.5, 37.5], [56, 36.5], [51.4, 35.7], [47, 34.5], [44.37, 33.31]] }, { k: 'r', n: 'Para a Síria', v: 'tropa', at: .6, b: 2, p: [[44.37, 33.31], [40, 35.8], [37.2, 36.2], [36.3, 33.5], [35.35, 32.55]] }],
+  marks: [{ p: [44.37, 33.31], n: 'Bagdá, 1258', k: 'battle', at: 'r' }, { p: [35.35, 32.55], n: 'Ain Jalut, 1260', k: 'battle', at: 'l', b: 2 }]
+ },
+ {
+  tt: [1260, 1294], y: '1260–1294', t: 'Kublai, imperador da China', nopin: 1,
+  beats: [
+   { t: 'Em 1260, outro neto, Kublai, tornou-se Grande Khan, depois de uma guerra contra o próprio irmão. Ele governou a partir da China e, em 1271, fundou ali uma nova dinastia, a Yuan.', cam: [116, 34.5, 7], at: [116.4, 39.9], s: 'r', img: { i: 0 } },
+   { t: 'A capital passou a ser Dadu, onde hoje fica Pequim. Os mongóis levaram anos para vencer o império Song, no sul da China: a cidade de Xiangyang resistiu a um cerco de 1268 a 1273.', at: [112.1, 32.0], s: 'r', img: { off: 1 } },
+   { np: 1, t: 'Em 1279, a última frota Song foi destruída em Yamen, perto de onde hoje fica Hong Kong. Pela primeira vez, toda a China era governada por estrangeiros. O mapa mostra o mundo nesse ano.', hist: 1279, cam: [113, 26.5, 8], at: [113.1, 22.2], s: 'r' },
+   { t: 'Kublai tentou conquistar o Japão duas vezes, em 1274 e em 1281, com navios saídos da Coreia e, na segunda vez, também do sul da China. Em 1281, um tufão afundou boa parte da frota; em 1274, a frota também voltou com perdas, talvez por uma tempestade.', hist: 0, cam: [127.5, 35, 9], at: [130.35, 33.62], s: 'l', img: { i: 1 } },
+   { t: 'Os japoneses viram nesses ventos uma ajuda dos deuses: o “vento divino”, em japonês kamikaze.', at: [130.35, 33.62], s: 'l', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/mongois/kublai.jpg', fr: 'quadro', tl: 'Kublai Khan', c: 'Retrato de Kublai Khan feito depois da morte dele, que o mostra mais jovem do que era.', a: 'Atribuído a Anige (Araniko), c. 1294 · Museu do Palácio Nacional, Taipé · domínio público, via Wikimedia Commons' }, { f: 'img/mongois/japao.jpg', fr: 'quadro', tl: 'Samurais contra os mongóis', c: 'Samurais japoneses sobem num navio mongol em 1281, num rolo pintado a pedido de um dos guerreiros que lutaram.', a: 'Rolo das invasões mongóis, encomendado por Takezaki Suenaga, c. 1293 · Museu das Coleções Imperiais, Tóquio · domínio público, via Wikimedia Commons' }],
+  cam: [116, 34.5, 7],
+  lines: [{ k: 'r', n: 'Conquista do sul da China', v: 'tropa', at: .5, b: 1, p: [[116.4, 39.9], [114.5, 35], [112.1, 32.0], [114.3, 30.6], [118.8, 32.05], [120.2, 30.25], [117, 25], [113.1, 22.2]] }, { k: 'w', n: 'Frota contra o Japão', v: 'nau', at: .5, b: 3, p: [[128.57, 35.2], [129.3, 34.4], [130.35, 33.62]] }],
+  marks: [{ p: [116.4, 39.9], n: 'Dadu (hoje Pequim)', k: 'cap', at: 'r' }, { p: [112.1, 32.0], n: 'Xiangyang, 1268–1273', k: 'battle', at: 'l', b: 1 }, { p: [113.1, 22.2], n: 'Yamen, 1279', k: 'battle', at: 'l', b: 2 }, { p: [130.35, 33.62], n: 'Baía de Hakata', k: 'city', at: 'r', b: 3 }]
+ },
+ {
+  kind: 'epi', y: '1260–hoje', t: 'Quatro canatos e uma estrada aberta',
+  beats: [
+   { t: 'Depois de 1260, o império se partiu em quatro [[canatos|reinos governados por um khan]]: a Horda Dourada, na Rússia; o de Chagatai, na Ásia Central; o Ilcanato, na Pérsia; e a China dos Yuan. O mapa mostra 1279.', cam: [80, 45, 1.6], at: [80, 45], s: 'b', hist: 1279 },
+   { t: 'Com tudo sob um mesmo poder, a Rota da Seda ficou mais segura. Havia postos de cavalos para os mensageiros e salvo-condutos para viajantes, como o veneziano Marco Polo, que disse ter vivido anos na corte de Kublai.', at: [100, 40], s: 'b', img: { i: 0 } },
+   { np: 1, t: 'Pelas mesmas estradas viajavam também doenças. Um estudo de 2022 achou a bactéria da peste em túmulos de 1338 no atual Quirguistão; dali, ela provavelmente seguiu pelas rotas de comércio até a Europa.', at: [76, 42.5], s: 'b', img: { off: 1 } },
+   { ask: 1, hist: 0, cam: [80, 45, 1.6] },
+   { np: 1, t: 'Os mongóis venceram porque Gêngis Khan uniu as tribos sob um comando só e criou um exército organizado, rápido e disciplinado. Usaram engenheiros dos povos vencidos, o terror fez muitas cidades se renderem, e os inimigos estavam divididos.', at: [104, 46.5], s: 'b' },
+   { t: 'E o império se partiu porque não havia regra clara para escolher o Grande Khan: cada morte trazia uma briga entre parentes. Os netos, espalhados por terras distantes, foram adotando as religiões e os costumes dos povos que governavam.', at: [80, 45], s: 'b' }
+  ],
+  img: [{ f: 'img/mongois/polo.jpg', fr: 'quadro', tl: 'Os Polo na corte de Kublai', c: 'Kublai Khan entrega aos irmãos Polo, pai e tio de Marco, uma placa de ouro que servia de salvo-conduto, num livro francês feito mais de cem anos depois. Parte do relato de Marco Polo é discutida até hoje.', a: '_Livro das Maravilhas_, c. 1410–1412 · Biblioteca Nacional da França · domínio público, via Wikimedia Commons' }],
+  quiz: [
+   { q: 'Por que Gêngis Khan espalhou as tribos vencidas por grupos novos do exército?', o: ['Para quebrar as velhas lealdades e fazer todos obedecerem a ele', 'Para que cada tribo aprendesse a língua das outras', 'Porque as tribos pediram'], a: 0, e: 'Misturando as tribos em grupos de 10, 100, 1.000 e 10.000, ele fez a lealdade principal ser ao chefe do grupo e ao khan, e não ao clã.' },
+   { q: 'O que levou os mongóis à guerra contra o império de Corásmia?', o: ['Uma disputa por cavalos', 'A morte de uma caravana de mercadores em Otrar e o castigo aos embaixadores', 'Um terremoto na Mongólia'], a: 1, e: 'Em 1218, o governador de Otrar mandou matar uns 450 mercadores enviados por Gêngis Khan. O xá ainda mandou matar o chefe dos embaixadores.' },
+   { q: 'Por que o império mongol se dividiu?', o: ['Porque perdeu todas as batalhas', 'Porque a peste matou todos os mongóis', 'Porque não havia regra clara para escolher o Grande Khan, e os netos brigaram entre si'], a: 2, e: 'Cada morte de um Grande Khan trazia uma disputa. Depois de 1260, o império se partiu em quatro canatos.' }
+  ],
+  cam: [80, 45, 1.6],
+  marks: [{ p: [102.83, 47.2], n: 'Karakorum', k: 'cap', at: 'r' }, { p: [76, 42.5], n: 'Túmulos com peste, 1338', k: 'city', at: 'b', b: 2, out: 3 }]
+ }
+ ]
 }
 ];
 
@@ -2433,8 +2591,6 @@ window.STORIES_SOON = [
    lead: 'Para atacar Roma por onde ninguém esperava, um general de Cartago atravessou os Pireneus e os Alpes com um exército e dezenas de elefantes de guerra.' },
  { id: 'vikings', group: 'Mundo', y0: 1000, title: 'Vikings na América', period: 'c. 985–1021', place: 'Da Noruega à Terra Nova', at: [-30, 60], zoom: 300, route: [[[5.3, 60.4], [-7, 62], [-21.9, 64.1], [-45.5, 61.2], [-61, 57], [-55.5, 51.6]]],
    lead: 'Quinhentos anos antes de Colombo, navegadores nórdicos foram da Islândia à Groenlândia e chegaram à América. Uma madeira cortada em 1021 prova a data.' },
- { id: 'mongois', group: 'Mundo', y0: 1206, title: 'Gêngis Khan e o império mongol', period: '1206–1279', place: 'Da Mongólia à Europa', at: [80, 45], zoom: 180,
-   lead: 'Um chefe nômade unificou as tribos da Mongólia e, em duas gerações, seus cavaleiros formaram o maior império de terras contínuas da história.' },
  { id: 'peste', group: 'Mundo', y0: 1347, title: 'A Peste Negra', period: '1346–1353', place: 'Do mar Negro à Europa', at: [20, 45], zoom: 450, route: [[[35.4, 45.0], [29.0, 41.0], [15.1, 38.2], [5.4, 43.3], [2.35, 48.85], [-0.1, 51.5], [10.7, 59.9]]],
    lead: 'Navios saídos do mar Negro levaram uma doença que matou talvez um terço da Europa em cinco anos. Pulgas, ratos e rotas de comércio explicam o caminho.' },
  { id: 'constantinopla', group: 'Mundo', y0: 1453, title: 'A queda de Constantinopla', period: '1451–1453', place: 'Istambul', at: [28.98, 41.01], zoom: 3000,

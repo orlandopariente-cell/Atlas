@@ -2061,7 +2061,10 @@ function cineCards(st,L,r){
 const SIDES=['r','l','tr','br','tl','bl','t','b'];
 function cinePlace(w,h,a,pref,avoid,A0,key,dflt){
  const p=a&&visible(a)?pr(a):null,cx=x=>clamp(x,A0.x0,Math.max(A0.x0,A0.x1-w)),cy=y=>clamp(y,A0.y0,Math.max(A0.y0,A0.y1-h));
- if(!p||!isFinite(p[0])||!isFinite(p[1])){CIN.side[key]=null;const d=dflt||(key==='img'?'tr':'bc');return {x:cx(d==='tr'?A0.x1-w:(A0.x0+A0.x1-w)/2),y:cy(d==='tr'?A0.y0:A0.y1-h),p:null}}
+ if(!p||!isFinite(p[0])||!isFinite(p[1])){CIN.side[key]=null;const d=dflt||(key==='img'?'tr':'bc'),x=cx(d==='tr'?A0.x1-w:(A0.x0+A0.x1-w)/2);let y=d==='tr'?A0.y0:A0.y1-h;
+  // sem âncora, no canto de cima: desce abaixo da legenda (ex.: a caixa das fronteiras de época)
+  if(d==='tr')for(const R of avoid)if(R&&R.wt>=40&&R.x<x+w&&R.x+R.w>x&&R.y<y+h&&R.y+R.h>y)y=R.y+R.h+10;
+  return {x,y:cy(y),p:null}}
  const g=key==='img'?44:28,g2=g*.72;
  const C={r:[p[0]+g,p[1]-h/2],l:[p[0]-g-w,p[1]-h/2],t:[p[0]-w/2,p[1]-g-h],b:[p[0]-w/2,p[1]+g],tr:[p[0]+g2,p[1]-g2-h],br:[p[0]+g2,p[1]+g2],tl:[p[0]-g2-w,p[1]-g2-h],bl:[p[0]-g2-w,p[1]+g2]};
  const order=pref?[pref,...SIDES.filter(s=>s!==pref)]:SIDES;let best=null;
@@ -2235,7 +2238,7 @@ const IC_CHEV='<svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
  IC_GLOBE='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>',
  IC_TARGET='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>';
 // a janela inicial é um menu
-const APP_VER='29',APP_DATE='dezembro de 2026';
+const APP_VER='30',APP_DATE='dezembro de 2026';
 const IC_RULER='<svg class="i" viewBox="0 0 24 24"><path d="M3 16.5 16.5 3 21 7.5 7.5 21z"/><path d="m7 12.5 2 2M9.8 9.7l2.6 2.6M12.6 6.9l2 2"/></svg>',
  IC_BR='<svg class="i" viewBox="0 0 24 24"><path d="M4 9.5 9 4l6 1.5 5 4.5-2 6-6.5 4.5L6 17z"/><path d="M9 4.2 11 11l-5 6M11 11l7.8-1M11 11l1.5 9.4"/></svg>',
  IC_PAL='<svg class="i" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.1" fill="currentColor"/><circle cx="10" cy="7.5" r="1.1" fill="currentColor"/><circle cx="14.6" cy="7.5" r="1.1" fill="currentColor"/></svg>';
