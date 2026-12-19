@@ -59,3 +59,4 @@ Os contos são feitos nesta ordem. Ao terminar um, ele sai do "Em breve" (`STORI
 - Pompeia (`pompeia`)
 - Gêngis Khan e o império mongol (`mongois`)
 - O Muro de Berlim (`muro`)
+- Rússia e Ucrânia (`ucrania`)

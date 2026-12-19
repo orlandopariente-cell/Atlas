@@ -65,6 +65,11 @@ const MURO = [[13.30, 52.675], [13.35, 52.66], [13.36, 52.63], [13.38, 52.60], [
 const WB = (b, lab, n) => ({ poly: MURO.slice(0, -1), k: 'r', ol: 0, n: n || 'Berlim Ocidental', lab: lab || [13.25, 52.47], b });
 const LBL = (n, c, b) => ({ c, r: .0001, ol: 0, n, b });
 
+// Ucrânia: áreas aproximadas, desenhadas à mão a partir de mapas de jornais (Crimeia; separatistas de 2014–2022; ocupação russa no fim de 2025)
+const CRIMEIA = [[33.6, 46.15], [34.8, 46.0], [35.2, 45.6], [36.65, 45.45], [36.45, 45.1], [35.4, 45.0], [34.4, 44.55], [33.5, 44.5], [33.4, 45.15], [32.5, 45.4]];
+const DONBAS14 = [[37.85, 47.6], [37.7, 48.0], [38.0, 48.3], [38.3, 48.45], [38.85, 48.7], [39.6, 48.9], [40.0, 48.8], [39.85, 48.3], [39.0, 47.75], [38.3, 47.3], [38.2, 47.1], [37.6, 47.1]];
+const OCUPADO25 = [[32.55, 46.6], [33.4, 46.95], [34.6, 47.45], [35.6, 47.45], [36.3, 47.7], [36.8, 47.85], [37.2, 48.3], [37.7, 48.55], [38.0, 49.0], [37.8, 49.6], [38.1, 50.0], [39.7, 49.6], [40.2, 49.3], [39.8, 48.0], [38.25, 47.1], [37.55, 47.08], [36.8, 46.75], [35.6, 46.5], [34.8, 46.17], [35.2, 45.6], [36.65, 45.45], [36.45, 45.1], [35.4, 45.0], [34.4, 44.55], [33.5, 44.5], [33.4, 45.15], [32.5, 45.4], [33.0, 45.9], [33.6, 46.1], [32.9, 46.12], [32.1, 46.5]];
+
 window.STORIES = [
 /* Tordesilhas: a linha do tratado aparece em vários capítulos com a mesma definição (TL), assim ela fica na tela entre eles.
    Este conto tem roteiro para o modo filme (beats): cada beat é um trecho narrado, com câmera, âncora e elementos. */
@@ -2712,6 +2717,152 @@ window.STORIES = [
   marks: [{ p: [13.40, 52.52], n: 'Berlim, capital da Alemanha unida', k: 'cap', at: 'r', out: 1 }]
  }
  ]
+},
+/* Rússia e Ucrânia: números da ONU (ACNUR e Alto Comissariado para os Direitos Humanos), da Equipe Conjunta de Investigação do MH17 e de jornais; o conto vai até 2025 e as áreas no mapa são aproximadas. */
+{
+ id: 'ucrania', cover: 'img/capas/ucrania.jpg', thumb: 'img/capas/ucrania-p.jpg', group: 'Geopolítica hoje', y0: 2022,
+ som: ['misterio', 'calmo', 'calmo', 'tenso', 'tenso', 'tenso', 'tenso', 'triste', 'tenso', 'calmo'],
+ title: 'Rússia e Ucrânia',
+ period: '1991–2025',
+ place: 'Ucrânia',
+ lead: 'Por que a Rússia anexou a Crimeia em 2014 e invadiu a Ucrânia em 2022? A resposta passa pelo fim da União Soviética, pela OTAN, pelo gás e pelo mar Negro.',
+ ask: 'Por que a Rússia tomou a Crimeia em 2014 e invadiu a Ucrânia em 2022, e por que essa guerra é tão difícil de terminar?',
+ pin: { p: [30.52, 50.45], n: 'Kiev' },
+ legend: { s: 'Ataques russos, 2022', w: 'Contra-ataques ucranianos e fuga de refugiados', d: 'Gasodutos (simplificado)' },
+ sources: 'Serhii Plokhy, _The Gates of Europe_ (2015) e _The Russo-Ukrainian War_ (2023); Assembleia Geral da ONU, resolução 68/262 (2014); Equipe Conjunta de Investigação do MH17 (2016–2023); ACNUR, dados sobre refugiados da Ucrânia; Alto Comissariado da ONU para os Direitos Humanos, relatórios sobre vítimas civis (2022–2025).',
+ steps: [
+ {
+  kind: 'intro', y: 'hoje', t: 'Uma guerra na Europa', nopin: 1,
+  beats: [
+   { t: 'A Ucrânia é o maior país que fica inteiro dentro da Europa. Antes de 2022, tinha uns 41 milhões de habitantes. A capital é Kiev, ou Kyiv, como se escreve em ucraniano.', cam: [32, 48.6, 9], at: [30.52, 50.45], s: 'l' },
+   { t: 'Em 24 de fevereiro de 2022, a vizinha Rússia invadiu o país. Começava a maior guerra na Europa desde a Segunda Guerra Mundial.', at: [36, 50], s: 'r', img: { i: 0 } },
+   { np: 1, t: 'Este conto vai até o fim de 2025. Até ali, a guerra não tinha terminado e as conversas de paz continuavam; o que aconteceu depois pode ter mudado esta história.', at: [32, 48.6], s: 'r', img: { off: 1 } },
+   { ask: 1 }
+  ],
+  img: [{ f: 'img/ucrania/maidan.jpg', fr: 'foto', tl: 'O centro de Kiev', c: 'A praça da Independência, o Maidan, no centro de Kiev, em 2018, quatro anos antes da invasão.', a: 'Andrew Milligan, 2018 · CC BY 2.0, via Wikimedia Commons' }],
+  cam: [32, 48.6, 9], hl: ['UKR'],
+  marks: [{ p: [30.52, 50.45], n: 'Kiev', k: 'cap', at: 'l' }]
+ },
+ {
+  tt: [882, 1991], y: 'séculos IX–XX', t: 'Uma origem disputada', nopin: 1,
+  beats: [
+   { t: 'Por volta do século IX, em torno de Kiev, nasceu um reino de povos eslavos, a Rus de Kiev. Hoje, russos, ucranianos e bielorrussos dizem que ela é a origem dos seus povos.', hist: 1000, cam: [33, 52, 6], at: [30.52, 50.45], s: 'l', img: { i: 0 } },
+   { t: 'Depois, as terras da Ucrânia foram disputadas por vizinhos: a Polônia e a Lituânia, o Império Otomano e o Império Russo, que dominou a maior parte delas a partir do século XVIII. O mapa mostra 1783.', hist: 1783, at: [32, 48.5], s: 'r', img: { off: 1 } },
+   { np: 1, t: 'Em 1922, a Ucrânia virou uma das repúblicas da União Soviética, governada de Moscou. Em 1932 e 1933, a política soviética de tomar as colheitas causou uma fome que matou milhões de ucranianos: o Holodomor. A Ucrânia e dezenas de países a consideram um genocídio.', hist: 1938, at: [33, 49], s: 'r' }
+  ],
+  img: [{ f: 'img/ucrania/sofia.jpg', fr: 'foto', tl: 'Santa Sofia de Kiev', c: 'A catedral de Santa Sofia, em Kiev, começada no século XI, no tempo da Rus de Kiev. O prédio foi reformado muitas vezes depois.', a: 'Kachurovska, 2021 · CC BY-SA 4.0, via Wikimedia Commons' }],
+  cam: [33, 52, 6],
+  marks: [{ p: [30.52, 50.45], n: 'Kiev', k: 'cap', at: 'l' }, { p: [37.62, 55.75], n: 'Moscou', k: 'cap', at: 'r', b: 2 }]
+ },
+ {
+  tt: [1991, 1997], y: '1991–1997', t: 'Um país novo e armas para entregar', nopin: 1,
+  beats: [
+   { t: 'Em 1991, a União Soviética se desfez em 15 países. Num referendo em dezembro, mais de 90% dos ucranianos votaram pela independência. Na Crimeia, a maioria também votou a favor, com uns 54%.', cam: [33, 48, 9], at: [30.52, 50.45], s: 'l', img: { i: 0 } },
+   { t: 'A Ucrânia herdou milhares de armas nucleares soviéticas. Na época, era o terceiro maior arsenal atômico do mundo.', at: [30.52, 50.45], s: 'l', img: { off: 1 } },
+   { np: 1, t: 'Em 1994, num acordo assinado em Budapeste, na Hungria, ela entregou essas armas. Em troca, a Rússia, os Estados Unidos e o Reino Unido se comprometeram a respeitar as fronteiras da Ucrânia.', at: [30.52, 50.45], s: 'l' },
+   { t: 'A frota russa do mar Negro continuou na base de Sebastopol, na Crimeia, que a Rússia alugou da Ucrânia num acordo de 1997.', at: [33.52, 44.62], s: 'r' }
+  ],
+  img: [{ f: 'img/ucrania/cedula.jpg', fr: 'doc', tl: 'A cédula de 1991', c: 'A cédula do referendo de 1º de dezembro de 1991. Ela pergunta: “Você confirma o Ato de Proclamação da Independência da Ucrânia?”', a: 'Parlamento da Ucrânia (Verkhovna Rada), 1991 · domínio público, via Wikimedia Commons' }],
+  cam: [33, 48, 9], hl: ['UKR'],
+  marks: [{ p: [30.52, 50.45], n: 'Kiev', k: 'cap', at: 'l' }, { p: [33.52, 44.62], n: 'Sebastopol, base da frota russa', k: 'city', at: 'r', b: 3 }]
+ },
+ {
+  tt: [1999, 2009], y: '1999–2009', t: 'Entre o leste e o oeste', nopin: 1,
+  beats: [
+   { t: 'Depois da Guerra Fria, países do leste da Europa que tinham sido dominados pelos soviéticos entraram na [[OTAN|aliança militar criada em 1949 pelos Estados Unidos e por países da Europa; um ataque a um membro é tratado como ataque a todos]]. No mapa: em azul-escuro, os membros de antes; em roxo, os que entraram depois de 1997.', cam: [24, 52, 4.5], at: [21, 52], s: 'l' },
+   { t: 'O governo russo, chefiado por Vladimir Putin desde 2000, dizia que isso era uma ameaça. Em 2007, num discurso em Munique, na Alemanha, Putin criticou duramente a expansão da aliança.', at: [37.62, 55.75], s: 'r', img: { i: 0 } },
+   { np: 1, t: 'Em 2008, numa reunião em Bucareste, a OTAN declarou que a Ucrânia e a Geórgia seriam membros um dia, sem marcar data. Meses depois, a Rússia entrou em guerra com a Geórgia.', at: [43.5, 42.2], s: 'r', img: { off: 1 } },
+   { t: 'Havia também o gás. Os gasodutos que levavam gás russo para a Europa passavam pela Ucrânia. Em brigas sobre preços e dívidas, a Rússia cortou o gás em 2006 e em 2009, no meio do inverno.', cam: [30, 50, 6], at: [30.5, 49.6], s: 'r' }
+  ],
+  img: [{ f: 'img/ucrania/putin.jpg', fr: 'foto', tl: 'Putin em Munique', c: 'Vladimir Putin no discurso de 10 de fevereiro de 2007, na Conferência de Segurança de Munique.', a: 'Kai Mörk, 2007 · CC BY 3.0 DE, via Wikimedia Commons' }],
+  cam: [24, 52, 4.5],
+  hl: [...['GBR', 'FRA', 'DEU', 'ITA', 'NLD', 'BEL', 'LUX', 'DNK', 'NOR', 'ISL', 'PRT', 'ESP', 'GRC', 'TUR'].map(id => ({ id, k: 'r', out: 3 })), ...['POL', 'CZE', 'HUN', 'BGR', 'EST', 'LVA', 'LTU', 'ROU', 'SVK', 'SVN', 'ALB', 'HRV'].map(id => ({ id, k: 'o', out: 3 })), { id: 'GEO', k: 's', b: 2, out: 3 }],
+  lines: [{ k: 'd', n: 'Gasodutos (simplificado)', arrow: false, at: .5, b: 3, p: [[40, 50.5], [36, 50.3], [30.5, 49.6], [26, 49.2], [22.3, 48.6], [19, 48.4]] }, { k: 'd', arrow: false, b: 3, p: [[36, 50.3], [33, 48], [29.8, 47.0], [28.2, 45.5]] }],
+  marks: [{ p: [37.62, 55.75], n: 'Moscou', k: 'cap', at: 'r' }, { p: [26.1, 44.43], n: 'Bucareste, 2008', k: 'star', at: 'r', b: 2, out: 3 }]
+ },
+ {
+  tt: [2013, 2014], y: '2013–2014', t: 'A praça da Independência', nopin: 1,
+  beats: [
+   { t: 'Em novembro de 2013, o presidente ucraniano Viktor Yanukovych, próximo da Rússia, desistiu de assinar um acordo com a União Europeia. Milhares de pessoas foram protestar na praça da Independência, o Maidan, em Kiev.', cam: [32.5, 49.6, 8], at: [30.52, 50.45], s: 'r', img: { i: 0 } },
+   { t: 'Os protestos duraram meses, e a polícia tentou desfazê-los à força. Em fevereiro de 2014, policiais e atiradores abriram fogo: mais de cem pessoas morreram, a maioria manifestantes.', at: [30.52, 50.45], s: 'r', img: { off: 1 } },
+   { np: 1, t: 'Yanukovych fugiu de Kiev, e o parlamento o tirou do cargo. Dias depois, ele reapareceu em Rostov do Don, na Rússia. O governo russo chamou a queda dele de golpe. Os manifestantes e o novo governo chamaram de revolução.', at: [39.72, 47.23], s: 'l' }
+  ],
+  img: [{ f: 'img/ucrania/euromaidan.jpg', fr: 'foto', tl: 'Os protestos do Maidan', c: 'Manifestantes de capacete frente a policiais em Kiev, na madrugada de 2 de dezembro de 2013.', a: 'Ilya, 2013 · CC BY-SA 3.0, via Wikimedia Commons' }],
+  cam: [32.5, 49.6, 8], hl: ['UKR'],
+  marks: [{ p: [30.52, 50.45], n: 'Maidan, em Kiev', k: 'star', at: 'l' }, { p: [39.72, 47.23], n: 'Rostov do Don, Rússia: Yanukovych reaparece', k: 'city', at: 'b', b: 2 }]
+ },
+ {
+  tt: [2014, 2021], y: '2014–2021', t: 'A Crimeia e o Donbas', nopin: 1,
+  beats: [
+   { t: 'Dias depois, soldados sem identificação no uniforme tomaram prédios e bases na Crimeia. Em abril, Putin admitiu que eram militares russos.', cam: [34.3, 45.4, 22], at: [34.32, 44.84], s: 'r', img: { i: 0 } },
+   { t: 'Em março de 2014, um referendo feito sob ocupação, sem observadores independentes, aprovou a união com a Rússia, que anexou a península. A Assembleia Geral da ONU declarou o referendo inválido: 100 países votaram a favor, 11 contra e 58 se abstiveram, entre eles o Brasil.', at: [34.1, 45.3], s: 'r', img: { off: 1 } },
+   { np: 1, t: 'Em abril, no Donbas, as regiões de Donetsk e Luhansk, no leste, grupos armados apoiados pela Rússia tomaram cidades. Começou uma guerra com o exército ucraniano.', cam: [37.5, 48, 13], at: [38.6, 48.3], s: 'r' },
+   { t: 'Em julho de 2014, um avião de passageiros, o voo MH17, foi derrubado ali, e 298 pessoas morreram. Uma investigação internacional concluiu que o míssil veio de uma unidade do exército russo. A Rússia nega.', at: [38.65, 48.13], s: 'r' },
+   { t: 'Acordos assinados em Minsk, na Bielorrússia, diminuíram os combates, mas não os acabaram. Até 2021, cerca de 14 mil pessoas tinham morrido, segundo a ONU.', at: [38.6, 48.3], s: 'r' }
+  ],
+  img: [{ f: 'img/ucrania/crimeia.jpg', fr: 'foto', tl: 'Soldados sem insígnias', c: 'Soldados sem identificação diante de uma base ucraniana em Perevalne, na Crimeia, em 9 de março de 2014.', a: 'Anton Holoborodko, 2014 · CC BY-SA 3.0, via Wikimedia Commons' }],
+  cam: [34.3, 45.4, 22],
+  zones: [{ poly: CRIMEIA, k: 's', n: 'Crimeia, anexada pela Rússia em 2014', lab: [34.2, 45.75] }, { poly: DONBAS14, k: 's', n: 'Áreas separatistas, 2014–2022 (aproximado)', lab: [38.9, 48.95], b: 2 }],
+  marks: [{ p: [33.52, 44.62], n: 'Sebastopol', k: 'city', at: 'l' }, { p: [37.8, 48.0], n: 'Donetsk', k: 'city', at: 'l', b: 2 }, { p: [39.31, 48.57], n: 'Luhansk', k: 'city', at: 'r', b: 2 }, { p: [38.65, 48.13], n: 'Queda do MH17', k: 'battle', at: 'b', b: 3 }]
+ },
+ {
+  tt: 2022, y: '24 de fevereiro de 2022', t: 'A invasão', nopin: 1,
+  beats: [
+   { t: 'Em julho de 2021, Putin publicou um texto dizendo que russos e ucranianos são “um só povo”. No fim do ano, a Rússia juntou mais de 100 mil soldados perto da fronteira.', cam: [33.5, 49.3, 8], at: [37, 51], s: 'r' },
+   { t: 'Em 24 de fevereiro de 2022, a Rússia atacou pelo norte, pelo leste e pelo sul. Putin disse que queria “desmilitarizar” e “desnazificar” a Ucrânia e impedir que ela entrasse na OTAN.', at: [36.23, 49.99], s: 'r' },
+   { np: 1, t: 'Kiev não caiu. O presidente ucraniano, Volodymyr Zelensky, ficou na cidade. No fim de março, as tropas russas recuaram do norte, e em Bucha, perto da capital, foram encontrados os corpos de centenas de civis mortos durante a ocupação.', at: [30.21, 50.55], s: 'l', img: { i: 0 } },
+   { t: 'Os Estados Unidos e os países europeus mandaram armas e dinheiro à Ucrânia, e muitos países aplicaram [[sanções|punições econômicas, como proibir o comércio ou congelar o dinheiro de um país no exterior]] à Rússia.', at: [30.52, 50.45], s: 'l', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/ucrania/bucha.jpg', fr: 'foto', tl: 'Bucha depois da ocupação', c: 'Uma van crivada de balas em Bucha, em abril de 2022. Na frente está escrito “crianças”, em russo.', a: 'Vitali Sarantsev e Roman Drapak, ArmiyaInform, 2022 · CC BY 4.0, via Wikimedia Commons' }],
+  cam: [33.5, 49.3, 8], hl: ['UKR'],
+  lines: [{ k: 's', n: 'Ataque a Kiev', v: 'tropa', at: .4, b: 1, p: [[30.0, 52.0], [30.1, 51.3], [30.2, 50.7]] }, { k: 's', n: 'Ataque a Kharkiv', v: 'tropa', at: .5, b: 1, p: [[36.6, 50.6], [36.3, 50.1]] }, { k: 's', n: 'Ataques pelo sul', v: 'tropa', at: .1, b: 1, p: [[34.1, 45.9], [33.4, 46.4], [32.7, 46.6]] }, { k: 's', v: 'tropa', b: 1, p: [[34.4, 46.0], [35.4, 46.85], [36.7, 46.8], [37.5, 47.1]] }],
+  marks: [{ p: [30.52, 50.45], n: 'Kiev', k: 'cap', at: 'r' }, { p: [36.23, 49.99], n: 'Kharkiv', k: 'city', at: 'r', b: 1 }, { p: [32.62, 46.64], n: 'Kherson', k: 'city', at: 'l', b: 1 }, { p: [30.21, 50.55], n: 'Bucha', k: 'battle', at: 'l', b: 2 }]
+ },
+ {
+  tt: [2022, 2025], y: '2022–2025', t: 'Quem não decidiu a guerra', nopin: 1,
+  beats: [
+   { t: 'Mariupol, um porto no mar de Azov, ficou cercada por quase três meses. Em março de 2022, uma bomba atingiu o teatro da cidade, onde centenas de civis se abrigavam. Do lado de fora, estava escrito no chão, em russo: “crianças”.', cam: [37.55, 47.1, 40], at: [37.55, 47.1], s: 'r', img: { i: 0 } },
+   { t: 'Grande parte da cidade foi destruída. Ninguém sabe ao certo quantos moradores morreram ali; as estimativas falam em milhares.', at: [37.55, 47.1], s: 'r', img: { off: 1 } },
+   { np: 1, t: 'Milhões fugiram. Segundo a agência da ONU para refugiados, mais de 6 milhões de ucranianos viviam como refugiados em outros países, a maioria mulheres e crianças: os homens de 18 a 60 anos foram proibidos de sair.', cam: [28, 50, 7], at: [22.77, 49.78], s: 'l', img: { i: 1 } },
+   { t: 'A ONU confirmou a morte de mais de 13 mil civis até 2025 e diz que o número real é maior. Em 2023, o Tribunal Penal Internacional pediu a prisão de Putin pela deportação de crianças ucranianas para a Rússia.', at: [30.52, 50.45], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/ucrania/mariupol.jpg', fr: 'foto', tl: 'O teatro de Mariupol', c: 'O teatro de Mariupol, destruído por um bombardeio em 16 de março de 2022.', a: 'Administração Militar Regional de Donetsk, 2022 · CC BY 4.0, via Wikimedia Commons' }, { f: 'img/ucrania/refugiados.jpg', fr: 'foto', tl: 'Refugiados na Polônia', c: 'Refugiados ucranianos comem perto da estação de Przemyśl, na Polônia, em 8 de março de 2022.', a: 'Pakkin Leung, 2022 · CC BY 4.0, via Wikimedia Commons' }],
+  cam: [37.55, 47.1, 40],
+  lines: [{ k: 'w', n: 'Fuga de refugiados', v: 'pe', at: .5, b: 2, p: [[30.52, 50.45], [26.5, 50.0], [24.03, 49.84], [22.77, 49.78]] }],
+  marks: [{ p: [37.55, 47.1], n: 'Mariupol', k: 'battle', at: 'r' }, { p: [22.77, 49.78], n: 'Przemyśl, Polônia', k: 'city', at: 'l', b: 2 }, { p: [30.52, 50.45], n: 'Kiev', k: 'cap', at: 'r', b: 2 }]
+ },
+ {
+  tt: [2022, 2025], y: '2022–2025', t: 'Uma linha que quase não se move', nopin: 1,
+  beats: [
+   { t: 'No fim de 2022, contra-ataques ucranianos retomaram a região de Kharkiv e a cidade de Kherson. Mesmo assim, a Rússia declarou anexadas quatro regiões que não controlava por inteiro: Donetsk, Luhansk, Zaporíjia e Kherson.', cam: [34.5, 48.2, 9], at: [36.6, 49.4], s: 'r' },
+   { t: 'Em 2023, uma ofensiva ucraniana fracassou. A barragem de Nova Kakhovka, nas mãos dos russos, foi destruída e inundou cidades rio abaixo. A Ucrânia e vários investigadores culpam a Rússia, que nega.', at: [33.37, 46.78], s: 'l', img: { i: 0 } },
+   { np: 1, t: 'A luta virou uma guerra de trincheiras e de [[drones|pequenos aviões sem piloto, controlados a distância]]. Em 2024 e 2025, a Rússia avançou devagar no Donbas, com perdas enormes. No fim de 2025, controlava cerca de um quinto da Ucrânia.', at: [37.6, 48.3], s: 'r', img: { off: 1 } },
+   { t: 'No mar Negro, a Ucrânia afastou a frota russa com drones e mísseis, e os navios de grãos voltaram a sair de Odessa. O trigo e o milho ucranianos alimentam países da África e da Ásia.', at: [30.73, 46.48], s: 'l' }
+  ],
+  img: [{ f: 'img/ucrania/kherson.jpg', fr: 'foto', tl: 'Kherson inundada', c: 'O rio Dnipro inundando Kherson em 7 de junho de 2023, um dia depois da destruição da barragem de Nova Kakhovka. A ponte já estava destruída desde o ano anterior.', a: 'Dmytro Zavtonov, ArmiyaInform, 2023 · CC BY 4.0, via Wikimedia Commons' }],
+  cam: [34.5, 48.2, 9],
+  zones: [{ poly: OCUPADO25, k: 's', n: 'Áreas controladas pela Rússia, fim de 2025 (aproximado)', lab: [37.4, 45.95], b: 2 }],
+  lines: [{ k: 'w', n: 'Contra-ataque de Kharkiv', v: 'tropa', at: .5, p: [[36.4, 49.6], [37.2, 49.6], [37.8, 49.1]] }, { k: 'w', n: 'Retomada de Kherson', v: 'tropa', at: .15, p: [[33.6, 47.4], [33.1, 47.0], [32.62, 46.64]] }],
+  marks: [{ p: [36.23, 49.99], n: 'Kharkiv', k: 'city', at: 'l' }, { p: [32.62, 46.64], n: 'Kherson', k: 'city', at: 'l' }, { p: [33.37, 46.78], n: 'Barragem de Nova Kakhovka', k: 'battle', at: 'r', b: 1 }, { p: [30.73, 46.48], n: 'Odessa', k: 'city', at: 'l', b: 3 }]
+ },
+ {
+  kind: 'epi', y: '2025', t: 'Uma paz difícil',
+  beats: [
+   { t: 'Em 2025, o novo governo dos Estados Unidos pressionou por um acordo. Houve conversas e até um encontro de Putin com o presidente americano Donald Trump, no Alasca, em agosto. Até o fim do ano, a guerra continuava.', cam: [33, 48.6, 9], at: [32, 48.6], s: 'r' },
+   { t: 'A Rússia queria ficar com as terras que tomou e que a Ucrânia nunca entrasse na OTAN. A Ucrânia não aceitava entregar o próprio território e pedia garantias de que não seria invadida de novo.', at: [36.5, 47.8], s: 'r' },
+   { ask: 1 },
+   { np: 1, t: 'Segundo o governo russo, a causa foi a aproximação da Ucrânia com a OTAN. Para o governo ucraniano e para a maioria dos historiadores, a Rússia quis impedir que um vizinho, que Putin vê como parte da história russa, seguisse o próprio caminho rumo à Europa. A Crimeia guardava, além disso, a principal base da frota russa.', at: [34.1, 45.3], s: 'r' },
+   { t: 'E a guerra é difícil de acabar porque os dois lados querem a mesma terra e nenhum confia que um acordo será cumprido. Os ucranianos lembram que, em 1994, a Rússia prometeu respeitar as fronteiras deles.', at: [32, 48.6], s: 'r' }
+  ],
+  quiz: [
+   { q: 'O que a Ucrânia recebeu em troca de entregar as suas armas nucleares, em 1994?', o: ['Dinheiro para construir usinas', 'O compromisso da Rússia, dos Estados Unidos e do Reino Unido de respeitar as suas fronteiras', 'A entrada imediata na OTAN'], a: 1, e: 'No Memorando de Budapeste, os três países se comprometeram a respeitar as fronteiras da Ucrânia. Por isso os ucranianos desconfiam de novas promessas.' },
+   { q: 'O que levou à crise de 2014 na Ucrânia?', o: ['O presidente Yanukovych desistiu de um acordo com a União Europeia, houve meses de protestos e ele fugiu para a Rússia', 'A Ucrânia atacou a Rússia', 'Uma eleição foi cancelada por causa de uma epidemia'], a: 0, e: 'Os protestos do Maidan derrubaram o presidente. Logo depois, a Rússia tomou a Crimeia e apoiou os separatistas do Donbas.' },
+   { q: 'Por que a Crimeia é tão importante para a Rússia?', o: ['Porque tem as maiores minas de ouro da Europa', 'Porque é a única saída da Rússia para o mar', 'Porque abriga a base de Sebastopol, a principal da frota russa do mar Negro'], a: 2, e: 'A frota russa do mar Negro fica em Sebastopol desde o tempo do Império Russo; depois de 1991, ficou lá por um acordo de aluguel.' }
+  ],
+  cam: [33, 48.6, 9],
+  zones: [{ poly: OCUPADO25, k: 's', n: 'Áreas controladas pela Rússia, fim de 2025 (aproximado)', lab: [37.4, 45.95] }]
+ }
+ ]
 }
 ];
 
@@ -2770,8 +2921,6 @@ window.STORIES_SOON = [
  { id: 'chernobyl', group: 'Mundo', y0: 1986, title: 'Chernobyl', period: '26 abr. 1986', place: 'Pripyat, Ucrânia', at: [30.1, 51.39], zoom: 2500,
    lead: 'Um teste noturno numa usina nuclear soviética terminou na explosão de um reator. A nuvem radioativa cruzou a Europa, e uma cidade inteira foi abandonada.' },
  /* Geopolítica hoje */
- { id: 'ucrania', group: 'Geopolítica hoje', y0: 2022, title: 'Rússia e Ucrânia', period: '1991–hoje', place: 'Ucrânia', at: [33, 48.5], zoom: 900,
-   lead: 'Por que a Rússia anexou a Crimeia em 2014 e invadiu a Ucrânia em 2022? A resposta passa pelo fim da União Soviética, pela OTAN, pelo gás e pelo mar Negro.' },
  { id: 'ormuz', group: 'Geopolítica hoje', y0: 2019, title: 'O estreito de Ormuz', period: '1980–hoje', place: 'Golfo Pérsico', at: [56.4, 26.6], zoom: 1500,
    lead: 'Por um canal de cerca de 40 km de largura passa um quinto do petróleo do mundo. Por isso cada crise entre o Irã e os Estados Unidos mexe no preço da gasolina.' },
  { id: 'israel', group: 'Geopolítica hoje', y0: 2023, title: 'Israel e Palestina', period: '1917–hoje', place: 'Terra Santa', at: [35.0, 31.6], zoom: 2400,
