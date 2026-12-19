@@ -6727,6 +6727,110 @@ window.STORIES = [
   marks: [{ p: [117.76, 15.15], n: 'Scarborough', k: 'star', at: 'r', out: 1 }, { p: [115.87, 9.72], n: 'Second Thomas', k: 'star', at: 'r', out: 1 }, { p: [101.5, 2.8], n: 'Estreito de Malaca', k: 'town', at: 'l', b: 1, out: 3 }]
  }
  ]
+},
+/* A corrida pelo Ártico: as estimativas de petróleo e gás são do USGS (2008). A redução de distância pela Rota do Mar do Norte depende do porto de partida e de chegada. O traçado das rotas e da dorsal de Lomonosov é aproximado. Groenlândia: situação até o começo de 2026. */
+{
+ id: 'artico', cover: 'img/capas/artico.jpg', thumb: 'img/capas/artico-p.jpg', group: 'Geopolítica hoje', y0: 2025,
+ som: ['misterio', 'calmo', 'viagem', 'tenso', 'triste', 'tenso', 'calmo'],
+ title: 'A corrida pelo Ártico',
+ period: '2007–hoje',
+ place: 'Oceano Ártico',
+ lead: 'Com o gelo derretendo, rotas de navegação, petróleo e bases militares fazem o polo Norte valer cada vez mais. Até a Groenlândia virou assunto de presidentes.',
+ ask: 'Por que o derretimento do gelo fez o Ártico, um oceano gelado e quase vazio de gente, virar disputa entre grandes potências?',
+ pin: { p: [0, 90], n: 'Polo Norte' },
+ legend: { r: 'Rússia', s: 'Bases e disputas', o: 'Os outros países do Ártico' },
+ sources: 'NSIDC e NASA Earth Observatory, extensão mínima do gelo marinho (2012 e 2026); Serviço Geológico dos EUA (USGS), _Circum-Arctic Resource Appraisal_ (2008); Conselho do Ártico, Declaração de Ottawa (1996); Comissão de Limites da Plataforma Continental da ONU, pedidos da Rússia (2001, 2015), da Dinamarca (2014) e do Canadá (2019); Suprema Corte da Dinamarca, caso Thule (2003); Governo da China, _Política Ártica da China_ (2018); reportagens da AP, PBS e Axios sobre a Groenlândia (janeiro de 2026).',
+ steps: [
+ {
+  kind: 'intro', y: '2 de agosto de 2007', t: 'Uma bandeira no fundo do mar', nopin: 1,
+  beats: [
+   { t: 'Em 2 de agosto de 2007, dois minissubmarinos russos desceram mais de 4 mil metros, até o fundo do oceano Ártico, exatamente embaixo do polo Norte. Com um braço mecânico, deixaram ali uma bandeira da Rússia feita de titânio.', cam: [20, 82, 2.2], at: [0, 90], s: 'r' },
+   { t: 'A bandeira não dava à Rússia nenhum direito sobre o lugar, mas o recado foi entendido. O Canadá respondeu que não se estava mais no século 15, quando bastava fincar uma bandeira para tomar uma terra.', at: [0, 90], s: 'r' },
+   { ask: 1 }
+  ],
+  cam: [20, 82, 2.2],
+  hl: [{ id: 'RUS', k: 'r' }, { id: 'CAN', k: 'o', b: 1 }],
+  marks: [{ p: [0, 90], n: 'Polo Norte', k: 'star', at: 'r' }]
+ },
+ {
+  tt: [1979, 2026], y: '1979–2026', t: 'O gelo que encolhe', nopin: 1,
+  beats: [
+   { t: 'O Ártico é um oceano no topo do planeta, coberto por uma camada de gelo marinho que cresce no inverno e diminui no verão. Em volta dele ficam oito países: Rússia, Canadá, Estados Unidos, pelo Alasca, Dinamarca, pela Groenlândia, Noruega, Islândia, Suécia e Finlândia.', cam: [20, 78, 1.6], at: [0, 90], s: 'r' },
+   { t: 'Desde 1979, satélites medem o gelo. Com o aquecimento global, o gelo de setembro, o mínimo do ano, encolheu muito. O recorde negativo foi em 2012, com cerca de 3,4 milhões de quilômetros quadrados, menos da metade do que havia no começo dos anos 1980.', at: [0, 90], s: 'r', img: { i: 0 } },
+   { np: 1, t: 'Em 2026, o mínimo foi de cerca de 4,6 milhões de quilômetros quadrados, um dos mais baixos já medidos. Os 20 verões desde 2007 estão entre os 20 de menos gelo registrados. Para quem vive ali, como os povos inuítes, isso muda a caça, a pesca e as viagens sobre o gelo.', at: [0, 90], s: 'r' }
+  ],
+  img: [{ f: 'img/artico/gelo.jpg', fr: 'mapa', tl: 'O gelo em 1984 e em 2012', c: 'Comparação do gelo marinho do Ártico no mínimo de setembro: em cima, 14 de setembro de 2012, o recorde negativo; embaixo, 14 de setembro de 1984.', a: 'Jesse Allen, NASA Earth Observatory, 2012 · domínio público, via Wikimedia Commons' }],
+  cam: [20, 78, 1.6],
+  hl: [{ id: 'RUS', k: 'r' }, { id: 'CAN', k: 'o' }, { id: 'USA', k: 'o' }, { id: 'GRL', k: 'o' }, { id: 'NOR', k: 'o' }, { id: 'ISL', k: 'o' }, { id: 'SWE', k: 'o' }, { id: 'FIN', k: 'o' }]
+ },
+ {
+  tt: [2009, 2026], y: '2009–hoje', t: 'Um atalho pelo norte', nopin: 1,
+  beats: [
+   { t: 'Com menos gelo, navios conseguem passar no verão pela costa norte da Rússia, na chamada Rota do Mar do Norte. De Roterdã, na Holanda, a Yokohama, no Japão, ela é cerca de 40% mais curta que o caminho pelo canal de Suez.', cam: [80, 60, 1.1], at: [100, 78], s: 'r' },
+   { t: 'Mesmo assim, ainda é uma rota difícil: só fica aberta poucos meses por ano, muitas vezes exige um quebra-gelo na frente e tem poucos portos de socorro. Em 2026, ainda levava só uma pequena fração do comércio que passa por Suez.', at: [130, 75], s: 'r', img: { i: 0 } },
+   { np: 1, t: 'A Rússia tem a maior frota de quebra-gelos do mundo, incluindo navios movidos a energia nuclear. Na península de Yamal, abriu em 2017 uma grande usina de gás liquefeito, em Sabetta, que manda gás por essa rota para a Europa e a Ásia.', cam: [60, 72, 3], at: [72.05, 71.27], s: 'r' }
+  ],
+  img: [{ f: 'img/artico/quebragelo.jpg', fr: 'foto', tl: 'Quebra-gelo no polo Norte', c: 'O quebra-gelo nuclear russo 50 Let Pobedy, “50 anos da Vitória”, parado sobre o gelo no polo Norte, em 2015, numa viagem com turistas.', a: 'Christopher Michel, 2015 · CC BY 3.0, via Wikimedia Commons' }],
+  cam: [80, 60, 1.1],
+  lines: [{ k: 'r', n: 'Rota do Mar do Norte', v: 'vapor', at: .45, p: [[4.48, 51.92], [5, 62], [15, 70.5], [33, 71], [55, 74], [75, 75.5], [100, 78], [130, 75], [160, 71.5], [-175, 67.5], [-169, 65.8], [-172, 60], [165, 52], [150, 43], [139.64, 35.44]] }, { k: 'o', n: 'Pelo canal de Suez', v: 'vapor', at: .55, out: 2, p: [[4.48, 51.92], [-5, 48], [-9.5, 38.5], [-5.6, 36], [12, 37.5], [32.3, 31.3], [32.55, 30], [38, 20], [43.4, 12.6], [52, 12], [73, 7], [80.5, 5.8], [95, 5.5], [103.8, 1.3], [110, 10], [122, 24], [139.64, 35.44]] }],
+  marks: [{ p: [4.48, 51.92], n: 'Roterdã', k: 'city', at: 'l', out: 2 }, { p: [139.64, 35.44], n: 'Yokohama', k: 'city', at: 'r', out: 2 }, { p: [72.05, 71.27], n: 'Sabetta', k: 'town', at: 'r', b: 2 }]
+ },
+ {
+  tt: [2001, 2026], y: '2001–hoje', t: 'De quem é o fundo do mar?', nopin: 1,
+  beats: [
+   { t: 'Pela convenção da ONU sobre o Direito do Mar, cada país pode explorar o fundo do mar até 200 milhas náuticas da costa, e mais longe se provar que ali continua a sua plataforma continental, a borda submersa do continente.', cam: [20, 82, 2.2], at: [0, 90], s: 'r' },
+   { t: 'No meio do Ártico passa a dorsal de Lomonosov, uma cordilheira submarina que vai da Sibéria até perto da Groenlândia e do Canadá. Rússia, Dinamarca e Canadá pediram à ONU para estendê-la como parte do seu território submarino. Os três pedidos chegam ao polo Norte.', at: [0, 88], s: 'r' },
+   { np: 1, t: 'O interesse é grande: em 2008, o Serviço Geológico dos EUA estimou que o Ártico pode guardar cerca de 13% do petróleo e 30% do gás natural ainda não descobertos do mundo, a maior parte em águas perto da costa.', at: [72, 74], s: 'r' }
+  ],
+  cam: [20, 82, 2.2],
+  hl: [{ id: 'RUS', k: 'r' }, { id: 'GRL', k: 'o' }, { id: 'CAN', k: 'o' }],
+  lines: [{ k: 'd', n: 'Dorsal de Lomonosov (aprox.)', arrow: false, at: .3, b: 1, p: [[142, 80.5], [150, 83], [170, 86], [0, 89.5], [-60, 86.5], [-70, 84.5]] }],
+  zones: [{ c: [72, 74], r: 4, k: 'o', n: 'Gás de Yamal e do mar de Kara', b: 2 }],
+  marks: [{ p: [0, 90], n: 'Polo Norte', k: 'star', at: 'r' }]
+ },
+ {
+  tt: [1951, 2003], y: '1951–2003', t: 'Os que tiveram de sair', nopin: 1,
+  beats: [
+   { t: 'O Ártico também é lugar de bases militares. Em 1951, durante a Guerra Fria, os Estados Unidos construíram, com permissão da Dinamarca, a base aérea de Thule, no noroeste da Groenlândia. Ela fica no caminho mais curto entre a Rússia e os Estados Unidos, por cima do polo.', cam: [-60, 76, 6], at: [-68.7, 76.53], s: 'r', img: { i: 0 } },
+   { t: 'Ali perto vivia o povo inuíte inughuit, no povoado de Uummannaq. Em maio de 1953, para ampliar a base, as autoridades dinamarquesas mandaram as 27 famílias saírem em poucos dias. Elas foram levadas para Qaanaaq, cerca de 100 quilômetros ao norte, onde no começo viveram em barracas.', cam: [-68.5, 77, 22], at: [-69.23, 77.47], s: 'r' },
+   { np: 1, t: 'Em 2003, a Suprema Corte da Dinamarca reconheceu que a remoção foi uma grave injustiça e mandou pagar indenizações pequenas. Em 1999, o governo dinamarquês já tinha pedido desculpas. A base, chamada hoje Pituffik, continua em funcionamento.', at: [-68.7, 76.53], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/artico/thule.jpg', fr: 'foto', tl: 'A base de Thule', c: 'Vista aérea da base de Thule, hoje Pituffik, no noroeste da Groenlândia, em 1989, com a pista de pouso e o fiorde ao fundo.', a: 'Lee E. Schading, Força Aérea dos EUA, 1989 · domínio público, via Wikimedia Commons' }],
+  cam: [-60, 76, 6],
+  hl: [{ id: 'GRL', k: 'o' }],
+  lines: [{ k: 'o', n: 'Famílias levadas, 1953', v: 'pe', at: .5, b: 1, p: [[-68.9, 76.55], [-69.6, 77.0], [-69.23, 77.47]] }],
+  marks: [{ p: [-68.7, 76.53], n: 'Base de Thule (Pituffik)', k: 'star', at: 'r' }, { p: [-69.23, 77.47], n: 'Qaanaaq', k: 'town', at: 'r', b: 1 }]
+ },
+ {
+  tt: [2010, 2026], y: '2010–2026', t: 'Soldados e presidentes', nopin: 1,
+  beats: [
+   { t: 'Nos anos 2010, a Rússia reabriu e modernizou bases da época soviética no Ártico, como nas ilhas Francisco José e na Nova Sibéria. Perto de Murmansk, em Severomorsk, fica a Frota do Norte, a mais poderosa da marinha russa, com submarinos nucleares.', cam: [60, 75, 2.4], at: [33.42, 69.07], s: 'r' },
+   { t: 'Depois da invasão russa da Ucrânia, a Finlândia, em 2023, e a Suécia, em 2024, entraram na Otan, a aliança militar ocidental. Hoje, sete dos oito países do Ártico estão na Otan; só a Rússia não está. A China, que se diz um país “quase ártico”, quer usar as novas rotas e investir na região.', cam: [20, 75, 1.6], at: [26, 64], s: 'r' },
+   { np: 1, t: 'Em 2019, o presidente americano Donald Trump propôs comprar a Groenlândia. Em 2025 e 2026, voltou a dizer que os Estados Unidos precisavam controlá-la. Groenlândia e Dinamarca responderam que a ilha não está à venda; em janeiro de 2026, os três criaram um grupo para negociar.', cam: [-45, 70, 3], at: [-51.72, 64.18], s: 'r', img: { i: 0 } }
+  ],
+  img: [{ f: 'img/artico/nuuk.jpg', fr: 'foto', tl: 'Nuuk', c: 'O porto de Nuuk, a capital da Groenlândia, em 2010.', a: 'Algkalv, 2010 · CC BY-SA 3.0, via Wikimedia Commons' }],
+  cam: [60, 75, 2.4],
+  hl: [{ id: 'RUS', k: 'r', out: 1 }, { id: 'FIN', k: 'o', b: 1, out: 2 }, { id: 'SWE', k: 'o', b: 1, out: 2 }, { id: 'GRL', k: 'o', b: 2 }],
+  marks: [{ p: [33.42, 69.07], n: 'Severomorsk', k: 'star', at: 'r', out: 1 }, { p: [52, 80.6], n: 'Ilhas Francisco José', k: 'star', at: 'r', out: 1 }, { p: [139, 75.3], n: 'Nova Sibéria', k: 'star', at: 'r', out: 1 }, { p: [-51.72, 64.18], n: 'Nuuk', k: 'cap', at: 'r', b: 2 }, { p: [-68.7, 76.53], n: 'Pituffik', k: 'star', at: 'r', b: 2 }]
+ },
+ {
+  kind: 'epi', y: 'hoje', t: 'Um oceano que se abre', nopin: 1,
+  beats: [
+   { t: 'Desde 1996, os oito países do Ártico conversam no Conselho do Ártico, junto com representantes dos povos indígenas, sobre meio ambiente e salvamento no mar. Mas, depois da invasão da Ucrânia, em 2022, os encontros com a Rússia ficaram quase parados.', cam: [20, 78, 1.6], at: [0, 90], s: 'r' },
+   { ask: 1 },
+   { np: 1, t: 'Enquanto estava coberto de gelo, o Ártico era difícil de atravessar e de explorar. Com o derretimento, ficaram mais perto do alcance rotas mais curtas entre a Europa e a Ásia, petróleo, gás e minérios.', at: [100, 78], s: 'r' },
+   { t: 'E o polo é o caminho mais curto entre a Rússia e a América do Norte, o que o torna valioso para bases e mísseis. Por isso, potências como a Rússia, os Estados Unidos e a China disputam o Ártico, enquanto os povos que vivem ali há milhares de anos veem seu mundo mudar.', at: [0, 90], s: 'r' }
+  ],
+  quiz: [
+   { q: 'Por que o derretimento do gelo aumentou o interesse pelo Ártico?', o: ['Porque abriu rotas de navios mais curtas e facilitou chegar a petróleo, gás e minérios', 'Porque o Ártico virou um continente', 'Porque acabou o inverno no polo'], a: 0, e: 'A Rota do Mar do Norte é cerca de 40% mais curta entre Roterdã e Yokohama.' },
+   { q: 'Por que Rússia, Dinamarca e Canadá disputam o fundo do mar perto do polo Norte?', o: ['Porque ali há grandes cidades', 'Porque cada um diz que a dorsal de Lomonosov é continuação da sua plataforma continental', 'Porque o polo é uma ilha'], a: 1, e: 'Pela convenção da ONU, a plataforma continental pode estender os direitos de um país além das 200 milhas.' },
+   { q: 'Por que os inughuit tiveram de deixar Uummannaq em 1953?', o: ['Por causa de uma tempestade', 'Porque o gelo derreteu', 'Porque as autoridades dinamarquesas os removeram para ampliar a base americana de Thule'], a: 2, e: 'Em 2003, a Suprema Corte da Dinamarca reconheceu a injustiça.' }
+  ],
+  cam: [20, 78, 1.6],
+  hl: [{ id: 'RUS', k: 'r' }, { id: 'CAN', k: 'o' }, { id: 'USA', k: 'o' }, { id: 'GRL', k: 'o' }, { id: 'NOR', k: 'o' }, { id: 'ISL', k: 'o' }, { id: 'SWE', k: 'o' }, { id: 'FIN', k: 'o' }],
+  marks: [{ p: [0, 90], n: 'Polo Norte', k: 'star', at: 'r' }]
+ }
+ ]
 }
 ];
 
@@ -6737,6 +6841,4 @@ window.STORIES_SOON = [
  /* Rondônia */
  /* Mundo */
  /* Geopolítica hoje */
- { id: 'artico', group: 'Geopolítica hoje', y0: 2025, title: 'A corrida pelo Ártico', period: '2007–hoje', place: 'Oceano Ártico', at: [0, 80], zoom: 400,
-   lead: 'Com o gelo derretendo, rotas de navegação, petróleo e bases militares fazem o polo Norte valer cada vez mais. Até a Groenlândia virou assunto de presidentes.' }
 ];

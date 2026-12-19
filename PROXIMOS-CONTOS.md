@@ -90,3 +90,4 @@ Os contos são feitos nesta ordem. Ao terminar um, ele sai do "Em breve" (`STORI
 - A BR-364 e a corrida para Rondônia (`br364`)
 - Do Território do Guaporé ao estado (`estado`)
 - O mar do Sul da China (`marsul`)
+- A corrida pelo Ártico (`artico`)
