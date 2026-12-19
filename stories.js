@@ -4138,6 +4138,146 @@ window.STORIES = [
   marks: [{ p: [-72.244, 19.573], n: 'Cidadela Laferrière', k: 'church', at: 'r', out: 1 }, { p: [2.35, 48.86], n: 'Paris', k: 'cap', at: 'r', b: 1, out: 2 }, { p: [-43.2, -22.9], n: 'Rio de Janeiro', k: 'cap', at: 'r', b: 2, out: 3 }]
  }
  ]
+},
+/* Rota da Seda: o nome é do século XIX (Richthofen, 1877). Datas da viagem de Zhang Qian e da origem da peste são aproximadas. */
+{
+ id: 'seda', cover: 'img/capas/seda.jpg', thumb: 'img/capas/seda-p.jpg', group: 'Mundo', y0: -130,
+ som: ['viagem', 'calmo', 'viagem', 'misterio', 'viagem', 'calmo', 'misterio', 'epico', 'triste', 'calmo'],
+ title: 'A Rota da Seda',
+ period: 'séc. II a.C. a séc. XV',
+ place: 'Da China ao Mediterrâneo',
+ lead: 'Por mais de mil anos, caravanas levaram seda, especiarias, papel, religiões e doenças entre a China e a Europa. Marco Polo foi um de muitos viajantes.',
+ ask: 'O que viajava pela Rota da Seda, além da seda, e por que ela mudou o mundo?',
+ pin: { p: [66.97, 39.65], n: 'Samarcanda' },
+ legend: { s: 'Rotas das caravanas' },
+ sources: 'Valerie Hansen, _The Silk Road: a new history_ (2012); Peter Frankopan, _O coração do mundo: uma nova história universal a partir da Rota da Seda_ (2015); Susan Whitfield, _Silk, Slaves, and Stupas_ (2018); Étienne de la Vaissière, _Sogdian Traders_ (2005); Plínio, o Velho, _História Natural_, livro XII; M. Spyrou et al., “The source of the Black Death in fourteenth-century central Eurasia”, _Nature_ (2022).',
+ steps: [
+ {
+  kind: 'intro', y: 'séc. II a.C. a séc. XV', t: 'Uma rede de caminhos', nopin: 1,
+  beats: [
+   { t: 'A Rota da Seda não era uma estrada só. Era uma rede de caminhos por terra, com mais de 6 mil quilômetros, que ligava a China ao mar Mediterrâneo, atravessando desertos, montanhas e cidades no meio de oásis.', cam: [68, 38, 2.4], at: [66.97, 39.65], s: 'b', img: { i: 0 } },
+   { t: 'O nome foi inventado em 1877 por um geógrafo alemão, Ferdinand von Richthofen. Quem viajava por esses caminhos nunca os chamou assim.', at: [66.97, 39.65], s: 'b', img: { off: 1 } },
+   { ask: 1 }
+  ],
+  img: [{ f: 'img/seda/caravana.jpg', fr: 'mapa', tl: 'Uma caravana', c: 'Uma caravana com camelos e cavaleiros a caminho da China, desenhada no _Atlas Catalão_, um mapa-múndi feito na ilha de Maiorca em 1375.', a: 'Atribuído a Abraham Cresques, 1375 · Biblioteca Nacional da França · domínio público, via Wikimedia Commons' }],
+  cam: [68, 38, 2.4],
+  lines: [{ k: 's', n: 'Rota da Seda', v: 'pe', at: .55, p: [[108.94, 34.34], [103.8, 36.06], [94.66, 40.14], [89.19, 42.95], [82.9, 41.7], [75.99, 39.47], [71.8, 40.4], [66.97, 39.65], [62.19, 37.66], [59.6, 36.3], [51.4, 35.7], [44.36, 33.31], [36.3, 33.5], [36.16, 36.2], [28.98, 41.01]] }],
+  marks: [{ p: [108.94, 34.34], n: 'Chang’an (Xi’an)', k: 'cap', at: 'r' }, { p: [66.97, 39.65], n: 'Samarcanda', k: 'city', at: 't' }, { p: [28.98, 41.01], n: 'Constantinopla', k: 'city', at: 'l' }]
+ },
+ {
+  tt: [-1000, 600], y: 'antes da rota', t: 'O fio de uma lagarta', nopin: 1,
+  beats: [
+   { t: 'A seda é um tecido feito com o fio do casulo de uma lagarta, o bicho-da-seda, que come folhas de amoreira. Os chineses a produziam havia milhares de anos, e por muito tempo só eles sabiam fazê-la.', cam: [108, 33, 6], at: [108.94, 34.34], s: 'r', img: { i: 0 } },
+   { t: 'Era leve, macia, brilhante e cara. Vestia os ricos, servia de presente para reis estrangeiros e, na China, chegou a ser usada como dinheiro, para pagar impostos e soldados.', at: [108.94, 34.34], s: 'r', img: { off: 1 } },
+   { np: 1, t: 'O segredo saiu da China aos poucos. Segundo o historiador bizantino Procópio, no século 6 dois monges levaram ovos de bicho-da-seda escondidos até Constantinopla.', cam: [68, 38, 2.4], at: [28.98, 41.01], s: 'r' }
+  ],
+  img: [{ f: 'img/seda/bichos.jpg', fr: 'pintura', tl: 'Criando bichos-da-seda', c: 'Mulheres põem bichos-da-seda em bandejas com folhas de amoreira, num rolo chinês do século 13 que mostra cada etapa da fabricação da seda.', a: 'Atribuído a Liang Kai, século 13 · domínio público, via Wikimedia Commons' }],
+  cam: [108, 33, 6],
+  marks: [{ p: [108.94, 34.34], n: 'Chang’an', k: 'cap', at: 'r' }, { p: [28.98, 41.01], n: 'Constantinopla', k: 'city', at: 'l', b: 2 }]
+ },
+ {
+  tt: [-138, -125], y: 'c. 138–125 a.C.', hist: -1, t: 'O enviado do imperador', nopin: 1,
+  beats: [
+   { t: 'Em 138 a.C., o imperador Wu, da dinastia Han, mandou um enviado chamado Zhang Qian para o oeste. A missão era achar aliados contra os xiongnu, um povo nômade que atacava a China.', cam: [92, 38, 3.6], at: [108.94, 34.34], s: 'r', img: { i: 0 } },
+   { t: 'Zhang Qian foi capturado pelos xiongnu e ficou preso uns dez anos. Fugiu, continuou a viagem e só voltou por volta de 125 a.C. Não conseguiu aliados, mas contou sobre reinos ricos e cavalos fortes no vale de Fergana.', at: [71.8, 40.4], s: 'l', img: { off: 1 } },
+   { np: 1, t: 'A partir daí, a China passou a mandar soldados, enviados e caravanas para o oeste, e as trocas pelo caminho cresceram.', at: [94.66, 40.14], s: 'r' }
+  ],
+  img: [{ f: 'img/seda/zhang.jpg', fr: 'pintura', tl: 'A partida de Zhang Qian', c: 'Zhang Qian se despede do imperador Wu antes da viagem, numa pintura feita uns 900 anos depois na parede de uma gruta de Mogao, perto de Dunhuang.', a: 'Gruta 323 de Mogao, dinastia Tang, c. século 8 · domínio público, via Wikimedia Commons' }],
+  cam: [92, 38, 3.6],
+  lines: [{ k: 'd', n: 'Viagem de Zhang Qian', v: 'pe', at: .5, p: [[108.94, 34.34], [103.8, 36.06], [94.66, 40.14], [89.19, 42.95], [82.9, 41.7], [75.99, 39.47], [71.8, 40.4]] }],
+  marks: [{ p: [108.94, 34.34], n: 'Chang’an', k: 'cap', at: 'r' }, { p: [71.8, 40.4], n: 'Fergana', k: 'city', at: 'l', b: 1 }]
+ },
+ {
+  tt: [1, 200], y: 'séc. I–II', hist: 100, t: 'Roma e a seda', nopin: 1,
+  beats: [
+   { t: 'Na outra ponta do caminho, os romanos se apaixonaram pela seda. O escritor romano Plínio, o Velho, reclamou que o império gastava fortunas todo ano com luxos vindos do Oriente.', cam: [60, 38, 2.2], at: [12.5, 41.9], s: 'r' },
+   { t: 'Mas romanos e chineses quase nunca se encontraram. A seda passava de mão em mão: os partos, que dominavam a Pérsia, e outros povos no meio compravam e revendiam, cada um com o seu lucro.', at: [44.58, 33.09], s: 'r' },
+   { np: 1, t: 'Por isso a seda chegava a Roma muito mais cara, e cada povo sabia pouco sobre quem estava na outra ponta. Os romanos chamavam os chineses de seres, “o povo da seda”.', at: [108.94, 34.34], s: 'l' }
+  ],
+  cam: [60, 38, 2.2],
+  marks: [{ p: [12.5, 41.9], n: 'Roma', k: 'cap', at: 'r' }, { p: [44.58, 33.09], n: 'Ctesifonte (partos)', k: 'city', at: 'b', b: 1 }, { p: [108.94, 34.34], n: 'Luoyang e Chang’an (Han)', k: 'cap', at: 'l', b: 2 }]
+ },
+ {
+  tt: [100, 1400], y: 'séc. I–XIV', t: 'De oásis em oásis', nopin: 1,
+  beats: [
+   { t: 'Entre a China e a Ásia Central fica o deserto de Taklamakan, um dos mais secos do mundo. As caravanas o contornavam pelo norte ou pelo sul, de oásis em oásis, parando em cidades como Dunhuang, Turfan e Kashgar.', cam: [86, 39, 6.5], at: [83, 38.9], s: 'b' },
+   { t: 'Os camelos de duas corcovas aguentavam o frio, o calor e dias sem beber. Para o oeste iam seda e, mais tarde, porcelana e papel; para o leste, cavalos, vidro, prata, lã e especiarias da Índia.', at: [94.66, 40.14], s: 'r', img: { i: 0 } },
+   { np: 1, t: 'Quase ninguém fazia a viagem inteira: as mercadorias trocavam de dono várias vezes, de cidade em cidade. Nas paradas, os viajantes dormiam em caravançarais, grandes pousadas com um pátio onde cabiam pessoas, animais e cargas.', at: [75.99, 39.47], s: 'l', img: { i: 1 } }
+  ],
+  img: [{ f: 'img/seda/camelo.jpg', fr: 'escultura', tl: 'Um camelo de cerâmica', c: 'Camelo de duas corcovas com o seu condutor, em cerâmica colorida, feito na China por volta do ano 723 e achado em Xi’an, a antiga Chang’an.', a: 'Museu Nacional da China · foto de Gary Todd, 2011 · CC0, via Wikimedia Commons' }, { f: 'img/seda/caravancarai.jpg', fr: 'foto', tl: 'Um caravançarai', c: 'O pátio de um caravançarai em Kerman, no Irã, construído séculos depois do auge da rota, mas com o mesmo formato das pousadas mais antigas. Foto de 2016.', a: 'Bernard Gagnon, 2016 · CC BY-SA 4.0, via Wikimedia Commons' }],
+  cam: [86, 39, 6.5],
+  lines: [{ k: 's', n: 'Rota do norte', v: 'pe', at: .5, p: [[94.66, 40.14], [89.19, 42.95], [82.9, 41.7], [79.3, 41.2], [75.99, 39.47]] }, { k: 's', n: 'Rota do sul', v: 'pe', at: .5, p: [[94.66, 40.14], [88.2, 39.0], [82.7, 37.1], [79.9, 37.1], [77.3, 38.4], [75.99, 39.47]] }],
+  zones: [{ c: [83, 38.9], r: .0001, ol: 0, n: 'Deserto de Taklamakan' }],
+  marks: [{ p: [94.66, 40.14], n: 'Dunhuang', k: 'city', at: 'r' }, { p: [89.19, 42.95], n: 'Turfan', k: 'city', at: 't' }, { p: [75.99, 39.47], n: 'Kashgar', k: 'city', at: 'l' }]
+ },
+ {
+  tt: [300, 800], y: 'séc. IV–VIII', t: 'Os mercadores de Samarcanda', nopin: 1,
+  beats: [
+   { t: 'Os comerciantes mais famosos da rota eram os sogdianos, de cidades como Samarcanda e Bucara, no atual Uzbequistão. Eles formavam colônias por todo o caminho, até dentro da China.', cam: [80, 39, 3.6], at: [66.97, 39.65], s: 'r', img: { i: 0 } },
+   { t: 'Em 1907, o explorador Aurel Stein achou, perto de Dunhuang, um saco de cartas de comerciantes sogdianos do começo do século 4. Numa delas, uma mulher abandonada pelo marido em Dunhuang reclama que não tem dinheiro para voltar para casa.', at: [94.66, 40.14], s: 'r', img: { off: 1 } },
+   { np: 1, t: 'As cartas nunca chegaram: parecem ter sido perdidas ou apreendidas no caminho. Elas mostram que a rota também era feita de famílias separadas por milhares de quilômetros.', at: [94.66, 40.14], s: 'r' }
+  ],
+  img: [{ f: 'img/seda/sogdianos.jpg', fr: 'pintura', tl: 'Mercadores sogdianos', c: 'Homens que os estudiosos identificam como mercadores sogdianos, numa pintura do século 9 nas grutas budistas de Bezeklik, perto de Turfan.', a: 'Grutas de Bezeklik, século 9 · domínio público, via Wikimedia Commons' }],
+  cam: [80, 39, 3.6],
+  zones: [{ c: [65.5, 39.6], r: 1.6, k: 's', n: '' }, { c: [65.6, 37.6], r: .0001, ol: 0, n: 'SOGDIANA' }],
+  marks: [{ p: [66.97, 39.65], n: 'Samarcanda', k: 'city', at: 'r' }, { p: [64.42, 39.77], n: 'Bucara', k: 'city', at: 'l' }, { p: [94.66, 40.14], n: 'Dunhuang', k: 'city', at: 'r', b: 1 }]
+ },
+ {
+  tt: [100, 1000], y: 'séc. I–X', t: 'Viajavam também as ideias', nopin: 1,
+  beats: [
+   { t: 'Pela rota viajavam também religiões. O budismo, nascido na Índia, chegou à China levado por monges e mercadores. Perto de Dunhuang, fiéis pintaram centenas de grutas, as grutas de Mogao.', cam: [88, 33, 3.6], at: [94.8, 40.04], s: 'r' },
+   { t: 'Uma delas foi fechada por volta do ano 1000 e só foi reaberta em 1900. Lá dentro havia milhares de manuscritos e o livro impresso mais antigo com data que se conhece: o Sutra do Diamante, de 868.', at: [94.8, 40.04], s: 'r', img: { i: 0 } },
+   { np: 1, t: 'O papel, inventado na China, fez o caminho para o oeste: no século 8 já era fabricado em Samarcanda, e dali chegou ao mundo árabe e à Europa. O cristianismo e o islã, por sua vez, viajaram para o leste.', cam: [68, 38, 2.4], at: [66.97, 39.65], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/seda/sutra.jpg', fr: 'livro', tl: 'O Sutra do Diamante', c: 'O começo do Sutra do Diamante, um texto budista impresso com blocos de madeira em 868, achado numa gruta de Mogao. Está na Biblioteca Britânica.', a: 'China, 868 · Biblioteca Britânica · domínio público (CC0), via Wikimedia Commons' }],
+  cam: [88, 33, 3.6],
+  lines: [{ k: 's', n: 'Caminho do budismo', v: 'pe', at: .5, p: [[82.9, 25.3], [73.0, 33.7], [75.99, 39.47], [82.9, 41.7], [94.8, 40.04], [108.94, 34.34]] }, { k: 's', n: 'Caminho do papel', v: 'pe', at: .78, b: 2, p: [[108.94, 34.34], [94.66, 40.14], [75.99, 39.47], [66.97, 39.65], [44.36, 33.31], [36.3, 33.5]] }],
+  marks: [{ p: [82.9, 25.3], n: 'Índia', k: 'city', at: 'r' }, { p: [94.8, 40.04], n: 'Grutas de Mogao', k: 'church', at: 'r' }, { p: [66.97, 39.65], n: 'Samarcanda', k: 'city', at: 'b', b: 2 }, { p: [44.36, 33.31], n: 'Bagdá', k: 'city', at: 'b', b: 2 }]
+ },
+ {
+  tt: [1250, 1350], y: 'séc. XIII–XIV', hist: 1279, t: 'Marco Polo e os mongóis', nopin: 1,
+  beats: [
+   { t: 'No século 13, os mongóis conquistaram quase toda a rota, da China até a Rússia e a Pérsia. Com um só império no caminho, viajar ficou mais seguro do que nunca.', cam: [75, 42, 2.2], at: [102.8, 47.2], s: 'r' },
+   { t: 'Foi nessa época que o veneziano Marco Polo viajou com o pai e o tio até a corte do imperador mongol Kublai Khan, na China. Saiu de Veneza em 1271 e só voltou em 1295.', at: [116.4, 39.9], s: 'l', img: { i: 0 } },
+   { np: 1, t: 'O livro que contou a viagem fez a Europa sonhar com as riquezas do Oriente. Parte do que ele conta é discutida até hoje, mas muitas descrições batem com fontes chinesas e persas.', at: [12.33, 45.44], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/mongois/polo.jpg', fr: 'quadro', tl: 'Os Polo na corte de Kublai', c: 'Kublai Khan entrega aos irmãos Polo, pai e tio de Marco, uma placa de ouro que servia de salvo-conduto, num livro francês feito mais de cem anos depois.', a: '_Livro das Maravilhas_, c. 1410–1412 · Biblioteca Nacional da França · domínio público, via Wikimedia Commons' }],
+  cam: [75, 42, 2.2],
+  lines: [{ k: 'r', n: 'Viagem dos Polo', v: 'pe', at: .45, b: 1, p: [[12.33, 45.44], [26.5, 38.5], [36.16, 36.2], [44.0, 38.0], [56.3, 27.2], [62.19, 37.66], [66.97, 39.65], [75.99, 39.47], [94.66, 40.14], [103.8, 36.06], [116.4, 39.9]] }],
+  marks: [{ p: [116.4, 39.9], n: 'Khanbaliq (Pequim)', k: 'cap', at: 'l', b: 1 }, { p: [12.33, 45.44], n: 'Veneza', k: 'city', at: 'r', b: 1 }]
+ },
+ {
+  tt: [600, 1350], y: 'séc. VII–XIV', t: 'Pessoas e doenças', nopin: 1,
+  beats: [
+   { t: 'Pela rota também se vendiam pessoas. Contratos do século 7 achados em Turfan registram a venda de escravizados, muitas vezes meninas, de um mercador para outro.', cam: [75, 42, 2.4], at: [89.19, 42.95], s: 'r' },
+   { t: 'E os caminhos que levavam mercadorias levavam doenças. Pesquisas recentes indicam que a peste negra começou na Ásia Central, perto do lago Issyk-Kul, por volta de 1338, e seguiu as rotas de comércio para o oeste.', at: [77.3, 42.4], s: 'r', img: { off: 1 } },
+   { np: 1, t: 'Em 1346, a doença chegou ao porto de Caffa, na Crimeia, e de lá navios a levaram ao Mediterrâneo. Entre 1347 e 1351, matou de um terço à metade dos europeus.', cam: [40, 45, 2.6], at: [35.38, 45.03], s: 'r', img: { i: 0 } }
+  ],
+  img: [{ f: 'img/peste/tournai.jpg', fr: 'pintura', tl: 'Os enterros de Tournai', c: 'Moradores de Tournai, na atual Bélgica, enterram os mortos da peste, numa pintura da crônica do abade Gilles Li Muisis, que viveu a epidemia.', a: 'Autor desconhecido, c. 1350 · domínio público, via Wikimedia Commons' }],
+  cam: [75, 42, 2.4],
+  lines: [{ k: 's', n: 'Caminho da peste', v: 'pe', at: .5, b: 1, p: [[77.3, 42.4], [70, 43], [60, 45], [51.4, 46.5], [47.5, 46.3], [40, 46], [35.38, 45.03]] }, { k: 's', v: 'nau', b: 2, p: [[35.38, 45.03], [29, 41.1], [26, 38], [15.1, 37.5], [5.37, 43.3]] }],
+  marks: [{ p: [89.19, 42.95], n: 'Turfan', k: 'city', at: 'r' }, { p: [77.3, 42.4], n: 'Lago Issyk-Kul', k: 'star', at: 'b', b: 1 }, { p: [35.38, 45.03], n: 'Caffa', k: 'city', at: 'r', b: 2 }]
+ },
+ {
+  kind: 'epi', y: 'séc. XV a hoje', t: 'O fim das caravanas', nopin: 1,
+  beats: [
+   { t: 'No século 15, o Império Mongol já tinha se desfeito, e os otomanos controlavam a passagem para a Europa. Os europeus foram buscar outro caminho, pelo mar: em 1498, Vasco da Gama chegou à Índia contornando a África.', cam: [40, 20, 1.3], at: [75.78, 11.25], s: 'l' },
+   { t: 'Samarcanda continuou bela. A praça do Registão, com três grandes escolas religiosas construídas entre os séculos 15 e 17, lembra a riqueza das caravanas. Hoje, a China chama de “Nova Rota da Seda” um plano de estradas, ferrovias e portos lançado em 2013.', cam: [68, 38, 2.4], at: [66.97, 39.65], s: 'b', img: { i: 0 } },
+   { ask: 1 },
+   { np: 1, t: 'Pela Rota da Seda viajaram seda, cavalos, papel, porcelana e especiarias, mas também religiões como o budismo, pessoas escravizadas e a peste negra.', at: [66.97, 39.65], s: 'b' },
+   { t: 'Ela mudou o mundo porque, durante séculos, foi o principal laço entre civilizações que mal se conheciam: cada uma recebeu das outras coisas, ideias e também doenças.', at: [66.97, 39.65], s: 'b' }
+  ],
+  img: [{ f: 'img/seda/registao.jpg', fr: 'foto', tl: 'O Registão', c: 'A praça do Registão, em Samarcanda, no Uzbequistão, com as suas três escolas religiosas islâmicas, construídas entre 1417 e 1660. Foto de 2010.', a: 'Stomac, 2010 · CC BY-SA 2.0 FR, via Wikimedia Commons' }],
+  quiz: [
+   { q: 'Por que a seda chegava tão cara a Roma?', o: ['Porque passava pelas mãos de muitos comerciantes no caminho, e cada um ganhava a sua parte', 'Porque os romanos pagavam um imposto à China', 'Porque era levada de avião'], a: 0, e: 'Quase ninguém fazia a viagem inteira. Partos e outros povos revendiam a seda, e o preço subia a cada troca.' },
+   { q: 'Como o budismo, nascido na Índia, chegou à China?', o: ['Por um decreto do imperador romano', 'Levado por monges e mercadores que viajavam pelas rotas de comércio', 'Pelos navios de Vasco da Gama'], a: 1, e: 'As mesmas rotas que levavam mercadorias levavam pessoas e ideias. As grutas de Mogao, em Dunhuang, mostram como o budismo se espalhou.' },
+   { q: 'Por que a peste negra conseguiu ir da Ásia Central até a Europa?', o: ['Porque o vento levou a doença', 'Porque os europeus foram buscá-la', 'Porque viajou com as caravanas e os navios de comércio, que ligavam lugares muito distantes'], a: 2, e: 'A doença seguiu os caminhos do comércio até Caffa, na Crimeia, e de lá navios a levaram ao Mediterrâneo.' }
+  ],
+  cam: [40, 20, 1.3],
+  lines: [{ k: 'r', n: 'Vasco da Gama', v: 'nau', at: .5, out: 1, p: [[-9.14, 38.72], [-17, 15], [-10, -5], [5, -25], [18.5, -34.6], [32, -26], [40.5, -15], [39.7, -4], [50, 5], [75.78, 11.25]] }],
+  marks: [{ p: [75.78, 11.25], n: 'Calicute', k: 'city', at: 'r', out: 1 }, { p: [66.97, 39.65], n: 'Samarcanda', k: 'city', at: 'b', b: 1 }]
+ }
+ ]
 }
 ];
 
@@ -4161,8 +4301,6 @@ window.STORIES_SOON = [
  { id: 'br364', group: 'Rondônia', y0: 1968, title: 'A BR-364 e a corrida para Rondônia', period: '1960–1990', place: 'BR-364', at: [-61.5, -11.5], zoom: 650, route: [[[-56.1, -15.6], [-59.0, -13.5], [-60.15, -12.74], [-61.44, -11.43], [-61.95, -10.88], [-63.03, -9.91], [-63.9, -8.76]]],
    lead: 'A estrada que liga Cuiabá a Porto Velho trouxe centenas de milhares de migrantes do Sul e do Sudeste em busca de terra. Cidades surgiram em poucos anos, e a floresta recuou.' },
  /* Mundo */
- { id: 'seda', group: 'Mundo', y0: -130, title: 'A Rota da Seda', period: 'séc. II a.C. a séc. XV', place: 'Da China ao Mediterrâneo', at: [65, 38], zoom: 180, route: [[[108.94, 34.34], [94.66, 40.14], [75.99, 39.47], [66.97, 39.65], [59.6, 36.3], [44.36, 33.31], [36.3, 33.5], [28.98, 41.01]]],
-   lead: 'Por mais de mil anos, caravanas levaram seda, especiarias, papel, religiões e doenças entre a China e a Europa. Marco Polo foi um de muitos viajantes.' },
  { id: 'gilgamesh', group: 'Mundo', y0: -2700, title: 'Gilgamesh e as primeiras cidades', period: 'c. 3200–1200 a.C.', place: 'Mesopotâmia (Iraque)', at: [45.6, 31.3], zoom: 900,
    lead: 'Entre os rios Tigre e Eufrates nasceram as primeiras cidades e a escrita. Numa delas, Uruk, reinou Gilgamesh, herói da história escrita mais antiga que conhecemos.' },
  { id: 'babilonia', group: 'Mundo', y0: -587, title: 'Jerusalém e o exílio na Babilônia', period: '597–538 a.C.', place: 'De Jerusalém à Babilônia', at: [40, 32.5], zoom: 700, route: [[[35.23, 31.78], [36.7, 34.7], [38.0, 36.3], [40.1, 35.3], [44.42, 32.54]]],

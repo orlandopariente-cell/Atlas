@@ -69,3 +69,4 @@ Os contos são feitos nesta ordem. Ao terminar um, ele sai do "Em breve" (`STORI
 - Quem construiu as pirâmides (`piramides`)
 - O Dia D (`diad`)
 - Haiti: a revolta que venceu (`haiti`)
+- A Rota da Seda (`seda`)

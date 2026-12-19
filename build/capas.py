@@ -6,7 +6,7 @@ from PIL import Image
 FOCO = {
  'canudos': (.68, .5), 'cantino': (.27, .55), 'farroupilha': (.42, .5), 'paraguai': (.55, .55),
  'inconfidencia': (.42, .3), 'bandeirantes': (.35, .25), 'mamore': (.5, .5), 'rondon': (.5, .3),
- 'napoleao': (.5, .45), 'africa': (.5, .32), 'muro': (.5, .5), 'ucrania': (.5, .45), 'ormuz': (.5, .5), 'peste': (.5, .4), 'anibal': (.5, .5), 'constantinopla': (.5, .4), 'vikings': (.6, .5), 'tenochtitlan': (.5, .5), 'piramides': (.5, .6), 'diad': (.5, .55), 'haiti': (.5, .45), 'brasilia': (.5, .5), 'forte': (.5, .5),
+ 'napoleao': (.5, .45), 'africa': (.5, .32), 'muro': (.5, .5), 'ucrania': (.5, .45), 'ormuz': (.5, .5), 'peste': (.5, .4), 'anibal': (.5, .5), 'constantinopla': (.5, .4), 'vikings': (.6, .5), 'tenochtitlan': (.5, .5), 'piramides': (.5, .6), 'diad': (.5, .55), 'haiti': (.5, .45), 'seda': (.5, .4), 'brasilia': (.5, .5), 'forte': (.5, .5),
  'borracha': (.5, .4), 'magalhaes': (.64, .6), 'titanic': (.55, .45), 'alexandre': (.3, .4), 'pompeia': (.55, .5), 'mongois': (.45, .45), 'muro': (.5, .5), 'ucrania': (.5, .45), 'ormuz': (.5, .5), 'peste': (.5, .4), 'anibal': (.5, .5), 'seda': (.5, .5),
 }
 def crop(im, ratio, cx, cy):
