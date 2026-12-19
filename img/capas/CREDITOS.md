@@ -33,3 +33,4 @@ Recortes feitos com `build/capas.py` a partir de imagens do Wikimedia Commons.
 | A Rota da Seda | Caravana do _Atlas Catalão_ | Atribuído a Abraham Cresques, 1375 | domínio público |
 | Israel e Palestina | Jerusalém vista do sudeste, c. 1900 (foto) | Colônia Americana de Jerusalém | domínio público |
 | China e Taiwan | Taipé à noite, 2018 (foto) | Heeheemalu | CC BY-SA 4.0 |
+| A corrida para a Lua | Buzz Aldrin na Lua, 1969 (foto) | Neil Armstrong, NASA | domínio público |

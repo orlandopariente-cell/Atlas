@@ -72,3 +72,4 @@ Os contos são feitos nesta ordem. Ao terminar um, ele sai do "Em breve" (`STORI
 - A Rota da Seda (`seda`)
 - Israel e Palestina (`israel`)
 - China e Taiwan (`taiwan`)
+- A corrida para a Lua (`lua`)

@@ -15,7 +15,7 @@
    Nos elementos (hl, zones, lines, marks): b = beat em que aparece, out = beat em que sai, c: 1 = só no modo filme.
    hl aceita {id, k: 's'|'r'|'o'} (cor de Portugal, Castela ou outros); zones aceitam k (cor) e ol: 0 (sem contorno); img aceita fr (moldura: quadro|foto|doc|mapa|figurinha) e tl (título curto).
    zones com k: 'w' são água (cor do mar do estilo, sem contorno): para lagos que não existem mais, como o de Texcoco.
-   lines aceitam v: veículo que acompanha a ponta da seta: 'nau' | 'vapor' | 'trem' | 'tropa' | 'pe' | 'canoa' | 'aviao'.
+   lines aceitam v: veículo que acompanha a ponta da seta: 'nau' | 'vapor' | 'trem' | 'tropa' | 'pe' | 'canoa' | 'aviao' | 'foguete'.
    pin (no conto): {p:[lon,lat], n} o lugar principal, com ícone de cidade, visível em todos os capítulos;
      no capítulo: nopin: 1 esconde, pinB = beat em que aparece, pinN = outro nome, pinAt = lado do rótulo.
    lay (no conto ou no capítulo): camadas de geografia física, ['rios', 'relevo', 'clima']; a do capítulo substitui a do conto.
@@ -4569,6 +4569,146 @@ window.STORIES = [
   marks: [{ p: [116.4, 39.9], n: 'Pequim', k: 'cap', at: 'r', out: 1 }, { p: [121.56, 25.04], n: 'Taipé', k: 'cap', at: 'r', b: 1 }, { p: [120.97, 24.8], n: 'Hsinchu', k: 'star', at: 'l', b: 4 }]
  }
  ]
+},
+/* A corrida para a Lua: o globo é a Terra, então o mapa mostra de onde os foguetes partiram, onde caíram e quem acompanhou; a Lua aparece nas imagens. Artemis II (abril de 2026) conferida na web em dezembro de 2026. */
+{
+ id: 'lua', cover: 'img/capas/lua.jpg', thumb: 'img/capas/lua-p.jpg', group: 'Mundo', y0: 1969,
+ som: ['misterio', 'triste', 'tenso', 'epico', 'epico', 'misterio', 'triste', 'calmo', 'epico', 'calmo'],
+ title: 'A corrida para a Lua',
+ period: '1942–1969',
+ place: 'Baikonur e Cabo Canaveral',
+ lead: 'Em doze anos, a disputa entre Estados Unidos e União Soviética levou do primeiro satélite, o Sputnik, aos primeiros passos de um ser humano na Lua.',
+ ask: 'Por que dois países rivais disputaram a ida à Lua, e como os americanos chegaram primeiro?',
+ pin: { p: [-80.6, 28.57], n: 'Cabo Canaveral' },
+ legend: { r: 'Estados Unidos', s: 'União Soviética', o: 'Acidentes e perdas' },
+ sources: 'Andrew Chaikin, _A Man on the Moon_ (1994); Asif Siddiqi, _Challenge to Apollo: the Soviet Union and the space race_ (NASA, 2000); Michael Neufeld, _Von Braun: dreamer of space, engineer of war_ (2007); NASA History Office, cronologias das missões Mercury, Gemini e Apollo; Memorial de Mittelbau-Dora; reportagens da AP sobre a Artemis II (abril de 2026).',
+ steps: [
+ {
+  kind: 'intro', y: '20 de julho de 1969', t: 'Um passo na Lua', nopin: 1,
+  beats: [
+   { t: 'Em 20 de julho de 1969, dois americanos, Neil Armstrong e Buzz Aldrin, pousaram na Lua. Centenas de milhões de pessoas, pelo mundo todo, assistiram pela televisão às primeiras imagens.', cam: [-20, 30, 1.4], at: [-80.6, 28.57], s: 'r', img: { i: 0 } },
+   { t: 'Aquilo foi o fim de uma corrida que tinha começado doze anos antes, entre os Estados Unidos e a União Soviética, os dois países mais poderosos do mundo depois da Segunda Guerra.', at: [63.3, 45.92], s: 'r', img: { off: 1 } },
+   { ask: 1 }
+  ],
+  img: [{ f: 'img/lua/aldrin.jpg', fr: 'foto', tl: 'Um homem na Lua', c: 'Buzz Aldrin na Lua, em 20 de julho de 1969. No visor do capacete aparecem refletidos Neil Armstrong, que tirou a foto, e o módulo lunar.', a: 'Neil Armstrong, NASA, 1969 · domínio público, via Wikimedia Commons' }],
+  cam: [-20, 30, 1.4],
+  hl: [{ id: 'USA', k: 'r' }, { id: 'RUS', k: 's', b: 1 }],
+  marks: [{ p: [-80.6, 28.57], n: 'Cabo Canaveral', k: 'star', at: 'l' }, { p: [63.3, 45.92], n: 'Baikonur', k: 'star', at: 'r', b: 1 }]
+ },
+ {
+  tt: [1942, 1945], y: '1942–1945', t: 'Os foguetes de Hitler', nopin: 1,
+  beats: [
+   { t: 'Os primeiros foguetes capazes de chegar ao espaço foram feitos na Alemanha nazista, na Segunda Guerra. Em Peenemünde, no litoral do mar Báltico, engenheiros liderados por Wernher von Braun criaram o V-2, uma arma que caía sobre as cidades inimigas.', cam: [8, 52, 9], at: [13.8, 54.14], s: 'r', img: { i: 0 } },
+   { t: 'Os V-2 atingiram Londres e Antuérpia e mataram milhares de pessoas. Mas foram fabricados por prisioneiros, em túneis cavados numa montanha perto de Nordhausen. Segundo os historiadores, morreram mais pessoas construindo esses foguetes do que atingidas por eles.', at: [10.75, 51.53], s: 'r', img: { i: 1 } },
+   { np: 1, t: 'Quando a guerra acabou, em 1945, os Estados Unidos levaram von Braun e mais de cem engenheiros alemães. A União Soviética levou outros especialistas, peças e fábricas. Os dois lados queriam os foguetes.', cam: [-30, 45, 1.8], at: [-77.04, 38.9], s: 'r', img: { i: 2 } }
+  ],
+  img: [{ f: 'img/lua/v2.jpg', fr: 'foto', tl: 'Um V-2 decola', c: 'Um foguete V-2 quatro segundos depois de decolar da base de testes de Peenemünde, na Alemanha, no verão de 1943.', a: 'autor desconhecido, 1943 · Arquivo Federal da Alemanha (Bild 141-1880), CC BY-SA 3.0 DE, via Wikimedia Commons' }, { f: 'img/lua/dora.jpg', fr: 'foto', tl: 'Os túneis de Dora', c: 'Entrada de um dos túneis do complexo de Mittelbau-Dora, onde prisioneiros fabricavam peças dos foguetes, fotografada por soldados americanos em 1945.', a: 'Walter Victor, Exército dos EUA, 1945 · domínio público, via Wikimedia Commons' }, { f: 'img/lua/braun.jpg', fr: 'foto', tl: 'Wernher von Braun', c: 'Wernher von Braun em 1960, já como diretor de um centro da NASA nos Estados Unidos.', a: 'NASA, Centro Marshall, 1960 · domínio público, via Wikimedia Commons' }],
+  cam: [8, 52, 9],
+  lines: [{ k: 's', n: 'Ataques com V-2', v: 'foguete', at: .5, b: 1, out: 2, p: [[13.8, 54.14], [8, 53.2], [2.5, 52.2], [-0.13, 51.5]] }, { k: 's', v: 'foguete', b: 1, out: 2, p: [[6.3, 52.3], [5.2, 51.7], [4.4, 51.22]] }, { k: 'r', n: 'Engenheiros para os EUA', v: 'vapor', at: .5, b: 2, p: [[10.75, 51.53], [3, 50], [-20, 45], [-50, 40], [-74, 40.6]] }],
+  marks: [{ p: [13.8, 54.14], n: 'Peenemünde', k: 'star', at: 'r' }, { p: [10.75, 51.53], n: 'Mittelbau-Dora, Nordhausen', k: 'town', at: 'r', b: 1 }, { p: [-0.13, 51.5], n: 'Londres', k: 'battle', at: 'l', b: 1, out: 2 }, { p: [4.4, 51.22], n: 'Antuérpia', k: 'battle', at: 'b', b: 1, out: 2 }]
+ },
+ {
+  tt: [1957, 1957], y: '1957', hist: 1960, t: 'O bipe do Sputnik', nopin: 1,
+  beats: [
+   { t: 'Depois da guerra, Estados Unidos e União Soviética viraram rivais na Guerra Fria. Não lutavam diretamente, mas disputavam armas, aliados e prestígio. Um foguete que chegasse ao espaço também podia levar uma bomba atômica ao outro lado do mundo.', cam: [30, 50, 1.6], at: [37.62, 55.75], s: 'r' },
+   { t: 'Em 4 de outubro de 1957, os soviéticos lançaram de Baikonur, no Cazaquistão, o Sputnik, o primeiro satélite artificial: uma bola de metal com antenas que dava uma volta na Terra a cada hora e meia, emitindo um bipe que qualquer rádio captava.', cam: [63, 45, 4], at: [63.3, 45.92], s: 'r', img: { i: 0 } },
+   { np: 1, t: 'Um mês depois, o Sputnik 2 levou a cadela Laika, o primeiro animal a entrar em órbita. Ela morreu poucas horas depois do lançamento, por causa do calor. Nos Estados Unidos, o susto foi grande: os soviéticos pareciam estar na frente.', at: [63.3, 45.92], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/lua/sputnik.jpg', fr: 'foto', tl: 'O Sputnik', c: 'Uma réplica do Sputnik 1, o primeiro satélite artificial, lançado em 1957. O original tinha 58 centímetros de diâmetro.', a: 'Soyuz235 · domínio público, via Wikimedia Commons' }],
+  cam: [30, 50, 1.6],
+  hl: [{ id: 'USA', k: 'r' }],
+  marks: [{ p: [37.62, 55.75], n: 'Moscou', k: 'cap', at: 'r', out: 1 }, { p: [-77.04, 38.9], n: 'Washington', k: 'cap', at: 'r', out: 1 }, { p: [63.3, 45.92], n: 'Baikonur', k: 'star', at: 'r', b: 1 }]
+ },
+ {
+  tt: [1961, 1961], y: '12 de abril de 1961', hist: 1960, t: 'Gagarin dá a volta na Terra', nopin: 1,
+  beats: [
+   { t: 'Em 12 de abril de 1961, o soviético Iuri Gagarin, um piloto de 27 anos, foi o primeiro ser humano a ir ao espaço. A nave Vostok 1 partiu de Baikonur e deu uma volta inteira na Terra em cerca de 108 minutos.', cam: [60, 35, 1.3], at: [63.3, 45.92], s: 'r' },
+   { t: 'Gagarin voltou de paraquedas, depois de saltar da cápsula, e pousou num campo perto do rio Volga. Virou herói mundial.', cam: [52, 49, 6], at: [45.92, 51.27], s: 'r' },
+   { np: 1, t: 'Nos meses seguintes, ele visitou vários países. Em julho de 1961, esteve no Brasil, onde foi recebido por multidões e condecorado pelo presidente Jânio Quadros.', cam: [-43, -15, 2.4], at: [-43.2, -22.9], s: 'r', img: { i: 0 } }
+  ],
+  img: [{ f: 'img/lua/gagarin.jpg', fr: 'foto', tl: 'Gagarin no Brasil', c: 'Iuri Gagarin acena ao chegar ao Brasil, em 1961.', a: 'Agência Nacional, 1961 · Arquivo Nacional, domínio público, via Wikimedia Commons' }],
+  cam: [60, 35, 1.3],
+  lines: [{ k: 's', n: 'A volta de Gagarin (aproximada)', v: 'foguete', at: .3, out: 2, p: [[63.3, 45.92], [90, 54], [125, 58], [160, 50], [-170, 35], [-140, 12], [-110, -12], [-80, -35], [-55, -50], [-20, -42], [5, -20], [20, 5], [32, 28], [42, 43], [45.92, 51.27]] }],
+  marks: [{ p: [63.3, 45.92], n: 'Baikonur', k: 'star', at: 'r', out: 2 }, { p: [45.92, 51.27], n: 'Pouso de Gagarin', k: 'star', at: 'r', b: 1, out: 2 }, { p: [-43.2, -22.9], n: 'Rio de Janeiro', k: 'city', at: 'r', b: 2 }, { p: [-47.93, -15.78], n: 'Brasília', k: 'cap', at: 'r', b: 2 }]
+ },
+ {
+  tt: [1961, 1962], y: '1961–1962', t: '“Escolhemos ir à Lua”', nopin: 1,
+  beats: [
+   { t: 'Semanas depois do voo de Gagarin, em 25 de maio de 1961, o presidente americano John Kennedy pediu ao Congresso dinheiro para levar um homem à Lua antes do fim da década, e trazê-lo de volta em segurança.', cam: [-88, 33, 7], at: [-77.04, 38.9], s: 'r' },
+   { t: 'Em 1962, num discurso em Houston, no Texas, ele disse que os americanos escolhiam ir à Lua “não porque é fácil, mas porque é difícil”. Em Houston ficou o centro de controle das missões.', at: [-95.09, 29.56], s: 'l', img: { i: 0 } },
+   { np: 1, t: 'O programa Apollo chegou a reunir cerca de 400 mil pessoas, entre funcionários da NASA, a agência espacial, e de milhares de empresas. Em Huntsville, no Alabama, von Braun projetava o foguete gigante Saturno V, que partiria do cabo Canaveral, na Flórida.', at: [-86.6, 34.73], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/lua/kennedy.jpg', fr: 'foto', tl: 'Kennedy em Houston', c: 'O presidente John Kennedy discursa na Universidade Rice, em Houston, em 12 de setembro de 1962.', a: 'NASA, 1962 · domínio público, via Wikimedia Commons' }],
+  cam: [-88, 33, 7],
+  hl: [{ id: 'USA', k: 'r' }],
+  marks: [{ p: [-77.04, 38.9], n: 'Washington', k: 'cap', at: 'r' }, { p: [-95.09, 29.56], n: 'Houston, controle das missões', k: 'star', at: 'l', b: 1 }, { p: [-86.6, 34.73], n: 'Huntsville', k: 'city', at: 'l', b: 2 }, { p: [-80.6, 28.57], n: 'Cabo Canaveral', k: 'star', at: 'r', b: 2 }]
+ },
+ {
+  tt: [1963, 1966], y: '1963–1966', hist: 1960, t: 'Os soviéticos na frente', nopin: 1,
+  beats: [
+   { t: 'Os soviéticos continuaram a chegar primeiro. Em 1963, Valentina Tereshkova foi a primeira mulher no espaço. Em março de 1965, Alexei Leonov saiu da nave e flutuou no espaço, preso por um cabo, por cerca de doze minutos.', cam: [63, 45, 4], at: [63.3, 45.92], s: 'r', img: { i: 0 } },
+   { t: 'Quem comandava o programa soviético era o engenheiro Sergei Korolev, mas o nome dele era segredo de Estado. Ele morreu em janeiro de 1966, depois de uma cirurgia, e só então o mundo soube quem ele era.', at: [37.62, 55.75], s: 'r', img: { off: 1 } },
+   { np: 1, t: 'Enquanto isso, as naves americanas Gemini, com dois astronautas, treinaram as manobras necessárias para ir à Lua: ficar dias no espaço e encontrar outra nave em órbita.', cam: [-30, 40, 1.6], at: [-80.6, 28.57], s: 'r' }
+  ],
+  img: [{ f: 'img/lua/leonov.jpg', fr: 'foto', tl: 'Alexei Leonov', c: 'O cosmonauta Alexei Leonov, o primeiro a sair de uma nave no espaço, em 1965. Esta foto é de 1974.', a: 'NASA, 1974 · domínio público, via Wikimedia Commons' }],
+  cam: [63, 45, 4],
+  marks: [{ p: [63.3, 45.92], n: 'Baikonur', k: 'star', at: 'r' }, { p: [37.62, 55.75], n: 'Moscou', k: 'cap', at: 'r', b: 1 }, { p: [-80.6, 28.57], n: 'Cabo Canaveral', k: 'star', at: 'r', b: 2 }]
+ },
+ {
+  tt: [1967, 1967], y: '1967', t: 'O ano das tragédias', nopin: 1,
+  beats: [
+   { t: 'Em 27 de janeiro de 1967, num ensaio no cabo Canaveral, um incêndio tomou a cápsula da Apollo 1. Os três astronautas, Gus Grissom, Ed White e Roger Chaffee, morreram em poucos minutos. A cabine estava cheia de oxigênio puro, e a porta não abria rápido.', cam: [-80.6, 28.57, 30], at: [-80.6, 28.57], s: 'r', img: { i: 0 } },
+   { t: 'Três meses depois, em 24 de abril, a nave soviética Soyuz 1 voltava do espaço quando o paraquedas falhou. Ela caiu perto da cidade de Orsk, e o cosmonauta Vladimir Komarov morreu.', cam: [58, 50, 5], at: [59.55, 51.36], s: 'r', img: { off: 1 } },
+   { np: 1, t: 'Os dois programas pararam por mais de um ano para mudar as naves. A corrida continuou, mas ficou claro o tamanho do perigo.', cam: [-10, 40, 1.3], at: [-80.6, 28.57], s: 'r' }
+  ],
+  img: [{ f: 'img/lua/apollo1.jpg', fr: 'foto', tl: 'A tripulação da Apollo 1', c: 'Gus Grissom, Ed White e Roger Chaffee num treino dentro da cápsula, em janeiro de 1967, dias antes do incêndio.', a: 'NASA, 1967 · domínio público, via Wikimedia Commons' }],
+  cam: [-80.6, 28.57, 30],
+  marks: [{ p: [-80.6, 28.57], n: 'Apollo 1', k: 'town', at: 'r' }, { p: [59.55, 51.36], n: 'Queda da Soyuz 1', k: 'town', at: 'r', b: 1 }]
+ },
+ {
+  tt: [1968, 1968], y: 'dezembro de 1968', t: 'A Terra vista da Lua', nopin: 1,
+  beats: [
+   { t: 'Em 21 de dezembro de 1968, a Apollo 8 partiu do cabo Canaveral com três astronautas. Pela primeira vez, seres humanos saíram da órbita da Terra e viajaram até a Lua, a uns 380 mil quilômetros.', cam: [-60, 25, 1.6], at: [-80.6, 28.57], s: 'r' },
+   { t: 'Na véspera do Natal, eles deram dez voltas em torno da Lua. Numa delas, o astronauta Bill Anders fotografou a Terra surgindo no horizonte lunar. A foto, chamada “Nascer da Terra”, ficou famosa no mundo inteiro.', at: [-80.6, 28.57], s: 'r', img: { i: 0 } },
+   { np: 1, t: 'A cápsula voltou em 27 de dezembro e caiu no oceano Pacífico, onde um navio americano resgatou os astronautas. Faltava só pousar.', cam: [-160, 15, 3], at: [-165.0, 8.1], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/lua/nascerdaterra.jpg', fr: 'foto', tl: 'Nascer da Terra', c: 'A Terra surge no horizonte da Lua, numa foto de Bill Anders da Apollo 8, em 24 de dezembro de 1968.', a: 'Bill Anders, NASA, 1968 · domínio público, via Wikimedia Commons' }],
+  cam: [-60, 25, 1.6],
+  marks: [{ p: [-80.6, 28.57], n: 'Cabo Canaveral', k: 'star', at: 'l' }, { p: [-165.0, 8.1], n: 'Volta da Apollo 8', k: 'star', at: 'r', b: 2 }]
+ },
+ {
+  tt: [1969, 1969], y: '16 a 21 de julho de 1969', t: 'A Apollo 11', nopin: 1,
+  beats: [
+   { t: 'Em 16 de julho de 1969, o Saturno V, um foguete da altura de um prédio de 36 andares, decolou do cabo Canaveral com Neil Armstrong, Buzz Aldrin e Michael Collins. Quatro dias depois, chegaram à Lua.', cam: [-80.6, 28.57, 30], at: [-80.6, 28.57], s: 'r', img: { i: 0 } },
+   { t: 'Collins ficou em órbita na nave Columbia. Armstrong e Aldrin desceram no módulo lunar Eagle e pousaram numa planície chamada mar da Tranquilidade, com pouco combustível de sobra.', at: [-80.6, 28.57], s: 'r', img: { i: 1 } },
+   { np: 1, t: 'Na hora em que Armstrong desceu a escada, a Lua estava no céu da Austrália. Foram as antenas de Honeysuckle Creek e de Parkes que receberam as imagens e as mandaram para o mundo. Armstrong disse: “É um pequeno passo para um homem, um salto gigante para a humanidade.”', cam: [140, -25, 2.4], at: [148.98, -35.58], s: 'r', img: { i: 2 } }
+  ],
+  img: [{ f: 'img/lua/lancamento.jpg', fr: 'foto', tl: 'A decolagem', c: 'O foguete Saturno V decola com a Apollo 11 do cabo Canaveral, na Flórida, em 16 de julho de 1969.', a: 'NASA, 1969 · domínio público, via Wikimedia Commons' }, { f: 'img/lua/tripulacao.jpg', fr: 'foto', tl: 'Os três da Apollo 11', c: 'Neil Armstrong, Michael Collins e Buzz Aldrin, a tripulação da Apollo 11, em abril de 1969.', a: 'NASA, Centro Johnson, 1969 · domínio público, via Wikimedia Commons' }, { f: 'img/lua/pegada.jpg', fr: 'foto', tl: 'Uma pegada na Lua', c: 'Uma pegada de Buzz Aldrin no solo da Lua, em 20 de julho de 1969.', a: 'Buzz Aldrin, NASA, 1969 · domínio público, via Wikimedia Commons' }],
+  cam: [-80.6, 28.57, 30],
+  lines: [{ k: 'r', n: 'Para a Lua', v: 'foguete', at: .6, out: 2, p: [[-80.6, 28.57], [-70, 29.5], [-55, 30], [-40, 29]] }],
+  marks: [{ p: [-80.6, 28.57], n: 'Cabo Canaveral', k: 'star', at: 'l', out: 2 }, { p: [148.98, -35.58], n: 'Honeysuckle Creek', k: 'star', at: 'r', b: 2 }, { p: [148.26, -33.0], n: 'Parkes', k: 'star', at: 'r', b: 2 }]
+ },
+ {
+  kind: 'epi', y: '1969–2026', t: 'Depois da corrida', nopin: 1,
+  beats: [
+   { t: 'Em 24 de julho de 1969, a cápsula da Apollo 11 caiu no oceano Pacífico, a sudoeste do Havaí, e o porta-aviões Hornet resgatou os astronautas. Até 1972, outras cinco missões pousaram, e doze homens andaram na Lua.', cam: [-160, 15, 3], at: [-169.15, 13.32], s: 'r', img: { i: 0 } },
+   { t: 'O foguete lunar soviético, o N1, explodiu nos quatro testes, um deles em Baikonur, duas semanas antes da Apollo 11. Os soviéticos desistiram de pousar pessoas na Lua. Em 1975, uma nave americana e uma soviética se uniram em órbita, e Leonov apertou a mão dos americanos.', cam: [63, 45, 4], at: [63.3, 45.92], s: 'r', img: { off: 1 } },
+   { t: 'Em abril de 2026, depois de mais de cinquenta anos, quatro astronautas da missão americana Artemis II deram a volta na Lua e voltaram à Terra no Pacífico, perto de San Diego. A China anunciou que quer levar pessoas à Lua até 2030.', cam: [-118, 30, 6], at: [-118.0, 32.6], s: 'r', img: { i: 1 } },
+   { ask: 1 },
+   { np: 1, t: 'Estados Unidos e União Soviética disputaram a Lua por causa da Guerra Fria: chegar primeiro mostrava ao mundo qual dos dois sistemas era mais capaz, e os foguetes eram também armas.', cam: [-20, 30, 1.4], at: [-77.04, 38.9], s: 'r', img: { off: 1 } },
+   { t: 'Os soviéticos venceram as primeiras etapas, mas os americanos chegaram à Lua primeiro. Segundo os historiadores, ajudaram o enorme orçamento do Apollo, o trabalho de centenas de milhares de pessoas e o sucesso do Saturno V, enquanto o programa soviético se dividia, perdia Korolev e via o N1 falhar.', at: [-80.6, 28.57], s: 'r' }
+  ],
+  img: [{ f: 'img/lua/hornet.jpg', fr: 'foto', tl: 'A volta da Apollo 11', c: 'A cápsula da Apollo 11 é içada para o porta-aviões Hornet, no Pacífico, em 24 de julho de 1969.', a: 'NASA, 1969 · domínio público, via Wikimedia Commons' }, { f: 'img/lua/artemis.jpg', fr: 'foto', tl: 'A tripulação da Artemis II', c: 'Christina Koch, Victor Glover, Reid Wiseman e Jeremy Hansen, a tripulação da Artemis II, que deu a volta na Lua em abril de 2026.', a: 'Josh Valcarcel, NASA, 2023 · domínio público, via Wikimedia Commons' }],
+  quiz: [
+   { q: 'Por que a ida ao espaço preocupava tanto os dois países na Guerra Fria?', o: ['Porque um foguete capaz de chegar ao espaço também podia levar uma bomba atômica ao outro lado do mundo', 'Porque a Lua tinha petróleo', 'Porque o espaço era território da ONU'], a: 0, e: 'Os mesmos foguetes serviam para lançar satélites e para atacar, e o sucesso no espaço também dava prestígio.' },
+   { q: 'Por que Kennedy decidiu mandar americanos à Lua?', o: ['Porque os soviéticos já tinham pousado lá', 'Porque os soviéticos estavam na frente, com o Sputnik e Gagarin, e os Estados Unidos queriam uma vitória que todos vissem', 'Porque a NASA já tinha um foguete pronto em 1961'], a: 1, e: 'O pedido ao Congresso veio semanas depois do voo de Gagarin, quando os Estados Unidos pareciam atrás.' },
+   { q: 'Por que as imagens dos primeiros passos chegaram ao mundo pela Austrália?', o: ['Porque a NASA tinha sede lá', 'Porque Armstrong era australiano', 'Porque naquela hora a Lua estava no céu da Austrália, e as antenas de lá podiam captá-la'], a: 2, e: 'As antenas precisam “ver” a Lua; com a Terra girando, cabia a uma estação diferente em cada hora.' }
+  ],
+  cam: [-160, 15, 3],
+  marks: [{ p: [-169.15, 13.32], n: 'Volta da Apollo 11', k: 'star', at: 'r', out: 1 }, { p: [63.3, 45.92], n: 'Baikonur: explosões do N1', k: 'town', at: 'r', b: 1, out: 2 }, { p: [-118.0, 32.6], n: 'Volta da Artemis II, 2026', k: 'star', at: 'l', b: 2, out: 4 }, { p: [-77.04, 38.9], n: 'Washington', k: 'cap', at: 'r', b: 4 }, { p: [37.62, 55.75], n: 'Moscou', k: 'cap', at: 'r', b: 4 }, { p: [-80.6, 28.57], n: 'Cabo Canaveral', k: 'star', at: 'l', b: 5 }],
+  hl: [{ id: 'USA', k: 'r', b: 4 }, { id: 'RUS', k: 's', b: 4 }]
+ }
+ ]
 }
 ];
 
@@ -4604,8 +4744,6 @@ window.STORIES_SOON = [
    lead: 'Um tiro em Sarajevo arrastou as potências da Europa para uma guerra de trincheiras que matou cerca de 10 milhões de soldados e redesenhou o mapa.' },
  { id: 'india', group: 'Mundo', y0: 1947, title: 'A partilha da Índia', period: '1947', place: 'Índia e Paquistão', at: [76, 27], zoom: 650,
    lead: 'Quando os britânicos saíram, uma linha traçada em poucas semanas dividiu a Índia em dois países. Milhões de pessoas fugiram de um lado para o outro.' },
- { id: 'lua', group: 'Mundo', y0: 1969, title: 'A corrida para a Lua', period: '1957–1969', place: 'Baikonur e Cabo Canaveral', at: [-20, 38], zoom: 160,
-   lead: 'Em doze anos, a disputa entre Estados Unidos e União Soviética levou do primeiro satélite, o Sputnik, aos primeiros passos de um ser humano na Lua.' },
  { id: 'chernobyl', group: 'Mundo', y0: 1986, title: 'Chernobyl', period: '26 abr. 1986', place: 'Pripyat, Ucrânia', at: [30.1, 51.39], zoom: 2500,
    lead: 'Um teste noturno numa usina nuclear soviética terminou na explosão de um reator. A nuvem radioativa cruzou a Europa, e uma cidade inteira foi abandonada.' },
  /* Geopolítica hoje */
