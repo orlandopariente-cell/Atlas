@@ -6623,6 +6623,110 @@ window.STORIES = [
   marks: [{ p: [-63.9, -8.76], n: 'Porto Velho', k: 'cap', at: 'r' }]
  }
  ]
+},
+/* O mar do Sul da China: o traçado da linha de nove traços no mapa é aproximado. Números de mortos em 1974 e 1988 segundo fontes vietnamitas e chinesas, que variam. A área aterrada (cerca de 1.200 hectares) é a estimativa do Departamento de Defesa dos EUA (2015) e da AMTI/CSIS. */
+{
+ id: 'marsul', cover: 'img/capas/marsul.jpg', thumb: 'img/capas/marsul-p.jpg', group: 'Geopolítica hoje', y0: 2016,
+ som: ['mar', 'misterio', 'tenso', 'tenso', 'epico', 'triste', 'tenso'],
+ title: 'O mar do Sul da China',
+ period: '1947–hoje',
+ place: 'Mar do Sul da China',
+ lead: 'Uma linha de nove traços desenhada num mapa chinês reivindica quase um mar inteiro. Ilhas artificiais, pescadores e porta-aviões disputam recifes e rotas.',
+ ask: 'Por que seis países disputam recifes quase sem terra no mar do Sul da China, e por que a disputa não acaba?',
+ pin: { p: [114, 12], n: 'Mar do Sul da China' },
+ legend: { r: 'China', s: 'Choques e ataques', o: 'Os outros países' },
+ sources: 'Tribunal Arbitral sob a Convenção da ONU sobre o Direito do Mar, sentença do caso Filipinas contra China (12/7/2016); Convenção das Nações Unidas sobre o Direito do Mar (1982); Bill Hayton, _The South China Sea: The Struggle for Power in Asia_ (2014); CSIS, Asia Maritime Transparency Initiative (AMTI); Departamento de Defesa dos EUA, _Asia-Pacific Maritime Security Strategy_ (2015); CSIS ChinaPower, “How much trade transits the South China Sea?” (2017); reportagens da Reuters, Al Jazeera, USNI News e The Defense Post (2024–2026).',
+ steps: [
+ {
+  kind: 'intro', y: '12 de julho de 2016', t: 'Uma sentença em Haia', nopin: 1,
+  beats: [
+   { t: 'Em 12 de julho de 2016, em Haia, na Holanda, um tribunal internacional deu razão às Filipinas contra a China. Disse que a China não tinha base legal para reivindicar quase todo o mar do Sul da China.', cam: [60, 30, 1.2], at: [4.3, 52.08], s: 'r', img: { i: 0 } },
+   { t: 'A China não participou do processo e disse que a sentença era “nula e sem efeito”. Continuou ocupando os recifes e patrulhando o mar como antes. Para entender por quê, é preciso olhar o mapa.', cam: [114, 13, 4.2], at: [114, 12], s: 'r', img: { off: 1 } },
+   { ask: 1 }
+  ],
+  img: [{ f: 'img/marsul/haia.jpg', fr: 'foto', tl: 'O Palácio da Paz', c: 'O Palácio da Paz, em Haia, sede da Corte Permanente de Arbitragem, que organizou o tribunal do caso Filipinas contra China.', a: 'Karen Rustad Tölva, 2006 · CC BY 2.0, via Wikimedia Commons' }],
+  cam: [60, 30, 1.2],
+  hl: [{ id: 'PHL', k: 'o' }, { id: 'CHN', k: 'r' }],
+  marks: [{ p: [4.3, 52.08], n: 'Haia', k: 'city', at: 'r' }]
+ },
+ {
+  tt: [1947, 1982], y: '1947–1982', t: 'Nove traços num mapa', nopin: 1,
+  beats: [
+   { t: 'O mar do Sul da China fica entre a China, o Vietnã, as Filipinas, a Malásia, Brunei e Taiwan. No meio dele há centenas de recifes, bancos de areia e ilhotas, como as ilhas Paracel, ao norte, e as Spratly, ao sul. Quase nenhuma tem água doce.', cam: [114, 13, 4.2], at: [114, 10], s: 'r' },
+   { t: 'Em 1947, o governo da China, então da República da China, publicou um mapa com uma linha de onze traços em forma de U, quase até a costa da Malásia. Em 1949, os comunistas venceram a guerra civil e mantiveram a linha; nos anos 1950, tiraram dois traços. Ficou a “linha de nove traços”.', at: [112.3, 4], s: 'r' },
+   { np: 1, t: 'Em 1982, a ONU aprovou a Convenção sobre o Direito do Mar. Cada país passou a ter uma zona econômica exclusiva de até 200 milhas náuticas, cerca de 370 quilômetros, a partir da sua costa, onde só ele pode pescar e explorar petróleo. As zonas dos vizinhos ficam em boa parte dentro da linha chinesa.', at: [118.5, 12], s: 'r' }
+  ],
+  cam: [114, 13, 4.2],
+  hl: [{ id: 'CHN', k: 'r' }, { id: 'TWN', k: 'r' }, { id: 'VNM', k: 'o' }, { id: 'PHL', k: 'o' }, { id: 'MYS', k: 'o' }, { id: 'BRN', k: 'o' }],
+  zones: [{ c: [112.0, 16.5], r: 1.1, k: 'o', n: 'Ilhas Paracel' }, { c: [114.2, 9.8], r: 2.2, k: 'o', n: 'Ilhas Spratly' }, { c: [118.0, 12.5], r: 3.0, k: 'o', n: 'Zona das Filipinas (aprox.)', b: 2 }],
+  lines: [{ k: 'd', n: 'Linha de nove traços (aprox.)', arrow: false, at: .3, b: 1, p: [[108.4, 18.6], [109.6, 16.6], [110.3, 13.2], [109.9, 9.6], [109.6, 6.6], [112.3, 3.9], [115.4, 6.2], [117.4, 8.6], [118.9, 11.6], [119.3, 15.4], [119.9, 18.6], [121.0, 20.6]] }]
+ },
+ {
+  tt: [1974, 1995], y: '1974–1995', t: 'Recifes tomados à força', nopin: 1,
+  beats: [
+   { t: 'Em janeiro de 1974, a marinha chinesa lutou contra a do Vietnã do Sul nas ilhas Paracel. A China venceu e tomou o arquipélago inteiro. Morreram dezenas de marinheiros sul-vietnamitas. Hoje, na maior ilha, a Woody, há uma cidade administrativa chinesa e uma pista de pouso.', cam: [112.5, 13, 9], at: [112.33, 16.83], s: 'r', img: { i: 0 } },
+   { t: 'Em março de 1988, no recife Johnson Sul, nas Spratly, navios chineses atiraram contra soldados vietnamitas que estavam em pé no recife, com água pelos joelhos. Morreram 64 vietnamitas. A China ficou com seis recifes.', cam: [114.2, 10, 14], at: [114.28, 9.72], s: 'r', img: { off: 1 } },
+   { np: 1, t: 'Em 1995, as Filipinas descobriram construções chinesas no recife Mischief, a cerca de 250 quilômetros da sua ilha de Palawan, dentro da zona filipina. A China disse que eram abrigos para pescadores.', at: [115.53, 9.9], s: 'r' }
+  ],
+  img: [{ f: 'img/marsul/paracel.jpg', fr: 'mapa', tl: 'A batalha das Paracel', c: 'Mapa das ilhas Paracel com o lugar da batalha de 1974 entre as marinhas da China e do Vietnã do Sul.', a: 'STSC, a partir de mapa da CIA, 2015 · domínio público, via Wikimedia Commons' }],
+  cam: [112.5, 13, 9],
+  marks: [{ p: [112.33, 16.83], n: 'Batalha das Paracel, 1974', k: 'battle', at: 'r', out: 1 }, { p: [114.28, 9.72], n: 'Johnson Sul, 1988', k: 'battle', at: 'r', b: 1 }, { p: [115.53, 9.9], n: 'Mischief, 1995', k: 'star', at: 'r', b: 2 }, { p: [118.7, 9.7], n: 'Palawan', k: 'town', at: 'r', b: 2 }]
+ },
+ {
+  tt: [2012, 2016], y: '2012–2016', t: 'Scarborough e o tribunal', nopin: 1,
+  beats: [
+   { t: 'Em abril de 2012, um navio da marinha filipina tentou prender pescadores chineses no banco de Scarborough, um atol a cerca de 220 quilômetros da ilha filipina de Luzon. Navios do governo chinês chegaram para impedir. Depois de dois meses de impasse, os filipinos saíram; os chineses ficaram.', cam: [117.7, 15, 14], at: [117.76, 15.15], s: 'r', img: { i: 0 } },
+   { t: 'Desde então, a guarda costeira chinesa controla a entrada do atol, e pescadores filipinos que tiravam dali o seu sustento passaram a ser expulsos, às vezes com canhões de água.', at: [117.76, 15.15], s: 'r' },
+   { np: 1, t: 'Em 2013, as Filipinas levaram o caso a um tribunal arbitral previsto na convenção da ONU, em Haia. Em 2016, os juízes decidiram que a linha de nove traços não tinha base legal e que recifes como o Mischief ficavam na zona filipina. A sentença é obrigatória, mas não há nenhuma força para fazê-la cumprir.', cam: [117, 12.5, 7], at: [115.53, 9.9], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/marsul/scarborough.jpg', fr: 'foto', tl: 'O banco de Scarborough', c: 'O banco de Scarborough fotografado da Estação Espacial Internacional em 2015: um anel de recifes com uma lagoa no meio.', a: 'NASA, Expedição 45 da Estação Espacial Internacional, 2015 · domínio público, via Wikimedia Commons' }],
+  cam: [117.7, 15, 14],
+  marks: [{ p: [117.76, 15.15], n: 'Banco de Scarborough', k: 'star', at: 'r' }, { p: [120.98, 14.6], n: 'Manila', k: 'cap', at: 'r' }, { p: [115.53, 9.9], n: 'Mischief', k: 'star', at: 'l', b: 2 }],
+  zones: [{ c: [118.0, 12.5], r: 3.0, k: 'o', n: 'Zona das Filipinas (aprox.)', b: 2 }]
+ },
+ {
+  tt: [2013, 2018], y: '2013–2018', t: 'Ilhas feitas de areia', nopin: 1,
+  beats: [
+   { t: 'Ao mesmo tempo, a China começou a construir ilhas artificiais nas Spratly. Dragas sugavam areia e coral do fundo do mar e despejavam sobre os recifes. Em cerca de três anos, criou cerca de 1.200 hectares de terra nova, segundo os Estados Unidos.', cam: [114.2, 10, 12], at: [114.08, 10.92], s: 'r', img: { i: 0 } },
+   { t: 'Nos recifes Fiery Cross, Subi e Mischief surgiram pistas de pouso de cerca de 3 quilômetros, portos, radares e hangares. O presidente chinês, Xi Jinping, disse em 2015 que a China não pretendia militarizar as ilhas. Depois, chegaram mísseis e aviões militares.', at: [112.89, 9.55], s: 'r' },
+   { np: 1, t: 'O Vietnã também aterrou recifes que ocupa, em escala menor. Os Estados Unidos passaram a enviar navios de guerra perto das ilhas, em “operações de liberdade de navegação”, para mostrar que não reconhecem aquelas águas como chinesas.', at: [114, 8], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/marsul/subi.jpg', fr: 'foto', tl: 'Recife Subi, 2015', c: 'O recife Subi, nas Spratly, em maio de 2015, durante a construção da ilha artificial chinesa: as dragas trabalham na lagoa e a areia branca já cobre o recife.', a: 'Marinha dos EUA, 2015 · domínio público, via Wikimedia Commons' }],
+  cam: [114.2, 10, 12],
+  marks: [{ p: [114.08, 10.92], n: 'Subi', k: 'star', at: 'r' }, { p: [112.89, 9.55], n: 'Fiery Cross', k: 'star', at: 'l' }, { p: [115.53, 9.9], n: 'Mischief', k: 'star', at: 'r' }]
+ },
+ {
+  tt: [1999, 2026], y: 'os pescadores e os marinheiros', t: 'Quem vive no meio da briga', nopin: 1,
+  beats: [
+   { t: 'Quem mais sofre com a disputa são pescadores, que não decidiram nada. Em junho de 2019, no banco Reed, um barco chinês bateu num pequeno barco de pesca filipino, que afundou. Os 22 pescadores ficaram horas na água até serem resgatados por pescadores vietnamitas.', cam: [116, 11, 10], at: [116.83, 11.42], s: 'r' },
+   { t: 'Pescadores vietnamitas também tiveram barcos afundados ou apreendidos perto das Paracel. Muitas famílias de pescadores dos dois países pescam ali há gerações.', at: [112.0, 16.5], s: 'r' },
+   { np: 1, t: 'No banco Second Thomas, as Filipinas encalharam de propósito, em 1999, um velho navio de guerra, o Sierra Madre. Um pequeno grupo de fuzileiros vive nele até hoje. Barcos levam comida e água, e a guarda costeira chinesa tenta bloquear. Em junho de 2024, num desses choques, um marinheiro filipino perdeu um dedo.', cam: [115.9, 9.7, 18], at: [115.87, 9.72], s: 'r', img: { i: 0 } }
+  ],
+  img: [{ f: 'img/marsul/sierra.jpg', fr: 'foto', tl: 'O Sierra Madre', c: 'A bandeira das Filipinas no navio Sierra Madre, encalhado no banco Second Thomas, em 2017.', a: 'Marinha das Filipinas, 2017 · domínio público, via Wikimedia Commons' }],
+  cam: [116, 11, 10],
+  marks: [{ p: [116.83, 11.42], n: 'Banco Reed, 2019', k: 'battle', at: 'r', out: 2 }, { p: [112.0, 16.5], n: 'Paracel', k: 'star', at: 'r', b: 1, out: 2 }, { p: [115.87, 9.72], n: 'Second Thomas', k: 'battle', at: 'r', b: 2 }]
+ },
+ {
+  kind: 'epi', y: 'hoje', t: 'Um mar disputado', nopin: 1,
+  beats: [
+   { t: 'Em 2025 e 2026, os choques continuaram: canhões de água, colisões entre navios e exercícios militares chineses perto de Scarborough. Em dezembro de 2026, as Forças Armadas filipinas relataram dezenas de navios chineses parados em recifes da sua zona.', cam: [116, 12, 6], at: [117.76, 15.15], s: 'r', img: { i: 0 } },
+   { t: 'O que está em jogo não é a terra dos recifes. Por esse mar passa, segundo estimativas, cerca de um terço do comércio marítimo do mundo, inclusive o petróleo que vai para a China, o Japão e a Coreia. Embaixo dele pode haver petróleo e gás, e suas águas estão entre as mais pescadas do planeta.', cam: [112, 12, 2.6], at: [101.5, 2.8], s: 'r', img: { off: 1 } },
+   { ask: 1 },
+   { np: 1, t: 'Seis governos disputam os recifes porque quem é dono de uma ilha pode reclamar o mar em volta: pesca, petróleo, gás e controle de uma das rotas de navios mais movimentadas do mundo.', cam: [114, 13, 4.2], at: [114, 10], s: 'r' },
+   { t: 'E a disputa não acaba porque a China, muito mais forte que os vizinhos, não aceita a sentença de 2016 e já ocupa os recifes. Os outros países não têm força para tirá-la, e os Estados Unidos, aliados das Filipinas, também não querem uma guerra.', at: [112.3, 4], s: 'r' }
+  ],
+  img: [{ f: 'img/marsul/canhao.jpg', fr: 'foto', tl: 'Canhão de água', c: 'Um navio da guarda costeira chinesa dispara um canhão de água contra um navio da guarda costeira filipina perto do banco Second Thomas, em agosto de 2023.', a: 'Guarda Costeira das Filipinas, 2023 · domínio público, via Wikimedia Commons' }],
+  quiz: [
+   { q: 'Por que os países disputam recifes onde quase não há terra nem água doce?', o: ['Porque quem é dono de uma ilha pode reclamar o mar em volta, com pesca, petróleo, gás e rotas', 'Porque os recifes têm grandes cidades', 'Porque ali se planta muito arroz'], a: 0, e: 'A convenção da ONU dá a cada país uma zona de até 200 milhas a partir da costa.' },
+   { q: 'Por que a sentença de 2016 não acabou com a disputa?', o: ['Porque o tribunal deu razão à China', 'Porque a China a rejeitou e não há força internacional para fazê-la cumprir', 'Porque as Filipinas desistiram do caso'], a: 1, e: 'A sentença é obrigatória pelo direito internacional, mas a China já ocupava os recifes.' },
+   { q: 'Por que a China construiu ilhas artificiais nas Spratly?', o: ['Para criar praias para turistas', 'Para plantar florestas', 'Para ter pistas de pouso, portos e radares que firmam o seu controle sobre o mar em volta'], a: 2, e: 'Em Fiery Cross, Subi e Mischief há pistas de cerca de 3 quilômetros.' }
+  ],
+  cam: [116, 12, 6],
+  hl: [{ id: 'CHN', k: 'r' }, { id: 'VNM', k: 'o' }, { id: 'PHL', k: 'o' }, { id: 'MYS', k: 'o' }, { id: 'BRN', k: 'o' }],
+  lines: [{ k: 'o', n: 'Rota do petróleo', v: 'vapor', at: .4, b: 1, out: 3, p: [[97, 4.5], [101.5, 2.8], [104.5, 1.4], [107, 5], [111, 10], [114.5, 17], [117.5, 21.5], [121, 26], [124, 30]] }, { k: 'd', n: 'Linha de nove traços (aprox.)', arrow: false, at: .3, b: 3, p: [[108.4, 18.6], [109.6, 16.6], [110.3, 13.2], [109.9, 9.6], [109.6, 6.6], [112.3, 3.9], [115.4, 6.2], [117.4, 8.6], [118.9, 11.6], [119.3, 15.4], [119.9, 18.6], [121.0, 20.6]] }],
+  marks: [{ p: [117.76, 15.15], n: 'Scarborough', k: 'star', at: 'r', out: 1 }, { p: [115.87, 9.72], n: 'Second Thomas', k: 'star', at: 'r', out: 1 }, { p: [101.5, 2.8], n: 'Estreito de Malaca', k: 'town', at: 'l', b: 1, out: 3 }]
+ }
+ ]
 }
 ];
 
@@ -6633,8 +6737,6 @@ window.STORIES_SOON = [
  /* Rondônia */
  /* Mundo */
  /* Geopolítica hoje */
- { id: 'marsul', group: 'Geopolítica hoje', y0: 2016, title: 'O mar do Sul da China', period: '1947–hoje', place: 'Mar do Sul da China', at: [114, 12], zoom: 700,
-   lead: 'Uma linha de nove traços desenhada num mapa chinês reivindica quase um mar inteiro. Ilhas artificiais, pescadores e porta-aviões disputam recifes e rotas.' },
  { id: 'artico', group: 'Geopolítica hoje', y0: 2025, title: 'A corrida pelo Ártico', period: '2007–hoje', place: 'Oceano Ártico', at: [0, 80], zoom: 400,
    lead: 'Com o gelo derretendo, rotas de navegação, petróleo e bases militares fazem o polo Norte valer cada vez mais. Até a Groenlândia virou assunto de presidentes.' }
 ];
