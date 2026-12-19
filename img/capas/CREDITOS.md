@@ -27,3 +27,4 @@ Recortes feitos com `build/capas.py` a partir de imagens do Wikimedia Commons.
 | A queda de Constantinopla | O cerco de Constantinopla (iluminura) | Jean Le Tavernier, depois de 1455 | domínio público |
 | Vikings na América | Leif Eriksson descobre a América (pintura) | Christian Krohg, 1893 | domínio público |
 | Tenochtitlan: astecas e espanhóis | A conquista de Tenochtitlan (pintura) | Artista desconhecido, século XVII (Biblioteca do Congresso, coleção Kislak) | domínio público |
+| Quem construiu as pirâmides | As pirâmides de Gizé (foto) | Ricardo Liberato, 2006 | CC BY-SA 2.0 |

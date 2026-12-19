@@ -3715,6 +3715,143 @@ window.STORIES = [
   marks: [{ p: [-99.133, 19.434], n: 'Cidade do México', k: 'cap', at: 'r' }, { p: [-98.24, 19.32], n: 'Tlaxcala', k: 'city', at: 'r', b: 4 }]
  }
  ]
+},
+/* Pirâmides: datas do Reino Antigo são aproximadas (variam umas décadas entre os egiptólogos). Fontes: escavações de Mark Lehner e Zahi Hawass em Gizé (vila e cemitério dos trabalhadores) e os papiros de Wadi al-Jarf, publicados por Pierre Tallet. */
+{
+ id: 'piramides', cover: 'img/capas/piramides.jpg', thumb: 'img/capas/piramides-p.jpg', group: 'Mundo', y0: -2560, lay: ['rios'],
+ som: ['misterio', 'calmo', 'viagem', 'epico', 'misterio', 'calmo', 'mar', 'tenso', 'misterio', 'calmo'],
+ title: 'Quem construiu as pirâmides',
+ period: 'c. 2600–2500 a.C.',
+ place: 'Gizé, Egito',
+ lead: 'Não foram escravos nem extraterrestres: as vilas dos trabalhadores, os diários de um barqueiro e as pedreiras contam como o Egito ergueu as maiores construções do mundo antigo.',
+ ask: 'Quem construiu as pirâmides de Gizé, e como conseguiram levantar montanhas de pedra há 4.500 anos?',
+ pin: { p: [31.134, 29.979], n: 'Gizé' },
+ legend: { s: 'Caminho das pedras' },
+ sources: 'Mark Lehner, _The Complete Pyramids_ (1997); Mark Lehner e Zahi Hawass, _Giza and the Pyramids_ (2017); Pierre Tallet, _Les papyrus de la mer Rouge I: le journal de Merer_ (2017); Heródoto, _Histórias_, livro II (c. 430 a.C.); A. Fall et al., “Sliding friction on wet and dry sand”, _Physical Review Letters_ (2014); E. Ghoneim et al., “The Egyptian pyramid chain was built along the now abandoned Ahramat Nile branch”, _Communications Earth & Environment_ (2024).',
+ steps: [
+ {
+  kind: 'intro', y: 'c. 2560 a.C.', t: 'Montanhas feitas à mão', nopin: 1,
+  beats: [
+   { t: 'Na beira do deserto, perto do Cairo, a capital do Egito, há três pirâmides enormes. Foram construídas há uns 4.500 anos, quando ainda não existiam ferro, roldanas nem rodas para carga pesada.', cam: [31.3, 29.98, 220], at: [31.134, 29.979], s: 'r', img: { i: 0 } },
+   { t: 'A maior, a de Quéops, foi a construção mais alta feita por gente durante quase 4 mil anos. Durante séculos, muita gente achou que só escravos, ou até seres de outro planeta, poderiam tê-la construído.', at: [31.134, 29.979], s: 'r', img: { off: 1 } },
+   { ask: 1 }
+  ],
+  img: [{ f: 'img/piramides/gize.jpg', fr: 'foto', tl: 'As pirâmides de Gizé', c: 'As três grandes pirâmides de Gizé: da direita para a esquerda, as de Quéops, Quéfren e Miquerinos, com três pirâmides menores na frente, em 2006.', a: 'Ricardo Liberato, 2006 · CC BY-SA 2.0, via Wikimedia Commons' }],
+  cam: [31.3, 29.98, 220],
+  marks: [{ p: [31.134, 29.979], n: 'Pirâmides de Gizé', k: 'town', at: 'l' }, { p: [31.24, 30.05], n: 'Cairo', k: 'cap', at: 'r' }]
+ },
+ {
+  tt: [-3100, -2700], y: 'c. 3100–2700 a.C.', t: 'Um rio no meio do deserto', nopin: 1,
+  beats: [
+   { t: 'O Egito é quase todo deserto. Só há vida numa faixa estreita de cada lado do rio Nilo. Todo verão, o rio enchia e cobria os campos de lama fértil; quando a água baixava, os camponeses plantavam.', cam: [31.5, 27, 5.5], at: [31.2, 27.2], s: 'r', img: { i: 0 } },
+   { t: 'Por volta de 3100 a.C., o vale foi unido sob um único rei, o faraó. Os egípcios acreditavam que ele era um intermediário entre os deuses e os homens, e que a sua vida depois da morte garantia a ordem do mundo.', at: [31.25, 29.85], s: 'r', img: { off: 1 } },
+   { np: 1, t: 'Por isso, o túmulo do faraó era a obra mais importante do reino. Os primeiros eram construções baixas e retangulares de tijolos de barro.', at: [31.25, 29.85], s: 'r' }
+  ],
+  img: [{ f: 'img/piramides/aerea1904.jpg', fr: 'foto', tl: 'Onde o verde acaba', c: 'As pirâmides vistas de um balão em 1904. Embaixo, os campos irrigados pelo Nilo; em cima, o deserto. As pirâmides ficam exatamente na fronteira entre os dois.', a: 'Eduard Spelterini, 1904 · domínio público, via Wikimedia Commons' }],
+  cam: [31.5, 27, 5.5],
+  zones: [{ c: [30.7, 27.4], r: .0001, ol: 0, n: 'Rio Nilo' }],
+  marks: [{ p: [31.25, 29.85], n: 'Mênfis, a capital', k: 'cap', at: 'r', b: 1 }]
+ },
+ {
+  tt: [-2650, -2580], y: 'c. 2650–2580 a.C.', t: 'Degraus para o céu', nopin: 1,
+  beats: [
+   { t: 'Por volta de 2650 a.C., o arquiteto Imhotep construiu para o faraó Djoser, em Saqqara, um túmulo de pedra em seis degraus, um em cima do outro. Foi a primeira grande construção de pedra do mundo.', cam: [31.18, 29.65, 90], at: [31.216, 29.871], s: 'r', img: { i: 0 } },
+   { t: 'Uns 50 anos depois, o faraó Snefru tentou fazer uma pirâmide de lados lisos. Em Meidum e em Dahshur, os construtores foram aprendendo com os erros.', at: [31.157, 29.388], s: 'r', img: { off: 1 } },
+   { np: 1, t: 'Na pirâmide Curvada, de Dahshur, a inclinação muda no meio do caminho: os construtores devem ter percebido que o ângulo era perigoso demais. Logo ao lado, Snefru fez a pirâmide Vermelha, a primeira de lados lisos que deu certo.', at: [31.206, 29.79], s: 'r', img: { i: 1 } }
+  ],
+  img: [{ f: 'img/piramides/djoser.jpg', fr: 'foto', tl: 'A pirâmide de degraus', c: 'A pirâmide de degraus de Djoser, em Saqqara, em 2007.', a: 'Charles J. Sharp, 2007 · CC BY-SA 3.0, via Wikimedia Commons' }, { f: 'img/piramides/curvada.jpg', fr: 'foto', tl: 'A pirâmide Curvada', c: 'A pirâmide Curvada de Snefru, em Dahshur, em 2012. Ela ainda tem boa parte do revestimento liso original.', a: 'Jorge Láscar, 2012 · CC BY 2.0, via Wikimedia Commons' }],
+  cam: [31.18, 29.65, 90],
+  marks: [{ p: [31.216, 29.871], n: 'Saqqara: Djoser', k: 'town', at: 'r' }, { p: [31.157, 29.388], n: 'Meidum', k: 'city', at: 'r', b: 1 }, { p: [31.206, 29.79], n: 'Dahshur: Curvada e Vermelha', k: 'city', at: 'r', b: 1 }, { p: [31.134, 29.979], n: 'Gizé', k: 'city', at: 'l', b: 2 }]
+ },
+ {
+  tt: [-2589, -2566], y: 'c. 2589–2566 a.C.', t: 'A Grande Pirâmide', nopin: 1,
+  beats: [
+   { t: 'O filho de Snefru, o faraó Khufu, que os gregos chamavam de Quéops, escolheu um planalto de rocha em Gizé, na beira do deserto. Ali foi erguida a Grande Pirâmide.', cam: [31.2, 29.97, 700], at: [31.134, 29.979], s: 'r' },
+   { t: 'Ela tinha 146 metros de altura, como um prédio de quase 50 andares, e é feita de uns 2,3 milhões de blocos de pedra, que pesam em média mais de duas toneladas cada. A base é quase um quadrado perfeito.', at: [31.134, 29.979], s: 'r' },
+   { np: 1, t: 'Curiosamente, a única estátua inteira conhecida de Quéops é uma figurinha de marfim com menos de 8 centímetros. O filho dele, Quéfren, e o neto, Miquerinos, construíram as outras duas grandes pirâmides de Gizé e a Esfinge.', at: [31.134, 29.979], s: 'r', img: { i: 0 } }
+  ],
+  img: [{ f: 'img/piramides/queops.jpg', fr: 'escultura', tl: 'O pequeno Quéops', c: 'Estatueta de marfim de Quéops, com 7,5 centímetros, achada em Abidos, no sul do Egito. Está no Museu Egípcio do Cairo.', a: 'Olaf Tausch, 2019 · CC BY 3.0, via Wikimedia Commons' }],
+  cam: [31.2, 29.97, 700],
+  marks: [{ p: [31.134, 29.979], n: 'Grande Pirâmide', k: 'town', at: 'r' }]
+ },
+ {
+  tt: -430, y: 'c. 430 a.C. a hoje', t: 'A lenda dos escravos', nopin: 1,
+  beats: [
+   { t: 'Uns 2 mil anos depois de Quéops, o historiador grego Heródoto visitou o Egito. Escreveu que Quéops obrigou o povo a trabalhar para ele, em turnos de 100 mil homens, durante 20 anos. Ouviu isso de sacerdotes, muito tempo depois da obra.', cam: [27, 33, 4], at: [23.7, 37.98], s: 'r' },
+   { t: 'Séculos mais tarde, livros e filmes espalharam a imagem de multidões de escravos chicoteados. Alguns imaginaram até que os construtores eram os hebreus da Bíblia, que não menciona as pirâmides.', at: [31.134, 29.979], s: 'r', img: { i: 0 } },
+   { np: 1, t: 'Em 1990, um cavalo de turista tropeçou num muro de tijolos ao sul das pirâmides. Era um cemitério dos trabalhadores, com centenas de túmulos, enterrados com pão e cerveja para a outra vida, perto do túmulo do rei. Escravos dificilmente teriam essa honra.', cam: [31.2, 29.97, 700], at: [31.137, 29.97], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/piramides/roberts.jpg', fr: 'pintura', tl: 'O olhar dos viajantes', c: 'A Esfinge e as pirâmides, desenhadas pelo pintor escocês David Roberts em 1839, quando a Esfinge ainda estava meio enterrada na areia.', a: 'David Roberts, 1839 · domínio público, via Wikimedia Commons' }],
+  cam: [27, 33, 4],
+  marks: [{ p: [23.7, 37.98], n: 'Grécia de Heródoto', k: 'city', at: 'r', out: 2 }, { p: [31.134, 29.979], n: 'Gizé', k: 'town', at: 'r', out: 2 }, { p: [31.137, 29.97], n: 'Cemitério dos trabalhadores', k: 'church', at: 'r', b: 2 }]
+ },
+ {
+  tt: [-2589, -2500], y: 'c. 2589–2500 a.C.', t: 'A cidade dos trabalhadores', nopin: 1,
+  beats: [
+   { t: 'Perto dali, os arqueólogos Mark Lehner e Zahi Hawass escavaram a cidade onde os trabalhadores viviam. Tinha padarias, cervejarias, dormitórios e uma enorme quantidade de ossos de bois, cabras e peixes: os operários comiam bem.', cam: [31.2, 29.97, 700], at: [31.138, 29.966], s: 'r', img: { i: 0 } },
+   { t: 'Os especialistas, como pedreiros e escultores, trabalhavam o ano inteiro. Muitos outros eram camponeses convocados por turnos, uma espécie de imposto pago em trabalho. Não eram escravos, mas também não eram todos voluntários.', at: [31.138, 29.966], s: 'r', img: { off: 1 } },
+   { np: 1, t: 'O trabalho era pesado e perigoso. Os esqueletos do cemitério mostram costas gastas, ossos quebrados que foram tratados e até amputações que cicatrizaram: havia quem cuidasse dos feridos. As equipes se davam nomes como “Amigos de Quéops”, pintados nas pedras.', at: [31.137, 29.97], s: 'r' }
+  ],
+  img: [{ f: 'img/piramides/esfinge.jpg', fr: 'foto', tl: 'A Esfinge', c: 'A Esfinge de Gizé, esculpida na própria rocha do planalto, provavelmente no tempo de Quéfren, em 2023. A cidade dos trabalhadores ficava logo ao sul dela.', a: 'Petar Milošević, 2023 · CC BY-SA 4.0, via Wikimedia Commons' }],
+  cam: [31.2, 29.97, 700],
+  zones: [{ c: [31.138, 29.966], r: .004, town: 1, n: '' }],
+  marks: [{ p: [31.134, 29.979], n: 'Grande Pirâmide', k: 'town', at: 'r' }, { p: [31.14, 29.965], n: 'Cidade dos trabalhadores', k: 'city', at: 'r' }, { p: [31.135, 29.97], n: 'Cemitério', k: 'church', at: 'l', b: 2 }]
+ },
+ {
+  tt: -2563, y: 'c. 2563 a.C.', t: 'O diário de Merer', nopin: 1,
+  beats: [
+   { t: 'Em 2013, o arqueólogo francês Pierre Tallet achou, num antigo porto do mar Vermelho chamado Wadi al-Jarf, os papiros escritos mais antigos que se conhecem. Entre eles estava o diário de um inspetor chamado Merer.', cam: [31.9, 29.5, 30], at: [32.61, 28.92], s: 'r' },
+   { t: 'Merer chefiava uma equipe de uns 40 homens no 27.º ano do reinado de Quéops. Durante meses, anotou o trabalho dia a dia: buscavam blocos de calcário branco nas pedreiras de Tura, do outro lado do Nilo, e os levavam de barco até Gizé.', at: [31.29, 29.93], s: 'r', img: { i: 0 } },
+   { np: 1, t: 'Na época da cheia, a água chegava perto do planalto, e canais levavam os barcos até o pé das pirâmides. Cada viagem de ida e volta levava uns poucos dias.', cam: [31.2, 29.97, 700], at: [31.15, 29.975], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/piramides/pedreira.jpg', fr: 'foto', tl: 'As pedreiras do outro lado do rio', c: 'Galerias das pedreiras de calcário de Tura e Masara, de onde saíram os blocos brancos do revestimento da Grande Pirâmide, numa foto de 1904.', a: 'Underwood & Underwood, 1904 · CC BY-SA 2.5, via Wikimedia Commons' }],
+  cam: [31.9, 29.5, 30],
+  lines: [{ k: 's', n: 'Barcos de Merer', v: 'canoa', at: .5, b: 1, p: [[31.29, 29.93], [31.24, 29.95], [31.19, 29.965], [31.15, 29.975]] }],
+  marks: [{ p: [32.61, 28.92], n: 'Wadi al-Jarf', k: 'star', at: 'r', out: 2 }, { p: [31.29, 29.93], n: 'Pedreiras de Tura', k: 'city', at: 'r', b: 1 }, { p: [31.134, 29.979], n: 'Gizé', k: 'town', at: 'l' }]
+ },
+ {
+  tt: [-2589, -2500], y: 'c. 2589–2500 a.C.', t: 'Pedras pelo rio e pela areia', nopin: 1,
+  beats: [
+   { t: 'Os blocos comuns eram cortados ali mesmo no planalto, com ferramentas de cobre e de pedra. O granito da câmara do rei veio de Assuã, uns 800 quilômetros ao sul, descendo o Nilo em barcos.', cam: [31.8, 27, 5.5], at: [32.9, 24.09], s: 'r' },
+   { t: 'Em terra, as pedras eram arrastadas em trenós de madeira. Uma pintura de um túmulo egípcio mostra um homem jogando água na areia na frente de um trenó com uma estátua enorme. Em 2014, físicos mostraram que a areia molhada reduz o esforço à metade.', cam: [31.2, 29.97, 700], at: [31.134, 29.979], s: 'r', img: { i: 0 } },
+   { np: 1, t: 'Como os blocos subiam até o alto, ninguém sabe ao certo. A explicação mais aceita são rampas de terra e entulho, mas há várias hipóteses sobre o formato delas.', at: [31.134, 29.979], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/piramides/treno.jpg', fr: 'desenho', tl: 'Uma estátua num trenó', c: 'Cópia de uma pintura do túmulo de Djehutihotep, feita uns 600 anos depois de Quéops: dezenas de homens puxam uma estátua gigante num trenó, e um homem na frente joga água na areia.', a: 'Desenho de Percy E. Newberry, 1895 · domínio público, via Wikimedia Commons' }],
+  cam: [31.8, 27, 5.5],
+  lines: [{ k: 's', n: 'Granito de Assuã', v: 'canoa', at: .45, out: 1, p: [[32.9, 24.09], [32.6, 25.7], [32.7, 26.0], [31.9, 26.4], [31.2, 27.2], [30.8, 28.1], [31.1, 29.0], [31.2, 29.7], [31.134, 29.979]] }],
+  marks: [{ p: [32.9, 24.09], n: 'Assuã', k: 'city', at: 'r', out: 1 }, { p: [31.134, 29.979], n: 'Gizé', k: 'town', at: 'r' }]
+ },
+ {
+  tt: [-2500, 1400], y: 'depois de 2500 a.C.', t: 'O brilho perdido', nopin: 1,
+  beats: [
+   { t: 'As pirâmides não eram amareladas como hoje. Eram cobertas de blocos lisos de calcário branco e polido, que brilhavam ao sol. Só a ponta da pirâmide de Quéfren ainda guarda um pouco desse revestimento.', cam: [31.2, 29.97, 700], at: [31.131, 29.976], s: 'r', img: { i: 0 } },
+   { t: 'Dentro delas ficavam as câmaras onde deviam estar os corpos dos faraós, com riquezas. Todas foram saqueadas na Antiguidade; a múmia de Quéops nunca foi encontrada.', at: [31.134, 29.979], s: 'r', img: { off: 1 } },
+   { np: 1, t: 'Na Idade Média, muitos blocos do revestimento foram retirados para construir prédios no Cairo. Sem eles, aparecem os degraus dos blocos de dentro.', at: [31.24, 30.05], s: 'r', img: { i: 1 } }
+  ],
+  img: [{ f: 'img/piramides/quefren.jpg', fr: 'foto', tl: 'A ponta de Quéfren', c: 'A pirâmide de Quéfren, em 2008. No alto, o que resta do revestimento liso original.', a: 'Jerome Bon, 2008 · CC BY 2.0, via Wikimedia Commons' }, { f: 'img/piramides/revestimento.jpg', fr: 'foto', tl: 'Um bloco do revestimento', c: 'Um bloco do revestimento de calcário da Grande Pirâmide, hoje no Museu Britânico, em Londres.', a: 'CaptMondo, 2008 · CC BY 2.5, via Wikimedia Commons' }],
+  cam: [31.2, 29.97, 700],
+  marks: [{ p: [31.131, 29.976], n: 'Pirâmide de Quéfren', k: 'town', at: 'l' }, { p: [31.24, 30.05], n: 'Cairo', k: 'cap', at: 'r', b: 2 }]
+ },
+ {
+  kind: 'epi', y: 'hoje', t: 'A última maravilha', nopin: 1,
+  beats: [
+   { t: 'Os gregos fizeram uma lista das Sete Maravilhas do mundo antigo. A Grande Pirâmide era a mais velha delas, e é a única que ainda está de pé.', cam: [31.2, 29.97, 300], at: [31.134, 29.979], s: 'r', img: { i: 0 } },
+   { t: 'Em 2024, geólogos mostraram, com imagens de satélite, que um braço do Nilo hoje seco passava junto à linha de pirâmides do deserto. Isso ajuda a explicar por que elas foram construídas ali.', at: [31.1, 29.6], cam: [31.1, 29.6, 40], s: 'r', img: { off: 1 } },
+   { ask: 1 },
+   { np: 1, t: 'Quem construiu as pirâmides foram egípcios: alguns milhares de especialistas e dezenas de milhares de camponeses em turnos, bem alimentados e organizados em equipes, e não escravos.', cam: [31.2, 29.97, 700], at: [31.138, 29.966], s: 'r' },
+   { t: 'E conseguiram porque o Egito era um reino rico e organizado, que podia alimentar essa multidão, e porque o Nilo servia de estrada para as pedras, com barcos, canais e trenós na areia molhada.', at: [31.134, 29.979], s: 'r' }
+  ],
+  img: [{ f: 'img/piramides/aerea.jpg', fr: 'foto', tl: 'Gizé vista do alto', c: 'As pirâmides de Gizé vistas de um avião em 2008. Ao fundo, a cidade do Cairo, que cresceu até a beira do planalto.', a: 'Raimond Spekking, 2008 · CC BY-SA 4.0, via Wikimedia Commons' }],
+  quiz: [
+   { q: 'Por que os arqueólogos acham que os construtores não eram escravos?', o: ['Porque foram enterrados com honras perto das pirâmides, comiam bem e eram tratados quando se feriam', 'Porque Heródoto disse que eram voluntários', 'Porque as pirâmides foram feitas por máquinas'], a: 0, e: 'O cemitério e a cidade dos trabalhadores mostram gente organizada, alimentada e cuidada, embora muitos fossem convocados por turnos.' },
+   { q: 'Por que o diário de Merer é tão importante?', o: ['Porque mostra o mapa do interior da pirâmide', 'Porque registra, dia a dia, o transporte de pedras de Tura até Gizé pelo Nilo', 'Porque conta onde está a múmia de Quéops'], a: 1, e: 'É o papiro escrito mais antigo que se conhece, e foi escrito por alguém que trabalhou na obra de Quéops.' },
+   { q: 'Por que jogavam água na areia na frente dos trenós?', o: ['Para refrescar os trabalhadores', 'Para fazer a areia brilhar', 'Porque a areia molhada diminui o atrito e o trenó desliza com menos esforço'], a: 2, e: 'Uma pintura egípcia mostra isso, e um experimento de 2014 confirmou que a areia úmida reduz o esforço à metade.' }
+  ],
+  cam: [31.2, 29.97, 300],
+  lines: [{ k: 'w', n: 'Antigo braço do Nilo', arrow: false, at: .5, b: 1, out: 3, p: [[31.0, 29.25], [31.12, 29.45], [31.17, 29.65], [31.19, 29.8], [31.16, 29.92], [31.13, 30.0]] }],
+  marks: [{ p: [31.134, 29.979], n: 'Gizé', k: 'town', at: 'r' }, { p: [31.216, 29.871], n: 'Saqqara', k: 'city', at: 'r', b: 1, out: 3 }, { p: [31.206, 29.79], n: 'Dahshur', k: 'city', at: 'r', b: 1, out: 3 }, { p: [31.157, 29.388], n: 'Meidum', k: 'city', at: 'r', b: 1, out: 3 }]
+ }
+ ]
 }
 ];
 
@@ -3742,8 +3879,6 @@ window.STORIES_SOON = [
    lead: 'Por mais de mil anos, caravanas levaram seda, especiarias, papel, religiões e doenças entre a China e a Europa. Marco Polo foi um de muitos viajantes.' },
  { id: 'gilgamesh', group: 'Mundo', y0: -2700, title: 'Gilgamesh e as primeiras cidades', period: 'c. 3200–1200 a.C.', place: 'Mesopotâmia (Iraque)', at: [45.6, 31.3], zoom: 900,
    lead: 'Entre os rios Tigre e Eufrates nasceram as primeiras cidades e a escrita. Numa delas, Uruk, reinou Gilgamesh, herói da história escrita mais antiga que conhecemos.' },
- { id: 'piramides', group: 'Mundo', y0: -2560, title: 'Quem construiu as pirâmides', period: 'c. 2600–2500 a.C.', place: 'Gizé, Egito', at: [31.13, 29.98], zoom: 1400,
-   lead: 'Não foram escravos nem extraterrestres: as vilas dos trabalhadores, os diários de um barqueiro e as pedreiras contam como o Egito ergueu as maiores construções do mundo antigo.' },
  { id: 'babilonia', group: 'Mundo', y0: -587, title: 'Jerusalém e o exílio na Babilônia', period: '597–538 a.C.', place: 'De Jerusalém à Babilônia', at: [40, 32.5], zoom: 700, route: [[[35.23, 31.78], [36.7, 34.7], [38.0, 36.3], [40.1, 35.3], [44.42, 32.54]]],
    lead: 'A Bíblia e as crônicas babilônicas contam a mesma história de lados opostos: Nabucodonosor tomou Jerusalém, destruiu o Templo e levou o povo de Judá para a Babilônia.' },
  { id: 'alexandria', group: 'Mundo', y0: -290, title: 'A Biblioteca de Alexandria', period: 'séc. III a.C. – séc. IV', place: 'Alexandria, Egito', at: [29.9, 31.2], zoom: 1500,
