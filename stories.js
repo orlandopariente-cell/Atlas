@@ -6065,6 +6065,125 @@ window.STORIES = [
   marks: [{ p: [43.4, 12.6], n: 'Bab el-Mandeb', k: 'star', at: 'r' }, { p: [32.4, 30.5], n: 'Canal de Suez', k: 'star', at: 'r' }]
  }
  ]
+},
+/* A partilha da Índia: os números de mortos (de 200 mil a 2 milhões) e de deslocados (de 10 a 20 milhões) são estimativas muito discutidas. A Linha Radcliffe no mapa é aproximada. Eventos recentes até meados de 2025. */
+{
+ id: 'india', cover: 'img/capas/india.jpg', thumb: 'img/capas/india-p.jpg', group: 'Mundo', y0: 1947,
+ som: ['misterio', 'calmo', 'tenso', 'tenso', 'epico', 'triste', 'triste', 'tenso'],
+ title: 'A partilha da Índia',
+ period: '1947',
+ place: 'Índia e Paquistão',
+ lead: 'Quando os britânicos saíram, uma linha traçada em poucas semanas dividiu a Índia em dois países. Milhões de pessoas fugiram de um lado para o outro.',
+ ask: 'Por que a saída dos britânicos da Índia terminou numa das maiores migrações da história e em dois países inimigos?',
+ pin: { p: [74.56, 31.6], n: 'Fronteira do Punjab' },
+ legend: { r: 'Índia', s: 'Violência', o: 'Paquistão' },
+ sources: 'Yasmin Khan, _The Great Partition_ (2007; 2.ª ed. 2017); Ian Talbot e Gurharpal Singh, _The Partition of India_ (2009); Urvashi Butalia, _The Other Side of Silence_ (1998); Lucy Chester, _Borders and Conflict in South Asia: The Radcliffe Boundary Commission_ (2009); Ramachandra Guha, _India after Gandhi_ (2007); Reuters e BBC (2025).',
+ steps: [
+ {
+  kind: 'intro', y: 'julho de 1947', t: 'Uma linha em cinco semanas', nopin: 1,
+  beats: [
+   { t: 'Em 8 de julho de 1947, um advogado inglês chamado Cyril Radcliffe chegou a Nova Délhi. Ele nunca tinha estado na Índia. Recebeu uma tarefa enorme: em cerca de cinco semanas, traçar a fronteira entre dois países novos, a Índia e o Paquistão.', cam: [77.21, 28.61, 9], at: [77.21, 28.61], s: 'r', img: { i: 0 } },
+   { t: 'Com mapas velhos e números de um censo de 1941, ele dividiu duas grandes províncias, o Punjab, no oeste, e Bengala, no leste. Do lado errado da linha ficaram milhões de pessoas.', cam: [80, 27, 4.6], at: [74.56, 31.6], s: 'r', img: { off: 1 } },
+   { ask: 1 }
+  ],
+  img: [{ f: 'img/india/radcliffe.jpg', fr: 'mapa', tl: 'A linha no Punjab', c: 'Mapa britânico de 1948 com a fronteira traçada por Cyril Radcliffe no Punjab. A parte riscada ficou com a Índia.', a: 'Departamento de Pesquisa do Ministério das Relações Exteriores britânico, 1948 · domínio público, via Wikimedia Commons' }],
+  cam: [77.21, 28.61, 9],
+  lines: [{ k: 's', n: 'Linha Radcliffe (Punjab)', arrow: false, b: 1, p: [[75.3, 32.5], [74.75, 32.1], [74.56, 31.62], [74.6, 31.1], [74.1, 30.7], [73.4, 29.95]] }, { k: 's', n: 'Linha Radcliffe (Bengala)', arrow: false, b: 1, p: [[88.1, 26.4], [88.75, 25.2], [88.45, 24.6], [88.7, 24.2], [88.9, 23.2], [88.95, 22.5], [89.1, 21.7]] }],
+  marks: [{ p: [77.21, 28.61], n: 'Nova Délhi', k: 'cap', at: 'r' }]
+ },
+ {
+  tt: [1858, 1940], y: '1858–1940', t: 'A joia do império', nopin: 1,
+  beats: [
+   { t: 'Desde 1858, a Índia era governada diretamente pela Grã-Bretanha. A Índia britânica incluía o que hoje são a Índia, o Paquistão e Bangladesh. Lá viviam, nos anos 1940, cerca de 400 milhões de pessoas, mais que em toda a Europa ocidental.', cam: [78, 23, 2.8], at: [78, 23], s: 'r', hist: 1938, img: { i: 0 } },
+   { t: 'A maioria era hindu. Cerca de um quarto era muçulmano, e havia sikhs, cristãos e outros. Em muitas aldeias, vizinhos de religiões diferentes viviam lado a lado havia séculos. Mas, no Punjab e em Bengala, os muçulmanos eram maioria em algumas regiões e minoria em outras, misturados.', cam: [80, 27, 4.6], at: [74.35, 31.55], s: 'r', hist: 0 },
+   { np: 1, t: 'Desde os anos 1920, Mohandas Gandhi liderava um movimento pela independência sem violência, com greves, boicotes e marchas. Ao seu lado estava Jawaharlal Nehru. Os dois queriam uma só Índia, livre e com todas as religiões.', at: [77.21, 28.61], s: 'r', img: { i: 1 } }
+  ],
+  img: [{ f: 'img/india/mapa1909.jpg', fr: 'mapa', tl: 'O Império da Índia', c: 'O Império da Índia britânico num atlas de 1909. As partes em rosa eram governadas pelos britânicos; as amarelas, por príncipes indianos sob controle britânico.', a: 'J. G. Bartholomew, Imperial Gazetteer of India, 1909 · domínio público, via Wikimedia Commons' }, { f: 'img/india/gandhinehru.jpg', fr: 'foto', tl: 'Gandhi e Nehru', c: 'Mohandas Gandhi (à direita) conversa com Jawaharlal Nehru numa reunião do Partido do Congresso em Bombaim, em julho de 1946.', a: 'Max Desfor, Acme Newspictures, 1946 · domínio público, via Wikimedia Commons' }],
+  cam: [78, 23, 2.8],
+  zones: [{ c: [74.5, 31], r: 2.2, k: 'o', n: 'Punjab', b: 1 }, { c: [89.2, 23.8], r: 2.0, k: 'o', n: 'Bengala', b: 1 }],
+  marks: [{ p: [77.21, 28.61], n: 'Délhi', k: 'cap', at: 'r' }, { p: [74.35, 31.55], n: 'Lahore', k: 'city', at: 'l', b: 1 }, { p: [88.36, 22.57], n: 'Calcutá', k: 'city', at: 'l', b: 1 }]
+ },
+ {
+  tt: [1940, 1946], y: '1940–1946', t: 'Uma nação ou duas?', nopin: 1,
+  beats: [
+   { t: 'O líder da Liga Muçulmana, Muhammad Ali Jinnah, temia que, numa Índia independente, os muçulmanos fossem sempre minoria e ficassem sem poder. Em 1940, em Lahore, a Liga pediu um país separado para as regiões de maioria muçulmana: o Paquistão.', cam: [74.35, 31.55, 20], at: [74.35, 31.55], s: 'r', img: { i: 0 } },
+   { t: 'Em agosto de 1946, Jinnah convocou um “Dia da Ação Direta”. Em Calcutá, os protestos viraram uma matança entre hindus e muçulmanos: em poucos dias, milhares de pessoas foram mortas. A violência se espalhou para Noakhali, em Bengala, e depois para Bihar e o Punjab.', cam: [88.5, 23.5, 12], at: [88.36, 22.57], s: 'l' },
+   { np: 1, t: 'Gandhi, então com 77 anos, foi a pé de aldeia em aldeia em Noakhali, pedindo paz. Mas muitos já achavam que hindus e muçulmanos não conseguiriam viver no mesmo país.', at: [91.1, 22.87], s: 'r' }
+  ],
+  img: [{ f: 'img/india/jinnah.jpg', fr: 'foto', tl: 'Jinnah no rádio', c: 'Muhammad Ali Jinnah anuncia pela All India Radio a criação do Paquistão, em 3 de junho de 1947.', a: 'autor desconhecido, 1947 · domínio público, via Wikimedia Commons' }],
+  cam: [74.35, 31.55, 20],
+  marks: [{ p: [74.35, 31.55], n: 'Lahore, 1940', k: 'city', at: 'r', out: 1 }, { p: [88.36, 22.57], n: 'Calcutá, agosto de 1946', k: 'battle', at: 'l', b: 1 }, { p: [91.1, 22.87], n: 'Noakhali', k: 'battle', at: 'r', b: 1 }]
+ },
+ {
+  tt: [1947, 1947], y: 'fevereiro a agosto de 1947', t: 'A pressa', nopin: 1,
+  beats: [
+   { t: 'A Grã-Bretanha saiu da Segunda Guerra Mundial endividada e cansada. Em fevereiro de 1947, anunciou que deixaria a Índia até junho de 1948. O novo vice-rei, Lorde Mountbatten, concluiu que não havia acordo possível e aceitou dividir o país.', cam: [78, 26, 3.4], at: [77.21, 28.61], s: 'r' },
+   { t: 'Em 3 de junho de 1947, o plano foi anunciado. E a data da saída foi antecipada em quase um ano, para agosto de 1947. Sobraram poucas semanas para dividir exército, trens, dinheiro, funcionários e até os livros das bibliotecas.', at: [77.21, 28.61], s: 'r' },
+   { np: 1, t: 'O Paquistão nasceu em dois pedaços, separados por cerca de 1.600 quilômetros de território indiano: o Paquistão Ocidental, em volta do rio Indo, e o Paquistão Oriental, na parte leste de Bengala.', cam: [80, 25, 2.8], at: [80, 25], s: 'r' }
+  ],
+  cam: [78, 26, 3.4],
+  hl: [{ id: 'IND', k: 'r', b: 2 }, { id: 'PAK', k: 'o', b: 2 }, { id: 'BGD', k: 'o', b: 2 }],
+  lines: [{ k: 's', n: 'Linha Radcliffe (Punjab)', arrow: false, b: 2, p: [[75.3, 32.5], [74.75, 32.1], [74.56, 31.62], [74.6, 31.1], [74.1, 30.7], [73.4, 29.95]] }, { k: 's', n: 'Linha Radcliffe (Bengala)', arrow: false, b: 2, p: [[88.1, 26.4], [88.75, 25.2], [88.45, 24.6], [88.7, 24.2], [88.9, 23.2], [88.95, 22.5], [89.1, 21.7]] }],
+  marks: [{ p: [77.21, 28.61], n: 'Délhi', k: 'cap', at: 'r' }, { p: [67.0, 24.86], n: 'Karachi, capital do Paquistão', k: 'cap', at: 'l', b: 2 }, { p: [90.41, 23.81], n: 'Daca (Paquistão Oriental)', k: 'city', at: 'r', b: 2 }]
+ },
+ {
+  tt: [1947, 1947], y: '14 a 17 de agosto de 1947', t: 'Meia-noite', nopin: 1,
+  beats: [
+   { t: 'Em 14 de agosto de 1947, o Paquistão ficou independente, com Jinnah como governador-geral. À meia-noite, começou o 15 de agosto, e a Índia também. Em Nova Délhi, Nehru, o primeiro primeiro-ministro, disse num discurso que, enquanto o mundo dormia, a Índia despertava para a liberdade.', cam: [77.21, 28.61, 12], at: [77.21, 28.61], s: 'r', img: { i: 0 } },
+   { t: 'Mas ninguém sabia ainda onde ficava a fronteira. O mapa de Radcliffe só foi divulgado em 17 de agosto, dois dias depois da independência. Cidades inteiras descobriram de repente que estavam no país “errado”.', cam: [74.6, 31.3, 14], at: [74.56, 31.6], s: 'r' },
+   { np: 1, t: 'Lahore, uma grande cidade com muitos hindus e sikhs, ficou no Paquistão. Amritsar, cidade sagrada dos sikhs, a apenas 50 quilômetros dali, ficou na Índia. Radcliffe voltou para a Inglaterra e, segundo se conta, queimou suas anotações.', at: [74.87, 31.63], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/india/nehru.jpg', fr: 'foto', tl: 'O primeiro discurso', c: 'Jawaharlal Nehru fala à multidão no Forte Vermelho, em Délhi, no primeiro Dia da Independência da Índia, 15 de agosto de 1947.', a: 'autor desconhecido, 1947 · domínio público, via Wikimedia Commons' }],
+  cam: [77.21, 28.61, 12],
+  hl: [{ id: 'IND', k: 'r' }, { id: 'PAK', k: 'o' }],
+  lines: [{ k: 's', n: 'Linha Radcliffe', arrow: false, b: 1, p: [[75.3, 32.5], [74.75, 32.1], [74.56, 31.62], [74.6, 31.1], [74.1, 30.7], [73.4, 29.95]] }],
+  marks: [{ p: [77.21, 28.61], n: 'Forte Vermelho, Délhi', k: 'cap', at: 'r', out: 1 }, { p: [74.35, 31.55], n: 'Lahore', k: 'city', at: 'l', b: 1 }, { p: [74.87, 31.63], n: 'Amritsar', k: 'city', at: 'r', b: 1 }]
+ },
+ {
+  tt: [1947, 1947], y: 'agosto a dezembro de 1947', t: 'A grande fuga', nopin: 1,
+  beats: [
+   { t: 'Com medo, milhões de pessoas deixaram tudo para trás. Hindus e sikhs fugiram do Paquistão para a Índia; muçulmanos fizeram o caminho contrário. Foram a pé, em carros de boi e em trens tão cheios que as pessoas viajavam no teto.', cam: [74.6, 31.3, 14], at: [74.35, 31.55], s: 'l', img: { i: 0 } },
+   { t: 'Bandos armados atacavam colunas de refugiados e trens. Alguns trens chegavam ao destino carregados só de mortos. Dezenas de milhares de mulheres foram sequestradas, estupradas ou mortas, às vezes pelas próprias famílias, que preferiam isso a vê-las capturadas.', at: [74.87, 31.63], s: 'r', img: { i: 1 } },
+   { np: 1, t: 'Ninguém sabe quantos morreram: as estimativas vão de 200 mil a 2 milhões. Entre 10 e 20 milhões de pessoas mudaram de país. Délhi e Lahore se encheram de campos de refugiados, com filas para pegar água.', cam: [76, 30, 7], at: [77.21, 28.61], s: 'r', img: { i: 2 } }
+  ],
+  img: [{ f: 'img/india/trem.jpg', fr: 'foto', tl: 'Um trem de refugiados', c: 'Um trem lotado de refugiados, com gente até no teto, durante a partilha de 1947.', a: 'autor desconhecido, 1947 · domínio público, via Wikimedia Commons' }, { f: 'img/india/colunas.jpg', fr: 'foto', tl: 'Colunas de refugiados', c: 'Colunas de refugiados hindus e sikhs, com carros de boi, saem do Punjab paquistanês em direção à Índia, em setembro de 1947.', a: 'Divisão de Fotografia do Governo da Índia, 1947 · domínio público, via Wikimedia Commons' }, { f: 'img/india/agua.jpg', fr: 'foto', tl: 'Fila por água', c: 'Refugiados fazem fila para pegar água num campo em Nova Délhi, em 1947.', a: 'autor desconhecido, 1947 · domínio público, via Wikimedia Commons' }],
+  cam: [74.6, 31.3, 14],
+  zones: [{ c: [74.6, 31.3], r: .9, k: 's', n: 'Massacres no Punjab', b: 1 }],
+  lines: [{ k: 'r', n: 'Hindus e sikhs para a Índia', v: 'trem', at: .75, p: [[73.1, 31.4], [74.35, 31.55], [74.87, 31.63], [75.9, 31.0], [77.21, 28.61]] }, { k: 'o', n: 'Muçulmanos para o Paquistão', v: 'pe', at: .45, p: [[77.0, 29.4], [75.9, 30.4], [74.95, 30.95], [74.2, 31.05], [73.1, 30.8]] }],
+  marks: [{ p: [74.35, 31.55], n: 'Lahore', k: 'city', at: 'l' }, { p: [74.87, 31.63], n: 'Amritsar', k: 'city', at: 'r' }, { p: [77.21, 28.61], n: 'Délhi', k: 'cap', at: 'r', b: 2 }]
+ },
+ {
+  tt: [1947, 1949], y: '1947–1949', t: 'Gandhi e a Caxemira', nopin: 1,
+  beats: [
+   { t: 'Gandhi não comemorou a independência. Fez jejuns em Calcutá e em Délhi, recusando comer até que a violência parasse. Em 30 de janeiro de 1948, em Délhi, foi morto a tiros por Nathuram Godse, um nacionalista hindu que o acusava de favorecer os muçulmanos.', cam: [77.21, 28.61, 12], at: [77.21, 28.61], s: 'r', img: { i: 0 } },
+   { t: 'No norte, a Caxemira, um reino de maioria muçulmana governado por um marajá hindu, ainda não tinha escolhido um lado. Em outubro de 1947, guerreiros tribais vindos do Paquistão a invadiram. O marajá pediu ajuda e assinou a entrada na Índia.', cam: [75, 33.5, 9], at: [74.8, 34.08], s: 'r', img: { off: 1 } },
+   { np: 1, t: 'Começou a primeira guerra entre a Índia e o Paquistão. Em 1949, a ONU arranjou um cessar-fogo. A linha onde os exércitos pararam ainda divide a Caxemira entre os dois países.', at: [74.2, 34.0], s: 'r' }
+  ],
+  img: [{ f: 'img/india/noakhali.jpg', fr: 'foto', tl: 'Gandhi em Noakhali', c: 'Gandhi caminha pelas aldeias de Noakhali, em Bengala, pedindo paz entre hindus e muçulmanos, entre 1946 e 1947.', a: 'autor desconhecido · domínio público, via Wikimedia Commons' }],
+  cam: [77.21, 28.61, 12],
+  lines: [{ k: 'o', n: 'Invasão tribal, 1947', v: 'tropa', at: .5, b: 1, out: 2, p: [[71.6, 34.0], [73.0, 34.3], [73.47, 34.37], [74.8, 34.08]] }, { k: 's', n: 'Linha de cessar-fogo, 1949', arrow: false, b: 2, p: [[73.9, 32.8], [74.2, 33.3], [74.0, 33.9], [74.4, 34.4], [75.3, 34.7], [76.6, 34.9], [77.6, 35.4]] }],
+  marks: [{ p: [77.21, 28.61], n: 'Délhi', k: 'cap', at: 'r', out: 1 }, { p: [74.8, 34.08], n: 'Srinagar (Caxemira)', k: 'city', at: 'r', b: 1 }]
+ },
+ {
+  kind: 'epi', y: 'hoje', t: 'Vizinhos inimigos', nopin: 1,
+  beats: [
+   { t: 'Em 1971, o Paquistão Oriental, que se sentia dominado pelo Ocidental, se separou depois de uma guerra e virou Bangladesh. A Índia e o Paquistão lutaram ainda em 1965, 1971 e 1999, e desde 1998 os dois têm bombas atômicas.', cam: [78, 26, 2.8], at: [90.41, 23.81], s: 'l' },
+   { t: 'Em maio de 2025, depois de um atentado que matou 26 turistas na Caxemira, os dois países trocaram ataques com mísseis e drones por quatro dias, até um cessar-fogo. Todo fim de tarde, na fronteira de Wagah, perto de Lahore, soldados dos dois lados fazem uma cerimônia barulhenta para baixar as bandeiras.', cam: [75, 32, 6], at: [74.57, 31.6], s: 'r', img: { i: 0 } },
+   { ask: 1 },
+   { np: 1, t: 'Primeiro, porque os britânicos saíram com muita pressa: a fronteira foi traçada em semanas e divulgada depois da independência, sem plano para proteger quem ficou do lado errado.', at: [74.56, 31.6], s: 'r', img: { off: 1 } },
+   { t: 'Segundo, porque os líderes não se entenderam sobre como dividir o poder entre hindus e muçulmanos, e o medo virou violência. E a disputa pela Caxemira, nunca resolvida, mantém os dois países como inimigos até hoje.', cam: [76, 31, 4.6], at: [74.8, 34.08], s: 'r' }
+  ],
+  img: [{ f: 'img/india/wagah.jpg', fr: 'foto', tl: 'A cerimônia de Wagah', c: 'A cerimônia diária de baixar as bandeiras na fronteira de Wagah, entre o Paquistão e a Índia, vista do lado paquistanês em 2007.', a: 'Kamran Ali, 2007 · CC BY-SA 3.0, via Wikimedia Commons' }],
+  quiz: [
+   { q: 'Por que a Liga Muçulmana, de Jinnah, pediu um país separado?', o: ['Porque temia que os muçulmanos, minoria numa Índia unida, ficassem sem poder', 'Porque os britânicos exigiram', 'Porque queria se juntar ao Afeganistão'], a: 0, e: 'Cerca de um quarto da Índia britânica era muçulmano; Jinnah temia o domínio da maioria hindu.' },
+   { q: 'Por que tanta gente fugiu em 1947?', o: ['Por causa de uma seca', 'Porque a fronteira saiu de repente, e hindus, sikhs e muçulmanos que ficaram do lado “errado” passaram a ser atacados', 'Porque os trens eram de graça'], a: 1, e: 'A linha só foi divulgada dois dias depois da independência, e a violência explodiu nas duas direções.' },
+   { q: 'Por que a Índia e o Paquistão continuam inimigos?', o: ['Porque falam línguas totalmente diferentes', 'Porque disputam o rio Amazonas', 'Por causa das memórias da partilha e, sobretudo, da disputa pela Caxemira, dividida desde 1949'], a: 2, e: 'A Caxemira foi o motivo de várias guerras e ainda causa crises, como a de maio de 2025.' }
+  ],
+  cam: [78, 26, 2.8],
+  hl: [{ id: 'IND', k: 'r' }, { id: 'PAK', k: 'o' }, { id: 'BGD', k: 'o', out: 1 }],
+  marks: [{ p: [90.41, 23.81], n: 'Bangladesh, 1971', k: 'cap', at: 'r', out: 1 }, { p: [74.57, 31.6], n: 'Wagah', k: 'star', at: 'r', b: 1 }, { p: [74.8, 34.08], n: 'Caxemira', k: 'battle', at: 'r', b: 1 }]
+ }
+ ]
 }
 ];
 
@@ -6082,8 +6201,6 @@ window.STORIES_SOON = [
  { id: 'br364', group: 'Rondônia', y0: 1968, title: 'A BR-364 e a corrida para Rondônia', period: '1960–1990', place: 'BR-364', at: [-61.5, -11.5], zoom: 650, route: [[[-56.1, -15.6], [-59.0, -13.5], [-60.15, -12.74], [-61.44, -11.43], [-61.95, -10.88], [-63.03, -9.91], [-63.9, -8.76]]],
    lead: 'A estrada que liga Cuiabá a Porto Velho trouxe centenas de milhares de migrantes do Sul e do Sudeste em busca de terra. Cidades surgiram em poucos anos, e a floresta recuou.' },
  /* Mundo */
- { id: 'india', group: 'Mundo', y0: 1947, title: 'A partilha da Índia', period: '1947', place: 'Índia e Paquistão', at: [76, 27], zoom: 650,
-   lead: 'Quando os britânicos saíram, uma linha traçada em poucas semanas dividiu a Índia em dois países. Milhões de pessoas fugiram de um lado para o outro.' },
  /* Geopolítica hoje */
  { id: 'marsul', group: 'Geopolítica hoje', y0: 2016, title: 'O mar do Sul da China', period: '1947–hoje', place: 'Mar do Sul da China', at: [114, 12], zoom: 700,
    lead: 'Uma linha de nove traços desenhada num mapa chinês reivindica quase um mar inteiro. Ilhas artificiais, pescadores e porta-aviões disputam recifes e rotas.' },

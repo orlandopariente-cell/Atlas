@@ -44,3 +44,4 @@ Recortes feitos com `build/capas.py` a partir de imagens do Wikimedia Commons.
 | A Biblioteca de Alexandria | O Farol de Alexandria, reconstrução de 1909 (desenho) | Hermann Thiersch | domínio público |
 | As duas Coreias | Menina coreana com o irmão nas costas, Haengju, 1951 (foto) | R. V. Spencer, Marinha dos EUA | domínio público |
 | Mar Vermelho: o atalho do comércio | A inauguração do canal de Suez, 1869 (pintura) | Édouard Riou | domínio público |
+| A partilha da Índia | Trem lotado de refugiados, 1947 (foto) | autor desconhecido | domínio público |
