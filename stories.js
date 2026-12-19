@@ -5963,6 +5963,108 @@ window.STORIES = [
   marks: [{ p: [126.68, 37.956], n: 'Panmunjom', k: 'star', at: 'r' }, { p: [125.75, 39.02], n: 'Pyongyang', k: 'cap', at: 'l', b: 1 }, { p: [126.98, 37.57], n: 'Seul', k: 'cap', at: 'r', b: 3 }]
  }
  ]
+},
+/* Mar Vermelho: números de tráfego e de custos variam entre as fontes (Autoridade do Canal de Suez, UNCTAD, FMI). A situação de 2026 é contestada entre as fontes; o texto fica no que elas têm em comum. */
+{
+ id: 'marvermelho', cover: 'img/capas/marvermelho.jpg', thumb: 'img/capas/marvermelho-p.jpg', group: 'Geopolítica hoje', y0: 2024,
+ som: ['mar', 'epico', 'tenso', 'mar', 'triste', 'tenso', 'calmo'],
+ title: 'Mar Vermelho: o atalho do comércio',
+ period: '1869–hoje',
+ place: 'De Suez a Bab el-Mandeb',
+ lead: 'Navios entre a Ásia e a Europa cortam caminho pelo canal de Suez e pelo mar Vermelho. Desde o fim de 2023, ataques a navios obrigaram muitos a dar a volta na África.',
+ ask: 'Por que ataques de um grupo rebelde do Iêmen fizeram navios do mundo todo darem a volta na África?',
+ pin: { p: [43.4, 12.6], n: 'Bab el-Mandeb' },
+ legend: { r: 'Rota pelo canal de Suez', s: 'Guerras e ataques', o: 'Rota pela África' },
+ sources: 'Zachary Karabell, _Parting the Desert: The Creation of the Suez Canal_ (2003); Autoridade do Canal de Suez; UNCTAD, _Review of Maritime Transport_ (2024); FMI, PortWatch (2024–2025); ONU, Painel de Peritos sobre o Iêmen; Reuters, AP e The National (2023–2026); UKMTO, avisos de segurança marítima (2026).',
+ steps: [
+ {
+  kind: 'intro', y: '2024', t: 'Dar a volta na África', nopin: 1,
+  beats: [
+   { t: 'Um navio que leva mercadorias da China para a Europa costuma passar pelo mar Vermelho e pelo canal de Suez, no Egito. Em 2024, muitos deixaram de fazer isso. Em vez de cortar caminho, deram a volta inteira na África, pelo cabo da Boa Esperança.', cam: [55, 10, 1.15], at: [43.4, 12.6], s: 'r' },
+   { t: 'A volta acrescenta milhares de quilômetros e cerca de dez dias de viagem. O motivo: mísseis e drones lançados do Iêmen contra navios que passavam por ali.', at: [18.47, -34.36], s: 'r' },
+   { ask: 1 }
+  ],
+  cam: [55, 10, 1.15],
+  lines: [{ k: 'r', n: 'Por Suez', v: 'vapor', at: .3, p: [[121.5, 31.2], [115, 12], [103.8, 1.3], [95, 6], [80.5, 5.6], [60, 12], [51, 12.5], [45, 12.4], [43.4, 12.6], [40, 17], [36, 23], [33.6, 27.6], [32.55, 29.95], [32.3, 31.3], [25, 34], [12, 37.5], [-5.6, 35.95], [-9.6, 38.5], [-9.5, 43.2], [-5, 48.5], [1.5, 50.5], [4.1, 51.95]] }, { k: 'o', n: 'Pela África', v: 'vapor', at: .35, b: 1, p: [[103.8, 1.3], [95, -5], [75, -20], [50, -33], [20, -36.2], [11, -25], [2, -5], [-18, 10], [-18, 22], [-12, 33], [-9.6, 38.5], [-9.5, 43.2], [-5, 48.5], [1.5, 50.5], [4.1, 51.95]] }],
+  marks: [{ p: [121.5, 31.2], n: 'Xangai', k: 'city', at: 'r' }, { p: [4.4, 51.9], n: 'Roterdã', k: 'city', at: 'l' }, { p: [32.4, 30.5], n: 'Canal de Suez', k: 'star', at: 'l' }, { p: [18.47, -34.36], n: 'Cabo da Boa Esperança', k: 'star', at: 'r', b: 1 }]
+ },
+ {
+  tt: [1859, 1869], y: '1859–1869', t: 'Um canal no deserto', nopin: 1,
+  beats: [
+   { t: 'Já os faraós tinham aberto canais entre o Nilo e o mar Vermelho, mas eles se encheram de areia. Em 1854, o francês Ferdinand de Lesseps conseguiu do governante do Egito, Said Paxá, o direito de cavar um canal ligando o mar Mediterrâneo ao mar Vermelho.', cam: [32.4, 30.5, 40], at: [32.3, 31.26], s: 'r' },
+   { t: 'As obras começaram em 1859. Nos primeiros anos, dezenas de milhares de camponeses egípcios foram obrigados a trabalhar, por turnos, cavando com as mãos e cestos, no calor, com pouca água. Muitos morreram de doenças, mas não se sabe quantos. Em 1864, o trabalho forçado foi proibido, e máquinas a vapor passaram a cavar.', at: [32.28, 30.6], s: 'r' },
+   { np: 1, t: 'Em 17 de novembro de 1869, o canal foi inaugurado com uma grande festa em Porto Said. Com 164 quilômetros, ele encurtou em cerca de 8 mil quilômetros a viagem entre Londres e a Índia.', cam: [32.4, 30.6, 60], at: [32.3, 31.26], s: 'r', img: { i: 0 } }
+  ],
+  img: [{ f: 'img/marvermelho/suez1869.jpg', fr: 'pintura', tl: 'A inauguração do canal', c: 'A festa de inauguração do canal de Suez em Porto Said, em 17 de novembro de 1869, pintada por Édouard Riou para o álbum da imperatriz francesa Eugênia.', a: 'Édouard Riou, 1869 · domínio público, via Wikimedia Commons' }],
+  cam: [32.4, 30.5, 40],
+  lines: [{ k: 'r', n: 'O canal', arrow: false, b: 1, p: [[32.3, 31.26], [32.3, 30.85], [32.28, 30.6], [32.38, 30.33], [32.55, 29.97]] }],
+  marks: [{ p: [32.3, 31.26], n: 'Porto Said', k: 'city', at: 'r' }, { p: [32.28, 30.6], n: 'Ismailia', k: 'town', at: 'l', b: 1 }, { p: [32.55, 29.97], n: 'Suez', k: 'city', at: 'r', b: 1 }]
+ },
+ {
+  tt: [1875, 1975], y: '1875–1975', t: 'Quem manda no canal', nopin: 1,
+  beats: [
+   { t: 'Endividado, o Egito vendeu em 1875 sua parte do canal à Grã-Bretanha, que queria um caminho curto até a Índia, sua colônia. Em 1882, tropas britânicas ocuparam o Egito. Por mais de 70 anos, o canal foi administrado por estrangeiros.', cam: [22, 32, 3.2], at: [32.4, 30.5], s: 'r' },
+   { t: 'Em 1956, o presidente egípcio Gamal Abdel Nasser nacionalizou o canal: tomou-o para o Egito. Grã-Bretanha, França e Israel atacaram. Os Estados Unidos e a União Soviética pressionaram, e os invasores tiveram de recuar. O canal ficou com o Egito.', cam: [32.4, 30.5, 25], at: [32.3, 31.26], s: 'r' },
+   { np: 1, t: 'Em 1967, numa guerra entre Israel e o Egito, o canal virou linha de frente e foi fechado. Quinze navios ficaram presos no Grande Lago Amargo por oito anos, até a reabertura em 1975. Suas tripulações se revezavam e até organizaram uma olimpíada entre elas.', at: [32.38, 30.33], s: 'r' }
+  ],
+  cam: [22, 32, 3.2],
+  lines: [{ k: 'r', n: 'Rota para a Índia', v: 'vapor', at: .5, out: 1, p: [[-0.1, 51.5], [-5, 48.5], [-9.5, 43.2], [-9.6, 38.5], [-5.6, 35.95], [12, 37.5], [25, 34], [32.3, 31.3], [32.55, 29.95], [33.6, 27.6], [36, 23], [40, 17], [43.4, 12.6], [51, 13], [62, 16], [72.8, 18.9]] }, { k: 'r', n: 'O canal', arrow: false, b: 1, p: [[32.3, 31.26], [32.3, 30.85], [32.28, 30.6], [32.38, 30.33], [32.55, 29.97]] }],
+  marks: [{ p: [-0.1, 51.5], n: 'Londres', k: 'cap', at: 'l', out: 1 }, { p: [72.8, 18.9], n: 'Bombaim (Índia)', k: 'city', at: 'r', out: 1 }, { p: [32.3, 31.26], n: 'Porto Said, 1956', k: 'battle', at: 'r', b: 1 }, { p: [32.38, 30.33], n: 'Grande Lago Amargo', k: 'star', at: 'r', b: 2 }]
+ },
+ {
+  tt: [2021, 2023], y: '2021 e hoje', t: 'Um gargalo do mundo', nopin: 1,
+  beats: [
+   { t: 'Hoje passam pelo canal de Suez cerca de 12% de todo o comércio por mar do mundo: petróleo, gás, carros, roupas, eletrônicos. Mas, para chegar a ele vindo da Ásia, os navios precisam passar pelo estreito de Bab el-Mandeb, entre o Iêmen e o Djibuti, com uns 30 quilômetros de largura.', cam: [43.4, 12.6, 30], at: [43.4, 12.6], s: 'r', img: { i: 0 } },
+   { t: 'Em árabe, Bab el-Mandeb quer dizer algo como “Portão das Lágrimas”. Quem controla as margens de um estreito assim pode ameaçar todos os navios que passam.', at: [43.4, 12.6], s: 'r' },
+   { np: 1, t: 'Em março de 2021, um navio gigante de contêineres, o Ever Given, de 400 metros, encalhou atravessado no canal durante uma tempestade de areia. Por seis dias, centenas de navios ficaram parados. O mundo viu como esse atalho é frágil.', cam: [32.4, 30.3, 40], at: [32.58, 30.02], s: 'r', img: { i: 1 } }
+  ],
+  img: [{ f: 'img/marvermelho/bab.jpg', fr: 'foto', tl: 'O estreito de Bab el-Mandeb', c: 'O estreito de Bab el-Mandeb visto da Estação Espacial Internacional em 2020. À direita, o Iêmen; à esquerda, o Djibuti e a Eritreia, na África.', a: 'NASA, Expedição 62, 2020 · domínio público, via Wikimedia Commons' }, { f: 'img/marvermelho/evergiven.jpg', fr: 'foto', tl: 'O Ever Given encalhado', c: 'O navio Ever Given atravessado no canal de Suez, visto por satélite em 24 de março de 2021.', a: 'dados do satélite Copernicus Sentinel processados por Pierre Markuse, 2021 · CC BY 2.0, via Wikimedia Commons' }],
+  cam: [43.4, 12.6, 30],
+  hl: [{ id: 'YEM', k: 's', out: 2 }, { id: 'DJI', k: 'o', out: 2 }],
+  marks: [{ p: [43.4, 12.6], n: 'Bab el-Mandeb', k: 'star', at: 'r', out: 2 }, { p: [32.58, 30.02], n: 'Ever Given, 2021', k: 'battle', at: 'r', b: 2 }, { p: [32.3, 31.26], n: 'Porto Said', k: 'city', at: 'r', b: 2 }]
+ },
+ {
+  tt: [2014, 2023], y: '2014–2023', t: 'A guerra do Iêmen', nopin: 1,
+  beats: [
+   { t: 'O Iêmen, na margem leste do estreito, é o país mais pobre do mundo árabe. Em 2014, um movimento rebelde do norte, os houthis, tomou a capital, Sanaa. Em 2015, a Arábia Saudita e aliados começaram a bombardear os houthis, que recebiam apoio do Irã.', cam: [45, 15, 14], at: [44.21, 15.35], s: 'r' },
+   { t: 'Os iemenitas comuns foram os que mais sofreram. Bombardeios, bloqueios de portos, cólera e fome mataram centenas de milhares de pessoas, segundo estimativas da ONU, a maioria por falta de comida e de remédios. Milhões tiveram de deixar suas casas.', at: [44.21, 15.35], s: 'r' },
+   { np: 1, t: 'Em outubro de 2023 começou a guerra entre Israel e o Hamas, em Gaza. Os houthis anunciaram que atacariam navios ligados a Israel. Em 19 de novembro, sequestraram o cargueiro Galaxy Leader com um helicóptero; seus 25 tripulantes ficaram presos por mais de um ano.', at: [42.5, 15.0], s: 'l' }
+  ],
+  cam: [45, 15, 14],
+  hl: [{ id: 'YEM', k: 's' }, { id: 'SAU', k: 'o', out: 2 }],
+  marks: [{ p: [44.21, 15.35], n: 'Sanaa', k: 'cap', at: 'r' }, { p: [46.7, 24.7], n: 'Arábia Saudita', k: 'cap', at: 'r', out: 2 }, { p: [42.95, 14.8], n: 'Hodeida', k: 'city', at: 'r', b: 2 }, { p: [42.5, 15.0], n: 'Galaxy Leader, 19/11/2023', k: 'battle', at: 'l', b: 2 }]
+ },
+ {
+  tt: [2023, 2025], y: '2023–2025', t: 'Navios sob ataque', nopin: 1,
+  beats: [
+   { t: 'Nos meses seguintes, os houthis lançaram mísseis e drones contra dezenas de navios, muitos sem ligação nenhuma com Israel. Marinhas de vários países mandaram navios de guerra, e os Estados Unidos e o Reino Unido bombardearam o Iêmen a partir de janeiro de 2024.', cam: [41, 15, 9], at: [40.5, 17.5], s: 'l', img: { i: 0 } },
+   { t: 'Quem estava a bordo dos cargueiros não tinha nada a ver com a guerra. Em março de 2024, três marinheiros morreram no navio True Confidence. Até 2025, alguns navios afundaram, como o Rubymar e o Eternity C, e outros tripulantes foram mortos ou feitos prisioneiros.', at: [44.3, 12.2], s: 'r', img: { off: 1 } },
+   { np: 1, t: 'As grandes empresas de navegação desviaram os navios para o sul da África. Em 2024, a passagem de navios por Suez caiu mais ou menos pela metade, e o Egito perdeu bilhões de dólares em taxas. Fretes e seguros ficaram mais caros, e parte desse custo chegou aos preços das lojas.', cam: [40, 5, 1.6], at: [32.4, 30.5], s: 'r' }
+  ],
+  img: [{ f: 'img/marvermelho/carney.jpg', fr: 'foto', tl: 'Mísseis no mar Vermelho', c: 'O destróier americano USS Carney derruba mísseis e drones lançados pelos houthis no mar Vermelho, em 19 de outubro de 2023.', a: 'Aaron Lau, Marinha dos EUA, 2023 · domínio público, via Wikimedia Commons' }],
+  cam: [41, 15, 9],
+  zones: [{ c: [41.5, 15.5], r: 2.2, k: 's', n: 'Zona de ataques', out: 2 }],
+  lines: [{ k: 'o', n: 'Desvio pela África', v: 'vapor', at: .5, b: 2, p: [[51, 10], [52, 0], [45, -15], [40, -30], [20, -36.2], [11, -25], [2, -5], [-18, 10]] }],
+  marks: [{ p: [44.3, 12.2], n: 'True Confidence, 2024', k: 'battle', at: 'r', b: 1, out: 2 }, { p: [43.3, 12.95], n: 'Rubymar, 2024', k: 'battle', at: 'l', b: 1, out: 2 }, { p: [32.4, 30.5], n: 'Canal de Suez', k: 'star', at: 'r', b: 2 }]
+ },
+ {
+  kind: 'epi', y: 'hoje', t: 'Um atalho frágil', nopin: 1,
+  beats: [
+   { t: 'Os ataques pararam e voltaram algumas vezes, acompanhando as tréguas e as guerras no Oriente Médio. Em 2026, ainda havia ameaças e ataques, e o número de navios no canal crescia, mas continuava abaixo do de antes de 2023.', cam: [41, 20, 4.6], at: [43.4, 12.6], s: 'r' },
+   { ask: 1 },
+   { np: 1, t: 'Porque o mar Vermelho só tem duas portas: o canal de Suez, ao norte, e o estreito de Bab el-Mandeb, ao sul, com uns 30 quilômetros de largura. Da costa do Iêmen, mísseis e drones baratos alcançam qualquer navio que passe.', at: [43.4, 12.6], s: 'r' },
+   { t: 'E porque, para as empresas, um navio afundado ou uma tripulação sequestrada custam muito mais do que dez dias a mais de viagem. Enquanto houver risco, muitas preferem a volta longa, e o mundo inteiro paga um pouco mais.', cam: [55, 10, 1.15], at: [43.4, 12.6], s: 'r' }
+  ],
+  quiz: [
+   { q: 'Por que o canal de Suez é tão importante?', o: ['Porque encurta em milhares de quilômetros a viagem por mar entre a Ásia e a Europa', 'Porque é o único lugar onde se produz petróleo', 'Porque liga o oceano Atlântico ao Pacífico'], a: 0, e: 'Sem ele, os navios precisam dar a volta na África, pelo cabo da Boa Esperança.' },
+   { q: 'Por que os houthis conseguem ameaçar tantos navios?', o: ['Porque têm a maior marinha do mundo', 'Porque controlam o canal de Suez', 'Porque estão na margem do estreito de Bab el-Mandeb, por onde os navios são obrigados a passar, e usam mísseis e drones baratos'], a: 2, e: 'Uma passagem estreita é fácil de ameaçar a partir da costa, mesmo sem navios de guerra.' },
+   { q: 'Por que os ataques no mar Vermelho encareceram produtos no mundo todo?', o: ['Porque as lojas fecharam', 'Porque a volta pela África deixa a viagem mais longa e o frete e o seguro mais caros', 'Porque o Egito proibiu a passagem'], a: 1, e: 'Mais dias de viagem significam mais combustível, mais salários e seguros mais altos, e parte disso chega aos preços.' }
+  ],
+  cam: [41, 20, 4.6],
+  hl: [{ id: 'YEM', k: 's' }, { id: 'EGY', k: 'r' }],
+  marks: [{ p: [43.4, 12.6], n: 'Bab el-Mandeb', k: 'star', at: 'r' }, { p: [32.4, 30.5], n: 'Canal de Suez', k: 'star', at: 'r' }]
+ }
+ ]
 }
 ];
 
@@ -5985,8 +6087,6 @@ window.STORIES_SOON = [
  /* Geopolítica hoje */
  { id: 'marsul', group: 'Geopolítica hoje', y0: 2016, title: 'O mar do Sul da China', period: '1947–hoje', place: 'Mar do Sul da China', at: [114, 12], zoom: 700,
    lead: 'Uma linha de nove traços desenhada num mapa chinês reivindica quase um mar inteiro. Ilhas artificiais, pescadores e porta-aviões disputam recifes e rotas.' },
- { id: 'marvermelho', group: 'Geopolítica hoje', y0: 2024, title: 'Mar Vermelho: o atalho do comércio', period: '1869–hoje', place: 'De Suez a Bab el-Mandeb', at: [40, 20], zoom: 700,
-   lead: 'Navios entre a Ásia e a Europa cortam caminho pelo canal de Suez e pelo mar Vermelho. Desde o fim de 2023, ataques a navios obrigaram muitos a dar a volta na África.' },
  { id: 'artico', group: 'Geopolítica hoje', y0: 2025, title: 'A corrida pelo Ártico', period: '2007–hoje', place: 'Oceano Ártico', at: [0, 80], zoom: 400,
    lead: 'Com o gelo derretendo, rotas de navegação, petróleo e bases militares fazem o polo Norte valer cada vez mais. Até a Groenlândia virou assunto de presidentes.' }
 ];
