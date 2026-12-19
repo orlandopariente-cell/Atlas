@@ -45,3 +45,4 @@ Recortes feitos com `build/capas.py` a partir de imagens do Wikimedia Commons.
 | As duas Coreias | Menina coreana com o irmão nas costas, Haengju, 1951 (foto) | R. V. Spencer, Marinha dos EUA | domínio público |
 | Mar Vermelho: o atalho do comércio | A inauguração do canal de Suez, 1869 (pintura) | Édouard Riou | domínio público |
 | A partilha da Índia | Trem lotado de refugiados, 1947 (foto) | autor desconhecido | domínio público |
+| Brasília: uma capital no meio do mapa | As obras do Congresso Nacional e da Esplanada, 1959 (foto) | autor desconhecido, Arquivo Nacional | domínio público |

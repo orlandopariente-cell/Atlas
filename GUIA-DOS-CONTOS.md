@@ -77,7 +77,7 @@ Para escrever o roteiro (`beats`):
 - **Saia de cena quando atrapalhar.** Um elemento que só servia para um momento (o plano de Colombo, por exemplo) sai com `out`, para não poluir o mapa. A imagem sai com `img: {off: 1}` no beat em que a câmera vai para longe dela.
 - **Elementos só do filme (`c: 1`)** podem ilustrar o que o modo leitura só conta em palavras: a rota das especiarias, os povos que já viviam na América, os dois lados da linha.
 - **Âncora do texto (`at`)** perto do lugar citado, com o lado (`s`) que não cobre o que importa. A imagem tem sua própria âncora.
-- **Veículos nas setas (`v`).** Todo deslocamento ganha o ícone do meio de transporte na ponta da seta: `nau` (navio a vela), `vapor` (navio a vapor), `trem`, `tropa` (soldados marchando), `pe` (gente a pé) ou `canoa`. Se o texto diz "foram de trem", o mapa mostra o trem.
+- **Veículos nas setas (`v`).** Todo deslocamento ganha o ícone do meio de transporte na ponta da seta: `nau` (navio a vela), `vapor` (navio a vapor), `trem`, `tropa` (soldados marchando), `pe` (gente a pé), `canoa`, `aviao`, `foguete` ou `caminhao`. Se o texto diz "foram de trem", o mapa mostra o trem.
 - **O lugar principal sempre à vista (`pin`).** Quando o conto gira em torno de um lugar (Canudos), ele ganha um alfinete com ícone de cidade que fica na tela em todos os capítulos. Esconda com `nopin: 1` só onde a câmera está longe e ele atrapalharia.
 - **Moldura conforme o tipo:** `quadro` para pinturas, `foto` para fotografias, `doc` para documentos e manuscritos, `mapa` para mapas antigos, `figurinha` para ilustrações. O título curto (`tl`) vai na moldura; a legenda longa aparece no "?".
 - **O texto é um só.** Num conto com roteiro, os parágrafos do modo leitura são montados a partir dos beats (`np: 1` começa um parágrafo novo). Nunca escreva o texto duas vezes.
@@ -174,7 +174,7 @@ Exemplo, antes: "Com a República, os municípios da Bahia passaram a cobrar nov
 | `beats: [{t, np, cam, at, s, img}]` | capítulo | Roteiro do modo filme; `{q: 1}`, `{box: 1}` e `{ask: 1}` mostram a citação, a caixa e a pergunta |
 | `b`, `out`, `c: 1` | elementos do mapa | Beat em que aparece, beat em que sai, só no modo filme |
 | `img: [{f, c, a, fr, tl}]` | capítulo | `fr`: moldura (quadro, foto, doc, mapa, figurinha); `tl`: título curto |
-| `v` | linhas | Veículo na ponta da seta: `nau`, `vapor`, `trem`, `tropa`, `pe`, `canoa`. Use em todo deslocamento |
+| `v` | linhas | Veículo na ponta da seta: `nau`, `vapor`, `trem`, `tropa`, `pe`, `canoa`, `aviao`, `foguete`, `caminhao`. Use em todo deslocamento |
 | `hist` | conto, capítulo ou beat | Fronteiras de época (um ano da pasta `hist/`). No beat, vale dali em diante; `hist: 0` volta às de hoje; num beat `mw`, só durante ele. A legenda ganha um botão para alternar |
 | `lay` | conto ou capítulo | Camadas: `rios`, `relevo`, `clima` |
 | `pin: {p, n}` | conto | Lugar principal, sempre visível com ícone de cidade. No capítulo: `nopin: 1`, `pinB`, `pinN`, `pinAt` |

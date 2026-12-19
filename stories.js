@@ -6300,6 +6300,121 @@ window.STORIES = [
   marks: [{ p: [-51.23, -30.03], n: 'Porto Alegre', k: 'cap', at: 'r' }, { p: [-53.38, -31.58], n: 'Porongos', k: 'battle', at: 'r', b: 3 }, { p: [-53.1, -31.45], n: 'Piratini', k: 'town', at: 'l', b: 3 }]
  }
  ]
+},
+/* Brasília: o número de mortos no episódio da GEB (carnaval de 1959) é incerto (a versão oficial fala em um morto; trabalhadores e pesquisadores citam muitos mais). O Quadrilátero Cruls no mapa é aproximado. */
+{
+ id: 'brasilia', cover: 'img/capas/brasilia.jpg', thumb: 'img/capas/brasilia-p.jpg', group: 'Brasil', y0: 1956,
+ som: ['epico', 'misterio', 'viagem', 'viagem', 'epico', 'triste', 'epico', 'calmo'],
+ title: 'Brasília: uma capital no meio do mapa',
+ period: '1956–1960',
+ place: 'Planalto Central',
+ lead: 'Como e por que o Brasil levou a capital do litoral para o cerrado, numa cidade erguida em poucos anos.',
+ ask: 'Por que o Brasil construiu uma capital nova no meio do cerrado em menos de quatro anos, e quem a ergueu?',
+ pin: { p: [-47.86, -15.8], n: 'Brasília' },
+ legend: { r: 'A nova capital', s: 'Violência', o: 'Caminhos até o Planalto' },
+ sources: 'Constituição de 1891, art. 3.º; Relatório da Comissão Exploradora do Planalto Central (Comissão Cruls, 1894); Juscelino Kubitschek, _Por que construí Brasília_ (1975); Lúcio Costa, _Relatório do Plano Piloto de Brasília_ (1957); Gustavo Lins Ribeiro, _O capital da esperança_ (2008); Arquivo Público do Distrito Federal; IBGE, Censo 2022; UNESCO (1987).',
+ steps: [
+ {
+  kind: 'intro', y: '21 de abril de 1960', t: 'Uma cidade em três anos e meio', nopin: 1,
+  beats: [
+   { t: 'Em 21 de abril de 1960, o presidente Juscelino Kubitschek inaugurou Brasília, a nova capital do Brasil. Três anos e meio antes, ali só havia cerrado: árvores baixas e retorcidas, capim e quase nenhuma estrada.', cam: [-47.86, -15.8, 120], at: [-47.86, -15.8], s: 'r', img: { i: 0 } },
+   { t: 'A capital saiu do Rio de Janeiro, à beira do mar, e foi para o meio do mapa, a mais de 900 quilômetros dali. Foi uma das maiores obras já feitas no país.', cam: [-46, -19, 6], at: [-43.2, -22.9], s: 'r', img: { off: 1 } },
+   { ask: 1 }
+  ],
+  img: [{ f: 'img/brasilia/chaves.jpg', fr: 'foto', tl: 'As chaves da cidade', c: 'Juscelino Kubitschek recebe as chaves de Brasília diante do Palácio da Alvorada, no início das festas de inauguração, em abril de 1960.', a: 'Agência Nacional, 1960 · Arquivo Nacional, domínio público, via Wikimedia Commons' }],
+  cam: [-47.86, -15.8, 120],
+  hl: [{ id: 'DF', k: 'r', b: 1 }],
+  lines: [{ k: 'o', n: 'A capital muda de lugar', v: 'aviao', at: .5, b: 1, p: [[-43.2, -22.9], [-45.6, -19.3], [-47.86, -15.8]] }],
+  marks: [{ p: [-47.86, -15.8], n: 'Brasília', k: 'cap', at: 'r' }, { p: [-43.2, -22.9], n: 'Rio de Janeiro', k: 'city', at: 'r', b: 1 }]
+ },
+ {
+  tt: [1813, 1922], y: '1813–1922', t: 'Uma ideia antiga', nopin: 1,
+  beats: [
+   { t: 'A ideia de uma capital no interior é antiga. Em 1813, o jornalista Hipólito José da Costa defendeu que a sede do governo saísse do litoral, longe de ataques pelo mar e mais perto do centro do país. Em 1823, José Bonifácio chegou a sugerir o nome Brasília.', cam: [-46, -19, 6], at: [-43.2, -22.9], s: 'r' },
+   { t: 'A primeira Constituição da República, de 1891, reservou no Planalto Central uma área para a futura capital. Em 1892, o astrônomo Luís Cruls chefiou uma expedição que foi de trem até Uberaba e depois a cavalo pelo sertão, e demarcou um retângulo de cerca de 14 mil quilômetros quadrados.', cam: [-47.5, -17.5, 14], at: [-47.93, -19.75], s: 'l' },
+   { np: 1, t: 'Em 1922, no centenário da Independência, uma pedra fundamental foi posta perto de Planaltina. Depois disso, a ideia ficou parada por mais de 30 anos.', cam: [-47.8, -15.7, 60], at: [-47.66, -15.61], s: 'r' }
+  ],
+  cam: [-46, -19, 6],
+  lines: [{ k: 'o', n: 'Comissão Cruls: de trem', v: 'trem', at: .5, b: 1, p: [[-43.2, -22.9], [-44.5, -22.5], [-46.6, -21.8], [-47.93, -19.75]] }, { k: 'o', n: 'a cavalo pelo sertão', v: 'pe', at: .5, b: 1, p: [[-47.93, -19.75], [-48.3, -18.4], [-48.0, -17.0], [-47.7, -15.9]] }, { k: 'd', n: 'Quadrilátero Cruls (aprox.)', arrow: false, b: 1, p: [[-48.4, -15.3], [-46.9, -15.3], [-46.9, -16.1], [-48.4, -16.1], [-48.4, -15.3]] }],
+  marks: [{ p: [-43.2, -22.9], n: 'Rio de Janeiro, a capital', k: 'cap', at: 'r' }, { p: [-47.93, -19.75], n: 'Uberaba', k: 'town', at: 'l', b: 1 }, { p: [-47.66, -15.61], n: 'Pedra fundamental, 1922', k: 'star', at: 'r', b: 2 }]
+ },
+ {
+  tt: [1955, 1957], y: '1955–1957', t: 'Cinquenta anos em cinco', nopin: 1,
+  beats: [
+   { t: 'Em 1955, em campanha para presidente, Juscelino Kubitschek fez um comício em Jataí, Goiás. Um morador perguntou se ele cumpriria a Constituição e mudaria a capital. JK prometeu que sim. Eleito, fez da nova capital a meta principal do seu plano de governo: “50 anos de progresso em 5”.', cam: [-49, -17, 14], at: [-51.71, -17.88], s: 'r' },
+   { t: 'Para JK, a capital no centro levaria estradas, cidades e empregos para o interior, onde quase ninguém morava, e uniria o país. Em 1956, o governo criou uma empresa pública, a Novacap, para construir a cidade.', cam: [-50, -13, 3.2], at: [-47.86, -15.8], s: 'r' },
+   { np: 1, t: 'Em 1957, o urbanista Lúcio Costa venceu o concurso para o desenho da cidade: dois eixos que se cruzam, como um sinal da cruz, que muitos comparam a um avião. O arquiteto Oscar Niemeyer desenhou os palácios e os prédios públicos.', cam: [-47.88, -15.79, 160], at: [-47.88, -15.794], s: 'r' }
+  ],
+  cam: [-49, -17, 14],
+  lines: [{ k: 'r', n: 'Eixo Monumental', arrow: false, b: 2, p: [[-47.94, -15.78], [-47.86, -15.8]] }, { k: 'r', n: 'Eixo Rodoviário', arrow: false, b: 2, p: [[-47.9, -15.72], [-47.885, -15.76], [-47.882, -15.794], [-47.895, -15.83], [-47.92, -15.86]] }],
+  marks: [{ p: [-51.71, -17.88], n: 'Jataí, 1955', k: 'town', at: 'r', out: 1 }, { p: [-47.86, -15.8], n: 'Praça dos Três Poderes', k: 'cap', at: 'r', b: 1 }]
+ },
+ {
+  tt: [1957, 1960], y: '1957–1960', t: 'Os candangos', nopin: 1,
+  beats: [
+   { t: 'Para erguer a cidade, chegaram dezenas de milhares de trabalhadores, muitos do Nordeste, de Minas Gerais e de Goiás. Vinham em caminhões “pau de arara”, sentados em tábuas na carroceria, por dias de viagem. Ficaram conhecidos como candangos.', cam: [-44, -13, 4.6], at: [-40.5, -9.4], s: 'r' },
+   { t: 'Trabalhavam em turnos, de dia e de noite, sob refletores, para cumprir o prazo. Moravam em acampamentos de madeira das construtoras ou na Cidade Livre, um povoado de comércio que deveria ser desmontado depois da obra. Acidentes eram comuns.', cam: [-47.9, -15.8, 90], at: [-47.97, -15.87], s: 'r', img: { i: 0 } },
+   { np: 1, t: 'Muitos trouxeram as famílias e não quiseram ir embora. Para tirá-los do Plano Piloto, o governo criou em 1958 Taguatinga, a primeira cidade-satélite, a cerca de 20 quilômetros do centro.', at: [-48.06, -15.83], s: 'r', img: { i: 1 } }
+  ],
+  img: [{ f: 'img/brasilia/acampamento.jpg', fr: 'foto', tl: 'Os acampamentos', c: 'Casas de madeira dos acampamentos de obra em Brasília, em 1959.', a: 'autor desconhecido, 1959 · Arquivo Nacional, domínio público, via Wikimedia Commons' }, { f: 'img/brasilia/acidentes.jpg', fr: 'foto', tl: 'Posto de acidentes', c: 'O posto de atendimento a acidentes de trabalho nas obras de Brasília, em 1959.', a: 'autor desconhecido, 1959 · Arquivo Nacional, domínio público, via Wikimedia Commons' }],
+  cam: [-44, -13, 4.6],
+  lines: [{ k: 'o', n: 'Do Nordeste', v: 'caminhao', at: .5, p: [[-38.5, -3.7], [-39.3, -7.2], [-40.5, -9.4], [-43.5, -12.2], [-46, -14.2], [-47.86, -15.8]] }, { k: 'o', n: 'De Minas', v: 'caminhao', at: .5, p: [[-43.94, -19.92], [-44.5, -18], [-46.5, -16.8], [-47.86, -15.8]] }],
+  marks: [{ p: [-40.5, -9.4], n: 'Juazeiro (BA)', k: 'town', at: 'r', out: 1 }, { p: [-47.97, -15.87], n: 'Cidade Livre', k: 'town', at: 'l', b: 1 }, { p: [-48.06, -15.83], n: 'Taguatinga, 1958', k: 'town', at: 'l', b: 2 }, { p: [-47.86, -15.8], n: 'Plano Piloto', k: 'cap', at: 'r', b: 1 }]
+ },
+ {
+  tt: [1958, 1960], y: '1958–1960', t: 'Concreto no cerrado', nopin: 1,
+  beats: [
+   { t: 'No começo, quase tudo chegava de avião, porque não havia estradas boas. Depois, o governo abriu rodovias, como a Belém–Brasília, de cerca de 2 mil quilômetros pela floresta e pelo cerrado, aberta em 1959. Caminhões traziam cimento, ferro e vidro.', cam: [-48, -9, 3.4], at: [-48.5, -1.45], s: 'r' },
+   { t: 'Em 1958 ficou pronto o Palácio da Alvorada, a casa do presidente. Ao lado da Praça dos Três Poderes subiram o Congresso Nacional, com suas duas torres, o Palácio do Planalto e o Supremo Tribunal Federal. Ao longo do Eixo Monumental, ficaram os prédios dos ministérios.', cam: [-47.86, -15.8, 160], at: [-47.864, -15.8], s: 'r', img: { i: 0 } },
+   { np: 1, t: 'Um lago artificial, o Paranoá, foi formado com uma barragem para deixar o clima menos seco. A obra custou tanto que ajudou a aumentar a inflação e a dívida do país nos anos seguintes.', cam: [-47.85, -15.8, 70], at: [-47.83, -15.78], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/brasilia/congresso.jpg', fr: 'foto', tl: 'O Congresso em obras', c: 'As duas torres do Congresso Nacional em construção, em 1959, visitadas por engenheiros.', a: 'autor desconhecido, 1959 · Arquivo Nacional, domínio público, via Wikimedia Commons' }],
+  cam: [-48, -9, 3.4],
+  lines: [{ k: 'o', n: 'Rodovia Belém–Brasília', v: 'caminhao', at: .5, out: 1, p: [[-48.5, -1.45], [-47.5, -4.3], [-47.4, -7.2], [-48.3, -10.2], [-49.1, -13.0], [-48.6, -15.0], [-47.86, -15.8]] }],
+  marks: [{ p: [-48.5, -1.45], n: 'Belém', k: 'city', at: 'r', out: 1 }, { p: [-47.86, -15.8], n: 'Congresso e Três Poderes', k: 'cap', at: 'r', b: 1 }, { p: [-47.83, -15.78], n: 'Lago Paranoá', k: 'star', at: 'r', b: 2 }]
+ },
+ {
+  tt: [1959, 1959], y: 'carnaval de 1959', t: 'O que não foi comemorado', nopin: 1,
+  beats: [
+   { t: 'A pressa tinha um preço para os trabalhadores. A comida dos refeitórios era muitas vezes ruim, as jornadas eram longas, e reclamar podia custar o emprego. A Guarda Especial de Brasília, a GEB, policiava os acampamentos com dureza.', cam: [-47.9, -15.8, 90], at: [-47.9, -15.78], s: 'r' },
+   { t: 'No carnaval de 1959, num acampamento da construtora Pacheco Fernandes, operários protestaram contra a comida. A GEB chegou atirando. A versão oficial falou em um morto; operários que estavam lá contaram que foram muitos mais e que corpos foram escondidos. Até hoje não se sabe o número.', at: [-47.9, -15.78], s: 'r' },
+   { np: 1, t: 'O caso quase não saiu nos jornais da época. Só décadas depois, pesquisadores e jornalistas, entrevistando antigos candangos, voltaram a investigá-lo.', at: [-47.9, -15.78], s: 'r' }
+  ],
+  cam: [-47.9, -15.8, 90],
+  zones: [{ c: [-47.9, -15.78], r: .012, k: 's', n: 'Acampamento da Pacheco Fernandes (local aproximado)', b: 1 }],
+  marks: [{ p: [-47.86, -15.8], n: 'Obras dos palácios', k: 'cap', at: 'b' }]
+ },
+ {
+  tt: [1960, 1960], y: '21 de abril de 1960', t: 'A inauguração', nopin: 1,
+  beats: [
+   { t: 'A data escolhida foi 21 de abril, dia de Tiradentes. Na véspera e no dia, houve missa, desfiles e festa. Muitos prédios ainda não estavam prontos, e boa parte dos funcionários públicos continuou no Rio de Janeiro por anos.', cam: [-47.86, -15.8, 160], at: [-47.86, -15.8], s: 'r', img: { i: 0 } },
+   { t: 'O antigo Distrito Federal, no Rio, virou o estado da Guanabara. Só nos anos 1970, durante a ditadura militar, a maioria dos ministérios e das embaixadas se mudou de vez para Brasília.', cam: [-46, -19, 6], at: [-43.2, -22.9], s: 'r' },
+   { np: 1, t: 'JK deixou a presidência em 1961. Depois do golpe de 1964, teve os direitos políticos cassados pelos militares. Morreu num acidente de carro em 1976 e está sepultado em Brasília, num memorial com seu nome.', cam: [-47.86, -15.8, 120], at: [-47.91, -15.784], s: 'r' }
+  ],
+  img: [{ f: 'img/brasilia/esplanada.jpg', fr: 'foto', tl: 'A Esplanada em 1959', c: 'Visitantes passam pelas obras do Congresso Nacional e da Esplanada dos Ministérios, em 1959.', a: 'autor desconhecido, 1959 · Arquivo Nacional, domínio público, via Wikimedia Commons' }],
+  cam: [-47.86, -15.8, 160],
+  marks: [{ p: [-47.86, -15.8], n: 'Praça dos Três Poderes', k: 'cap', at: 'r' }, { p: [-43.2, -22.9], n: 'Guanabara (Rio)', k: 'city', at: 'r', b: 1, out: 2 }, { p: [-47.91, -15.784], n: 'Memorial JK', k: 'star', at: 'l', b: 2 }]
+ },
+ {
+  kind: 'epi', y: 'hoje', t: 'A capital de 2,8 milhões', nopin: 1,
+  beats: [
+   { t: 'Brasília virou patrimônio da humanidade pela UNESCO em 1987. O Distrito Federal tem hoje cerca de 2,8 milhões de moradores, mas a maioria não vive no Plano Piloto desenhado por Lúcio Costa, e sim nas cidades em volta, que cresceram a partir dos acampamentos dos candangos.', cam: [-47.95, -15.8, 40], at: [-48.06, -15.83], s: 'r', img: { i: 0 } },
+   { t: 'Em 8 de janeiro de 2023, apoiadores do ex-presidente Jair Bolsonaro, que não aceitavam o resultado da eleição, invadiram e depredaram o Congresso, o Palácio do Planalto e o Supremo Tribunal Federal. Os prédios foram restaurados.', cam: [-47.86, -15.8, 160], at: [-47.86, -15.8], s: 'r', img: { i: 1 } },
+   { ask: 1 },
+   { np: 1, t: 'O Brasil construiu Brasília para levar o desenvolvimento ao interior e unir o país, uma ideia antiga que a Constituição já mandava cumprir. JK a fez em menos de quatro anos para terminar a obra no seu mandato, antes que outro presidente pudesse desistir dela.', cam: [-50, -15, 3.2], at: [-47.86, -15.8], s: 'r', img: { off: 1 } },
+   { t: 'E quem a ergueu foram os candangos, trabalhadores migrantes que enfrentaram jornadas duras, acidentes e violência, e que acabaram morando nas cidades em volta da capital que construíram.', cam: [-47.95, -15.8, 40], at: [-48.06, -15.83], s: 'r' }
+  ],
+  img: [{ f: 'img/brasilia/eixo.jpg', fr: 'foto', tl: 'Brasília hoje', c: 'O Eixo Monumental de Brasília visto da Torre de TV, em 2025. Ao fundo, a Esplanada dos Ministérios e o Congresso Nacional.', a: 'Da Vinte, 2025 · CC BY-SA 4.0, via Wikimedia Commons' }, { f: 'img/brasilia/candangos.jpg', fr: 'foto', tl: 'Os Candangos', c: 'A escultura “Os Guerreiros”, de Bruno Giorgi, conhecida como “Os Candangos”, na Praça dos Três Poderes, em homenagem aos construtores da cidade.', a: 'Guilherme Rocha, 2017 · CC BY-SA 4.0, via Wikimedia Commons' }],
+  quiz: [
+   { q: 'Por que se queria uma capital no interior do Brasil?', o: ['Para levar estradas, cidades e empregos para o interior e unir o país', 'Porque o Rio de Janeiro tinha ficado sem água', 'Porque o mar ia subir'], a: 0, e: 'A ideia era antiga: já estava na Constituição de 1891, e JK a transformou na sua meta principal.' },
+   { q: 'Por que JK construiu Brasília com tanta pressa?', o: ['Porque havia uma guerra', 'Para inaugurá-la no seu mandato, antes que outro presidente pudesse desistir da obra', 'Porque o cerrado ia pegar fogo'], a: 1, e: 'A cidade foi inaugurada em 21 de abril de 1960, menos de quatro anos depois do início das obras.' },
+   { q: 'Por que a maioria dos moradores do Distrito Federal vive fora do Plano Piloto?', o: ['Porque o Plano Piloto é uma floresta', 'Porque é proibido morar lá', 'Porque os candangos e outros migrantes foram mandados para cidades-satélites, que cresceram muito mais do que o centro'], a: 2, e: 'Taguatinga, criada em 1958, foi a primeira de muitas cidades em volta da capital.' }
+  ],
+  cam: [-47.95, -15.8, 40],
+  hl: [{ id: 'DF', k: 'r' }],
+  marks: [{ p: [-47.86, -15.8], n: 'Plano Piloto', k: 'cap', at: 'r' }, { p: [-48.06, -15.83], n: 'Taguatinga', k: 'town', at: 'l' }]
+ }
+ ]
 }
 ];
 
@@ -6307,8 +6422,6 @@ window.STORIES = [
    at: [lon, lat] do alfinete e centro da miniatura; zoom: escala da miniatura; route: linhas opcionais */
 window.STORIES_SOON = [
  /* Brasil */
- { id: 'brasilia', group: 'Brasil', y0: 1956, title: 'Brasília: uma capital no meio do mapa', period: '1956–1960', place: 'Planalto Central', at: [-47.9, -15.8], zoom: 700, route: [[[-43.2, -22.9], [-47.9, -15.8]]],
-   lead: 'Como e por que o Brasil levou a capital do litoral para o cerrado, numa cidade erguida em poucos anos.' },
  /* Rondônia */
  { id: 'estado', group: 'Rondônia', y0: 1943, title: 'Do Território do Guaporé ao estado', period: '1943–1982', place: 'Rondônia', at: [-62.8, -10.9], zoom: 1000, thumb: 'flags/RO.png',
    lead: 'Criado em 1943 como Território Federal do Guaporé, rebatizado de Rondônia em 1956, virou estado em 1981 e ganhou seu primeiro governo em 1982.' },
