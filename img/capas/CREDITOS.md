@@ -19,3 +19,4 @@ Recortes feitos com `build/capas.py` a partir de imagens do Wikimedia Commons.
 | Alexandre, o Grande | Mosaico de Alexandre (Casa do Fauno, Pompeia) | Autor desconhecido, c. 100 a.C. (Museu Arqueológico Nacional de Nápoles) | Domínio público |
 | Pompeia: a cidade que o vulcão guardou | O último dia de Pompeia | Karl Briullov, 1830–1833 (Museu Russo, São Petersburgo) | Domínio público |
 | Gêngis Khan e o império mongol | Batalha de Valiyan (1221), cópia da _Jami al-Tawarikh_ | Sayf al-Vahidi e outros, Herat, c. 1430 | Domínio público |
+| O Muro de Berlim | O muro em 16 de novembro de 1989 | Yann, 1989 | CC BY-SA 3.0 |

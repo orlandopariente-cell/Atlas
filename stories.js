@@ -14,7 +14,7 @@
      img: {i: índice em img, at, s} ou {off: 1} para tirar a imagem de cena}, {q: 1} citação, {box: 1} caixa, {ask: 1} pergunta]. Com beats, os parágrafos (p) saem dos próprios beats.
    Nos elementos (hl, zones, lines, marks): b = beat em que aparece, out = beat em que sai, c: 1 = só no modo filme.
    hl aceita {id, k: 's'|'r'|'o'} (cor de Portugal, Castela ou outros); zones aceitam k (cor) e ol: 0 (sem contorno); img aceita fr (moldura: quadro|foto|doc|mapa|figurinha) e tl (título curto).
-   lines aceitam v: veículo que acompanha a ponta da seta: 'nau' | 'vapor' | 'trem' | 'tropa' | 'pe' | 'canoa'.
+   lines aceitam v: veículo que acompanha a ponta da seta: 'nau' | 'vapor' | 'trem' | 'tropa' | 'pe' | 'canoa' | 'aviao'.
    pin (no conto): {p:[lon,lat], n} o lugar principal, com ícone de cidade, visível em todos os capítulos;
      no capítulo: nopin: 1 esconde, pinB = beat em que aparece, pinN = outro nome, pinAt = lado do rótulo.
    lay (no conto ou no capítulo): camadas de geografia física, ['rios', 'relevo', 'clima']; a do capítulo substitui a do conto.
@@ -58,6 +58,13 @@ const AIDA = [[22.52, 40.76], [23.85, 40.82], [25.5, 40.8], [26.4, 40.2], [27.3,
 const AVOL = [[75.3, 31.5], [73.73, 32.93], [72.1, 31.2], [71.0, 29.4], [69.0, 27.5], [68.4, 25.4], [66.5, 25.5], [63.5, 25.3], [60.6, 27.2], [57.0, 29.5], [52.89, 29.93], [48.25, 32.19], [44.42, 32.54]];
 
 const PLVE = [[14.083, 40.785], [14.16, 40.775], [14.25, 40.79], [14.31, 40.79], [14.33, 40.775], [14.37, 40.745], [14.42, 40.72], [14.455, 40.706], [14.472, 40.703]];
+// Muro de Berlim: contorno aproximado de Berlim Ocidental (o muro tinha 155 km), no sentido horário a partir de Frohnau
+const MURO = [[13.30, 52.675], [13.35, 52.66], [13.36, 52.63], [13.38, 52.60], [13.39, 52.575], [13.40, 52.556], [13.41, 52.545], [13.40, 52.537], [13.385, 52.532], [13.375, 52.527], [13.377, 52.516], [13.377, 52.509], [13.39, 52.507], [13.41, 52.506], [13.445, 52.502], [13.46, 52.49], [13.48, 52.475], [13.50, 52.455], [13.52, 52.43], [13.53, 52.40], [13.47, 52.39], [13.42, 52.37], [13.37, 52.385], [13.31, 52.40], [13.25, 52.405], [13.20, 52.39], [13.14, 52.39], [13.10, 52.42], [13.13, 52.46], [13.11, 52.50], [13.13, 52.54], [13.15, 52.575], [13.20, 52.59], [13.25, 52.62], [13.28, 52.65], [13.30, 52.675]];
+
+// rótulos dos dois lados da cidade (o de Berlim Ocidental pinta a área cercada pelo muro)
+const WB = (b, lab, n) => ({ poly: MURO.slice(0, -1), k: 'r', ol: 0, n: n || 'Berlim Ocidental', lab: lab || [13.25, 52.47], b });
+const LBL = (n, c, b) => ({ c, r: .0001, ol: 0, n, b });
+
 window.STORIES = [
 /* Tordesilhas: a linha do tratado aparece em vários capítulos com a mesma definição (TL), assim ela fica na tela entre eles.
    Este conto tem roteiro para o modo filme (beats): cada beat é um trecho narrado, com câmera, âncora e elementos. */
@@ -2552,6 +2559,159 @@ window.STORIES = [
   marks: [{ p: [102.83, 47.2], n: 'Karakorum', k: 'cap', at: 'r' }, { p: [76, 42.5], n: 'Túmulos com peste, 1338', k: 'city', at: 'b', b: 2, out: 3 }]
  }
  ]
+},
+/* O Muro de Berlim: datas e números da Fundação do Muro de Berlim (Stiftung Berliner Mauer) e do Centro de Pesquisa de História Contemporânea de Potsdam (ZZF); o traçado do muro no mapa é aproximado. */
+{
+ id: 'muro', cover: 'img/capas/muro.jpg', thumb: 'img/capas/muro-p.jpg', group: 'Mundo', y0: 1961,
+ som: ['calmo', 'triste', 'viagem', 'misterio', 'tenso', 'tenso', 'triste', 'epico', 'epico', 'calmo'],
+ title: 'O Muro de Berlim',
+ period: '1945–1990',
+ place: 'Berlim, Alemanha',
+ lead: 'Durante 28 anos, um muro cortou uma cidade ao meio e virou o símbolo da Guerra Fria. Em 9 de novembro de 1989, numa só noite, ele se abriu.',
+ ask: 'Por que um país construiu um muro no meio de uma cidade, e por que, depois de 28 anos, ele se abriu numa única noite?',
+ pin: { p: [13.40, 52.52], n: 'Berlim' },
+ legend: { s: 'Muro de Berlim (traçado aproximado)', r: 'Ponte aérea, 1948–1949', w: 'Fuga pela Hungria, 1989' },
+ sources: 'Fundação do Muro de Berlim (Stiftung Berliner Mauer), _Die Todesopfer an der Berliner Mauer 1961–1989_ (2009, atualizado); Frederick Taylor, _The Berlin Wall_ (2006); Mary Elise Sarotte, _The Collapse_ (2014); Hope Harrison, _Driving the Soviets up the Wall_ (2003).',
+ steps: [
+ {
+  kind: 'intro', y: 'hoje', t: 'Uma linha no chão', nopin: 1,
+  beats: [
+   { t: 'Berlim, a capital da Alemanha, tem uns 3,8 milhões de habitantes. Em várias ruas do centro, uma fileira dupla de pedras no chão atravessa calçadas e avenidas.', cam: [13.37, 52.51, 380], at: [13.39, 52.52], s: 'r' },
+   { t: 'Essas pedras marcam onde ficava um muro. De 1961 a 1989, ele cercou a parte oeste da cidade e separou vizinhos, amigos e famílias.', at: [13.377, 52.516], s: 'r', img: { i: 0 } },
+   { np: 1, t: 'Para entender por que alguém construiria um muro no meio de uma cidade, é preciso voltar ao fim da Segunda Guerra Mundial.', at: [13.39, 52.52], s: 'r', img: { off: 1 } },
+   { ask: 1 }
+  ],
+  img: [{ f: 'img/muro/hoje.jpg', fr: 'foto', tl: 'Um trecho que ficou de pé', c: 'Um dos poucos trechos do muro que ainda estão no lugar, em Berlim, em 2024. Os buracos foram feitos por gente que levou pedaços de lembrança.', a: 'BindiS, 2024 · CC0, via Wikimedia Commons' }],
+  cam: [13.37, 52.51, 380],
+  zones: [WB(1), LBL('Berlim Oriental', [13.52, 52.53], 1)],
+  lines: [{ k: 's', n: 'Onde ficava o muro', at: .55, arrow: false, b: 1, p: MURO }],
+  marks: [{ p: [13.377, 52.516], n: 'Portão de Brandenburgo', k: 'star', at: 'l', b: 1 }]
+ },
+ {
+  tt: 1945, y: '1945', t: 'Uma cidade dividida em quatro', nopin: 1, hist: 1945,
+  beats: [
+   { t: 'Em maio de 1945, a Alemanha nazista perdeu a guerra. Berlim, a capital, estava em ruínas depois de anos de bombardeios e de uma batalha nas ruas.', cam: [12, 51.5, 7], at: [13.40, 52.52], s: 'r', img: { i: 0 } },
+   { t: 'Os vencedores (Estados Unidos, União Soviética, Reino Unido e França) dividiram a Alemanha em quatro zonas de ocupação, uma para cada país. Berlim ficou dentro da zona soviética, a uns 160 km da zona dos outros três.', at: [12.5, 51.8], s: 'r', img: { off: 1 } },
+   { np: 1, t: 'Por ser a capital, a cidade também foi dividida em quatro partes, chamadas setores. Os setores americano, britânico e francês, a oeste, formavam o que depois seria chamado de Berlim Ocidental.', hist: 0, cam: [13.37, 52.5, 380], at: [13.29, 52.5], s: 'r' }
+  ],
+  img: [{ f: 'img/muro/ruinas.jpg', fr: 'foto', tl: 'Berlim em ruínas', c: 'Prédios e carros destruídos numa rua de Berlim, em fevereiro de 1945, três meses antes do fim da guerra.', a: 'Autor desconhecido, 1945 · Arquivo Federal da Alemanha (Bundesarchiv), Bild 183-J31347 · CC BY-SA 3.0 DE, via Wikimedia Commons' }],
+  cam: [12, 51.5, 7],
+  zones: [WB(2, [13.2, 52.43], 'Setores ocidentais (limite aproximado)'), LBL('Setor soviético', [13.5, 52.53], 2), LBL('Setor americano', [13.33, 52.46], 2), LBL('Setor britânico', [13.19, 52.51], 2), LBL('Setor francês', [13.29, 52.6], 2)],
+  marks: [{ p: [13.40, 52.52], n: 'Berlim', k: 'cap', at: 'r', out: 2 }]
+ },
+ {
+  tt: [1948, 1949], y: '1948–1949', t: 'Uma ponte no céu', nopin: 1,
+  beats: [
+   { t: 'Logo os vencedores brigaram. De um lado, os Estados Unidos e seus aliados; do outro, a União Soviética, governada por comunistas. Começava a [[Guerra Fria|disputa de 1947 a 1991 entre os Estados Unidos e a União Soviética, sem guerra direta entre os dois]].', cam: [11, 52, 9], at: [13.40, 52.52], s: 'r' },
+   { t: 'Em junho de 1948, os aliados ocidentais criaram uma moeda nova nas suas zonas. Em resposta, os soviéticos fecharam as estradas, os trilhos e os canais que levavam a Berlim Ocidental.', at: [13.40, 52.52], s: 'r' },
+   { np: 1, t: 'Os aliados decidiram abastecer a cidade pelo ar. Durante quase um ano, aviões dos Estados Unidos e do Reino Unido pousaram em Berlim a cada poucos minutos, levando comida, remédios e carvão.', at: [11.5, 51.5], s: 'l', img: { i: 0 } },
+   { t: 'Foram cerca de 278 mil voos e 2,3 milhões de toneladas de carga. Em maio de 1949, os soviéticos desistiram do bloqueio.', at: [13.40, 52.47], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/muro/c54.jpg', fr: 'foto', tl: 'Crianças olham um avião da ponte aérea', c: 'Crianças de Berlim assistem a um avião americano chegar ao aeroporto de Tempelhof, em 1948.', a: 'Henry Ries, Força Aérea dos EUA, 1948 · domínio público, via Wikimedia Commons' }],
+  cam: [11, 52, 9],
+  lines: [{ k: 'r', n: 'Ponte aérea', v: 'aviao', at: .5, b: 2, p: [[8.57, 50.03], [10.5, 51.0], [12.0, 51.8], [13.40, 52.473]] }, { k: 'r', v: 'aviao', b: 2, p: [[9.44, 52.46], [11.3, 52.47], [13.138, 52.474]] }, { k: 'r', v: 'aviao', b: 2, p: [[9.99, 53.63], [11.6, 53.1], [13.287, 52.56]] }],
+  marks: [{ p: [13.40, 52.52], n: 'Berlim', k: 'cap', at: 'r' }, { p: [8.57, 50.03], n: 'Frankfurt', k: 'city', at: 'l', b: 2 }, { p: [9.99, 53.63], n: 'Hamburgo', k: 'city', at: 'l', b: 2 }, { p: [9.44, 52.46], n: 'Wunstorf', k: 'city', at: 'l', b: 2 }]
+ },
+ {
+  tt: [1949, 1961], y: '1949–1961', t: 'A porta que ficou aberta', nopin: 1,
+  beats: [
+   { t: 'Em 1949 nasceram dois países. No oeste, a República Federal da Alemanha, a Alemanha Ocidental, com capital em Bonn. No leste, a República Democrática Alemã, a Alemanha Oriental, comunista e aliada da União Soviética.', hist: 1960, cam: [11, 51.3, 7], at: [7.1, 50.74], s: 'l' },
+   { t: 'Na Alemanha Oriental, o governo controlava a economia, a imprensa e as eleições. Em 1952, fechou a fronteira com o oeste. Mas, em Berlim, ainda dava para passar de um lado para o outro de metrô.', at: [13.40, 52.52], s: 'r' },
+   { np: 1, t: 'Por essa porta, de 1949 a 1961, saíram cerca de 2,7 milhões de pessoas, segundo as estimativas. Muitas eram jovens, médicos, engenheiros e operários qualificados.', at: [13.40, 52.52], s: 'r' },
+   { t: 'Em 15 de junho de 1961, o chefe da Alemanha Oriental, Walter Ulbricht, disse a jornalistas: “Ninguém tem a intenção de construir um muro.”', at: [13.40, 52.52], s: 'r', img: { i: 0 } }
+  ],
+  img: [{ f: 'img/muro/ulbricht.jpg', fr: 'foto', tl: 'Walter Ulbricht', c: 'Walter Ulbricht, de pé, na entrevista em que negou que haveria um muro. Dois meses depois, a construção começou.', a: 'Autor desconhecido, 15 de junho de 1961 · Bundesarchiv, Bild 183-83911-0002 · CC BY-SA 3.0 DE, via Wikimedia Commons' }],
+  cam: [11, 51.3, 7],
+  marks: [{ p: [7.1, 50.74], n: 'Bonn', k: 'cap', at: 'l' }, { p: [13.40, 52.52], n: 'Berlim', k: 'cap', at: 'r' }]
+ },
+ {
+  tt: 1961, y: '13 de agosto de 1961', t: 'A noite do arame farpado', nopin: 1,
+  beats: [
+   { t: 'Na madrugada de domingo, 13 de agosto de 1961, soldados e policiais da Alemanha Oriental cercaram Berlim Ocidental com arame farpado. Ruas e linhas de metrô foram cortadas.', cam: [13.37, 52.51, 380], at: [13.33, 52.6], s: 'r' },
+   { t: 'Nos dias seguintes, o arame virou um muro de blocos de concreto. Quem morava de um lado e trabalhava, estudava ou tinha a família do outro ficou separado de uma hora para a outra.', at: [13.445, 52.502], s: 'r', img: { i: 0 } },
+   { np: 1, t: 'Na rua Bernauer, as casas eram do lado oriental, mas a calçada da frente era do lado ocidental. Moradores pularam das janelas para o oeste. Em 22 de agosto, Ida Siekmann, de 58 anos, morreu ao pular do seu apartamento.', cam: [13.395, 52.535, 1600], at: [13.393, 52.537], s: 'r', img: { off: 1 } },
+   { t: 'O governo da Alemanha Oriental chamou o muro de “muralha de proteção antifascista”. Mas ele servia, sobretudo, para impedir que os próprios cidadãos fossem embora.', at: [13.393, 52.537], s: 'r' }
+  ],
+  img: [{ f: 'img/muro/familia.jpg', fr: 'foto', tl: 'Uma despedida no arame', c: 'Uma família se despede por cima do arame farpado, no fim de agosto de 1961, na esquina das ruas Bernauer e Schwedter.', a: 'Agência Central de Inteligência dos EUA (CIA), livreto _A City Torn Apart_, 1961 · domínio público, via Wikimedia Commons' }],
+  cam: [13.37, 52.51, 380],
+  zones: [WB(0), LBL('Berlim Oriental', [13.52, 52.53], 0)],
+  lines: [{ k: 's', n: 'O muro (traçado aproximado)', at: .3, arrow: false, p: MURO }],
+  marks: [{ p: [13.393, 52.537], n: 'Rua Bernauer', k: 'city', at: 'r', b: 2 }]
+ },
+ {
+  tt: [1961, 1963], y: '1961–1963', t: 'Tanques frente a frente', nopin: 1,
+  beats: [
+   { t: 'Os Estados Unidos protestaram, mas não derrubaram o muro: isso podia começar uma guerra com a União Soviética, e os dois tinham bombas atômicas.', cam: [13.37, 52.497, 900], at: [13.39, 52.507], s: 'r' },
+   { t: 'Em outubro de 1961, uma briga sobre quem podia passar pela fronteira levou tanques americanos e soviéticos a ficar frente a frente no Checkpoint Charlie, um posto de passagem, por cerca de 16 horas. Depois, os dois lados recuaram.', cam: [13.39, 52.507, 2000], at: [13.3904, 52.5075], s: 'r', img: { i: 0 } },
+   { np: 1, t: 'Em junho de 1963, o presidente americano John F. Kennedy visitou Berlim Ocidental. Diante de uma multidão enorme, disse em alemão: “Ich bin ein Berliner”, “eu sou um berlinense”.', cam: [13.37, 52.497, 900], at: [13.3443, 52.4851], s: 'l', img: { i: 1 } }
+  ],
+  img: [{ f: 'img/muro/tanque.jpg', fr: 'foto', tl: 'Um tanque americano no Checkpoint Charlie', c: 'Um tanque americano no Checkpoint Charlie em 1961, ano em que houve vários atritos ali entre americanos e a polícia da Alemanha Oriental.', a: 'Exército dos EUA, 1961 · domínio público, via Wikimedia Commons' }, { f: 'img/muro/jfk.jpg', fr: 'foto', tl: 'Kennedy em Berlim', c: 'A multidão diante da prefeitura de Schöneberg, em Berlim Ocidental, durante o discurso de John F. Kennedy, em 26 de junho de 1963.', a: 'Robert Knudsen, Casa Branca, 1963 · domínio público, via Wikimedia Commons' }],
+  cam: [13.37, 52.497, 900],
+  zones: [WB(0, [13.35, 52.5]), LBL('Berlim Oriental', [13.42, 52.515], 0)],
+  lines: [{ k: 's', n: 'Muro', at: .62, arrow: false, p: MURO }],
+  marks: [{ p: [13.3904, 52.5075], n: 'Checkpoint Charlie', k: 'battle', at: 'r', b: 1 }, { p: [13.3443, 52.4851], n: 'Discurso de Kennedy', k: 'star', at: 'l', b: 2 }]
+ },
+ {
+  tt: [1961, 1989], y: '1961–1989', t: 'A faixa da morte', nopin: 1,
+  beats: [
+   { t: 'Com os anos, o muro cresceu. Cercava Berlim Ocidental por 155 km. Em muitos trechos eram dois muros, com uma faixa vazia no meio, cheia de holofotes, torres de vigia, cães e barreiras.', cam: [13.37, 52.51, 380], at: [13.15, 52.5], s: 'r', img: { i: 0 } },
+   { t: 'Os guardas tinham ordem de atirar em quem tentasse fugir. Mesmo assim, cerca de 5 mil pessoas conseguiram passar, segundo as estimativas: por túneis, escondidas em carros ou pulando o muro.', at: [13.15, 52.5], s: 'r', img: { off: 1 } },
+   { np: 1, t: 'Pelo menos 140 pessoas morreram no muro ou por causa dele, segundo a pesquisa da Fundação do Muro de Berlim. Uma delas foi Peter Fechter, de 18 anos, baleado em agosto de 1962.', cam: [13.393, 52.507, 2000], at: [13.3925, 52.5077], s: 'r' },
+   { t: 'Ele ficou caído na faixa da morte por quase uma hora, sangrando, sem que ninguém o socorresse, diante de pessoas que olhavam do lado ocidental. Morreu ali.', at: [13.3925, 52.5077], s: 'r' }
+  ],
+  img: [{ f: 'img/muro/faixa.jpg', fr: 'foto', tl: 'A faixa da morte', c: 'A faixa entre os dois muros, com barreiras contra veículos e uma torre de vigia, perto da rua Friedrich, em 1977.', a: 'George Garrigues, 1977 · CC BY-SA 3.0, via Wikimedia Commons' }],
+  cam: [13.37, 52.51, 380],
+  zones: [WB(0), LBL('Berlim Oriental', [13.52, 52.53], 0)],
+  lines: [{ k: 's', n: 'Muro, 155 km', at: .7, arrow: false, p: MURO }],
+  marks: [{ p: [13.3925, 52.5077], n: 'Onde morreu Peter Fechter', k: 'city', at: 'r', b: 2 }]
+ },
+ {
+  tt: [1985, 1989], y: '1985–1989', t: 'Rachaduras no bloco', nopin: 1,
+  beats: [
+   { t: 'Em 1985, Mikhail Gorbachev assumiu o governo da União Soviética, que estava em crise. Ele fez reformas e foi mostrando que não mandaria tanques para manter os governos comunistas aliados.', cam: [15.5, 50.2, 5.5], at: [13.40, 52.52], s: 'r' },
+   { t: 'Em 1987, diante do Portão de Brandenburgo, o presidente americano Ronald Reagan pediu: “Senhor Gorbachev, derrube este muro!”', at: [13.40, 52.52], s: 'r', img: { i: 0 } },
+   { np: 1, t: 'Em 1989, a Hungria, outro país comunista, começou a desmontar a cerca na fronteira com a Áustria. Milhares de alemães orientais foram para a Hungria como se fossem passar férias e fugiram por ali para o oeste.', cam: [17.6, 48.4, 16], at: [16.65, 47.76], s: 'r', img: { off: 1 } },
+   { t: 'Na Alemanha Oriental, os protestos cresceram. Em Leipzig, em 9 de outubro, uns 70 mil marcharam pedindo liberdade. A polícia não atirou.', cam: [15.5, 50.2, 5.5], at: [12.37, 51.34], s: 'l', img: { i: 1 } }
+  ],
+  img: [{ f: 'img/muro/reagan.jpg', fr: 'foto', tl: 'Reagan no Portão de Brandenburgo', c: 'Ronald Reagan discursa diante do Portão de Brandenburgo, em 12 de junho de 1987. O muro passava logo atrás do palanque.', a: 'Autor desconhecido, 1987 · Arquivo Nacional dos EUA (NARA 198585) · domínio público, via Wikimedia Commons' }, { f: 'img/muro/leipzig.jpg', fr: 'foto', tl: 'Protesto em Leipzig', c: 'Manifestação de segunda-feira em Leipzig, em 23 de outubro de 1989, duas semanas depois da marcha de 9 de outubro.', a: 'Friedrich Gahlbeck, 1989 · Bundesarchiv, Bild 183-1989-1023-022 · CC BY-SA 3.0 DE, via Wikimedia Commons' }],
+  cam: [15.5, 50.2, 5.5],
+  lines: [{ k: 'w', n: 'Fuga pela Hungria', v: 'trem', at: .22, b: 2, p: [[13.40, 52.52], [13.74, 51.05], [14.42, 50.08], [16.6, 49.2], [17.11, 48.15], [19.04, 47.5], [16.65, 47.76], [16.37, 48.21]] }],
+  marks: [{ p: [13.40, 52.52], n: 'Berlim', k: 'cap', at: 'r' }, { p: [19.04, 47.5], n: 'Budapeste', k: 'city', at: 'r', b: 2 }, { p: [16.65, 47.76], n: 'Fronteira aberta, perto de Sopron', k: 'star', at: 'b', b: 2 }, { p: [16.37, 48.21], n: 'Viena', k: 'city', at: 't', b: 2 }, { p: [12.37, 51.34], n: 'Leipzig', k: 'city', at: 'l', b: 3 }]
+ },
+ {
+  tt: 1989, y: '9 de novembro de 1989', t: 'A noite em que o muro se abriu', nopin: 1,
+  beats: [
+   { t: 'Para acalmar o povo, o governo da Alemanha Oriental preparou uma lei nova, que facilitava as viagens ao exterior. Na noite de 9 de novembro, um dos chefes, Günter Schabowski, anunciou a novidade numa entrevista transmitida pela TV.', cam: [13.39, 52.53, 900], at: [13.392, 52.511], s: 'r', img: { i: 0 } },
+   { t: 'Um jornalista perguntou quando a regra valia. Schabowski, que não tinha sido bem informado, olhou os papéis e respondeu: “imediatamente, sem demora”. Na verdade, a regra era para o dia seguinte.', at: [13.392, 52.511], s: 'r' },
+   { np: 1, t: 'Milhares de pessoas foram para os postos de passagem. Na rua Bornholmer, por volta das 23h30, o oficial que comandava o posto, Harald Jäger, sem ordem dos chefes, mandou abrir a cancela.', at: [13.397, 52.5546], s: 'r', img: { off: 1 } },
+   { t: 'Outros postos abriram em seguida. Gente do leste e do oeste se abraçou e subiu no muro diante do Portão de Brandenburgo. Ninguém levou tiro.', at: [13.377, 52.516], s: 'l', img: { i: 1 } }
+  ],
+  img: [{ f: 'img/muro/schab.jpg', fr: 'foto', tl: 'A entrevista de Schabowski', c: 'Jornalistas na entrevista de Günter Schabowski, ao fundo na mesa, na noite de 9 de novembro de 1989.', a: 'Thomas Lehmann, 1989 · Bundesarchiv, Bild 183-1989-1109-030 · CC BY-SA 3.0 DE, via Wikimedia Commons' }, { f: 'img/muro/nov.jpg', fr: 'foto', tl: 'O muro aberto', c: 'Um guarda da Alemanha Oriental em cima do muro já quebrado, diante do Portão de Brandenburgo, em novembro de 1989.', a: 'Stefan Richter, 1989 · CC BY-SA 3.0, via Wikimedia Commons' }],
+  cam: [13.39, 52.53, 900],
+  zones: [WB(0, [13.33, 52.535]), LBL('Berlim Oriental', [13.44, 52.53], 0)],
+  lines: [{ k: 's', n: 'Muro', at: .1, arrow: false, p: MURO }],
+  marks: [{ p: [13.392, 52.511], n: 'Entrevista de Schabowski', k: 'star', at: 'r' }, { p: [13.397, 52.5546], n: 'Posto da rua Bornholmer', k: 'city', at: 'r', b: 2 }, { p: [13.377, 52.516], n: 'Portão de Brandenburgo', k: 'city', at: 'l', b: 3 }]
+ },
+ {
+  kind: 'epi', y: '1990–hoje', t: 'Uma cidade só de novo',
+  beats: [
+   { t: 'Em março de 1990, a Alemanha Oriental teve as primeiras eleições livres da sua história. Em 3 de outubro de 1990, os dois países se juntaram de novo numa Alemanha só.', hist: 1960, cam: [11, 51.3, 7], at: [13.40, 52.52], s: 'r' },
+   { t: 'Quase todo o muro foi demolido. Hoje, pedaços dele estão em museus de vários países, e a linha de pedras no chão mostra onde ele passava.', hist: 0, cam: [13.37, 52.51, 380], at: [13.39, 52.52], s: 'r', img: { i: 0 } },
+   { ask: 1, img: { off: 1 } },
+   { np: 1, t: 'O muro foi construído porque a Alemanha Oriental estava perdendo a sua gente pela única porta aberta que restava, Berlim. Sem conseguir convencer as pessoas a ficar, o governo decidiu prendê-las.', at: [13.39, 52.52], s: 'r' },
+   { t: 'E ele se abriu quando a União Soviética deixou de garantir os governos comunistas à força, quando milhares fugiram pela Hungria e protestaram nas ruas, e quando um anúncio confuso levou uma multidão aos portões numa só noite.', at: [13.39, 52.52], s: 'r' }
+  ],
+  img: [{ f: 'img/muro/aereo.jpg', fr: 'foto', tl: 'O muro visto do alto', c: 'Um trecho do muro e da faixa da morte visto de avião, em 1989. A faixa clara contorna um bairro de Berlim Ocidental.', a: 'Don Sutherland, Força Aérea dos EUA, 1989 · domínio público, via Wikimedia Commons' }],
+  quiz: [
+   { q: 'Por que a Alemanha Oriental construiu o muro em 1961?', o: ['Para se proteger de uma invasão dos Estados Unidos', 'Para impedir que os seus cidadãos continuassem fugindo para o oeste por Berlim', 'Para dividir a cidade entre os quatro vencedores da guerra'], a: 1, e: 'De 1949 a 1961, cerca de 2,7 milhões de pessoas deixaram a Alemanha Oriental, muitas por Berlim, onde ainda dava para passar.' },
+   { q: 'Por que os aliados ocidentais abasteceram Berlim Ocidental de avião em 1948 e 1949?', o: ['Porque os soviéticos fecharam as estradas, os trilhos e os canais para a cidade', 'Porque o aeroporto era mais barato que os trens', 'Porque a cidade era uma ilha'], a: 0, e: 'Os soviéticos bloquearam os caminhos por terra e por água. Durante quase um ano, a cidade foi abastecida por uma ponte aérea.' },
+   { q: 'O que fez as multidões irem aos postos do muro na noite de 9 de novembro de 1989?', o: ['Uma ordem dos Estados Unidos', 'A notícia de que a União Soviética tinha acabado', 'O anúncio de Schabowski, na TV, de que as viagens estavam liberadas “imediatamente”'], a: 2, e: 'Schabowski se enganou sobre quando a regra valia. Milhares foram aos postos, e os guardas acabaram abrindo as cancelas.' }
+  ],
+  cam: [11, 51.3, 7],
+  lines: [{ k: 's', n: 'Onde ficava o muro', at: .55, arrow: false, b: 1, p: MURO }],
+  marks: [{ p: [13.40, 52.52], n: 'Berlim, capital da Alemanha unida', k: 'cap', at: 'r', out: 1 }]
+ }
+ ]
 }
 ];
 
@@ -2577,8 +2737,6 @@ window.STORIES_SOON = [
  /* Mundo */
  { id: 'seda', group: 'Mundo', y0: -130, title: 'A Rota da Seda', period: 'séc. II a.C. a séc. XV', place: 'Da China ao Mediterrâneo', at: [65, 38], zoom: 180, route: [[[108.94, 34.34], [94.66, 40.14], [75.99, 39.47], [66.97, 39.65], [59.6, 36.3], [44.36, 33.31], [36.3, 33.5], [28.98, 41.01]]],
    lead: 'Por mais de mil anos, caravanas levaram seda, especiarias, papel, religiões e doenças entre a China e a Europa. Marco Polo foi um de muitos viajantes.' },
- { id: 'muro', group: 'Mundo', y0: 1961, title: 'O Muro de Berlim', period: '1961–1989', place: 'Berlim', at: [13.38, 52.52], zoom: 2200,
-   lead: 'Durante 28 anos, um muro cortou uma cidade ao meio e virou o símbolo da Guerra Fria. Em 9 de novembro de 1989, multidões o derrubaram.' },
  { id: 'gilgamesh', group: 'Mundo', y0: -2700, title: 'Gilgamesh e as primeiras cidades', period: 'c. 3200–1200 a.C.', place: 'Mesopotâmia (Iraque)', at: [45.6, 31.3], zoom: 900,
    lead: 'Entre os rios Tigre e Eufrates nasceram as primeiras cidades e a escrita. Numa delas, Uruk, reinou Gilgamesh, herói da história escrita mais antiga que conhecemos.' },
  { id: 'piramides', group: 'Mundo', y0: -2560, title: 'Quem construiu as pirâmides', period: 'c. 2600–2500 a.C.', place: 'Gizé, Egito', at: [31.13, 29.98], zoom: 1400,
