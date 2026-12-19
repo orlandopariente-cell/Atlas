@@ -5510,6 +5510,123 @@ window.STORIES = [
   marks: [{ p: [2.35, 48.86], n: 'Paris', k: 'cap', at: 'r' }, { p: [-72.34, 18.54], n: 'Haiti', k: 'town', at: 'r', out: 1 }, { p: [-38.5, -12.97], n: 'Salvador, 1798', k: 'battle', at: 'r', b: 1, out: 2 }, { p: [2.22, 48.84], n: 'Saint-Cloud', k: 'star', at: 'l', b: 4 }]
  }
  ]
+},
+/* Gilgamesh: se o rei existiu é incerto (só aparece em listas e poemas posteriores). A epopeia é contada aqui como história, e não como fato; os lugares das aventuras são os que os próprios textos indicam, alguns só aproximados. */
+{
+ id: 'gilgamesh', cover: 'img/capas/gilgamesh.jpg', thumb: 'img/capas/gilgamesh-p.jpg', group: 'Mundo', y0: -2700, lay: ['rios'],
+ som: ['misterio', 'calmo', 'calmo', 'epico', 'triste', 'mar', 'misterio', 'calmo'],
+ title: 'Gilgamesh e as primeiras cidades',
+ period: 'c. 3200–1200 a.C.',
+ place: 'Mesopotâmia (Iraque)',
+ lead: 'Entre os rios Tigre e Eufrates nasceram as primeiras cidades e a escrita. Numa delas, Uruk, reinou Gilgamesh, herói da história escrita mais antiga que conhecemos.',
+ ask: 'Como uma história escrita em barro há mais de 3 mil anos chegou até nós, e por que ela conta um dilúvio parecido com o de Noé?',
+ pin: { p: [45.64, 31.32], n: 'Uruk' },
+ legend: { r: 'Mesopotâmia', s: 'Destruição', o: 'Aventuras de Gilgamesh' },
+ sources: 'Andrew George, _The Epic of Gilgamesh_ (Penguin, 1999) e _The Babylonian Gilgamesh Epic_ (2003); Jacyntho Lins Brandão, _Ele que o abismo viu: epopeia de Gilgámesh_ (2017); David Damrosch, _The Buried Book_ (2007); Museu Britânico, Flood Tablet (K.3375); UNESCO, Ahwar do sul do Iraque (2016).',
+ steps: [
+ {
+  kind: 'intro', y: '1872', t: 'Um dilúvio escrito em barro', nopin: 1,
+  beats: [
+   { t: 'Em 1872, em Londres, um jovem funcionário do Museu Britânico, George Smith, decifrava placas de barro cobertas de pequenos sinais em forma de cunha. Numa delas, leu a história de um homem que um deus mandou construir um barco para escapar de um dilúvio.', cam: [20, 42, 2.4], at: [-0.13, 51.52], s: 'r', img: { i: 0 } },
+   { t: 'Era uma história parecida com a de Noé, na Bíblia, mas escrita muito antes, na Mesopotâmia, a terra entre os rios Tigre e Eufrates, onde hoje fica o Iraque. Fazia parte de um longo poema sobre um rei chamado Gilgamesh.', cam: [44, 33, 9], at: [45.64, 31.32], s: 'r', img: { off: 1 } },
+   { ask: 1 }
+  ],
+  img: [{ f: 'img/gilgamesh/smith.jpg', fr: 'foto', tl: 'George Smith', c: 'George Smith (1840–1876), que começou como gravador de notas de dinheiro e aprendeu sozinho a ler a escrita cuneiforme.', a: 'autor desconhecido · domínio público, via Wikimedia Commons' }],
+  cam: [20, 42, 2.4],
+  hl: [{ id: 'IRQ', k: 'r', b: 1 }],
+  marks: [{ p: [-0.13, 51.52], n: 'Museu Britânico, Londres', k: 'star', at: 'r', out: 1 }, { p: [45.64, 31.32], n: 'Uruk', k: 'city', at: 'r', b: 1 }]
+ },
+ {
+  tt: [-3500, -2900], y: 'c. 3500–2900 a.C.', t: 'As primeiras cidades', nopin: 1,
+  beats: [
+   { t: 'No sul da Mesopotâmia quase não chove. Mas os rios trazem água e lama fértil. Há mais de 5 mil anos, os sumérios cavaram canais para irrigar os campos, colheram muita cevada e puderam alimentar muita gente num só lugar.', cam: [45.5, 32.2, 14], at: [45.9, 31.0], s: 'r' },
+   { t: 'Assim nasceram as primeiras cidades do mundo, como Ur, Eridu, Nipur e Uruk. Por volta de 3000 a.C., Uruk tinha dezenas de milhares de moradores, templos enormes de tijolo e uma muralha de cerca de 9 quilômetros.', at: [45.64, 31.32], s: 'r', img: { i: 0 } },
+   { np: 1, t: 'Numa cidade, nem todos plantavam: havia sacerdotes, artesãos, soldados, comerciantes e escravizados. Para governar tanta gente e tantos bens, os templos precisavam controlar o que entrava e saía dos armazéns.', at: [45.64, 31.32], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/gilgamesh/uruk.jpg', fr: 'foto', tl: 'As ruínas de Uruk', c: 'As ruínas de Uruk, hoje Warka, no deserto do sul do Iraque. Os rios mudaram de lugar e deixaram a cidade longe da água.', a: 'Andy Holmes, Real Força Aérea britânica, 2020 · Open Government Licence, via Wikimedia Commons' }],
+  cam: [45.5, 32.2, 14],
+  zones: [{ c: [45.7, 31.4], r: 1.3, k: 'r', n: 'Suméria' }],
+  marks: [{ p: [45.64, 31.32], n: 'Uruk', k: 'city', at: 'r' }, { p: [46.1, 30.96], n: 'Ur', k: 'city', at: 'r', b: 1 }, { p: [45.99, 30.82], n: 'Eridu', k: 'city', at: 'b', b: 1 }, { p: [45.23, 32.13], n: 'Nipur', k: 'city', at: 'l', b: 1 }]
+ },
+ {
+  tt: [-3200, -2600], y: 'c. 3200 a.C.', t: 'A invenção da escrita', nopin: 1,
+  beats: [
+   { t: 'Foi em Uruk, por volta de 3200 a.C., que apareceram as tabuinhas de escrita mais antigas que se conhecem. Os escribas apertavam uma ponta de junco no barro mole, desenhando sinais. Depois, o barro secava ao sol.', cam: [45.64, 31.32, 60], at: [45.64, 31.32], s: 'r', img: { i: 0 } },
+   { t: 'No começo, a escrita servia para contas: quantos sacos de cevada, quantas ovelhas, quanto cada trabalhador recebia. Com o tempo, os sinais viraram cunhas e passaram a anotar sons e palavras. É a escrita cuneiforme, de cunha.', at: [45.64, 31.32], s: 'r', img: { off: 1 } },
+   { np: 1, t: 'Com ela, escreveram-se leis, cartas, orações e histórias. Por quase 3 mil anos, povos diferentes da região, como babilônios e assírios, usaram a escrita cuneiforme.', cam: [43, 34, 5], at: [44.42, 32.54], s: 'r' }
+  ],
+  img: [{ f: 'img/gilgamesh/conta.jpg', fr: 'objeto', tl: 'Uma conta de cevada', c: 'Uma tabuinha suméria de cerca de 3100 a.C. com a conta da distribuição de cevada e trigo. Os buracos redondos são números.', a: 'Museu Metropolitano de Arte de Nova York · CC0, via Wikimedia Commons' }],
+  cam: [45.64, 31.32, 60],
+  marks: [{ p: [45.64, 31.32], n: 'Uruk', k: 'city', at: 'r' }, { p: [44.42, 32.54], n: 'Babilônia', k: 'city', at: 'l', b: 2 }, { p: [43.15, 36.36], n: 'Assíria (Nínive)', k: 'city', at: 'r', b: 2 }]
+ },
+ {
+  tt: [-2700, -2700], y: 'c. 2700 a.C. (segundo a lenda)', t: 'O rei e o homem selvagem', nopin: 1,
+  beats: [
+   { t: 'Uma antiga lista de reis diz que Gilgamesh governou Uruk. Se existiu, viveu por volta de 2700 a.C., mas não há nenhuma inscrição da época com seu nome. Séculos depois, os poetas fizeram dele o herói de uma epopeia, um longo poema.', cam: [45, 32, 10], at: [45.64, 31.32], s: 'r', img: { i: 0 } },
+   { t: 'No poema, Gilgamesh é forte, mas tirano: obriga os homens de Uruk a trabalhar sem descanso e não respeita as famílias. O povo se queixa aos deuses, que criam um rival para ele: Enkidu, um homem selvagem que vivia com os animais.', at: [45.64, 31.32], s: 'r' },
+   { np: 1, t: 'Os dois lutam, empatam e viram amigos inseparáveis. Juntos, viajam até a Floresta de Cedros, no oeste, onde hoje fica o Líbano, e matam seu guardião, o monstro Humbaba, para levar a madeira preciosa para Uruk.', cam: [40, 33.5, 5], at: [35.9, 34.25], s: 'r', img: { i: 1 } }
+  ],
+  img: [{ f: 'img/gilgamesh/heroi.jpg', fr: 'escultura', tl: 'Um herói com um leão', c: 'Um herói segura um leão num relevo do palácio do rei assírio Sargão II, de cerca de 710 a.C. Muitas vezes ele é identificado com Gilgamesh, mas não há certeza.', a: 'artista assírio, c. 710 a.C. · Museu do Louvre, domínio público, via Wikimedia Commons' }, { f: 'img/gilgamesh/humbaba.jpg', fr: 'objeto', tl: 'Humbaba', c: 'Uma máscara de barro do monstro Humbaba, achada em Ur, de cerca de 2000 a 1700 a.C.', a: 'Superraptor123, 2026 · CC BY-SA 4.0, via Wikimedia Commons' }],
+  cam: [45, 32, 10],
+  lines: [{ k: 'o', n: 'A viagem à Floresta de Cedros', v: 'pe', at: .5, b: 2, p: [[45.64, 31.32], [44.42, 32.54], [42.0, 34.5], [40.1, 35.3], [38.0, 35.2], [36.8, 34.7], [35.9, 34.25]] }],
+  marks: [{ p: [45.64, 31.32], n: 'Uruk', k: 'city', at: 'r' }, { p: [35.9, 34.25], n: 'Floresta de Cedros', k: 'battle', at: 'l', b: 2 }]
+ },
+ {
+  tt: [-2700, -2700], y: 'na epopeia', t: 'O medo da morte', nopin: 1,
+  beats: [
+   { t: 'De volta a Uruk, Gilgamesh recusa o amor da deusa Ishtar. Furiosa, ela manda o Touro do Céu atacar a cidade. Os amigos o matam, e os deuses decidem que um deles tem de morrer como castigo. Enkidu adoece e morre.', cam: [45.64, 31.32, 60], at: [45.64, 31.32], s: 'r' },
+   { t: 'Gilgamesh chora o amigo durante sete dias e sete noites. Pela primeira vez, tem medo de morrer também. Decide procurar o único homem que, segundo a história, recebeu dos deuses a vida eterna: Utnapishtim.', at: [45.64, 31.32], s: 'r' },
+   { np: 1, t: 'Atravessa montanhas, um túnel escuro sob a terra e as Águas da Morte. O poema não dá um lugar exato; muitos estudiosos pensam que Utnapishtim vivia num lugar lendário, “na foz dos rios”, talvez inspirado em Dilmun, a atual ilha de Bahrein.', cam: [48, 29, 7], at: [50.55, 26.07], s: 'l' }
+  ],
+  cam: [45.64, 31.32, 60],
+  lines: [{ k: 'o', n: 'A busca de Gilgamesh (lendária)', v: 'pe', at: .5, b: 2, p: [[45.64, 31.32], [46.6, 30.6], [48.0, 29.6], [49.3, 27.8], [50.55, 26.07]] }],
+  marks: [{ p: [45.64, 31.32], n: 'Uruk', k: 'city', at: 'r' }, { p: [50.55, 26.07], n: 'Dilmun? (Bahrein)', k: 'star', at: 'r', b: 2 }]
+ },
+ {
+  tt: [-2700, -2700], y: 'na epopeia', t: 'O dilúvio', nopin: 1,
+  beats: [
+   { t: 'Utnapishtim conta seu segredo. Os deuses tinham decidido destruir a humanidade com um dilúvio. Mas o deus Ea o avisou: “derrube a casa, construa um barco”. Ele levou a família, os artesãos e animais de todas as espécies.', cam: [45, 33, 9], at: [45.3, 33.0], s: 'r', img: { i: 0 } },
+   { t: 'Choveu durante seis dias e sete noites. O barco parou no alto de uma montanha, Nimush. Utnapishtim soltou uma pomba, uma andorinha e um corvo; quando o corvo não voltou, ele soube que havia terra seca. Na Bíblia, Noé também solta um corvo e uma pomba.', cam: [45, 34.5, 10], at: [45.2, 35.7], s: 'r', img: { off: 1 } },
+   { np: 1, t: 'No fim, Gilgamesh ganha uma planta que devolve a juventude. Mas, enquanto ele se banha, uma cobra a come e troca de pele. Ele volta a Uruk sem a vida eterna e mostra as muralhas da cidade: é o que ficará dele.', cam: [45.64, 31.32, 60], at: [45.64, 31.32], s: 'r' }
+  ],
+  img: [{ f: 'img/gilgamesh/diluvio.jpg', fr: 'objeto', tl: 'A Tabuinha do Dilúvio', c: 'A “Tabuinha do Dilúvio”, a 11.ª placa da epopeia de Gilgamesh, encontrada em Nínive e feita no século 7 a.C. Foi a que George Smith decifrou em 1872.', a: 'Osama Shukir Muhammed Amin, 2016 · Museu Britânico, CC BY-SA 4.0, via Wikimedia Commons' }],
+  cam: [45, 33, 9],
+  zones: [{ c: [45.6, 32.4], r: 1.6, k: 'w', n: 'O dilúvio, na lenda', out: 1 }],
+  marks: [{ p: [45.2, 35.7], n: 'Monte Nimush (local provável)', k: 'star', at: 'r', b: 1, out: 2 }, { p: [45.64, 31.32], n: 'As muralhas de Uruk', k: 'city', at: 'r', b: 2 }]
+ },
+ {
+  tt: [-1200, 1872], y: 'c. 1200 a.C. a 1872', t: 'Enterrada em Nínive', nopin: 1,
+  beats: [
+   { t: 'A história foi contada e recopiada por mais de mil anos. A versão mais completa, em 12 tabuinhas, foi guardada no século 7 a.C. em Nínive, capital da Assíria, na biblioteca do rei Assurbanipal, que reuniu milhares de textos.', cam: [43.5, 35, 8], at: [43.15, 36.36], s: 'r' },
+   { t: 'Em 612 a.C., babilônios e medos destruíram Nínive. O palácio pegou fogo e desabou sobre a biblioteca. O fogo queimou a madeira, mas cozinhou o barro das tabuinhas, que ficaram enterradas e protegidas por mais de 2 mil anos.', at: [43.15, 36.36], s: 'r', img: { i: 0 } },
+   { np: 1, t: 'Nos anos 1840 e 1850, arqueólogos como o inglês Austen Henry Layard e Hormuzd Rassam, nascido em Mossul, escavaram Nínive e mandaram dezenas de milhares de tabuinhas para Londres. Entre elas estava a do dilúvio, que George Smith leria vinte anos depois.', cam: [15, 10, 1.3], at: [-0.13, 51.52], s: 'r' }
+  ],
+  img: [{ f: 'img/gilgamesh/ninive.jpg', fr: 'foto', tl: 'Os montes de Nínive', c: 'Kuyunjik, o grande monte de ruínas de Nínive, perto de Mossul, no Iraque, em 1990. Ali estava a biblioteca de Assurbanipal.', a: 'Fredarch, 1990 · CC BY-SA 3.0, via Wikimedia Commons' }],
+  cam: [43.5, 35, 8],
+  zones: [{ c: [43.15, 36.36], r: .35, k: 's', n: 'Destruída em 612 a.C.', b: 1, out: 2 }],
+  lines: [{ k: 'r', n: 'Tabuinhas para Londres', v: 'vapor', at: .5, b: 2, p: [[43.15, 36.36], [44.4, 33.3], [47.8, 30.5], [50, 26], [56.5, 26.5], [58, 20], [52, 10], [45, -5], [40, -25], [20, -35.5], [10, -20], [-10, 0], [-20, 20], [-12, 40], [-5, 48], [-0.13, 51.52]] }],
+  marks: [{ p: [43.15, 36.36], n: 'Nínive', k: 'city', at: 'r' }, { p: [-0.13, 51.52], n: 'Londres', k: 'star', at: 'r', b: 2 }]
+ },
+ {
+  kind: 'epi', y: 'hoje', t: 'O poema mais antigo', nopin: 1,
+  beats: [
+   { t: 'A epopeia ainda está sendo completada: de tempos em tempos aparecem novos pedaços. Mas as guerras ameaçam esse passado. Em 2003, o Museu do Iraque, em Bagdá, foi saqueado; em 2016, o Estado Islâmico destruiu portas da muralha de Nínive.', cam: [44, 33.5, 6], at: [44.36, 33.31], s: 'r', img: { i: 0 } },
+   { t: 'Uma tabuinha de Gilgamesh que saiu ilegalmente do Iraque e foi vendida nos Estados Unidos foi devolvida a Bagdá em 2021. Em 2016, Uruk e Ur viraram patrimônio da humanidade pela UNESCO.', at: [44.36, 33.31], s: 'r' },
+   { ask: 1 },
+   { np: 1, t: 'Ela chegou até nós porque foi escrita em barro, copiada por séculos, e porque o incêndio de Nínive cozinhou as tabuinhas e as enterrou até os arqueólogos do século 19.', cam: [43.5, 35, 8], at: [43.15, 36.36], s: 'r', img: { off: 1 } },
+   { t: 'E ela lembra Noé porque as duas histórias vêm da mesma região, onde as cheias dos rios eram uma ameaça real. A história mesopotâmica do dilúvio é mais antiga, e muitos estudiosos pensam que a da Bíblia recebeu sua influência.', cam: [44, 33, 7], at: [45.64, 31.32], s: 'r' }
+  ],
+  img: [{ f: 'img/gilgamesh/sonho.jpg', fr: 'objeto', tl: 'A tabuinha devolvida', c: 'A “Tabuinha do Sonho de Gilgamesh”, de cerca de 1700 a 1460 a.C., no Museu do Iraque, em Bagdá, depois de devolvida pelos Estados Unidos em 2021.', a: 'Osama Shukir Muhammed Amin, 2023 · CC BY-SA 4.0, via Wikimedia Commons' }],
+  quiz: [
+   { q: 'Por que as primeiras cidades surgiram no sul da Mesopotâmia?', o: ['Porque os canais de irrigação dos rios Tigre e Eufrates davam colheitas grandes o bastante para alimentar muita gente', 'Porque chovia muito o ano inteiro', 'Porque havia ouro no deserto'], a: 0, e: 'A cevada irrigada sustentava sacerdotes, artesãos e soldados que não plantavam, e assim nasceram as cidades.' },
+   { q: 'Para que foi inventada a escrita em Uruk?', o: ['Para escrever poemas de amor', 'Para controlar contas, como sacos de cevada e ovelhas, nos templos', 'Para mandar cartas a outros continentes'], a: 1, e: 'As tabuinhas mais antigas são quase todas contas; as histórias, como a de Gilgamesh, vieram depois.' },
+   { q: 'Por que tantas tabuinhas de Nínive sobreviveram?', o: ['Porque eram de ouro', 'Porque ficaram num museu desde 612 a.C.', 'Porque o incêndio da cidade endureceu o barro e os escombros as protegeram'], a: 2, e: 'O fogo que destruiu Nínive em 612 a.C. cozinhou as tabuinhas, que ficaram enterradas até o século 19.' }
+  ],
+  cam: [44, 33.5, 6],
+  hl: [{ id: 'IRQ', k: 'r' }],
+  marks: [{ p: [44.36, 33.31], n: 'Bagdá', k: 'cap', at: 'r', out: 3 }, { p: [43.15, 36.36], n: 'Nínive', k: 'city', at: 'r' }, { p: [45.64, 31.32], n: 'Uruk', k: 'city', at: 'r' }]
+ }
+ ]
 }
 ];
 
@@ -5527,8 +5644,6 @@ window.STORIES_SOON = [
  { id: 'br364', group: 'Rondônia', y0: 1968, title: 'A BR-364 e a corrida para Rondônia', period: '1960–1990', place: 'BR-364', at: [-61.5, -11.5], zoom: 650, route: [[[-56.1, -15.6], [-59.0, -13.5], [-60.15, -12.74], [-61.44, -11.43], [-61.95, -10.88], [-63.03, -9.91], [-63.9, -8.76]]],
    lead: 'A estrada que liga Cuiabá a Porto Velho trouxe centenas de milhares de migrantes do Sul e do Sudeste em busca de terra. Cidades surgiram em poucos anos, e a floresta recuou.' },
  /* Mundo */
- { id: 'gilgamesh', group: 'Mundo', y0: -2700, title: 'Gilgamesh e as primeiras cidades', period: 'c. 3200–1200 a.C.', place: 'Mesopotâmia (Iraque)', at: [45.6, 31.3], zoom: 900,
-   lead: 'Entre os rios Tigre e Eufrates nasceram as primeiras cidades e a escrita. Numa delas, Uruk, reinou Gilgamesh, herói da história escrita mais antiga que conhecemos.' },
  { id: 'babilonia', group: 'Mundo', y0: -587, title: 'Jerusalém e o exílio na Babilônia', period: '597–538 a.C.', place: 'De Jerusalém à Babilônia', at: [40, 32.5], zoom: 700, route: [[[35.23, 31.78], [36.7, 34.7], [38.0, 36.3], [40.1, 35.3], [44.42, 32.54]]],
    lead: 'A Bíblia e as crônicas babilônicas contam a mesma história de lados opostos: Nabucodonosor tomou Jerusalém, destruiu o Templo e levou o povo de Judá para a Babilônia.' },
  { id: 'alexandria', group: 'Mundo', y0: -290, title: 'A Biblioteca de Alexandria', period: 'séc. III a.C. – séc. IV', place: 'Alexandria, Egito', at: [29.9, 31.2], zoom: 1500,

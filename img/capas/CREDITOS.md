@@ -39,3 +39,4 @@ Recortes feitos com `build/capas.py` a partir de imagens do Wikimedia Commons.
 | Os Soldados da Borracha | Bolas de borracha diante do barracão de um seringal no rio Acre, c. 1910 (foto) | fotógrafo desconhecido | CC BY-SA 4.0 |
 | A Primeira Guerra Mundial | Maqueiros na lama de Passchendaele, 1917 (foto) | John Warwick Brooke, Imperial War Museums | domínio público |
 | A Revolução Francesa | A tomada da Bastilha, 1789 (pintura) | Jean-Pierre Houël | domínio público |
+| Gilgamesh e as primeiras cidades | A Tabuinha do Dilúvio, Museu Britânico (foto) | Osama Shukir Muhammed Amin | CC BY-SA 4.0 |
