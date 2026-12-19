@@ -6184,6 +6184,122 @@ window.STORIES = [
   marks: [{ p: [90.41, 23.81], n: 'Bangladesh, 1971', k: 'cap', at: 'r', out: 1 }, { p: [74.57, 31.6], n: 'Wagah', k: 'star', at: 'r', b: 1 }, { p: [74.8, 34.08], n: 'Caxemira', k: 'battle', at: 'r', b: 1 }]
  }
  ]
+},
+/* Revolução Farroupilha: o que aconteceu em Porongos (1844) e o destino dos lanceiros negros depois da paz são debatidos pelos historiadores; a autenticidade da carta atribuída a Caxias é contestada. */
+{
+ id: 'farroupilha', cover: 'img/capas/farroupilha.jpg', thumb: 'img/capas/farroupilha-p.jpg', group: 'Brasil', y0: 1835, lay: ['rios'],
+ som: ['epico', 'calmo', 'tenso', 'epico', 'mar', 'triste', 'calmo', 'calmo'],
+ title: 'Revolução Farroupilha',
+ period: '1835–1845',
+ place: 'Rio Grande do Sul',
+ lead: 'Estancieiros gaúchos se rebelaram contra o Império, proclamaram a República Rio-Grandense e resistiram por dez anos.',
+ ask: 'Por que uma briga sobre impostos virou uma guerra de dez anos no sul do Brasil, e quem pagou o preço mais alto por ela?',
+ pin: { p: [-51.23, -30.03], n: 'Porto Alegre' },
+ legend: { r: 'Farrapos (republicanos)', s: 'Batalhas', o: 'Império do Brasil' },
+ sources: 'Sandra Jatahy Pesavento, _A Revolução Farroupilha_ (1985); Spencer Leitman, _Raízes socioeconômicas da Guerra dos Farrapos_ (1979); Moacyr Flores, _República Rio-Grandense: realidade e utopia_ (2002); Margaret Bakos e outros, estudos sobre os lanceiros negros; Juremir Machado da Silva, _História regional da infâmia_ (2010); Tratado de Ponche Verde (1845); Arquivo Histórico do Rio Grande do Sul.',
+ steps: [
+ {
+  kind: 'intro', y: '20 de setembro de 1835', t: 'Os farrapos entram em Porto Alegre', nopin: 1,
+  beats: [
+   { t: 'Todo 20 de setembro, gaúchos desfilam a cavalo pelo Rio Grande do Sul. Eles lembram o dia de 1835 em que tropas lideradas pelo estancieiro Bento Gonçalves entraram em Porto Alegre e expulsaram o presidente da província, nomeado pelo governo do Rio de Janeiro.', cam: [-53, -30.5, 26], at: [-51.23, -30.03], s: 'r', img: { i: 0 } },
+   { t: 'Começava a Revolução Farroupilha, ou Guerra dos Farrapos. O nome vem de “farrapos”, trapos: era como os inimigos chamavam os rebeldes, para debochar. Eles adotaram o apelido com orgulho. A guerra durou dez anos, a mais longa revolta do Brasil.', at: [-53.5, -30.5], s: 'r', img: { off: 1 } },
+   { ask: 1 }
+  ],
+  img: [{ f: 'img/farroupilha/carga.jpg', fr: 'pintura', tl: 'Uma carga farroupilha', c: 'Uma carga de cavalaria farroupilha imaginada pelo pintor Guilherme Litran em 1893, quase 50 anos depois da guerra.', a: 'Guilherme Litran, 1893 · Museu Júlio de Castilhos, domínio público, via Wikimedia Commons' }],
+  cam: [-53, -30.5, 26],
+  hl: [{ id: 'RS', k: 'r', b: 1 }],
+  marks: [{ p: [-51.23, -30.03], n: 'Porto Alegre', k: 'cap', at: 'r' }]
+ },
+ {
+  tt: [1820, 1835], y: '1820–1835', t: 'O charque e os impostos', nopin: 1,
+  beats: [
+   { t: 'O Rio Grande do Sul vivia do gado. Nas estâncias, enormes fazendas de criação, os peões tocavam rebanhos. Nas charqueadas, perto de Pelotas, trabalhadores escravizados matavam o gado e salgavam a carne, que secava ao sol: era o charque.', cam: [-52.5, -31.2, 30], at: [-52.34, -31.77], s: 'r', img: { i: 0 } },
+   { t: 'O charque era vendido para outras províncias, onde alimentava sobretudo pessoas escravizadas. Mas o charque do Uruguai e da Argentina entrava no Brasil pagando pouco imposto e era mais barato. Os gaúchos reclamavam que o governo cobrava caro deles e protegia os concorrentes.', cam: [-52, -31, 10], at: [-56.19, -34.9], s: 'r' },
+   { np: 1, t: 'Havia ainda outra queixa: o presidente da província era escolhido no Rio de Janeiro. E o Brasil vivia a Regência, um governo provisório enquanto o imperador Pedro II era criança, com revoltas em várias províncias.', cam: [-48, -27, 5], at: [-43.2, -22.9], s: 'r' }
+  ],
+  img: [{ f: 'img/farroupilha/charqueada.jpg', fr: 'desenho', tl: 'Uma charqueada', c: 'Uma charqueada gaúcha desenhada por Jean-Baptiste Debret por volta de 1820: a carne fica estendida em varais para secar ao sol.', a: 'Jean-Baptiste Debret, c. 1820 · domínio público, via Wikimedia Commons' }],
+  cam: [-52.5, -31.2, 30],
+  lines: [{ k: 'o', n: 'Charque para o resto do Brasil', v: 'nau', at: .5, b: 1, p: [[-52.1, -32.03], [-50.5, -31.5], [-48, -28], [-46, -24.8], [-43.2, -22.9]] }, { k: 's', n: 'Charque do rio da Prata', v: 'nau', at: .5, b: 1, p: [[-56.19, -34.9], [-54, -34.8], [-52, -33.5], [-50.5, -31.5]] }],
+  marks: [{ p: [-52.34, -31.77], n: 'Pelotas, as charqueadas', k: 'town', at: 'r' }, { p: [-56.19, -34.9], n: 'Montevidéu', k: 'cap', at: 'l', b: 1 }, { p: [-43.2, -22.9], n: 'Rio de Janeiro, capital', k: 'cap', at: 'r', b: 2 }]
+ },
+ {
+  tt: [1835, 1837], y: '1835–1837', t: 'A cidade perdida e o chefe preso', nopin: 1,
+  beats: [
+   { t: 'Bento Gonçalves era um rico estancieiro e coronel, que conhecia a guerra desde jovem, nas lutas contra os espanhóis e uruguaios. Depois de tomar Porto Alegre, em 1835, os farrapos controlaram quase toda a província.', cam: [-52.5, -30.3, 30], at: [-51.23, -30.03], s: 'r', img: { i: 0 } },
+   { t: 'Mas, em junho de 1836, as tropas do Império retomaram Porto Alegre. A cidade nunca mais caiu nas mãos dos rebeldes, mesmo cercada por anos. Os farrapos dominavam o campo, mas não tinham portos.', at: [-51.23, -30.03], s: 'r' },
+   { np: 1, t: 'Em outubro de 1836, Bento foi capturado na ilha do Fanfa, no rio Jacuí, e levado preso para o Rio de Janeiro e depois para Salvador. Em 1837, fugiu do Forte do Mar nadando, segundo a tradição, e voltou ao sul.', cam: [-46, -24, 3.2], at: [-38.5, -12.97], s: 'r' }
+  ],
+  img: [{ f: 'img/farroupilha/bento.jpg', fr: 'pintura', tl: 'Bento Gonçalves', c: 'Bento Gonçalves da Silva (1788–1847), líder dos farrapos e presidente da República Rio-Grandense, pintado por Guilherme Litran no século 19.', a: 'Guilherme Litran · Museu Júlio de Castilhos, foto de Ricardo André Frantz, domínio público, via Wikimedia Commons' }],
+  cam: [-52.5, -30.3, 30],
+  lines: [{ k: 'o', n: 'Bento preso', v: 'nau', at: .5, b: 2, p: [[-51.6, -29.95], [-51.23, -30.03], [-51.1, -31], [-52.1, -32.03], [-50, -31], [-47.5, -27], [-43.2, -22.9], [-40, -20], [-38.5, -12.97]] }, { k: 'r', n: 'A fuga', v: 'nau', at: .5, b: 2, p: [[-38.5, -12.97], [-37, -16], [-39, -21], [-43, -24], [-47, -27.5], [-49.5, -29.5], [-51.23, -30.03]] }],
+  marks: [{ p: [-51.23, -30.03], n: 'Porto Alegre, retomada em 1836', k: 'battle', at: 'r', b: 1 }, { p: [-51.6, -29.95], n: 'Ilha do Fanfa', k: 'battle', at: 'l', b: 2 }, { p: [-38.5, -12.97], n: 'Forte do Mar, Salvador', k: 'star', at: 'r', b: 2 }]
+ },
+ {
+  tt: [1836, 1836], y: 'setembro de 1836', t: 'Uma república no pampa', nopin: 1,
+  beats: [
+   { t: 'Em 10 de setembro de 1836, o general farrapo Antônio de Souza Netto venceu as tropas do Império no Seival, perto de Bagé. No dia seguinte, num campo, proclamou a República Rio-Grandense, independente do Brasil.', cam: [-53.5, -31, 34], at: [-53.75, -31.4], s: 'r' },
+   { t: 'A capital foi primeiro a pequena vila de Piratini, depois Caçapava e Alegrete, conforme a guerra. Bento Gonçalves, mesmo preso, foi eleito presidente. A república tinha bandeira, ministros e jornal, mas quase nenhum dinheiro e nenhum país a reconheceu.', at: [-53.1, -31.45], s: 'r', img: { i: 0 } },
+   { np: 1, t: 'As cores da bandeira, verde, vermelho e amarelo, são as mesmas da bandeira atual do Rio Grande do Sul, que nasceu dela.', at: [-53.1, -31.45], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/farroupilha/bandeira.jpg', fr: 'bandeira', tl: 'A bandeira farroupilha', c: 'A bandeira da República Rio-Grandense, com as faixas verde, vermelha e amarela. Uma versão dela, com o brasão, é hoje a bandeira do Rio Grande do Sul.', a: 'reconstrução de Nathan.rpk · CC0, via Wikimedia Commons' }],
+  cam: [-53.5, -31, 34],
+  marks: [{ p: [-53.75, -31.4], n: 'Seival, 10/9/1836', k: 'battle', at: 'l' }, { p: [-53.1, -31.45], n: 'Piratini, a capital', k: 'cap', at: 'r', b: 1 }, { p: [-53.49, -30.51], n: 'Caçapava', k: 'town', at: 'r', b: 1 }, { p: [-55.79, -29.78], n: 'Alegrete', k: 'town', at: 'r', b: 1 }]
+ },
+ {
+  tt: [1839, 1839], y: '1839', t: 'Barcos sobre rodas', nopin: 1,
+  beats: [
+   { t: 'Para chegar ao mar, os farrapos precisavam de um porto. Um italiano exilado, Giuseppe Garibaldi, construiu lanchões na Lagoa dos Patos. Em 1839, como a saída da lagoa estava nas mãos do Império, ele pôs dois barcos sobre carretas puxadas por dezenas de bois e os levou por terra, por cerca de 100 quilômetros, até o mar em Tramandaí.', cam: [-50.5, -30, 40], at: [-50.52, -30.14], s: 'l' },
+   { t: 'Um dos barcos naufragou numa tempestade. Com o outro, os farrapos atacaram Laguna, em Santa Catarina, em julho de 1839, e proclamaram ali a República Juliana. Ela durou só quatro meses.', cam: [-49.8, -29.2, 30], at: [-48.78, -28.48], s: 'r' },
+   { np: 1, t: 'Em Laguna, Garibaldi conheceu Ana Maria de Jesus Ribeiro, que entrou para a história como Anita Garibaldi. Ela lutou ao lado dele no Brasil, no Uruguai e depois na Itália, onde morreu em 1849, durante uma fuga.', at: [-48.78, -28.48], s: 'r', img: { i: 0 } }
+  ],
+  img: [{ f: 'img/farroupilha/anita.jpg', fr: 'pintura', tl: 'Anita Garibaldi', c: 'Anita Garibaldi pintada por Gaetano Gallino em Montevidéu, em 1845. É o único retrato dela feito ao vivo.', a: 'Gaetano Gallino, 1845 · domínio público, via Wikimedia Commons' }],
+  cam: [-50.5, -30, 40],
+  hl: [{ id: 'SC', k: 'r', b: 1 }],
+  lines: [{ k: 'r', n: 'Barcos levados por terra', v: 'tropa', at: .5, p: [[-50.52, -30.14], [-50.35, -30.05], [-50.13, -29.98]] }, { k: 'r', n: 'Ataque a Laguna', v: 'nau', at: .5, b: 1, p: [[-50.13, -29.98], [-49.6, -29.4], [-49.1, -28.9], [-48.78, -28.48]] }],
+  marks: [{ p: [-50.52, -30.14], n: 'Capivari, na Lagoa dos Patos', k: 'town', at: 'l' }, { p: [-50.13, -29.98], n: 'Tramandaí', k: 'town', at: 'r' }, { p: [-48.78, -28.48], n: 'Laguna, julho de 1839', k: 'battle', at: 'r', b: 1 }]
+ },
+ {
+  tt: [1836, 1844], y: '1836–1844', t: 'Os lanceiros negros', nopin: 1,
+  beats: [
+   { t: 'Os farrapos defendiam a república e a liberdade, mas muitos eram donos de escravos. Mesmo assim, precisavam de soldados. Prometeram liberdade aos homens escravizados que lutassem por eles. Assim nasceram os lanceiros negros, cavaleiros armados de lanças, temidos nas batalhas.', cam: [-53.5, -31.2, 30], at: [-53.5, -31.2], s: 'r' },
+   { t: 'Na madrugada de 14 de novembro de 1844, no cerro de Porongos, as tropas do Império atacaram de surpresa o acampamento do general farrapo David Canabarro. Os lanceiros negros, que estavam separados e com pouca munição, foram massacrados; morreram dezenas, talvez mais de cem.', cam: [-53.4, -31.6, 60], at: [-53.38, -31.58], s: 'r' },
+   { np: 1, t: 'Até hoje se discute se foi traição. Uma carta, atribuída ao comandante imperial, sugere um acordo com Canabarro para enfraquecer os lanceiros antes da paz. Muitos historiadores a consideram verdadeira; outros duvidam. O certo é que esses homens lutaram por uma liberdade que muitos não tiveram.', at: [-53.38, -31.58], s: 'r' }
+  ],
+  cam: [-53.5, -31.2, 30],
+  zones: [{ c: [-53.38, -31.58], r: .12, k: 's', n: 'Massacre de Porongos', b: 1 }],
+  marks: [{ p: [-53.38, -31.58], n: 'Porongos, 14/11/1844', k: 'battle', at: 'r', b: 1 }]
+ },
+ {
+  tt: [1842, 1845], y: '1842–1845', t: 'A paz de Ponche Verde', nopin: 1,
+  beats: [
+   { t: 'Em 1840, Pedro II assumiu o trono, com 14 anos, e o Império ficou mais forte. Em 1842, mandou ao sul o general Luís Alves de Lima e Silva, o barão de Caxias. Ele combinou pressão militar com negociação. Os farrapos, cansados e sem dinheiro, aceitaram conversar.', cam: [-54, -30.5, 30], at: [-51.23, -30.03], s: 'r', img: { i: 0 } },
+   { t: 'Em 1.º de março de 1845, em Ponche Verde, perto de Dom Pedrito, a guerra acabou com um acordo: perdão para os rebeldes, os oficiais farrapos entrariam para o exército do Império, as dívidas da república seriam pagas, e o charque estrangeiro passaria a pagar um imposto maior.', cam: [-54.6, -30.9, 40], at: [-54.67, -30.98], s: 'r', img: { i: 1 } },
+   { np: 1, t: 'O acordo dizia que os escravizados que lutaram seriam livres. Mas, segundo vários historiadores, muitos lanceiros foram entregues ao Império e levados para o Rio de Janeiro, e não se sabe quantos realmente ganharam a liberdade.', cam: [-48, -27, 5], at: [-43.2, -22.9], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/farroupilha/caxias.jpg', fr: 'pintura', tl: 'Caxias', c: 'Luís Alves de Lima e Silva, depois duque de Caxias, num detalhe de uma pintura de Victor Meirelles de 1875, já idoso.', a: 'Victor Meirelles, 1875 · domínio público, via Wikimedia Commons' }, { f: 'img/farroupilha/paz.jpg', fr: 'documento', tl: 'O anúncio da paz', c: 'A proclamação de Caxias aos rio-grandenses anunciando o fim da guerra, em 1.º de março de 1845.', a: 'Luís Alves de Lima e Silva, 1845 · Arquivo Nacional, domínio público, via Wikimedia Commons' }],
+  cam: [-54, -30.5, 30],
+  lines: [{ k: 'o', n: 'Lanceiros levados ao Rio', v: 'nau', at: .5, b: 2, p: [[-52.1, -32.03], [-50, -31], [-47.5, -27], [-45, -24.2], [-43.2, -22.9]] }],
+  marks: [{ p: [-51.23, -30.03], n: 'Porto Alegre', k: 'cap', at: 'r', out: 1 }, { p: [-54.67, -30.98], n: 'Ponche Verde, 1/3/1845', k: 'star', at: 'r', b: 1 }, { p: [-43.2, -22.9], n: 'Rio de Janeiro', k: 'cap', at: 'r', b: 2 }]
+ },
+ {
+  kind: 'epi', y: 'hoje', t: 'A guerra que virou símbolo', nopin: 1,
+  beats: [
+   { t: 'O Rio Grande do Sul continuou no Brasil. Mas a guerra virou o grande símbolo da identidade gaúcha: o 20 de setembro é feriado no estado, a bandeira estadual vem da bandeira farroupilha, e o hino canta a revolução.', cam: [-53, -30.5, 26], at: [-51.23, -30.03], s: 'r' },
+   { t: 'Desde os anos 2000, movimentos negros pedem que os lanceiros negros também sejam lembrados. Em Porto Alegre, uma travessa ganhou o nome deles, e o massacre de Porongos ganhou novos estudos e homenagens.', at: [-51.23, -30.03], s: 'r' },
+   { ask: 1 },
+   { np: 1, t: 'A briga começou pelos impostos sobre o charque e pelo direito de a província escolher seus governantes, num momento em que o Império estava fraco. Durou dez anos porque os farrapos dominavam o campo, mas o Império tinha os portos e o dinheiro.', cam: [-53, -30.5, 26], at: [-53.1, -31.45], s: 'r' },
+   { t: 'No fim, os estancieiros saíram perdoados e com o charque protegido. Quem pagou o preço mais alto foram os soldados pobres e, sobretudo, os lanceiros negros, mortos em Porongos ou sem a liberdade prometida.', at: [-53.38, -31.58], s: 'r' }
+  ],
+  quiz: [
+   { q: 'Qual foi uma das principais queixas que levaram à Revolução Farroupilha?', o: ['Os impostos que deixavam o charque gaúcho mais caro que o do Uruguai e da Argentina', 'A proibição de criar gado', 'A falta de chuva no pampa'], a: 0, e: 'Os estancieiros também queriam escolher o presidente da própria província.' },
+   { q: 'Por que Garibaldi levou barcos por terra em 1839?', o: ['Para vendê-los no Uruguai', 'Porque a saída da Lagoa dos Patos estava nas mãos do Império, e os farrapos precisavam chegar ao mar', 'Porque os barcos eram pequenos demais para a lagoa'], a: 1, e: 'Por terra até Tramandaí, os lanchões puderam atacar Laguna, em Santa Catarina.' },
+   { q: 'Por que se diz que os lanceiros negros pagaram o preço mais alto?', o: ['Porque tiveram de pagar os impostos da guerra', 'Porque perderam suas estâncias', 'Porque foram massacrados em Porongos e muitos não receberam a liberdade prometida'], a: 2, e: 'A paz de Ponche Verde perdoou os estancieiros, mas o destino dos lanceiros é até hoje motivo de debate.' }
+  ],
+  cam: [-53, -30.5, 26],
+  hl: [{ id: 'RS', k: 'r' }],
+  marks: [{ p: [-51.23, -30.03], n: 'Porto Alegre', k: 'cap', at: 'r' }, { p: [-53.38, -31.58], n: 'Porongos', k: 'battle', at: 'r', b: 3 }, { p: [-53.1, -31.45], n: 'Piratini', k: 'town', at: 'l', b: 3 }]
+ }
+ ]
 }
 ];
 
@@ -6191,8 +6307,6 @@ window.STORIES = [
    at: [lon, lat] do alfinete e centro da miniatura; zoom: escala da miniatura; route: linhas opcionais */
 window.STORIES_SOON = [
  /* Brasil */
- { id: 'farroupilha', cover: 'img/capas/farroupilha.jpg', thumb: 'img/capas/farroupilha-p.jpg', group: 'Brasil', y0: 1835, title: 'Revolução Farroupilha', period: '1835–1845', place: 'Rio Grande do Sul', at: [-51.2, -30.0], zoom: 1300,
-   lead: 'Estancieiros gaúchos se rebelaram contra o Império, proclamaram a República Rio-Grandense e resistiram por dez anos.' },
  { id: 'brasilia', group: 'Brasil', y0: 1956, title: 'Brasília: uma capital no meio do mapa', period: '1956–1960', place: 'Planalto Central', at: [-47.9, -15.8], zoom: 700, route: [[[-43.2, -22.9], [-47.9, -15.8]]],
    lead: 'Como e por que o Brasil levou a capital do litoral para o cerrado, numa cidade erguida em poucos anos.' },
  /* Rondônia */

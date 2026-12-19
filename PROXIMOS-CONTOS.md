@@ -85,3 +85,4 @@ Os contos são feitos nesta ordem. Ao terminar um, ele sai do "Em breve" (`STORI
 - As duas Coreias (`coreias`)
 - Mar Vermelho: o atalho do comércio (`marvermelho`)
 - A partilha da Índia (`india`)
+- Revolução Farroupilha (`farroupilha`)
