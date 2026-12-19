@@ -35,3 +35,4 @@ Recortes feitos com `build/capas.py` a partir de imagens do Wikimedia Commons.
 | China e Taiwan | Taipé à noite, 2018 (foto) | Heeheemalu | CC BY-SA 4.0 |
 | A corrida para a Lua | Buzz Aldrin na Lua, 1969 (foto) | Neil Armstrong, NASA | domínio público |
 | Chernobyl | A roda-gigante de Pripyat, 2018 (foto) | Hnapel | CC BY-SA 4.0 |
+| O Real Forte Príncipe da Beira | O forte visto do alto, 2021 (foto) | Israelvalejr | CC BY-SA 4.0 |

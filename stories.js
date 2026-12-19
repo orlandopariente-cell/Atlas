@@ -4990,6 +4990,123 @@ window.STORIES = [
   marks: [{ p: [-43.504, -20.386], n: 'Ouro Preto', k: 'city', at: 'r' }, { p: [-43.18, -22.905], n: 'Rio de Janeiro', k: 'cap', at: 'r', b: 3 }]
  }
  ]
+},
+/* O Real Forte Príncipe da Beira: medidas e datas da obra seguem o IPHAN e a historiografia regional; números de trabalhadores e de mortos na construção não são conhecidos com precisão. */
+{
+ id: 'forte', cover: 'img/capas/forte.jpg', thumb: 'img/capas/forte-p.jpg', group: 'Rondônia', y0: 1776, lay: ['rios'],
+ som: ['misterio', 'viagem', 'tenso', 'triste', 'epico', 'triste', 'calmo', 'calmo'],
+ title: 'O Real Forte Príncipe da Beira',
+ period: '1776–1783',
+ place: 'Rio Guaporé, Costa Marques',
+ lead: 'No meio da floresta, à beira do Guaporé, Portugal ergueu a maior fortaleza que construiu no Brasil para vigiar a fronteira com as terras espanholas.',
+ ask: 'Por que Portugal construiu uma fortaleza gigante no meio da floresta, tão longe do mar?',
+ pin: { p: [-64.418, -12.426], n: 'Forte Príncipe da Beira' },
+ legend: { r: 'Terras portuguesas', s: 'Terras espanholas', o: 'Quilombos e resistência' },
+ sources: 'IPHAN, Real Forte Príncipe da Beira (processo de tombamento, 1950); Virgílio Corrêa Filho, _História de Mato Grosso_ (1969); Jovam Vilela da Silva, _Mistura de cores_ (1995); Luiza Rios Ricci Volpato, _A conquista da terra no universo da pobreza_ (1987); Comissão Rondon, relatórios (1913–1915).',
+ steps: [
+ {
+  kind: 'intro', y: 'hoje', t: 'Uma fortaleza na floresta', nopin: 1,
+  beats: [
+   { t: 'Na fronteira de Rondônia com a Bolívia, à beira do rio Guaporé, há uma fortaleza de pedra em forma de estrela, com muralhas de cerca de 10 metros de altura. É o Real Forte Príncipe da Beira, terminado em 1783.', cam: [-64.0, -12.0, 14], at: [-64.418, -12.426], s: 'r', img: { i: 0 } },
+   { t: 'Foi a maior fortaleza que Portugal construiu no Brasil. E fica a mais de 2 mil quilômetros do litoral brasileiro, num lugar onde, naquela época, quase não havia moradores europeus.', cam: [-58, -12, 4], at: [-64.418, -12.426], s: 'r', img: { off: 1 } },
+   { ask: 1 }
+  ],
+  img: [{ f: 'img/forte/aerea.jpg', fr: 'foto', tl: 'O forte visto do alto', c: 'O Real Forte Príncipe da Beira visto do alto, em 2021: os quatro baluartes, as pontas da estrela, e, à direita, o rio Guaporé.', a: 'Israelvalejr, 2021 · CC BY-SA 4.0, via Wikimedia Commons' }],
+  cam: [-64.0, -12.0, 14],
+  hl: [{ id: 'RO', k: 'r' }, { id: 'BOL', k: 's' }],
+  marks: [{ p: [-64.418, -12.426], n: 'Forte Príncipe da Beira', k: 'star', at: 'r' }]
+ },
+ {
+  tt: [1718, 1752], y: '1718–1752', t: 'Ouro no fim do mundo', nopin: 1,
+  beats: [
+   { t: 'Pelo Tratado de Tordesilhas, de 1494, quase todo o oeste da América do Sul era da Espanha. Mas bandeirantes de São Paulo foram para o oeste em busca de ouro e de indígenas para escravizar. Acharam ouro perto de Cuiabá, em 1718, e no vale do Guaporé, nos anos 1730.', cam: [-55, -16, 5], at: [-56.1, -15.6], s: 'r' },
+   { t: 'Em 1750, Portugal e Espanha assinaram o Tratado de Madri. Ele trocou a linha de Tordesilhas por uma regra nova: cada reino ficava com as terras que já ocupava. O rio Guaporé virou fronteira.', cam: [-55, -15, 2.6], at: [-63.5, -13.5], s: 'r', img: { i: 0 } },
+   { np: 1, t: 'Para marcar presença, Portugal criou a capitania de Mato Grosso e fundou, em 1752, a capital Vila Bela da Santíssima Trindade, à beira do Guaporé. Hoje restam ruínas da sua igreja.', cam: [-61, -13.5, 9], at: [-59.95, -15.0], s: 'r', img: { i: 1 } }
+  ],
+  img: [{ f: 'img/forte/cortes.jpg', fr: 'mapa', tl: 'O Mapa das Cortes', c: 'O “Mapa das Cortes”, de 1749, desenhado para as negociações do Tratado de Madri. Ele mostra o Brasil maior do que Tordesilhas permitia.', a: 'cartógrafos portugueses, 1749 (cópia impressa) · domínio público, via Wikimedia Commons' }, { f: 'img/forte/vilabela.jpg', fr: 'foto', tl: 'As ruínas de Vila Bela', c: 'Ruínas da igreja matriz de Vila Bela da Santíssima Trindade, a primeira capital de Mato Grosso, em 2007.', a: 'Pedro Spoladore, 2007 · CC BY-SA 3.0, via Wikimedia Commons' }],
+  cam: [-55, -16, 5],
+  hl: [{ id: 'MT', k: 'r' }, { id: 'RO', k: 'r', b: 1 }, { id: 'BOL', k: 's', b: 1 }],
+  lines: [{ k: 'r', n: 'Bandeirantes e monções', v: 'canoa', at: .5, out: 1, p: [[-46.63, -23.55], [-48.6, -22.5], [-51.4, -20.67], [-54.04, -19.53], [-56.1, -15.6]] }],
+  marks: [{ p: [-56.1, -15.6], n: 'Cuiabá, 1718', k: 'city', at: 'r' }, { p: [-46.63, -23.55], n: 'São Paulo', k: 'city', at: 'r', out: 1 }, { p: [-59.95, -15.0], n: 'Vila Bela, 1752', k: 'cap', at: 'r', b: 2 }]
+ },
+ {
+  tt: [1752, 1766], y: '1752–1766', t: 'Vizinhos desconfiados', nopin: 1,
+  beats: [
+   { t: 'O Guaporé descia para o norte até o Mamoré e o Madeira, e por eles se chegava ao Amazonas e a Belém. Nos anos 1750, Portugal liberou essa rota de canoas, que ligava Mato Grosso ao Pará.', cam: [-58, -9, 4], at: [-65.3, -10.8], s: 'l', img: { i: 0 } },
+   { t: 'Do outro lado do rio ficavam as missões dos jesuítas espanhóis de Moxos, povoados de indígenas cristianizados. Em 1761, os dois reinos anularam o Tratado de Madri, e a fronteira voltou a ser disputada.', cam: [-64, -13.2, 14], at: [-64.9, -14.83], s: 'l' },
+   { np: 1, t: 'Os portugueses ergueram um forte de madeira e barro à beira do Guaporé, mais tarde chamado Forte de Bragança. Em 1763 e 1766, tropas espanholas vindas de Santa Cruz de la Sierra o atacaram e foram repelidas. Mas as cheias do rio o danificaram.', at: [-64.33, -12.47], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/forte/guapore.jpg', fr: 'foto', tl: 'O rio Guaporé', c: 'O rio Guaporé em Pontes e Lacerda, Mato Grosso, em 2007.', a: 'Pedro Spoladore, 2007 · CC BY-SA 3.0, via Wikimedia Commons' }],
+  cam: [-58, -9, 4],
+  hl: [{ id: 'BOL', k: 's', b: 1 }],
+  lines: [{ k: 'r', n: 'A rota do Guaporé ao Pará', v: 'canoa', at: .45, out: 1, p: [[-59.95, -15.0], [-62.2, -13.6], [-64.4, -12.43], [-65.3, -11.9], [-65.33, -10.78], [-64.5, -9.4], [-63.9, -8.76], [-60.5, -5.0], [-58.8, -3.4], [-55, -2.2], [-51.65, -1.4], [-48.5, -1.45]] }, { k: 's', n: 'Ataques espanhóis', v: 'tropa', at: .5, b: 2, p: [[-63.18, -17.78], [-63.6, -15.5], [-64.0, -13.6], [-64.33, -12.47]] }],
+  marks: [{ p: [-48.5, -1.45], n: 'Belém', k: 'city', at: 'r', out: 1 }, { p: [-64.9, -14.83], n: 'Missões de Moxos', k: 'church', at: 'l', b: 1 }, { p: [-63.18, -17.78], n: 'Santa Cruz de la Sierra', k: 'city', at: 'r', b: 2 }, { p: [-64.33, -12.47], n: 'Forte de Bragança', k: 'battle', at: 'r', b: 2 }]
+ },
+ {
+  tt: [1740, 1770], y: 'c. 1740–1770', t: 'O quilombo de Tereza de Benguela', nopin: 1,
+  beats: [
+   { t: 'Nas minas do Guaporé, o trabalho era feito por africanos escravizados. Muitos fugiram para a mata e formaram quilombos, comunidades livres e escondidas. O maior deles, perto de Vila Bela, era o Quilombo do Quariterê, também chamado do Piolho.', cam: [-60.0, -14.7, 70], at: [-59.7, -14.6], s: 'r' },
+   { t: 'Depois da morte do marido, José Piolho, o quilombo passou a ser liderado por Tereza de Benguela. Segundo os documentos da época, lá viviam africanos, indígenas e seus filhos, que plantavam, criavam animais e trabalhavam o ferro.', at: [-59.7, -14.6], s: 'r' },
+   { np: 1, t: 'Em 1770, uma expedição mandada pelo governador destruiu o quilombo. Dezenas de pessoas foram mortas ou levadas de volta à escravidão. Tereza foi presa e, segundo os relatos, morreu poucos dias depois. Hoje, 25 de julho é o Dia Nacional de Tereza de Benguela.', at: [-59.95, -15.0], s: 'r' }
+  ],
+  cam: [-60.0, -14.7, 70],
+  zones: [{ c: [-59.7, -14.6], r: .25, k: 'o', n: 'Quilombo do Quariterê (local aproximado)' }],
+  lines: [{ k: 's', n: 'Expedição de 1770', v: 'tropa', at: .5, b: 2, p: [[-59.95, -15.0], [-59.85, -14.85], [-59.75, -14.68]] }],
+  marks: [{ p: [-59.95, -15.0], n: 'Vila Bela', k: 'cap', at: 'l' }]
+ },
+ {
+  tt: [1772, 1776], y: '1772–1776', t: 'Uma fortaleza de pedra', nopin: 1,
+  beats: [
+   { t: 'Em 1772, chegou a Mato Grosso um novo governador, Luís de Albuquerque de Melo Pereira e Cáceres. Ele achava que a fronteira só estaria segura com uma fortaleza de verdade, de pedra, num ponto alto onde as cheias não chegassem.', cam: [-64.4, -12.45, 120], at: [-64.418, -12.426], s: 'r', img: { i: 0 } },
+   { t: 'Em 20 de junho de 1776, foi lançada a pedra fundamental. O forte recebeu o nome de Príncipe da Beira, título do herdeiro do trono de Portugal.', at: [-64.418, -12.426], s: 'r', img: { off: 1 } },
+   { np: 1, t: 'O projeto seguia o estilo das fortalezas europeias da época: um quadrado com quatro baluartes, pontas de onde os canhões cobriam todos os lados das muralhas. O perímetro tem quase um quilômetro.', cam: [-64.418, -12.426, 1400], at: [-64.418, -12.426], s: 'r', img: { i: 1 } }
+  ],
+  img: [{ f: 'img/forte/caceres.jpg', fr: 'pintura', tl: 'O governador Cáceres', c: 'Luís de Albuquerque de Melo Pereira e Cáceres, governador de Mato Grosso de 1772 a 1789, num retrato de cerca de 1770.', a: 'pintor não identificado, c. 1770 · domínio público, via Wikimedia Commons' }, { f: 'img/forte/baluartes.jpg', fr: 'foto', tl: 'Os baluartes', c: 'O forte visto de cima: as muralhas, o fosso e as pontas dos baluartes, em 2021.', a: 'Israelvalejr, 2021 · CC BY-SA 4.0, via Wikimedia Commons' }],
+  cam: [-64.4, -12.45, 120],
+  marks: [{ p: [-64.418, -12.426], n: 'Forte Príncipe da Beira', k: 'star', at: 't' }, { p: [-64.33, -12.47], n: 'Forte de Bragança', k: 'town', at: 'r', out: 2 }]
+ },
+ {
+  tt: [1776, 1783], y: '1776–1783', t: 'Sete anos de obra', nopin: 1,
+  beats: [
+   { t: 'A obra durou sete anos. Trabalharam nela soldados, operários, indígenas e africanos escravizados. A pedra era cortada em pedreiras na região e levada até o rio; as ferramentas e a pólvora vinham de Belém, em viagens de meses pelos rios.', cam: [-64.4, -12.45, 120], at: [-64.418, -12.426], s: 'r', img: { i: 0 } },
+   { t: 'As febres, sobretudo a malária, mataram muitos trabalhadores; não se sabe quantos. O primeiro engenheiro da obra, o italiano Domingos Sambucetti, morreu em 1780.', at: [-64.418, -12.426], s: 'r', img: { off: 1 } },
+   { np: 1, t: 'O engenheiro Ricardo Franco de Almeida Serra terminou o forte, inaugurado em 20 de agosto de 1783. Dentro das muralhas havia quartéis, casa do comandante, capela, armazéns e cisterna.', at: [-64.418, -12.426], s: 'r', img: { i: 1 } }
+  ],
+  img: [{ f: 'img/forte/frente.jpg', fr: 'foto', tl: 'O portão do forte', c: 'A muralha e o portão principal do Real Forte Príncipe da Beira, em 2018.', a: 'Ubeatan Gomes dos Reis, 2018 · CC BY-SA 4.0, via Wikimedia Commons' }, { f: 'img/forte/ruinas.jpg', fr: 'foto', tl: 'Dentro das muralhas', c: 'As ruínas dos prédios dentro do forte: quartéis, armazéns e a casa do comandante, em 2013.', a: 'Itatibamario, 2013 · CC BY-SA 4.0, via Wikimedia Commons' }],
+  cam: [-64.4, -12.45, 120],
+  lines: [{ k: 'r', n: 'Ferramentas e pólvora de Belém', v: 'canoa', at: .3, b: 0, out: 1, p: [[-48.5, -1.45], [-51.65, -1.4], [-55, -2.2], [-58.8, -3.4], [-60.5, -5.0], [-63.9, -8.76], [-64.5, -9.4], [-65.33, -10.78], [-65.3, -11.9], [-64.418, -12.426]] }],
+  marks: [{ p: [-64.418, -12.426], n: 'Forte Príncipe da Beira', k: 'star', at: 'r' }]
+ },
+ {
+  tt: [1777, 1950], y: '1777–1950', t: 'Um forte sem guerra', nopin: 1,
+  beats: [
+   { t: 'Em 1777, o Tratado de Santo Ildefonso confirmou o Guaporé como fronteira. O forte nunca foi atacado: a guerra que ele esperava não veio.', cam: [-60, -12, 4], at: [-64.418, -12.426], s: 'r' },
+   { t: 'Com o fim do ouro, Mato Grosso perdeu moradores, e a capital mudou de Vila Bela para Cuiabá em 1835. No século 19, o forte foi ficando sem soldados até ser abandonado, e a floresta cobriu as ruínas.', at: [-56.1, -15.6], s: 'r' },
+   { np: 1, t: 'No começo do século 20, a Comissão Rondon, que abria linhas de telégrafo pela região, encontrou o forte tomado pela mata. Em 1950, ele foi tombado pelo patrimônio histórico nacional, o IPHAN.', cam: [-63, -11.5, 9], at: [-64.418, -12.426], s: 'r' }
+  ],
+  cam: [-60, -12, 4],
+  hl: [{ id: 'BOL', k: 's', out: 1 }],
+  marks: [{ p: [-64.418, -12.426], n: 'Forte Príncipe da Beira', k: 'star', at: 'r' }, { p: [-59.95, -15.0], n: 'Vila Bela', k: 'town', at: 'r', b: 1 }, { p: [-56.1, -15.6], n: 'Cuiabá, capital em 1835', k: 'cap', at: 'r', b: 1 }]
+ },
+ {
+  kind: 'epi', y: 'hoje', t: 'O forte hoje', nopin: 1,
+  beats: [
+   { t: 'Hoje o forte pertence ao município de Costa Marques. Ao lado dele vivem um pelotão de fronteira do Exército e uma comunidade quilombola, descendente de pessoas escravizadas trazidas para a região. Muitos visitantes chegam pelo rio.', cam: [-64.3, -12.43, 60], at: [-64.23, -12.44], s: 'r', img: { i: 0 } },
+   { ask: 1 },
+   { np: 1, t: 'Portugal construiu o forte porque o Guaporé era a fronteira com a Espanha, as missões espanholas ficavam do outro lado, e o rio era o caminho das minas de Mato Grosso até Belém.', cam: [-60, -10, 4], at: [-64.418, -12.426], s: 'r', img: { off: 1 } },
+   { t: 'Uma fortaleza de pedra ali dizia aos espanhóis que aquela terra tinha dono. A guerra nunca veio, mas a fronteira desenhada naquela época continua quase a mesma entre o Brasil e a Bolívia.', at: [-64.418, -12.426], s: 'r' }
+  ],
+  img: [{ f: 'img/forte/costamarques.jpg', fr: 'foto', tl: 'O Guaporé em Costa Marques', c: 'Um barco no rio Guaporé, em Costa Marques, Rondônia, em 2021.', a: 'Imagens de Rondônia, 2021 · domínio público, via Wikimedia Commons' }],
+  quiz: [
+   { q: 'Por que o rio Guaporé virou fronteira entre Portugal e Espanha?', o: ['Porque o Tratado de Madri, de 1750, deu a cada reino as terras que ele já ocupava, e os portugueses tinham chegado até lá atrás do ouro', 'Porque era o rio mais largo do mundo', 'Porque Tordesilhas passava por ali'], a: 0, e: 'Os bandeirantes e mineiros levaram os portugueses muito além de Tordesilhas; o Tratado de Madri reconheceu essa ocupação.' },
+   { q: 'Por que o forte foi construído de pedra, num lugar alto?', o: ['Para servir de igreja', 'Porque o forte de madeira e barro anterior tinha sido danificado pelas cheias e Portugal queria uma defesa duradoura', 'Porque não havia madeira na região'], a: 1, e: 'O Forte de Bragança, mais frágil, sofreu com as cheias do Guaporé; o governador Cáceres quis uma fortaleza de verdade.' },
+   { q: 'Por que tantos trabalhadores morreram na construção?', o: ['Por causa de ataques espanhóis', 'Por causa do frio', 'Por causa das febres, como a malária, e do trabalho pesado longe de tudo'], a: 2, e: 'O forte nunca foi atacado; foram as doenças da floresta e as condições da obra que mataram os trabalhadores.' }
+  ],
+  cam: [-64.3, -12.43, 60],
+  hl: [{ id: 'RO', k: 'r', b: 2 }, { id: 'BOL', k: 's', b: 2 }],
+  marks: [{ p: [-64.23, -12.44], n: 'Costa Marques', k: 'city', at: 'r', out: 2 }, { p: [-64.418, -12.426], n: 'Forte Príncipe da Beira', k: 'star', at: 'l' }]
+ }
+ ]
 }
 ];
 
@@ -5002,8 +5119,6 @@ window.STORIES_SOON = [
  { id: 'brasilia', group: 'Brasil', y0: 1956, title: 'Brasília: uma capital no meio do mapa', period: '1956–1960', place: 'Planalto Central', at: [-47.9, -15.8], zoom: 700, route: [[[-43.2, -22.9], [-47.9, -15.8]]],
    lead: 'Como e por que o Brasil levou a capital do litoral para o cerrado, numa cidade erguida em poucos anos.' },
  /* Rondônia */
- { id: 'forte', group: 'Rondônia', y0: 1776, title: 'O Real Forte Príncipe da Beira', period: '1776–1783', place: 'Rio Guaporé, Costa Marques', at: [-64.42, -12.43], zoom: 1300, route: [[[-60.0, -15.0], [-62.5, -13.5], [-64.42, -12.43], [-65.3, -11.4]]],
-   lead: 'No meio da floresta, à beira do Guaporé, Portugal ergueu a maior fortaleza que construiu no Brasil para vigiar a fronteira com as terras espanholas.' },
  { id: 'borracha', group: 'Rondônia', y0: 1942, title: 'Os Soldados da Borracha', period: '1942–1945', place: 'Do Nordeste à Amazônia', at: [-52, -5], zoom: 330, route: [[[-38.5, -3.7], [-48.5, -1.45], [-60.0, -3.1], [-63.9, -8.76]]],
    lead: 'Na Segunda Guerra, os Aliados precisavam de borracha. Dezenas de milhares de nordestinos foram levados para os seringais, e muitos nunca voltaram.' },
  { id: 'estado', group: 'Rondônia', y0: 1943, title: 'Do Território do Guaporé ao estado', period: '1943–1982', place: 'Rondônia', at: [-62.8, -10.9], zoom: 1000, thumb: 'flags/RO.png',

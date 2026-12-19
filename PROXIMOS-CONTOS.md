@@ -75,3 +75,4 @@ Os contos são feitos nesta ordem. Ao terminar um, ele sai do "Em breve" (`STORI
 - A corrida para a Lua (`lua`)
 - Chernobyl (`chernobyl`)
 - Inconfidência Mineira (`inconfidencia`)
+- O Real Forte Príncipe da Beira (`forte`)
