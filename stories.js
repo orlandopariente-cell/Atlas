@@ -3419,6 +3419,152 @@ window.STORIES = [
   marks: [{ p: [28.98, 41.008], n: 'Istambul', k: 'cap', at: 'r' }]
  }
  ]
+},
+/* Vikings na América: as fontes escritas são duas sagas islandesas do século XIII (a dos Groenlandeses e a de Érico, o Vermelho), que divergem; a arqueologia de L'Anse aux Meadows confirma a viagem e a data de 1021 (Kuitems et al., Nature, 2021). */
+{
+ id: 'vikings', cover: 'img/capas/vikings.jpg', thumb: 'img/capas/vikings-p.jpg', group: 'Mundo', y0: 1000,
+ som: ['misterio', 'tenso', 'mar', 'viagem', 'mar', 'calmo', 'tenso', 'misterio', 'triste', 'calmo'],
+ title: 'Vikings na América',
+ period: 'c. 985–1021',
+ place: 'Da Noruega à Terra Nova',
+ lead: 'Quinhentos anos antes de Colombo, navegadores nórdicos foram da Islândia à Groenlândia e chegaram à América. Uma madeira cortada em 1021 prova a data.',
+ ask: 'Como navegadores vindos do norte da Europa chegaram à América quase 500 anos antes de Colombo, e por que não ficaram?',
+ pin: { p: [-55.53, 51.6], n: "L'Anse aux Meadows" },
+ legend: { s: 'Nórdicos' },
+ sources: '_Saga dos Groenlandeses_ e _Saga de Érico, o Vermelho_ (escritas no século XIII); Ari Thorgilsson, _Livro dos islandeses_ (c. 1130); Helge Ingstad e Anne Stine Ingstad, _The Viking Discovery of America_ (2001); Margot Kuitems et al., “Evidence for European presence in the Americas in AD 1021”, _Nature_ (2021); Birgitta Wallace, _Westward Vikings_ (2006); Parks Canada, L’Anse aux Meadows.',
+ steps: [
+ {
+  kind: 'intro', y: '1021', t: 'Uma casa de turfa na Terra Nova', nopin: 1,
+  beats: [
+   { t: 'Na ponta norte da Terra Nova, uma ilha grande do Canadá, há um lugar chamado L’Anse aux Meadows. Ali, por volta do ano 1000, gente vinda do norte da Europa construiu casas de madeira cobertas de turfa, a camada de capim e raízes do chão.', cam: [-56.5, 51, 14], at: [-55.53, 51.6], s: 'r', img: { i: 0 } },
+   { t: 'Num pedaço de madeira cortado ali, os cientistas acharam o ano exato do corte: 1021. É a prova mais antiga de europeus na América, quase 500 anos antes de Cristóvão Colombo.', at: [-55.53, 51.6], s: 'r', img: { off: 1 } },
+   { ask: 1 }
+  ],
+  img: [{ f: 'img/vikings/turfa.jpg', fr: 'foto', tl: 'Uma casa de turfa', c: 'Reconstrução de uma casa nórdica em L’Anse aux Meadows, feita no lugar onde os arqueólogos acharam as originais, em 2011.', a: 'SemanticsDavid, 2011 · CC BY-SA 3.0, via Wikimedia Commons' }],
+  cam: [-56.5, 51, 14],
+  marks: [{ p: [-55.53, 51.6], n: "L'Anse aux Meadows", k: 'town', at: 'r' }]
+ },
+ {
+  tt: [793, 1066], y: '793', t: 'Os homens do norte', nopin: 1,
+  beats: [
+   { t: 'Os vikings eram homens da Escandinávia, a região da Noruega, da Suécia e da Dinamarca de hoje. Eram camponeses e pescadores, mas alguns partiam pelo mar para saquear, comerciar ou procurar terras novas. A palavra “viking” queria dizer essa expedição pelo mar.', cam: [5, 58, 5], at: [5.3, 60.4], s: 'r' },
+   { t: 'Em 793, atacaram o mosteiro de Lindisfarne, numa ilha da Inglaterra. Foi o primeiro grande ataque registrado pelos cronistas. Por quase três séculos, os vikings assustaram as costas da Europa.', at: [-1.8, 55.67], s: 'r', img: { i: 0 } },
+   { np: 1, t: 'O segredo deles eram os navios: compridos, estreitos e leves, com vela e remos. Podiam cruzar o mar aberto e também subir rios rasos.', at: [10.7, 59.9], s: 'r', img: { i: 1 } }
+  ],
+  img: [{ f: 'img/vikings/lindisfarne.jpg', fr: 'foto', tl: 'O mosteiro de Lindisfarne', c: 'As ruínas do priorado de Lindisfarne, na Inglaterra, em 2016. A igreja que se vê foi construída no século XII, no lugar do mosteiro atacado em 793.', a: 'August Schwerdfeger, 2016 · CC BY 4.0, via Wikimedia Commons' }, { f: 'img/vikings/gokstad.jpg', fr: 'foto', tl: 'Um navio viking', c: 'O navio de Gokstad, do fim do século IX, achado num túmulo na Noruega. Tem 23 metros de comprimento. Hoje está num museu em Oslo.', a: 'Colgill, 2012 · CC BY-SA 4.0, via Wikimedia Commons' }],
+  cam: [5, 58, 5],
+  zones: [{ c: [15, 63.5], r: .0001, ol: 0, n: 'ESCANDINÁVIA' }],
+  marks: [{ p: [-1.8, 55.67], n: 'Lindisfarne, 793', k: 'battle', at: 'l', b: 1 }, { p: [10.7, 59.9], n: 'Oslo', k: 'city', at: 'r', b: 2 }]
+ },
+ {
+  tt: [870, 930], y: 'c. 870–930', t: 'Ilhas no meio do mar', nopin: 1,
+  beats: [
+   { t: 'Para o oeste, no oceano Atlântico, os nórdicos foram de ilha em ilha. Primeiro chegaram às ilhas Faroé. Por volta de 870, começaram a se mudar para a Islândia, uma ilha grande e quase vazia.', cam: [-12, 62, 7], at: [-7, 62], s: 'r' },
+   { t: 'Em poucas décadas, milhares de famílias da Noruega se instalaram lá, com o seu gado. Segundo os livros islandeses, muitos fugiam do poder de um rei que estava unificando a Noruega.', at: [-21.9, 64.1], s: 'r' },
+   { np: 1, t: 'Por volta de 930, os chefes islandeses criaram o Althing, uma assembleia que se reunia todo verão ao ar livre para fazer leis e julgar brigas. É uma das assembleias mais antigas do mundo.', at: [-21.1, 64.26], s: 'r', img: { i: 0 } }
+  ],
+  img: [{ f: 'img/vikings/thingvellir.jpg', fr: 'foto', tl: 'O campo da assembleia', c: 'Thingvellir, na Islândia, o vale onde o Althing se reunia todo verão, em 2026.', a: 'Holger Uwe Schmitt, 2026 · CC BY-SA 4.0, via Wikimedia Commons' }],
+  cam: [-12, 62, 7],
+  lines: [{ k: 's', v: 'nau', p: [[5.3, 60.4], [-1, 61.5], [-7, 62]] }, { k: 's', v: 'nau', b: 1, p: [[-7, 62], [-14, 63.2], [-21.9, 64.1]] }],
+  hl: [{ id: 'ISL', k: 's', b: 1 }],
+  marks: [{ p: [-7, 62], n: 'Ilhas Faroé', k: 'city', at: 'r' }, { p: [-21.1, 64.26], n: 'Thingvellir', k: 'star', at: 'r', b: 2 }]
+ },
+ {
+  tt: [982, 986], y: 'c. 982–986', t: 'Érico, o Vermelho', nopin: 1,
+  beats: [
+   { t: 'Érico, o Vermelho, era um norueguês que vivia na Islândia. Segundo os livros islandeses, matou homens numa briga e foi expulso da ilha por três anos. Aproveitou o castigo para explorar uma terra enorme que tinha sido vista a oeste.', cam: [-35, 63, 5], at: [-23, 65.1], s: 'r' },
+   { t: 'Ao voltar, chamou a terra de Groenlândia, “terra verde”. O historiador islandês Ari Thorgilsson escreveu que ele escolheu o nome para que as pessoas quisessem ir para lá. Quase toda a ilha é coberta de gelo.', at: [-42, 72], s: 'r' },
+   { np: 1, t: 'Por volta de 985, Érico partiu com 25 navios cheios de colonos. Segundo uma saga, só 14 chegaram. Ele se instalou num fiorde do sul, um braço de mar entre montanhas, numa fazenda chamada Brattahlíð.', at: [-45.52, 61.15], s: 'r', img: { i: 0 } }
+  ],
+  img: [{ f: 'img/vikings/brattahlid.jpg', fr: 'foto', tl: 'As ruínas de Brattahlíð', c: 'Ruínas de pedra da fazenda de Érico, o Vermelho, em Brattahlíð, no sul da Groenlândia, em 2008.', a: 'PederM, 2008 · CC BY-SA 2.5, via Wikimedia Commons' }],
+  cam: [-35, 63, 5],
+  lines: [{ k: 's', n: 'Érico, c. 985', v: 'nau', at: .5, b: 2, p: [[-23, 65.1], [-30, 64.5], [-37, 63], [-42.5, 61], [-45.52, 61.15]] }],
+  hl: [{ id: 'ISL', k: 's', out: 1 }, { id: 'GRL', k: 's', b: 1 }],
+  marks: [{ p: [-45.52, 61.15], n: 'Brattahlíð', k: 'town', at: 'l', b: 2 }]
+ },
+ {
+  tt: [986, 1000], y: 'c. 986–1000', t: 'Terra a oeste', nopin: 1,
+  beats: [
+   { t: 'Segundo a _Saga dos Groenlandeses_, um navegador chamado Bjarni se perdeu no nevoeiro a caminho da Groenlândia e viu terras desconhecidas mais a oeste. Não desembarcou.', cam: [-55, 59, 4], at: [-58, 56], s: 'r' },
+   { t: 'Por volta do ano 1000, Leif Eriksson, filho de Érico, comprou o navio de Bjarni e foi procurar essas terras. A saga conta que ele deu nome a três: Helluland, “terra das pedras chatas”; Markland, “terra das florestas”; e Vinland, “terra das uvas”.', at: [-65, 64], s: 'r', img: { i: 0 } },
+   { np: 1, t: 'Hoje, os historiadores acham que Helluland era a ilha de Baffin, Markland era o Labrador, e Vinland ficava em volta da Terra Nova e do golfo de São Lourenço, no atual Canadá. Não há certeza.', at: [-58, 54], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/vikings/krohg.jpg', fr: 'pintura', tl: 'Leif avista a América', c: '_Leif Eriksson descobre a América_, como o imaginou o pintor norueguês Christian Krohg em 1893, quase 900 anos depois.', a: 'Christian Krohg, 1893 · Museu Nacional, Oslo · domínio público, via Wikimedia Commons' }],
+  cam: [-55, 59, 4],
+  lines: [{ k: 's', n: 'Leif Eriksson, c. 1000', v: 'nau', at: .35, b: 1, p: [[-45.52, 61.15], [-52, 63.5], [-60, 64], [-65, 63], [-62, 58], [-59, 55], [-56.5, 52.5], [-55.53, 51.6]] }],
+  zones: [{ c: [-58, 57], r: .0001, ol: 0, n: 'Terras vistas por Bjarni?', out: 1 }, { c: [-68, 66], r: 3, k: 's', n: 'Helluland?', b: 2 }, { c: [-61, 55.5], r: 2.3, k: 's', n: 'Markland?', b: 2 }, { c: [-60, 49.5], r: 3, k: 's', n: 'Vinland?', b: 2 }],
+  marks: [{ p: [-45.52, 61.15], n: 'Brattahlíð', k: 'town', at: 'r' }]
+ },
+ {
+  tt: [1000, 1020], y: 'c. 1000–1020', t: 'Duas sagas, duas versões', nopin: 1,
+  beats: [
+   { t: 'Quase tudo o que se sabe dessas viagens vem de duas sagas, histórias contadas de geração em geração e escritas na Islândia uns 200 anos depois, no século XIII.', cam: [-40, 60, 3.6], at: [-21.9, 64.1], s: 'r', img: { i: 0 } },
+   { t: 'As duas não concordam em tudo. Falam de várias viagens: de Leif, do seu irmão Thorvald e de um comerciante chamado Thorfinn Karlsefni, que teria ido com a mulher, Gudrid, e umas 60 pessoas, e até levado gado.', at: [-55.53, 51.6], s: 'r', img: { off: 1 } },
+   { np: 1, t: 'Segundo as sagas, Gudrid teve um filho na nova terra, chamado Snorri. Se for verdade, foi a primeira criança de família europeia nascida na América.', at: [-55.53, 51.6], s: 'r' }
+  ],
+  img: [{ f: 'img/vikings/flateyjarbok.jpg', fr: 'manuscrito', tl: 'Um livro de sagas', c: 'Uma página do _Flateyjarbók_, um grande livro copiado na Islândia entre 1387 e 1394. É o único manuscrito antigo que guarda a _Saga dos Groenlandeses_.', a: 'Jón Þórðarson e Magnús Þórhallsson, 1387–1394 · Instituto Árni Magnússon · CC BY 4.0, via Wikimedia Commons' }],
+  cam: [-40, 60, 3.6],
+  lines: [{ k: 's', arrow: false, p: [[-21.9, 64.1], [-30, 64.5], [-37, 63], [-42.5, 61], [-45.52, 61.15], [-52, 63.5], [-60, 64], [-65, 63], [-62, 58], [-59, 55], [-56.5, 52.5], [-55.53, 51.6]] }],
+  hl: [{ id: 'ISL', k: 's', out: 1 }],
+  marks: [{ p: [-55.53, 51.6], n: 'Vinland', k: 'town', at: 'r', b: 1 }]
+ },
+ {
+  tt: [1000, 1020], y: 'c. 1000–1020', t: 'Os que já estavam lá', nopin: 1,
+  beats: [
+   { t: 'A América não estava vazia. As sagas chamam os moradores de _skrælingar_, uma palavra de desprezo. Não se sabe ao certo que povos eram; talvez antepassados dos beotuques, da Terra Nova, ou dos innus, do Labrador.', cam: [-58, 52, 10], at: [-56, 50], s: 'r' },
+   { t: 'A _Saga dos Groenlandeses_ conta que os homens de Thorvald acharam nove pessoas dormindo sob barcos de couro e mataram oito. Depois, os nativos voltaram em muitos barcos e atacaram; Thorvald morreu com uma flecha.', at: [-57.5, 51.2], s: 'r' },
+   { np: 1, t: 'Com Karlsefni, houve comércio: os nativos trocavam peles por pano vermelho. Mas também houve brigas e mortes. Segundo as sagas, foi por causa desses conflitos que os nórdicos desistiram de viver em Vinland.', at: [-55.53, 51.6], s: 'r', img: { i: 0 } }
+  ],
+  img: [{ f: 'img/vikings/encontro.jpg', fr: 'escultura', tl: 'O encontro de dois mundos', c: '_O encontro de dois mundos_, escultura de bronze de Luben Boykov e Richard Brixel em L’Anse aux Meadows. Lembra o encontro entre os nórdicos e os povos que já viviam na América.', a: 'Foto de Gordon Leggett, 2022 · CC BY 4.0, via Wikimedia Commons' }],
+  cam: [-58, 52, 10],
+  zones: [{ c: [-56, 49], r: 1.6, k: 's', n: 'Terra Nova' }, { c: [-61, 53.5], r: .0001, ol: 0, n: 'Labrador' }],
+  marks: [{ p: [-55.53, 51.6], n: "L'Anse aux Meadows", k: 'town', at: 'r' }]
+ },
+ {
+  tt: [1960, 2021], y: '1960–2021', t: 'A prova enterrada', nopin: 1,
+  beats: [
+   { t: 'Durante séculos, muita gente achou que as sagas eram só lendas. Em 1960, o explorador norueguês Helge Ingstad e a sua mulher, a arqueóloga Anne Stine Ingstad, procuravam Vinland pela costa e chegaram a L’Anse aux Meadows. Um morador os levou a uns montinhos cobertos de mato.', cam: [-56.5, 51, 14], at: [-55.53, 51.6], s: 'r' },
+   { t: 'Eram restos de oito construções nórdicas, com uma ferraria e objetos de metal. Acharam também nozes de uma árvore que não cresce ali, só bem mais ao sul. Os nórdicos tinham ido mais longe.', cam: [-60, 49, 6], at: [-55.53, 51.6], s: 'r', img: { i: 0 } },
+   { np: 1, t: 'Em 2021, cientistas descobriram o ano em que a madeira foi cortada. Em 993, uma tempestade no Sol deixou uma marca em todos os anéis das árvores daquele ano. Contando os anéis a partir dela, chegaram a 1021.', cam: [-60, 49, 6], at: [-55.53, 51.6], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/vikings/reconstrucao.jpg', fr: 'foto', tl: 'O sítio de L’Anse aux Meadows', c: 'Casas reconstruídas em L’Anse aux Meadows, na Terra Nova, em 2003. Desde 1978, o lugar é Patrimônio Mundial da Unesco.', a: 'Dylan Kereluk, 2003 · CC BY 2.0, via Wikimedia Commons' }],
+  cam: [-56.5, 51, 14],
+  zones: [{ c: [-65.5, 46.5], r: 1.8, k: 's', n: 'Onde crescem as nozes', b: 1 }],
+  marks: [{ p: [-55.53, 51.6], n: "L'Anse aux Meadows", k: 'town', at: 'r' }]
+ },
+ {
+  tt: [1000, 1450], y: 'c. 1000–1450', t: 'O fim da Groenlândia nórdica', nopin: 1,
+  beats: [
+   { t: 'A colônia da América durou pouco, mas a da Groenlândia durou uns 450 anos. Talvez 2 a 3 mil pessoas viviam em duas áreas da costa oeste, criando gado e caçando morsas. O marfim das presas de morsa era vendido na Europa.', cam: [-45, 63, 6], at: [-45.52, 61.15], s: 'r' },
+   { t: 'Os groenlandeses ainda iam à América buscar madeira, que faltava na ilha. Um livro islandês conta que, em 1347, um navio que tinha ido a Markland chegou à Islândia levado pelo vento.', at: [-61, 55.5], cam: [-52, 60, 4.5], s: 'r' },
+   { np: 1, t: 'A última notícia escrita é de um casamento na igreja de Hvalsey, em 1408. Depois, as colônias desapareceram. Os historiadores apontam várias causas possíveis: o clima mais frio, o fim do comércio de marfim e o isolamento. O povo inuíte, que tinha chegado do norte, continuou vivendo na ilha.', cam: [-45, 63, 6], at: [-45.6, 60.82], s: 'r', img: { i: 0 } }
+  ],
+  img: [{ f: 'img/vikings/hvalsey.jpg', fr: 'foto', tl: 'A igreja de Hvalsey', c: 'As ruínas da igreja de pedra de Hvalsey, no sul da Groenlândia, onde foi registrado o último casamento nórdico conhecido, em 1408.', a: 'Number 57, 2014 · CC0, via Wikimedia Commons' }],
+  cam: [-45, 63, 6],
+  zones: [{ c: [-45.5, 61], r: 1.1, k: 's', n: 'Assentamento do Leste' }, { c: [-50.8, 64.3], r: .8, k: 's', n: 'Assentamento do Oeste' }],
+  lines: [{ k: 's', n: 'Madeira de Markland', v: 'nau', at: .5, b: 1, out: 2, p: [[-61, 55.5], [-57, 58.5], [-51, 61], [-45.52, 61.15]] }],
+  marks: [{ p: [-45.6, 60.82], n: 'Hvalsey, 1408', k: 'church', at: 'l', b: 2 }]
+ },
+ {
+  kind: 'epi', y: 'depois', t: 'Uma descoberta esquecida',
+  beats: [
+   { t: 'Em 1492, Cristóvão Colombo chegou ao Caribe, muito mais ao sul. Cinco anos depois, o navegador João Caboto chegou à Terra Nova. A viagem dos nórdicos tinha ficado guardada nas sagas da Islândia.', cam: [-40, 50, 2.6], at: [-74.5, 24], s: 'r' },
+   { t: 'No século XVI, um professor islandês desenhou um mapa com a Groenlândia, Helluland, Markland e o “cabo de Vinland”, a partir das sagas.', at: [-40, 63], s: 'r', img: { i: 0 } },
+   { ask: 1 },
+   { np: 1, t: 'Os nórdicos chegaram à América indo de ilha em ilha, da Noruega às Faroé, à Islândia, à Groenlândia, em navios feitos para o mar aberto. De lá, a América ficava a poucos dias de viagem.', at: [-45.52, 61.15], s: 'r', img: { off: 1 } },
+   { t: 'Não ficaram porque eram poucos, estavam muito longe de casa e brigavam com os povos que já viviam lá. A própria Groenlândia, de onde vinham, era pequena e isolada.', at: [-55.53, 51.6], s: 'r' }
+  ],
+  img: [{ f: 'img/vikings/skalholt.jpg', fr: 'mapa', tl: 'O mapa de Skálholt', c: 'Mapa desenhado por volta de 1570 pelo islandês Sigurður Stefánsson, a partir das sagas, numa cópia feita depois. À esquerda, Helluland, Markland e o “Promontorium Winlandiae”, o cabo de Vinland.', a: 'Sigurður Stefánsson, c. 1570 (cópia de Bjørn Jonsen) · domínio público, via Wikimedia Commons' }],
+  quiz: [
+   { q: 'Por que os nórdicos conseguiram chegar à América tão cedo?', o: ['Porque foram de ilha em ilha pelo norte do Atlântico, em navios feitos para o mar aberto', 'Porque tinham bússolas modernas', 'Porque Colombo lhes mostrou o caminho'], a: 0, e: 'Noruega, Faroé, Islândia, Groenlândia: cada etapa era curta. Da Groenlândia, a América fica perto.' },
+   { q: 'Por que, segundo as sagas, os nórdicos desistiram de viver em Vinland?', o: ['Porque não havia madeira', 'Por causa dos conflitos com os povos que já viviam lá', 'Porque o rei da Noruega proibiu'], a: 1, e: 'As sagas contam trocas, mas também ataques e mortes dos dois lados. Os nórdicos eram poucos e estavam longe de casa.' },
+   { q: 'Como os cientistas descobriram que a madeira de L’Anse aux Meadows foi cortada em 1021?', o: ['Por uma inscrição numa pedra', 'Por uma moeda achada no chão', 'Pela marca que uma tempestade solar de 993 deixou nos anéis das árvores'], a: 2, e: 'A tempestade solar marcou os anéis de 993 no mundo todo. Contando os anéis depois dela, chegaram ao ano do corte.' }
+  ],
+  cam: [-40, 50, 2.6],
+  lines: [{ k: 's', arrow: false, p: [[5.3, 60.4], [-7, 62], [-21.9, 64.1], [-30, 64.5], [-37, 63], [-42.5, 61], [-45.52, 61.15], [-52, 63.5], [-60, 64], [-65, 63], [-62, 58], [-59, 55], [-56.5, 52.5], [-55.53, 51.6]] }],
+  marks: [{ p: [-74.5, 24], n: 'Colombo, 1492', k: 'star', at: 'r' }, { p: [-55.53, 51.6], n: "L'Anse aux Meadows", k: 'town', at: 'r' }]
+ }
+ ]
 }
 ];
 
@@ -3452,8 +3598,6 @@ window.STORIES_SOON = [
    lead: 'A Bíblia e as crônicas babilônicas contam a mesma história de lados opostos: Nabucodonosor tomou Jerusalém, destruiu o Templo e levou o povo de Judá para a Babilônia.' },
  { id: 'alexandria', group: 'Mundo', y0: -290, title: 'A Biblioteca de Alexandria', period: 'séc. III a.C. – séc. IV', place: 'Alexandria, Egito', at: [29.9, 31.2], zoom: 1500,
    lead: 'Os reis do Egito quiseram juntar todos os livros do mundo numa só cidade. Ali se mediu o tamanho da Terra. E o fim da biblioteca não foi um incêndio só.' },
- { id: 'vikings', group: 'Mundo', y0: 1000, title: 'Vikings na América', period: 'c. 985–1021', place: 'Da Noruega à Terra Nova', at: [-30, 60], zoom: 300, route: [[[5.3, 60.4], [-7, 62], [-21.9, 64.1], [-45.5, 61.2], [-61, 57], [-55.5, 51.6]]],
-   lead: 'Quinhentos anos antes de Colombo, navegadores nórdicos foram da Islândia à Groenlândia e chegaram à América. Uma madeira cortada em 1021 prova a data.' },
  { id: 'tenochtitlan', group: 'Mundo', y0: 1519, title: 'Tenochtitlan: astecas e espanhóis', period: '1519–1521', place: 'Vale do México', at: [-99.13, 19.43], zoom: 1500, route: [[[-96.13, 19.2], [-97.0, 19.5], [-98.2, 19.3], [-99.13, 19.43]]],
    lead: 'Uma cidade construída sobre um lago era maior que qualquer cidade da Espanha. Em dois anos, uma aliança de espanhóis e povos inimigos dos astecas, e uma epidemia, a derrubaram.' },
  { id: 'revfrancesa', group: 'Mundo', y0: 1789, title: 'A Revolução Francesa', period: '1789–1799', place: 'Paris', at: [2.35, 48.86], zoom: 1500,

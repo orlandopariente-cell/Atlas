@@ -25,3 +25,4 @@ Recortes feitos com `build/capas.py` a partir de imagens do Wikimedia Commons.
 | A Peste Negra | Os flagelantes em Tournai, 1349 (crônica de Gilles Li Muisis) | Pierart dou Tielt, c. 1350 | domínio público |
 | Aníbal e os elefantes nos Alpes | Os elefantes atravessando o Ródano (gravura) | Carl Emil Doepler, 1849 | domínio público |
 | A queda de Constantinopla | O cerco de Constantinopla (iluminura) | Jean Le Tavernier, depois de 1455 | domínio público |
+| Vikings na América | Leif Eriksson descobre a América (pintura) | Christian Krohg, 1893 | domínio público |
