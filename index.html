@@ -365,6 +365,7 @@ body.cine #wins,body.cine #show,body.cine #where{display:none!important}
 #cHead{position:absolute;left:50%;top:22px;translate:-50% 0;max-width:min(720px,calc(100% - 32px));text-align:center;color:#fff;pointer-events:none;padding:14px 34px 16px;border-radius:22px;
  background:radial-gradient(120% 140% at 50% 0%,rgba(18,32,51,.82),rgba(18,32,51,.62) 60%,rgba(18,32,51,.0) 100%);backdrop-filter:blur(6px);
  opacity:0;transform:translateY(-10px);transition:opacity 2.2s ease,transform 2.2s ease}
+#legend{transition:opacity .5s}body.chlg #legend{opacity:0;pointer-events:none}
 #cHead.show{opacity:1;transform:none;transition:opacity .8s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
 #cHead small{display:inline-flex;align-items:center;gap:10px;font:700 11.5px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#ffb39f}
 #cHead small:before,#cHead small:after{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,#ffb39f)}#cHead small:after{transform:scaleX(-1)}
@@ -1122,6 +1123,7 @@ function legendUI(){
  if(k.split('|')[0].includes('clima')&&PHY.clim)h+=climLegend();
  if(ho){const yl=hyLabel(hkey(hy||ho));h+=`<div class="lgb lgh">${W<760?'':`<b>Fronteiras</b><p>${hy?`As cores mostram as fronteiras de ${esc(yl)}, aproximadas. O tracejado fino são as fronteiras de hoje.`:'O mapa mostra as fronteiras de hoje.'}</p>`}<button class="lgt" data-hv="${hy?0:1}">${hy?'Ver as fronteiras de hoje':'Ver as fronteiras de '+esc(yl)}</button></div>`}
  el.innerHTML=h;el.hidden=!h;const az=$('#aziBox');el.style.top=(az.hidden?16:az.offsetHeight+28)+'px';
+ chLeg();
 }
 function drawLines(){
  ctx.setLineDash([6,5]);ctx.lineWidth=1.6;
@@ -2029,12 +2031,15 @@ function cineTxt(st,b){
  if(b.ask){const e=st.kind==='epi';return {cls:'cask',h:`<small>${e?'Voltando à pergunta':'A pergunta deste conto'}</small>${esc(ST.s.ask)}`,s:(e?'Voltando à pergunta: ':'A pergunta deste conto: ')+ST.s.ask}}
  return {cls:'',h:rich(b.t),s:b.t};
 }
+// a legenda some enquanto o título do capítulo estiver por cima dela
+function chLeg(){const lg=$('#legend'),ch=$('#cHead');if(!ch||!ch.classList.contains('show')||lg.hidden){document.body.classList.remove('chlg');return}const a=ch.getBoundingClientRect(),g=lg.getBoundingClientRect();document.body.classList.toggle('chlg',a.right>g.left&&a.left<g.right&&a.bottom>g.top&&a.top<g.bottom)}
 // título do capítulo: aparece no alto, no centro, fica alguns segundos e some devagar
 function cineHead(){
  const s=ST.s,st=storyStep();clearTimeout(CIN.ht);
  cHead.innerHTML=`<small>Capítulo ${ST.i+1} de ${s.steps.length}</small><h2>${esc(st.t)}</h2>${st.y?`<span class="yr">${esc(st.y)}</span>`:''}`;
  cHead.classList.remove('show');void cHead.offsetWidth;cHead.classList.add('show');
- CIN.htEnd=performance.now()+4600+2300;CIN.ht=setTimeout(()=>{cHead.classList.remove('show');req()},4600);req();
+ chLeg();setTimeout(chLeg,120);setTimeout(chLeg,900);
+ CIN.htEnd=performance.now()+4600+2300;CIN.ht=setTimeout(()=>{cHead.classList.remove('show');document.body.classList.remove('chlg');req()},4600);req();
 }
 function cineBar(){
  const st=storyStep();if(!st)return;const L=cineList(st);
@@ -2246,7 +2251,7 @@ const IC_CHEV='<svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
  IC_GLOBE='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>',
  IC_TARGET='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>';
 // a janela inicial é um menu
-const APP_VER='49',APP_DATE='dezembro de 2026';
+const APP_VER='50',APP_DATE='dezembro de 2026';
 const IC_RULER='<svg class="i" viewBox="0 0 24 24"><path d="M3 16.5 16.5 3 21 7.5 7.5 21z"/><path d="m7 12.5 2 2M9.8 9.7l2.6 2.6M12.6 6.9l2 2"/></svg>',
  IC_BR='<svg class="i" viewBox="0 0 24 24"><path d="M4 9.5 9 4l6 1.5 5 4.5-2 6-6.5 4.5L6 17z"/><path d="M9 4.2 11 11l-5 6M11 11l7.8-1M11 11l1.5 9.4"/></svg>',
  IC_PAL='<svg class="i" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.1" fill="currentColor"/><circle cx="10" cy="7.5" r="1.1" fill="currentColor"/><circle cx="14.6" cy="7.5" r="1.1" fill="currentColor"/></svg>';

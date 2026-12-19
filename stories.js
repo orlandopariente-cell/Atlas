@@ -5238,6 +5238,148 @@ window.STORIES = [
   marks: [{ p: [-63.9, -8.76], n: 'Porto Velho', k: 'city', at: 'r' }, { p: [-38.52, -3.73], n: 'Fortaleza', k: 'city', at: 'r', b: 3 }]
  }
  ]
+},
+/* A Primeira Guerra Mundial: números de mortos são estimativas e variam entre os autores; usamos valores arredondados e marcamos como aproximados. */
+{
+ id: 'ww1', cover: 'img/capas/ww1.jpg', thumb: 'img/capas/ww1-p.jpg', group: 'Mundo', y0: 1914,
+ som: ['triste', 'tenso', 'tenso', 'epico', 'triste', 'triste', 'viagem', 'tenso', 'calmo', 'calmo'],
+ title: 'A Primeira Guerra Mundial',
+ period: '1914–1918',
+ place: 'Europa',
+ lead: 'Um tiro em Sarajevo arrastou as potências da Europa para uma guerra de trincheiras que matou cerca de 10 milhões de soldados e redesenhou o mapa.',
+ ask: 'Como dois tiros em Sarajevo levaram o mundo inteiro à guerra, e por que ela durou mais de quatro anos?',
+ pin: { p: [18.41, 43.86], n: 'Sarajevo' },
+ legend: { r: 'Aliados (Entente)', s: 'Impérios Centrais', o: 'Frentes de batalha' },
+ sources: 'Christopher Clark, _Os sonâmbulos_ (2012); Margaret MacMillan, _A guerra que acabou com a paz_ (2013); John Keegan, _A Primeira Guerra Mundial_ (1998); Eric Hobsbawm, _A era dos impérios_ (1987); Marinha do Brasil, histórico da Divisão Naval em Operações de Guerra (DNOG); Imperial War Museums (coleções on-line).',
+ steps: [
+ {
+  kind: 'intro', y: '11 de novembro de 1918', t: 'A guerra que mudou o mundo', nopin: 1, hist: 1914,
+  beats: [
+   { t: 'Às 11 horas da manhã de 11 de novembro de 1918, os canhões pararam na França. Terminava a Primeira Guerra Mundial, que tinha durado mais de quatro anos e envolvido países de todos os continentes.', cam: [12, 48, 4.5], at: [2.9, 49.42], s: 'l', img: { i: 0 } },
+   { t: 'Morreram cerca de 10 milhões de soldados e milhões de civis. Quatro impérios desapareceram, e o mapa da Europa foi redesenhado. Tudo tinha começado com dois tiros numa cidade dos Bálcãs, Sarajevo.', at: [18.41, 43.86], s: 'r', img: { off: 1 } },
+   { ask: 1 }
+  ],
+  img: [{ f: 'img/ww1/passchendaele.jpg', fr: 'foto', tl: 'Na lama de Passchendaele', c: 'Soldados britânicos carregam um ferido na lama, perto de Ypres, na Bélgica, em agosto de 1917.', a: 'John Warwick Brooke, 1917 · Imperial War Museums, domínio público, via Wikimedia Commons' }],
+  cam: [12, 48, 4.5],
+  marks: [{ p: [2.9, 49.42], n: 'Compiègne', k: 'star', at: 'l', out: 1 }, { p: [18.41, 43.86], n: 'Sarajevo', k: 'battle', at: 'r', b: 1 }]
+ },
+ {
+  tt: [1871, 1914], y: '1871–1914', t: 'Uma Europa de impérios', nopin: 1, hist: 1914,
+  beats: [
+   { t: 'Em 1914, a Europa era dominada por grandes impérios: o Alemão, o Austro-Húngaro, o Russo, o Britânico e o Otomano, além da França, uma república. Eles disputavam colônias, mercados e prestígio, e gastavam fortunas em exércitos e navios.', cam: [18, 50, 3.2], at: [13.4, 52.52], s: 'r', img: { i: 0 } },
+   { t: 'Para se proteger, formaram dois blocos. De um lado, a Alemanha e a Áustria-Hungria, chamados depois de Impérios Centrais. Do outro, a França, a Rússia e o Reino Unido, a Entente. Um ataque a um país poderia arrastar todos os aliados.', at: [13.4, 52.52], s: 'r', img: { off: 1 } },
+   { np: 1, t: 'Nos Bálcãs, povos como os sérvios queriam se livrar do domínio estrangeiro. Em 1908, a Áustria-Hungria tinha tomado a Bósnia, onde viviam muitos sérvios. A Sérvia, independente e apoiada pela Rússia, via isso como uma afronta.', cam: [19, 44.5, 9], at: [18.41, 43.86], s: 'r' }
+  ],
+  img: [{ f: 'img/ww1/kitchener.jpg', fr: 'cartaz', tl: '“Seu país precisa de você”', c: 'Cartaz britânico de 1914 com o ministro da Guerra, lorde Kitchener, chamando voluntários para o exército.', a: 'Alfred Leete, 1914 · domínio público, via Wikimedia Commons' }],
+  cam: [18, 50, 3.2],
+  hl: [{ id: 'DEU', k: 's', b: 1 }, { id: 'AUT', k: 's', b: 1 }, { id: 'HUN', k: 's', b: 1 }, { id: 'FRA', k: 'r', b: 1 }, { id: 'GBR', k: 'r', b: 1 }, { id: 'RUS', k: 'r', b: 1 }, { id: 'SRB', k: 'r', b: 2 }],
+  marks: [{ p: [13.4, 52.52], n: 'Berlim', k: 'cap', at: 'r' }, { p: [16.37, 48.21], n: 'Viena', k: 'cap', at: 'r' }, { p: [2.35, 48.86], n: 'Paris', k: 'cap', at: 'l' }, { p: [-0.13, 51.5], n: 'Londres', k: 'cap', at: 'l' }, { p: [30.3, 59.94], n: 'São Petersburgo', k: 'cap', at: 'r' }, { p: [20.46, 44.82], n: 'Belgrado', k: 'cap', at: 'r', b: 2 }, { p: [18.41, 43.86], n: 'Sarajevo', k: 'city', at: 'l', b: 2 }]
+ },
+ {
+  tt: [1914, 1914], y: 'junho a agosto de 1914', t: 'Os tiros de Sarajevo', nopin: 1, hist: 1914,
+  beats: [
+   { t: 'Em 28 de junho de 1914, o arquiduque Francisco Ferdinando, herdeiro do trono da Áustria-Hungria, visitava Sarajevo com a mulher, Sofia. Um estudante sérvio da Bósnia de 19 anos, Gavrilo Princip, atirou contra o carro e matou os dois.', cam: [18.41, 44.5, 18], at: [18.41, 43.86], s: 'r', img: { i: 0 } },
+   { t: 'Princip fazia parte de um grupo que queria unir a Bósnia à Sérvia, e tinha recebido armas de oficiais sérvios. A Áustria-Hungria culpou a Sérvia e, em 28 de julho, declarou-lhe guerra.', at: [18.41, 43.86], s: 'r', img: { i: 1 } },
+   { np: 1, t: 'Então as alianças funcionaram como dominós. A Rússia mobilizou seu exército para defender a Sérvia; a Alemanha declarou guerra à Rússia e à França; para atacar a França, invadiu a Bélgica, e o Reino Unido entrou na guerra. Em uma semana, a Europa inteira estava em guerra.', cam: [14, 50, 3.4], at: [13.4, 52.52], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/ww1/arquiduque.jpg', fr: 'foto', tl: 'O arquiduque em Sarajevo', c: 'Francisco Ferdinando e Sofia saem da prefeitura de Sarajevo e entram no carro, em 28 de junho de 1914, minutos antes de serem mortos.', a: 'autor desconhecido, 1914 · Imperial War Museums, domínio público, via Wikimedia Commons' }, { f: 'img/ww1/petitjournal.jpg', fr: 'jornal', tl: 'O atentado no jornal', c: 'O atentado desenhado na capa do suplemento do jornal francês _Le Petit Journal_, em 12 de julho de 1914.', a: '_Le Petit Journal_, 1914 · domínio público, via Wikimedia Commons' }],
+  cam: [18.41, 44.5, 18],
+  hl: [{ id: 'DEU', k: 's', b: 2 }, { id: 'AUT', k: 's', b: 2 }, { id: 'HUN', k: 's', b: 2 }, { id: 'FRA', k: 'r', b: 2 }, { id: 'GBR', k: 'r', b: 2 }, { id: 'RUS', k: 'r', b: 2 }, { id: 'SRB', k: 'r', b: 2 }, { id: 'BEL', k: 'r', b: 2 }],
+  lines: [{ k: 's', n: 'Invasão da Bélgica', v: 'tropa', at: .5, b: 2, p: [[6.6, 50.9], [5.6, 50.63], [4.35, 50.85], [3.7, 50.3]] }],
+  marks: [{ p: [18.41, 43.86], n: 'Sarajevo, 28 de junho', k: 'battle', at: 'r', out: 2 }, { p: [13.4, 52.52], n: 'Berlim', k: 'cap', at: 'r', b: 2 }]
+ },
+ {
+  tt: [1914, 1915], y: '1914–1915', t: 'Presos nas trincheiras', nopin: 1, hist: 1914,
+  beats: [
+   { t: 'Os generais alemães planejavam derrotar a França em poucas semanas, passando pela Bélgica, e depois virar contra a Rússia. Em setembro de 1914, a poucas dezenas de quilômetros de Paris, franceses e britânicos os pararam na batalha do Marne.', cam: [4, 49.6, 14], at: [3.4, 48.95], s: 'r' },
+   { t: 'Os dois lados cavaram trincheiras para se proteger das metralhadoras e dos canhões. No fim de 1914, uma linha de trincheiras de cerca de 700 quilômetros ia do mar do Norte até a Suíça. Era a Frente Ocidental.', cam: [4.5, 49.5, 8], at: [5.38, 49.16], s: 'r', img: { i: 0 } },
+   { np: 1, t: 'Entre as trincheiras inimigas ficava a terra de ninguém, cheia de arame farpado e crateras. Atacar significava correr por ela sob fogo. Por isso a frente quase não se mexeu durante três anos.', at: [2.88, 50.85], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/ww1/trincheira.jpg', fr: 'foto', tl: 'Uma trincheira', c: 'Soldados britânicos numa trincheira tomada dos alemães no Somme, em julho de 1916. Um vigia observa, os outros dormem.', a: 'John Warwick Brooke, 1916 · Imperial War Museums, domínio público, via Wikimedia Commons' }],
+  cam: [4, 49.6, 14],
+  lines: [{ k: 's', n: 'Avanço alemão', v: 'tropa', at: .6, out: 1, p: [[6.6, 50.9], [4.6, 50.6], [3.6, 49.9], [3.4, 49.2]] }, { k: 'd', n: 'Frente Ocidental', arrow: false, at: .55, b: 1, p: [[2.6, 51.12], [2.88, 50.85], [2.85, 50.4], [2.7, 50.0], [2.95, 49.6], [3.6, 49.4], [4.6, 49.25], [5.38, 49.16], [5.9, 48.9], [6.6, 48.6], [7.0, 48.1], [7.2, 47.55]] }],
+  marks: [{ p: [3.4, 48.95], n: 'Marne', k: 'battle', at: 'r', out: 1 }, { p: [2.35, 48.86], n: 'Paris', k: 'cap', at: 'l' }, { p: [2.88, 50.85], n: 'Ypres', k: 'town', at: 'l', b: 1 }, { p: [5.38, 49.16], n: 'Verdun', k: 'town', at: 'r', b: 1 }]
+ },
+ {
+  tt: [1915, 1916], y: '1915–1916', t: 'Verdun e o Somme', nopin: 1, hist: 1914,
+  beats: [
+   { t: 'Para romper a frente, os exércitos inventaram armas novas. Em abril de 1915, perto de Ypres, os alemães soltaram gás de cloro, que queimava os pulmões. Logo os dois lados usavam gás, e os soldados passaram a carregar máscaras.', cam: [4.2, 49.8, 14], at: [2.88, 50.85], s: 'r' },
+   { t: 'Em fevereiro de 1916, a Alemanha atacou a cidade-fortaleza de Verdun. A batalha durou dez meses e matou cerca de 300 mil soldados franceses e alemães. O chão ficou tão bombardeado que parecia a superfície da Lua.', at: [5.38, 49.16], s: 'r', img: { i: 0 } },
+   { np: 1, t: 'Em julho de 1916, britânicos e franceses atacaram no rio Somme. Só no primeiro dia, o exército britânico teve cerca de 57 mil baixas, entre mortos e feridos. Em setembro, apareceram ali os primeiros tanques. Em novembro, a frente tinha andado poucos quilômetros.', at: [2.7, 50.0], s: 'l', img: { i: 1 } }
+  ],
+  img: [{ f: 'img/ww1/douaumont.jpg', fr: 'foto', tl: 'O forte de Douaumont', c: 'O forte de Douaumont, perto de Verdun, fotografado de avião no fim de 1916: o terreno em volta é só cratera.', a: 'serviço fotográfico do exército alemão, 1916 · domínio público, via Wikimedia Commons' }, { f: 'img/ww1/tanque.jpg', fr: 'foto', tl: 'Um dos primeiros tanques', c: 'Um tanque britânico Mark I no Somme, em 25 de setembro de 1916, dez dias depois da estreia dos tanques.', a: 'Ernest Brooks, 1916 · Imperial War Museums, domínio público, via Wikimedia Commons' }],
+  cam: [4.2, 49.8, 14],
+  lines: [{ k: 'd', n: 'Frente Ocidental', arrow: false, at: .3, p: [[2.6, 51.12], [2.88, 50.85], [2.85, 50.4], [2.7, 50.0], [2.95, 49.6], [3.6, 49.4], [4.6, 49.25], [5.38, 49.16], [5.9, 48.9], [6.6, 48.6], [7.0, 48.1], [7.2, 47.55]] }],
+  marks: [{ p: [2.88, 50.85], n: 'Ypres: gás, 1915', k: 'battle', at: 'l', out: 1 }, { p: [5.38, 49.16], n: 'Verdun, 1916', k: 'battle', at: 'r', b: 1 }, { p: [2.7, 50.0], n: 'Somme, 1916', k: 'battle', at: 'l', b: 2 }]
+ },
+ {
+  tt: [1914, 1918], y: '1914–1918', t: 'Os que não escolheram', nopin: 1, hist: 1914,
+  beats: [
+   { t: 'Milhões de soldados eram jovens camponeses e operários chamados à força. Nas trincheiras conviviam com lama, ratos, piolhos e cadáveres. Muitos voltaram mutilados ou com traumas de guerra que, na época, mal se entendiam.', cam: [12, 45, 2.6], at: [2.88, 50.85], s: 'r', img: { i: 0 } },
+   { t: 'Os impérios trouxeram soldados de suas colônias: mais de 1 milhão de indianos lutaram pelo Reino Unido, e centenas de milhares de africanos, pela França. Na África, milhões de carregadores foram forçados a levar suprimentos, e muitos morreram de fome e doença.', cam: [25, 15, 1.5], at: [77.2, 28.6], s: 'l', img: { i: 1 } },
+   { np: 1, t: 'No Império Otomano, que entrou na guerra ao lado da Alemanha, o governo deportou e massacrou os armênios a partir de 1915, acusando-os de ajudar a Rússia. Morreram entre centenas de milhares e mais de 1 milhão de pessoas. É o genocídio armênio.', cam: [36, 40, 7], at: [39.5, 39.0], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/ww1/verdun.jpg', fr: 'foto', tl: 'Soldados franceses', c: 'Soldados franceses de infantaria numa trincheira da região de Verdun, em 1916.', a: 'Agence Rol, 1916 · Biblioteca Nacional da França, domínio público, via Wikimedia Commons' }, { f: 'img/ww1/indianos.jpg', fr: 'foto', tl: 'Soldados indianos', c: 'Soldados indianos feridos caminham por uma aldeia da França, em 1914.', a: 'autor desconhecido, 1914 · Imperial War Museums, domínio público, via Wikimedia Commons' }],
+  cam: [12, 45, 2.6],
+  hl: [{ id: 'IND', k: 'r', b: 1, out: 2 }, { id: 'SEN', k: 'r', b: 1, out: 2 }, { id: 'TUR', k: 's', b: 2 }],
+  zones: [{ c: [40, 39], r: 3.2, k: 'o', n: 'Deportações e massacres de armênios', b: 2 }],
+  lines: [{ k: 'r', n: 'Tropas das colônias', v: 'vapor', at: .45, b: 1, out: 2, p: [[72.88, 19.08], [58, 14], [43.4, 12.6], [32.5, 30.5], [20, 35], [5.4, 43.3]] }, { k: 'r', v: 'vapor', b: 1, out: 2, p: [[-17.44, 14.69], [-17, 25], [-10, 36], [-5.6, 36], [5.4, 43.3]] }],
+  marks: [{ p: [2.88, 50.85], n: 'Frente Ocidental', k: 'battle', at: 'r', out: 1 }, { p: [72.88, 19.08], n: 'Índia', k: 'town', at: 'r', b: 1, out: 2 }, { p: [-17.44, 14.69], n: 'Senegal', k: 'town', at: 'l', b: 1, out: 2 }]
+ },
+ {
+  tt: [1914, 1918], y: '1914–1918', t: 'Uma guerra mundial', nopin: 1, hist: 1914,
+  beats: [
+   { t: 'A guerra se espalhou. Em 1915, tropas britânicas, francesas, australianas e neozelandesas tentaram tomar o estreito de Dardanelos, a passagem para Constantinopla, a capital otomana. A campanha de Galípoli durou oito meses e fracassou.', cam: [27, 40.5, 30], at: [26.3, 40.25], s: 'l', img: { i: 0 } },
+   { t: 'Lutou-se também no Oriente Médio, na África, no Pacífico e nos mares, onde os submarinos alemães afundavam navios mercantes. Em 1917, eles afundaram navios brasileiros, como o Paraná, perto da França.', cam: [-10, 20, 1.4], at: [-1.4, 49.9], s: 'l' },
+   { np: 1, t: 'Em outubro de 1917, o Brasil declarou guerra à Alemanha, o único país da América do Sul a fazê-lo. Mandou uma missão médica à França e uma divisão naval, a DNOG. Em Dacar, na África, a gripe espanhola matou mais de cem marinheiros brasileiros.', at: [-17.44, 14.69], s: 'r', img: { i: 1 } }
+  ],
+  img: [{ f: 'img/ww1/gallipoli.jpg', fr: 'foto', tl: 'O desembarque em Galípoli', c: 'Soldados australianos desembarcam na enseada de Anzac, em Galípoli, em 25 de abril de 1915.', a: 'Brookes, 1915 · Biblioteca Estadual de Nova Gales do Sul, domínio público, via Wikimedia Commons' }, { f: 'img/ww1/bahia.jpg', fr: 'foto', tl: 'A divisão naval brasileira', c: 'O contratorpedeiro Piauí e o cruzador Bahia, navios da divisão naval brasileira, em Gibraltar, em 1919.', a: 'Marinha do Brasil, 1919 · CC BY-SA 2.0, via Wikimedia Commons' }],
+  cam: [27, 40.5, 30],
+  hl: [{ id: 'TUR', k: 's', out: 1 }, { id: 'BRA', k: 'r', b: 2 }],
+  lines: [{ k: 'r', n: 'A divisão naval brasileira', v: 'vapor', at: .4, b: 2, p: [[-38.5, -12.97], [-35.2, -5.79], [-30, 3], [-20, 12], [-17.44, 14.69], [-14, 25], [-8, 34], [-5.35, 36.14]] }],
+  marks: [{ p: [26.3, 40.25], n: 'Galípoli', k: 'battle', at: 'l', out: 1 }, { p: [28.98, 41.01], n: 'Constantinopla', k: 'cap', at: 'r', out: 1 }, { p: [-1.4, 49.9], n: 'Paraná, afundado em 1917', k: 'battle', at: 'l', b: 1, out: 2 }, { p: [-17.44, 14.69], n: 'Dacar', k: 'city', at: 'l', b: 2 }, { p: [-5.35, 36.14], n: 'Gibraltar', k: 'town', at: 'r', b: 2 }]
+ },
+ {
+  tt: [1917, 1918], y: '1917–1918', t: 'Entram os EUA, sai a Rússia', nopin: 1, hist: 1914,
+  beats: [
+   { t: 'Em 1917, por causa dos ataques dos submarinos a seus navios, os Estados Unidos declararam guerra à Alemanha. Até o fim da guerra, mais de 2 milhões de soldados americanos atravessaram o Atlântico até a França.', cam: [-30, 45, 1.8], at: [-74, 40.7], s: 'r' },
+   { t: 'Na Rússia, a guerra trouxe fome e milhões de mortos. Em 1917, o povo derrubou o czar e, em novembro, os bolcheviques de Lênin tomaram o poder. Em março de 1918, assinaram a paz de Brest-Litovsk com a Alemanha, entregando grandes territórios.', cam: [30, 55, 3.2], at: [30.3, 59.94], s: 'r' },
+   { np: 1, t: 'Livre da frente russa, a Alemanha fez uma última grande ofensiva na França na primavera de 1918. Ela falhou. Com os americanos chegando, os Aliados contra-atacaram, e o exército alemão começou a recuar.', cam: [4.5, 49.6, 12], at: [3.4, 49.3], s: 'r' }
+  ],
+  cam: [-30, 45, 1.8],
+  hl: [{ id: 'USA', k: 'r', out: 1 }, { id: 'RUS', k: 'r', b: 1, out: 2 }],
+  lines: [{ k: 'r', n: 'Soldados americanos', v: 'vapor', at: .5, out: 1, p: [[-74, 40.7], [-50, 45], [-25, 47.5], [-4.49, 48.39]] }, { k: 'd', n: 'Frente Ocidental', arrow: false, at: .3, b: 2, p: [[2.6, 51.12], [2.88, 50.85], [2.85, 50.4], [2.7, 50.0], [2.95, 49.6], [3.6, 49.4], [4.6, 49.25], [5.38, 49.16], [5.9, 48.9], [6.6, 48.6], [7.0, 48.1], [7.2, 47.55]] }],
+  marks: [{ p: [-4.49, 48.39], n: 'Brest', k: 'town', at: 'b', out: 1 }, { p: [30.3, 59.94], n: 'Petrogrado, 1917', k: 'star', at: 'r', b: 1, out: 2 }, { p: [23.7, 52.1], n: 'Brest-Litovsk', k: 'town', at: 'l', b: 1, out: 2 }, { p: [3.4, 49.3], n: 'Ofensiva de 1918', k: 'battle', at: 'r', b: 2 }]
+ },
+ {
+  tt: [1918, 1923], y: '1918–1923', t: 'Um mapa novo', nopin: 1, hist: 1914,
+  beats: [
+   { t: 'Em 11 de novembro de 1918, num vagão de trem na floresta de Compiègne, a Alemanha assinou o armistício. O imperador alemão já tinha fugido para a Holanda, e a Alemanha virou república.', cam: [2.9, 49.42, 60], at: [2.9, 49.42], s: 'r', img: { i: 0 } },
+   { hist: 1920, t: 'Em 28 de junho de 1919, cinco anos depois de Sarajevo, foi assinado o Tratado de Versalhes. A Alemanha perdeu territórios, teve de reduzir o exército e foi obrigada a aceitar a culpa pela guerra e a pagar enormes indenizações.', cam: [14, 50, 3.2], at: [2.12, 48.8], s: 'l', img: { i: 1 } },
+   { np: 1, t: 'Os impérios Austro-Húngaro, Russo e Otomano se desfizeram. Surgiram ou renasceram países como a Polônia, a Tchecoslováquia, a Iugoslávia, a Finlândia e os países bálticos. Ao mesmo tempo, a gripe espanhola de 1918 matou mais gente do que a própria guerra.', cam: [20, 50, 2.8], at: [21, 52.2], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/ww1/vagao.jpg', fr: 'foto', tl: 'O vagão do armistício', c: 'O marechal francês Ferdinand Foch (ao centro) e outros oficiais aliados diante do vagão onde o armistício foi assinado, em Compiègne, em 11 de novembro de 1918.', a: 'autor desconhecido, 1918 · domínio público, via Wikimedia Commons' }, { f: 'img/ww1/versalhes.jpg', fr: 'pintura', tl: 'A paz de Versalhes', c: 'A assinatura do tratado de paz no Salão dos Espelhos do palácio de Versalhes, em 28 de junho de 1919, pintada por William Orpen.', a: 'William Orpen, 1919 · Imperial War Museums, domínio público, via Wikimedia Commons' }],
+  cam: [2.9, 49.42, 60],
+  hl: [{ id: 'POL', k: 'r', b: 2 }, { id: 'CZE', k: 'r', b: 2 }, { id: 'SVK', k: 'r', b: 2 }, { id: 'FIN', k: 'r', b: 2 }, { id: 'EST', k: 'r', b: 2 }, { id: 'LVA', k: 'r', b: 2 }, { id: 'LTU', k: 'r', b: 2 }],
+  marks: [{ p: [2.9, 49.42], n: 'Compiègne', k: 'star', at: 'r', out: 1 }, { p: [2.12, 48.8], n: 'Versalhes', k: 'star', at: 'l', b: 1, out: 2 }]
+ },
+ {
+  kind: 'epi', y: 'hoje', t: 'A guerra que não acabou com as guerras', nopin: 1,
+  beats: [
+   { t: 'Na época, muitos a chamaram de “a guerra para acabar com todas as guerras”. Vinte anos depois, a Alemanha, humilhada em Versalhes e governada por Hitler, começou a Segunda Guerra Mundial. Hoje, o 11 de novembro é feriado em vários países, que lembram seus mortos.', cam: [12, 48, 4.5], at: [2.9, 49.42], s: 'l' },
+   { ask: 1 },
+   { np: 1, t: 'Os tiros de Sarajevo viraram guerra mundial porque os impérios estavam presos a alianças: quando a Áustria atacou a Sérvia, a Rússia, a Alemanha, a França e o Reino Unido entraram em cadeia, e trouxeram suas colônias.', cam: [14, 48, 3.4], at: [18.41, 43.86], s: 'r' },
+   { t: 'E ela durou tanto porque as metralhadoras, os canhões e as trincheiras favoreciam quem se defendia: atacar custava milhares de vidas por poucos metros. Só o cansaço, a entrada dos EUA e a saída da Rússia mudaram o equilíbrio.', cam: [4.5, 49.6, 9], at: [5.38, 49.16], s: 'r' }
+  ],
+  quiz: [
+   { q: 'Por que o assassinato de um arquiduque virou uma guerra entre várias potências?', o: ['Porque os países estavam ligados por alianças, e a declaração de guerra a um puxava os outros', 'Porque o arquiduque era rei de todos esses países', 'Porque Princip era um general alemão'], a: 0, e: 'A Áustria atacou a Sérvia; a Rússia defendeu a Sérvia; a Alemanha, aliada da Áustria, atacou a Rússia e a França; a invasão da Bélgica trouxe o Reino Unido.' },
+   { q: 'Por que a Frente Ocidental quase não se mexeu por três anos?', o: ['Porque os soldados se recusavam a lutar', 'Porque as trincheiras, as metralhadoras e o arame farpado tornavam os ataques suicidas', 'Porque a neve impedia os ataques'], a: 1, e: 'Defender era muito mais fácil do que atacar: em Verdun e no Somme, centenas de milhares morreram por poucos quilômetros.' },
+   { q: 'Por que o Tratado de Versalhes ajudou a preparar uma nova guerra?', o: ['Porque deu a Alemanha à França', 'Porque proibiu a Alemanha de ter fronteiras', 'Porque humilhou a Alemanha, com perdas de território, culpa e indenizações, o que foi explorado depois por Hitler'], a: 2, e: 'O ressentimento contra Versalhes foi uma das bandeiras do nazismo, e a Segunda Guerra começou vinte anos depois.' }
+  ],
+  cam: [12, 48, 4.5],
+  marks: [{ p: [2.9, 49.42], n: 'Compiègne', k: 'star', at: 'l' }, { p: [18.41, 43.86], n: 'Sarajevo', k: 'battle', at: 'r', b: 2 }, { p: [5.38, 49.16], n: 'Verdun', k: 'battle', at: 'r', b: 3 }]
+ }
+ ]
 }
 ];
 
@@ -5263,8 +5405,6 @@ window.STORIES_SOON = [
    lead: 'Os reis do Egito quiseram juntar todos os livros do mundo numa só cidade. Ali se mediu o tamanho da Terra. E o fim da biblioteca não foi um incêndio só.' },
  { id: 'revfrancesa', group: 'Mundo', y0: 1789, title: 'A Revolução Francesa', period: '1789–1799', place: 'Paris', at: [2.35, 48.86], zoom: 1500,
    lead: 'Um reino falido, o pão caro e ideias novas: em 1789, os franceses tomaram a Bastilha, declararam os direitos do homem e, quatro anos depois, guilhotinaram o rei.' },
- { id: 'ww1', group: 'Mundo', y0: 1914, title: 'A Primeira Guerra Mundial', period: '1914–1918', place: 'Europa', at: [12, 48], zoom: 450,
-   lead: 'Um tiro em Sarajevo arrastou as potências da Europa para uma guerra de trincheiras que matou cerca de 10 milhões de soldados e redesenhou o mapa.' },
  { id: 'india', group: 'Mundo', y0: 1947, title: 'A partilha da Índia', period: '1947', place: 'Índia e Paquistão', at: [76, 27], zoom: 650,
    lead: 'Quando os britânicos saíram, uma linha traçada em poucas semanas dividiu a Índia em dois países. Milhões de pessoas fugiram de um lado para o outro.' },
  /* Geopolítica hoje */
