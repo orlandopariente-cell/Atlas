@@ -46,3 +46,4 @@ Recortes feitos com `build/capas.py` a partir de imagens do Wikimedia Commons.
 | Mar Vermelho: o atalho do comércio | A inauguração do canal de Suez, 1869 (pintura) | Édouard Riou | domínio público |
 | A partilha da Índia | Trem lotado de refugiados, 1947 (foto) | autor desconhecido | domínio público |
 | Brasília: uma capital no meio do mapa | As obras do Congresso Nacional e da Esplanada, 1959 (foto) | autor desconhecido, Arquivo Nacional | domínio público |
+| A BR-364 e a corrida para Rondônia | O desmatamento em espinha de peixe em Rondônia, 2007 (imagem de satélite) | Jesse Allen e Robert Simmon, NASA Earth Observatory | domínio público |

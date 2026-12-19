@@ -6415,6 +6415,111 @@ window.STORIES = [
   marks: [{ p: [-47.86, -15.8], n: 'Plano Piloto', k: 'cap', at: 'r' }, { p: [-48.06, -15.83], n: 'Taguatinga', k: 'town', at: 'l' }]
  }
  ]
+},
+/* A BR-364: populações do IBGE (censos de 1970, 1980, 1991 e 2022). A queda da população Paiter Suruí depois do contato é uma estimativa. O traçado da estrada no mapa é simplificado. */
+{
+ id: 'br364', cover: 'img/capas/br364.jpg', thumb: 'img/capas/br364-p.jpg', group: 'Rondônia', y0: 1968, lay: ['rios'],
+ som: ['viagem', 'misterio', 'viagem', 'epico', 'triste', 'triste', 'calmo'],
+ title: 'A BR-364 e a corrida para Rondônia',
+ period: '1960–1990',
+ place: 'BR-364',
+ lead: 'A estrada que liga Cuiabá a Porto Velho trouxe centenas de milhares de migrantes do Sul e do Sudeste em busca de terra. Cidades surgiram em poucos anos, e a floresta recuou.',
+ ask: 'Como uma estrada transformou Rondônia em poucos anos, e quem ganhou e quem perdeu com isso?',
+ pin: { p: [-61.95, -10.88], n: 'Ji-Paraná' },
+ legend: { r: 'A BR-364', s: 'Conflitos e doenças', o: 'Caminhos dos migrantes' },
+ sources: 'IBGE, Censos Demográficos de 1970, 1980, 1991 e 2022; Banco Mundial, avaliação do Polonoroeste (1992); Marianne Schmink e Charles Wood, _Contested Frontiers in Amazonia_ (1992); Betty Mindlin, _Nós Paiter: os Suruí de Rondônia_ (1985); INPE, PRODES; NASA Earth Observatory, “Fires and Deforestation on the Amazon Frontier, Rondonia” (2007); Comissão Pastoral da Terra, relatórios sobre Corumbiara (1995).',
+ steps: [
+ {
+  kind: 'intro', y: '1984', t: 'Asfalto na floresta', nopin: 1,
+  beats: [
+   { t: 'Em 1984, terminou o asfaltamento da BR-364, de Cuiabá, em Mato Grosso, até Porto Velho, a capital de Rondônia: mais de 1.400 quilômetros. Pela estrada desciam ônibus e caminhões cheios de famílias, com móveis, galinhas e ferramentas.', cam: [-60, -12.2, 9], at: [-61.44, -11.43], s: 'r', img: { i: 0 } },
+   { t: 'Em 1970, Rondônia tinha cerca de 111 mil moradores. Em 1991, mais de 1,1 milhão: dez vezes mais em vinte anos. Era uma das maiores migrações da história do Brasil, em busca de terra.', at: [-61.95, -10.88], s: 'r', img: { off: 1 } },
+   { ask: 1 }
+  ],
+  img: [{ f: 'img/br364/estrada.jpg', fr: 'foto', tl: 'A BR-364', c: 'Um trecho da BR-364 em Rondônia, com o asfalto gasto e buracos, em 2012.', a: 'Agência CNT de Notícias, 2012 · CC BY 2.0, via Wikimedia Commons' }],
+  cam: [-60, -12.2, 9],
+  hl: [{ id: 'RO', k: 'r', b: 1 }],
+  lines: [{ k: 'r', n: 'BR-364', v: 'caminhao', at: .5, p: [[-56.1, -15.6], [-57.5, -14.6], [-59.0, -13.5], [-60.15, -12.74], [-61.19, -11.67], [-61.44, -11.43], [-61.95, -10.88], [-63.03, -9.91], [-63.9, -8.76]] }],
+  marks: [{ p: [-56.1, -15.6], n: 'Cuiabá', k: 'cap', at: 'r' }, { p: [-63.9, -8.76], n: 'Porto Velho', k: 'cap', at: 'r' }]
+ },
+ {
+  tt: [1907, 1960], y: '1907–1960', t: 'Uma picada no sertão', nopin: 1,
+  beats: [
+   { t: 'O caminho da estrada já tinha sido aberto, em parte, pela linha do telégrafo de Cândido Rondon, no começo do século 20. Ao longo dela ficaram pequenas estações, como a de Vilhena, aberta em 1911.', cam: [-60.5, -12, 14], at: [-60.15, -12.74], s: 'r', img: { i: 0 } },
+   { t: 'Por décadas, a região quase não teve gente além dos povos indígenas, de seringueiros e de garimpeiros. Para ir de Porto Velho ao resto do Brasil, o jeito era descer os rios ou usar avião.', at: [-63.9, -8.76], s: 'r' },
+   { np: 1, t: 'Em 1960, o governo de Juscelino Kubitschek abriu uma estrada de terra ligando Cuiabá a Porto Velho, a BR-29. Em 1968, ela passou a se chamar BR-364. Na chuva, virava lama; na seca, poeira. Uma viagem podia levar semanas.', cam: [-60, -12.2, 9], at: [-61.44, -11.43], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/rondon/estacao.jpg', fr: 'foto', tl: 'Estação de Vilhena, 1911', c: 'A estação telegráfica de Vilhena no ano em que foi aberta, numa casa de telhas e varanda de madeira.', a: 'autor desconhecido, 1911 · domínio público, via Wikimedia Commons' }],
+  cam: [-60.5, -12, 14],
+  lines: [{ k: 'r', n: 'Estrada de terra, 1960', v: 'caminhao', at: .5, b: 2, p: [[-56.1, -15.6], [-57.5, -14.6], [-59.0, -13.5], [-60.15, -12.74], [-61.19, -11.67], [-61.44, -11.43], [-61.95, -10.88], [-63.03, -9.91], [-63.9, -8.76]] }],
+  marks: [{ p: [-60.15, -12.74], n: 'Vilhena', k: 'town', at: 'r' }, { p: [-63.9, -8.76], n: 'Porto Velho', k: 'cap', at: 'r', b: 1 }, { p: [-56.1, -15.6], n: 'Cuiabá', k: 'cap', at: 'r', b: 2 }]
+ },
+ {
+  tt: [1970, 1980], y: 'anos 1970', t: 'Terra para quem vier', nopin: 1,
+  beats: [
+   { t: 'Nos anos 1970, o governo militar quis ocupar a Amazônia. O órgão de reforma agrária, o Incra, criou projetos de colonização ao longo da BR-364, como Ouro Preto do Oeste, em 1970, e Ariquemes. Cada família podia receber um lote de cerca de 100 hectares.', cam: [-62, -10.6, 18], at: [-62.25, -10.72], s: 'r' },
+   { t: 'No Paraná, as máquinas da soja e a grande geada de 1975, que matou os cafezais, deixaram milhares de pequenos agricultores sem trabalho. Muitos venderam o pouco que tinham e partiram. Vieram também famílias de Minas Gerais, do Espírito Santo e de Mato Grosso do Sul.', cam: [-53, -17, 4.2], at: [-53.46, -24.95], s: 'r' },
+   { np: 1, t: 'Chegavam muito mais pessoas do que o Incra conseguia assentar. Muitas esperavam meses em acampamentos, ou entravam na mata por conta própria para abrir uma roça.', cam: [-62, -10.6, 18], at: [-63.03, -9.91], s: 'r' }
+  ],
+  cam: [-62, -10.6, 18],
+  lines: [{ k: 'o', n: 'Do Paraná', v: 'caminhao', at: .5, b: 1, p: [[-53.46, -24.95], [-54.6, -22.2], [-55.5, -19], [-56.1, -15.6], [-59.0, -13.5], [-61.95, -10.88]] }, { k: 'o', n: 'Do Espírito Santo e de Minas', v: 'caminhao', at: .5, b: 1, p: [[-40.3, -20.3], [-44, -19.9], [-49.25, -16.68], [-56.1, -15.6]] }],
+  marks: [{ p: [-62.25, -10.72], n: 'Ouro Preto do Oeste, 1970', k: 'town', at: 'r' }, { p: [-63.03, -9.91], n: 'Ariquemes', k: 'town', at: 'r' }, { p: [-53.46, -24.95], n: 'Oeste do Paraná', k: 'town', at: 'r', b: 1, out: 2 }]
+ },
+ {
+  tt: [1977, 1991], y: '1977–1991', t: 'Cidades em poucos anos', nopin: 1,
+  beats: [
+   { t: 'Povoados de beira de estrada viraram cidades quase de um dia para o outro. Vila de Rondônia virou Ji-Paraná; surgiram Cacoal, Pimenta Bueno, Rolim de Moura. Serrarias, postos de gasolina, igrejas e escolas se espalharam pela BR.', cam: [-61.7, -11.2, 30], at: [-61.95, -10.88], s: 'r', img: { i: 0 } },
+   { t: 'Em 1981, Rondônia, que era um território federal, virou estado. Em 1984, com dinheiro do Banco Mundial, num programa chamado Polonoroeste, o asfalto chegou a Porto Velho. A viagem que levava semanas passou a levar dias, e a migração aumentou ainda mais.', cam: [-60, -12.2, 9], at: [-63.9, -8.76], s: 'r' },
+   { np: 1, t: 'De estradas menores, as “linhas”, abertas a cada poucos quilômetros a partir da BR, os colonos derrubavam a floresta para plantar café, cacau, arroz e, cada vez mais, pasto para o gado.', cam: [-61.7, -11.2, 30], at: [-61.44, -11.43], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/br364/jiparana.jpg', fr: 'foto', tl: 'Ji-Paraná', c: 'Uma avenida de Ji-Paraná, a segunda maior cidade de Rondônia, em 2007. Nos anos 1970, ela era a pequena Vila de Rondônia.', a: 'Braulio Gerhardt, 2007 · domínio público, via Wikimedia Commons' }],
+  cam: [-61.7, -11.2, 30],
+  marks: [{ p: [-61.95, -10.88], n: 'Ji-Paraná', k: 'city', at: 'r' }, { p: [-61.44, -11.43], n: 'Cacoal', k: 'town', at: 'r' }, { p: [-61.19, -11.67], n: 'Pimenta Bueno', k: 'town', at: 'r' }, { p: [-61.78, -11.72], n: 'Rolim de Moura', k: 'town', at: 'l' }]
+ },
+ {
+  tt: [1975, 1995], y: '1975–1995', t: 'Lama, malária e conflito', nopin: 1,
+  beats: [
+   { t: 'Para muitos colonos, a vida foi muito mais dura do que a propaganda prometia. Os lotes ficavam longe da estrada, no meio da mata. Na chuva, não havia como levar a colheita para vender. Muitos solos eram fracos e se esgotavam em poucos anos.', cam: [-62, -10.8, 22], at: [-62.25, -10.72], s: 'r' },
+   { t: 'A malária atacou milhares de famílias que nunca tinham visto a doença. Nos anos 1980, Rondônia tinha uma das maiores taxas de malária do Brasil. Muitos migrantes desistiram, venderam o lote barato e seguiram para mais longe, ou voltaram.', at: [-63.03, -9.91], s: 'r' },
+   { np: 1, t: 'A disputa pela terra também virou violência entre fazendeiros, grileiros e sem-terra. Em agosto de 1995, em Corumbiara, um despejo feito pela polícia numa fazenda ocupada por sem-terra terminou com pelo menos 12 mortos, entre eles uma menina de 7 anos.', cam: [-61, -12.6, 22], at: [-60.6, -13.2], s: 'r' }
+  ],
+  cam: [-62, -10.8, 22],
+  zones: [{ c: [-62.6, -10.3], r: .9, k: 's', n: 'Malária', b: 1, out: 2 }],
+  marks: [{ p: [-62.25, -10.72], n: 'Ouro Preto do Oeste', k: 'town', at: 'r', out: 2 }, { p: [-63.03, -9.91], n: 'Ariquemes', k: 'town', at: 'r', out: 2 }, { p: [-60.6, -13.2], n: 'Corumbiara, 1995', k: 'battle', at: 'r', b: 2 }]
+ },
+ {
+  tt: [1969, 2007], y: '1969–2007', t: 'Os donos antigos', nopin: 1,
+  beats: [
+   { t: 'A floresta não estava vazia. Nela viviam povos indígenas como os Paiter Suruí, os Cinta Larga, os Uru-eu-wau-wau e os Nambikwara. Os Suruí foram contatados em 1969, perto de onde surgiria Cacoal.', cam: [-61.2, -11, 30], at: [-61.0, -11.0], s: 'r' },
+   { t: 'Nos anos seguintes, doenças trazidas de fora, como sarampo e gripe, contra as quais eles não tinham defesa, mataram a maior parte do povo. Segundo estimativas, de alguns milhares de Suruí restaram cerca de 250 pessoas. Colonos e madeireiros invadiam suas terras.', at: [-61.0, -11.0], s: 'r' },
+   { np: 1, t: 'Hoje, os Suruí têm uma terra demarcada e cresceram de novo. Em 2007, o líder Almir Narayamoga Suruí fez uma parceria com o Google para mostrar, em mapas de satélite, as invasões e o desmatamento no território do seu povo.', at: [-61.0, -11.0], s: 'r', img: { i: 0 } }
+  ],
+  img: [{ f: 'img/br364/almir.jpg', fr: 'foto', tl: 'Almir Suruí', c: 'Almir Narayamoga Suruí, líder dos Paiter Suruí, ao receber uma homenagem do Ministério da Cultura em 2012.', a: 'Ministério da Cultura, 2012 · CC BY 2.0, via Wikimedia Commons' }],
+  cam: [-61.2, -11, 30],
+  zones: [{ c: [-61.0, -11.0], r: .35, k: 'o', n: 'Terra dos Paiter Suruí (aprox.)' }],
+  marks: [{ p: [-61.44, -11.43], n: 'Cacoal', k: 'town', at: 'r' }]
+ },
+ {
+  kind: 'epi', y: 'hoje', t: 'A espinha de peixe', nopin: 1,
+  beats: [
+   { t: 'Vista do espaço, a região da BR-364 tem um desenho que lembra uma espinha de peixe: a estrada no meio e as “linhas” saindo dos lados, com a floresta derrubada em volta. Rondônia virou uma das regiões mais desmatadas da Amazônia.', cam: [-62, -10.6, 14], at: [-62.5, -10.2], s: 'r', img: { i: 0 } },
+   { t: 'Hoje, o estado tem cerca de 1,6 milhão de moradores e vive do gado, da soja, do café e do comércio. A BR-364 continua até o Acre e chega a Cruzeiro do Sul, perto do Peru.', cam: [-64, -10.5, 5], at: [-67.81, -9.97], s: 'r', img: { off: 1 } },
+   { ask: 1 },
+   { np: 1, t: 'A estrada, somada à promessa de terra do governo, trouxe em vinte anos centenas de milhares de famílias que não tinham onde plantar no Sul e no Sudeste. Muitas construíram cidades e uma vida nova.', cam: [-60, -12.2, 9], at: [-61.95, -10.88], s: 'r' },
+   { t: 'Mas pagaram caro os povos indígenas, que perderam terras e vidas, os colonos que adoeceram ou foram expulsos, e a floresta, derrubada para abrir pastos e roças.', at: [-61.0, -11.0], s: 'r' }
+  ],
+  img: [{ f: 'img/br364/espinha.jpg', fr: 'foto', tl: 'A espinha de peixe', c: 'Imagem de satélite de Rondônia em 2007: a floresta intacta aparece em verde-escuro; as áreas derrubadas, em bege, formam o desenho de espinha de peixe ao longo das estradas. As manchas brancas são fumaça de queimadas.', a: 'Jesse Allen e Robert Simmon, NASA Earth Observatory, 2007 · domínio público, via Wikimedia Commons' }],
+  quiz: [
+   { q: 'Por que tantos agricultores do Paraná foram para Rondônia nos anos 1970 e 1980?', o: ['Porque perderam trabalho com as máquinas da soja e a geada de 1975, e o governo prometia terra em Rondônia', 'Porque Rondônia tinha praias', 'Porque o Paraná ficou sem cidades'], a: 0, e: 'O Incra oferecia lotes de cerca de 100 hectares ao longo da BR-364.' },
+   { q: 'Por que o asfaltamento da BR-364, em 1984, aumentou ainda mais a migração?', o: ['Porque a estrada passou a ter pedágio', 'Porque a viagem, que levava semanas na lama, passou a levar poucos dias', 'Porque proibiram os aviões'], a: 1, e: 'O asfalto, pago em parte pelo Banco Mundial, encurtou a viagem e barateou o transporte.' },
+   { q: 'Por que a região da BR-364 tem desenho de “espinha de peixe” visto do espaço?', o: ['Porque é um rio muito torto', 'Porque ali havia um lago', 'Porque as estradas menores saem da BR dos dois lados, e a floresta foi derrubada ao longo delas'], a: 2, e: 'Cada “linha” aberta pelos colonos virou uma faixa de desmatamento.' }
+  ],
+  cam: [-62, -10.6, 14],
+  hl: [{ id: 'RO', k: 'r' }],
+  lines: [{ k: 'r', n: 'BR-364 até o Acre', v: 'caminhao', at: .5, b: 1, p: [[-63.9, -8.76], [-65.3, -9.45], [-66.8, -9.9], [-67.81, -9.97], [-69.5, -9.0], [-71.0, -8.2], [-72.67, -7.63]] }],
+  marks: [{ p: [-61.95, -10.88], n: 'Ji-Paraná', k: 'city', at: 'r' }, { p: [-67.81, -9.97], n: 'Rio Branco', k: 'cap', at: 'r', b: 1 }, { p: [-72.67, -7.63], n: 'Cruzeiro do Sul', k: 'town', at: 'r', b: 1 }]
+ }
+ ]
 }
 ];
 
@@ -6425,8 +6530,6 @@ window.STORIES_SOON = [
  /* Rondônia */
  { id: 'estado', group: 'Rondônia', y0: 1943, title: 'Do Território do Guaporé ao estado', period: '1943–1982', place: 'Rondônia', at: [-62.8, -10.9], zoom: 1000, thumb: 'flags/RO.png',
    lead: 'Criado em 1943 como Território Federal do Guaporé, rebatizado de Rondônia em 1956, virou estado em 1981 e ganhou seu primeiro governo em 1982.' },
- { id: 'br364', group: 'Rondônia', y0: 1968, title: 'A BR-364 e a corrida para Rondônia', period: '1960–1990', place: 'BR-364', at: [-61.5, -11.5], zoom: 650, route: [[[-56.1, -15.6], [-59.0, -13.5], [-60.15, -12.74], [-61.44, -11.43], [-61.95, -10.88], [-63.03, -9.91], [-63.9, -8.76]]],
-   lead: 'A estrada que liga Cuiabá a Porto Velho trouxe centenas de milhares de migrantes do Sul e do Sudeste em busca de terra. Cidades surgiram em poucos anos, e a floresta recuou.' },
  /* Mundo */
  /* Geopolítica hoje */
  { id: 'marsul', group: 'Geopolítica hoje', y0: 2016, title: 'O mar do Sul da China', period: '1947–hoje', place: 'Mar do Sul da China', at: [114, 12], zoom: 700,
