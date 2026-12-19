@@ -21,7 +21,9 @@
    mw (num beat): trecho "Enquanto isso, no mundo…", com câmera (cam), lugar (at, s) e alfinete (mk: {p, n}) próprios; os beats seguintes voltam à câmera do conto.
    hist (no conto ou no capítulo): ano do mapa de época usado como base, um dos da pasta hist/ (ex.: 1492, 1600, 'bc1'); a do capítulo substitui a do conto.
    Também num trecho do roteiro (beats): hist: 1900 troca o mapa a partir dali, hist: 0 volta às fronteiras de hoje; num trecho mw, vale só durante ele.
-   Use pouco e só quando a fronteira antiga explica algo: o padrão é o mapa de hoje, para o leitor se situar. O leitor pode alternar pelo botão da legenda. */
+   Use pouco e só quando a fronteira antiga explica algo: o padrão é o mapa de hoje, para o leitor se situar. O leitor pode alternar pelo botão da legenda.
+   som (no conto): clima da música de fundo do modo filme, um por capítulo: 'calmo' | 'misterio' | 'tenso' | 'triste' | 'epico' | 'mar' | 'viagem'.
+     Também vale som no capítulo ou num trecho do roteiro (beats). Sem som, a abertura é 'misterio', o epílogo 'calmo' e capítulo com batalha 'tenso'. */
 const TL = { k: 'd', n: 'Linha de Tordesilhas (aprox.)', arrow: false, at: .12, p: [[-48.6, 10], [-48.6, -36]] };
 // ajudas para o modo filme: um paralelo (linha leste-oeste) e um retângulo que segue os paralelos
 const par = (lat, a, b, n = 24) => Array.from({ length: n + 1 }, (_, i) => [a + (b - a) * i / n, lat]);
@@ -42,6 +44,7 @@ window.STORIES = [
    Este conto tem roteiro para o modo filme (beats): cada beat é um trecho narrado, com câmera, âncora e elementos. */
 {
  id: 'tordesilhas', cover: 'img/capas/cantino.jpg', thumb: 'img/capas/cantino-p.jpg', group: 'Brasil', y0: 1494, scale: 'lin',
+ som: ['misterio', 'mar', 'mar', 'calmo', 'epico', 'misterio', 'mar', 'mar', 'tenso', 'viagem', 'calmo'],
  title: 'Tordesilhas: o mundo dividido ao meio',
  period: '1479–1750',
  place: 'Oceano Atlântico',
@@ -301,6 +304,7 @@ window.STORIES = [
 },
 {
  id: 'canudos', cover: 'img/capas/canudos.jpg', thumb: 'img/capas/canudos-p.jpg', group: 'Brasil', y0: 1893,
+ som: ['triste', 'viagem', 'calmo', 'tenso', 'calmo', 'tenso', 'tenso', 'epico', 'tenso', 'triste', 'triste'],
  title: 'Canudos: a cidade de Belo Monte',
  period: '1893–1897',
  place: 'Sertão da Bahia',
@@ -508,6 +512,7 @@ window.STORIES = [
 /* Bandeiras: São Paulo é o lugar principal (pin). A rota de Raposo Tavares aparece em dois capítulos com a mesma definição (RAPOSO). */
 {
  id: 'bandeirantes', cover: 'img/capas/bandeirantes.jpg', thumb: 'img/capas/bandeirantes-p.jpg', group: 'Brasil', y0: 1650, scale: 'lin',
+ som: ['misterio', 'calmo', 'tenso', 'epico', 'viagem', 'misterio', 'tenso', 'epico', 'viagem', 'calmo', 'misterio'],
  title: 'Bandeiras: o Brasil anda para oeste',
  period: '1554–1750',
  place: 'Interior do Brasil',
@@ -766,6 +771,7 @@ window.STORIES = [
 /* Guerra do Paraguai: Assunção é o lugar principal (pin). Os rios (RPY, RPN, RUY) e Humaitá (HUM) aparecem em vários capítulos com a mesma definição. */
 {
  id: 'paraguai', cover: 'img/capas/paraguai.jpg', thumb: 'img/capas/paraguai-p.jpg', group: 'Brasil', y0: 1864, scale: 'lin',
+ som: ['misterio', 'calmo', 'tenso', 'tenso', 'epico', 'triste', 'epico', 'tenso', 'tenso', 'triste', 'epico', 'tenso', 'triste'],
  title: 'Guerra do Paraguai',
  period: '1864–1870',
  place: 'Bacia do Prata',
@@ -1087,6 +1093,7 @@ window.STORIES = [
 },
 {
  id: 'mamore', cover: 'img/capas/mamore.jpg', thumb: 'img/capas/mamore-p.jpg', group: 'Rondônia', y0: 1907,
+ som: ['misterio', 'viagem', 'tenso', 'calmo', 'calmo', 'viagem', 'triste', 'calmo', 'epico', 'misterio', 'triste'],
  title: 'Madeira-Mamoré, a ferrovia do diabo',
  period: '1907–1912',
  place: 'De Porto Velho a Guajará-Mirim',
@@ -1280,6 +1287,7 @@ window.STORIES = [
 },
 {
  id: 'rondon', cover: 'img/capas/rondon.jpg', thumb: 'img/capas/rondon-p.jpg', group: 'Rondônia', y0: 1907,
+ som: ['misterio', 'calmo', 'viagem', 'tenso', 'viagem', 'viagem', 'tenso', 'epico', 'triste'],
  title: 'Rondon e a linha do telégrafo',
  period: '1907–1915',
  place: 'De Cuiabá a Porto Velho',
@@ -1437,6 +1445,7 @@ window.STORIES = [
 },
 {
  id: 'africa', cover: 'img/capas/africa.jpg', thumb: 'img/capas/africa-p.jpg', group: 'Mundo', y0: 1884,
+ som: ['misterio', 'calmo', 'tenso', 'misterio', 'triste', 'epico', 'epico', 'triste', 'tenso', 'calmo'],
  title: 'A partilha da África',
  period: '1884–1914',
  place: 'África',

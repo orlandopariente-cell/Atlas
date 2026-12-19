@@ -33,7 +33,7 @@ O dono do projeto não programa. O Claude faz o trabalho criativo e técnico; o 
 | `index.html` | O app inteiro: CSS, HTML e JS num arquivo só, com D3 v7 pelo CDN. |
 | `stories.js` | Os contos (`window.STORIES`) e os próximos contos, "Em breve" (`window.STORIES_SOON`). O comentário do topo documenta cada campo. |
 | `GUIA-DOS-CONTOS.md` | Método de escrita, lista de verificação e resumo técnico dos campos. |
-| `countries*.json`, `states.json`, `flags*` | Dados do mapa e das bandeiras, gerados pelos scripts em `build/`. |
+| `countries*.json`, `states.json`, `flags*` | Dados do mapa e das bandeiras, gerados pelos scripts em `build/`. A geometria dos estados vem do Natural Earth 50m (`node build/states_ne.js <ne_50m_admin_1_states_provinces.geojson>`), com o mesmo litoral de `countries50.json` (foz do Amazonas, Marajó). |
 | `rivers.json`, `relief.json`, `climate.json` | Camadas de rios, relevo e clima (Natural Earth e Köppen), ligadas em Aparência. |
 | `hist/*.json` | Fronteiras históricas de 500 a.C. a 1994, de _historical-basemaps_ (André Ourednik, **GPL-3.0**; veja `hist/LEIAME.md`). Geradas por `node build/hist_build.js <pasta>`, com nomes traduzidos em `build/hist_nomes.js` e erros da origem corrigidos em `FIX` (ex.: 1880, Império do Brasil; 1914, Marrocos, Tunísia, Uganda, Lesoto e Suazilândia como protetorados). Se não houver a pasta de origem para refazer, corrija também o `hist/<ano>.json` direto. A África de 1900 está incompleta na origem: use 1914. |
 | `geo.json` | Indicadores do Banco Mundial (CC BY 4.0) e áreas em disputa (Natural Earth). Gerado por `python build/geo_build.py <pasta_wb> <disputed.geojson>`. |
@@ -73,7 +73,11 @@ O dono do projeto não programa. O Claude faz o trabalho criativo e técnico; o 
   - funções principais: `cineStart`, `cineBeat(r)`, `cineNext`, `cineLayout` (onde pôr as janelas, desviando dos rótulos, alfinetes e linhas que estão na tela) e `cineSay` (narração frase por frase pela Web Speech API);
   - o título do capítulo aparece centralizado no alto e some devagar (`cineHead`);
   - o botão "1× · voz" abre a velocidade e a voz (`#cSet`).
-  - abrir um termo do glossário pausa o conto ao fim da janela de texto (`CIN.hold`); fechar o termo continua. Pausado, o player fica azul.
+  - abrir um termo do glossário ou ampliar uma foto pausa o conto ao fim da janela de texto (`CIN.hold`, `CIN.lbHold`; no modo Ler, `TTS.hold` e `TTS.lbHold`); fechar continua. Pausado, o player fica azul;
+  - voltar (←) no primeiro trecho de um capítulo cai no último trecho do anterior (`CIN.toLast`);
+  - o player tem o botão Sair (fecha o conto); no modo Ler, o ✕ da janela vira "Sair do conto";
+  - **trilha sonora** gerada no navegador (Web Audio, sem arquivos): `MUS`, `MOODS`, `musMood(clima)`, `musFor(capítulo, trecho)`, `musOpen`/`musClose` (sinos de abertura e de fim). O clima vem de `som` (no conto: lista, um por capítulo; ou no capítulo ou trecho). Climas: calmo, misterio, tenso, triste, epico, mar, viagem. Botão ♪ no player e tecla M (`S.mus`).
+- **Desempenho do mapa:** cada quadro redesenha tudo. Por isso: rios e lagos têm círculo envolvente (`bc`, `br`) e são pulados fora da tela (`VIS`); os rios saem num traço por espessura; os dados usam `pr.precision(0)` (sem reamostragem; a azimutal e as linhas dos contos mantêm `.5`); `clipExtent` corta o que sai da tela; com o quadro lento durante um movimento (`DT` > 20 ms), `LOQ` deixa os rios menores e o contorno branco das divisas para quando a câmera parar. Com os rios ligados, as divisas dos estados são redesenhadas tracejadas por cima (`drawStateMesh`).
 - **Para testes:** o app expõe `window.__atlas = {ST, CIN, cineList, storyStep, Q, byId}`.
 
 ## Rodar e testar
@@ -91,6 +95,7 @@ node tests/geo.js U                 # geopolítica
 node tests/camadas.js               # rios, relevo e clima (LAYS=tRelevo,... com os ids das caixas)
 node tests/proj.js; node tests/srs.js   # projeção azimutal e arrastar país; repetição espaçada
 node tests/fronteiras.js            # botão das fronteiras de época num conto
+node tests/voltar.js                # voltar de capítulo cai no último trecho; foto ampliada pausa no fim do trecho
 ```
 
 Depois de mudar um roteiro (`beats`), **inspecione as capturas** de todos os trechos alterados no computador (`D`) e no celular (`M`). Nenhuma janela pode cobrir o lugar de que o texto fala nem outra janela. O usuário pediu essa conferência visual.
