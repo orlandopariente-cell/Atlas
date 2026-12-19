@@ -31,3 +31,4 @@ Recortes feitos com `build/capas.py` a partir de imagens do Wikimedia Commons.
 | O Dia D | “Into the Jaws of Death”, praia de Omaha (foto) | Robert F. Sargent, Guarda Costeira dos EUA, 1944 | domínio público |
 | Haiti: a revolta que venceu | _Batalha de Santo Domingo_ (pintura) | January Suchodolski, 1845 | domínio público |
 | A Rota da Seda | Caravana do _Atlas Catalão_ | Atribuído a Abraham Cresques, 1375 | domínio público |
+| Israel e Palestina | Jerusalém vista do sudeste, c. 1900 (foto) | Colônia Americana de Jerusalém | domínio público |

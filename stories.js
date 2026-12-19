@@ -4278,6 +4278,150 @@ window.STORIES = [
   marks: [{ p: [75.78, 11.25], n: 'Calicute', k: 'city', at: 'r', out: 1 }, { p: [66.97, 39.65], n: 'Samarcanda', k: 'city', at: 'b', b: 1 }]
  }
  ]
+},
+/* Israel e Palestina: conto de geopolítica atual, conferido na web em dezembro de 2026 (cessar-fogo de out. 2025, reféns, governo Eisenkot). Os números de mortos em Gaza são do Ministério da Saúde local, considerados em geral confiáveis pela ONU; não separam civis de combatentes. */
+{
+ id: 'israel', cover: 'img/capas/israel.jpg', thumb: 'img/capas/israel-p.jpg', group: 'Geopolítica hoje', y0: 2023,
+ som: ['misterio', 'calmo', 'tenso', 'triste', 'triste', 'tenso', 'calmo', 'tenso', 'triste', 'calmo'],
+ title: 'Israel e Palestina',
+ period: '1917–hoje',
+ place: 'Terra Santa',
+ lead: 'Duas nações reivindicam a mesma faixa de terra entre o rio Jordão e o mar. O mapa mudou em 1948, em 1967 e muitas vezes depois: o conto mostra como e por quê.',
+ ask: 'Por que israelenses e palestinos disputam a mesma terra, e por que tem sido tão difícil dividi-la?',
+ pin: { p: [35.23, 31.78], n: 'Jerusalém' },
+ legend: { r: 'Israel', o: 'Territórios palestinos', s: 'Ocupação e guerra' },
+ sources: 'Benny Morris, _1948: a history of the first Arab-Israeli war_ (2008); Rashid Khalidi, _The Hundred Years’ War on Palestine_ (2020); Ian Black, _Enemies and Neighbours_ (2017); ONU, Resolução 181 (1947); ONU-OCHA, relatórios sobre Gaza (2023–2026); reportagens da NPR, Al Jazeera e Times of Israel (2025–2026).',
+ steps: [
+ {
+  kind: 'intro', y: 'hoje', t: 'Uma terra pequena', nopin: 1,
+  beats: [
+   { t: 'Entre o rio Jordão e o mar Mediterrâneo há uma faixa de terra mais ou menos do tamanho do estado de Alagoas. Hoje ela é dividida entre Israel e os territórios palestinos: a Cisjordânia e a Faixa de Gaza.', cam: [35, 31.5, 40], at: [35, 31.6], s: 'r', img: { i: 0 } },
+   { t: 'Dois povos, os judeus israelenses e os árabes palestinos, dizem que essa terra é sua. A disputa já dura mais de cem anos e causou várias guerras.', at: [35.23, 31.78], s: 'r', img: { off: 1 } },
+   { ask: 1 }
+  ],
+  img: [{ f: 'img/israel/jerusalem.jpg', fr: 'foto', tl: 'Jerusalém', c: 'O Muro das Lamentações, lugar sagrado para os judeus, e logo acima a cúpula dourada do Domo da Rocha, sagrado para os muçulmanos, em Jerusalém, em 2012.', a: 'Lee Thompson, 2012 · CC BY 3.0, via Wikimedia Commons' }],
+  cam: [35, 31.5, 40],
+  hl: [{ id: 'ISR', k: 'r' }, { id: 'PSE', k: 'o' }],
+  zones: [{ c: [35.3, 32.0], r: .0001, ol: 0, n: 'Cisjordânia' }, { c: [34.2, 31.2], r: .0001, ol: 0, n: 'Gaza' }],
+  marks: [{ p: [35.23, 31.78], n: 'Jerusalém', k: 'cap', at: 'r' }, { p: [34.78, 32.08], n: 'Tel Aviv', k: 'city', at: 'l' }]
+ },
+ {
+  tt: [1517, 1917], y: 'até 1917', hist: 1900, t: 'Uma terra sagrada para muitos', nopin: 1,
+  beats: [
+   { t: 'Jerusalém é sagrada para três religiões. Para os judeus, foi ali o seu antigo templo. Para os cristãos, foi onde Jesus morreu. Para os muçulmanos, é de onde, segundo a tradição, o profeta Maomé subiu aos céus.', cam: [35, 31.6, 40], at: [35.23, 31.78], s: 'r', img: { i: 0 } },
+   { t: 'De 1517 a 1917, a região fez parte do Império Otomano, dos turcos. A grande maioria da população era de árabes muçulmanos e cristãos, e havia pequenas comunidades judaicas, sobretudo em Jerusalém.', at: [35, 31.6], s: 'r', img: { off: 1 } },
+   { np: 1, t: 'No fim do século 19, judeus da Europa, perseguidos pelo antissemitismo, criaram o sionismo: um movimento que queria um Estado judeu na terra dos seus antepassados. Imigrantes começaram a chegar e a comprar terras.', cam: [25, 42, 2.6], at: [16.37, 48.21], s: 'r' }
+  ],
+  img: [{ f: 'img/israel/jerusalem1900.jpg', fr: 'foto', tl: 'Jerusalém em 1900', c: 'A cidade velha de Jerusalém, com as muralhas, o Domo da Rocha e a mesquita de Al-Aqsa, fotografada por volta de 1900.', a: 'Departamento de Fotografia da Colônia Americana de Jerusalém, c. 1900 · domínio público, via Wikimedia Commons (Biblioteca do Congresso dos EUA)' }],
+  cam: [35, 31.6, 40],
+  marks: [{ p: [35.23, 31.78], n: 'Jerusalém', k: 'church', at: 'r' }, { p: [16.37, 48.21], n: 'Viena: o sionismo de Theodor Herzl', k: 'city', at: 'r', b: 2 }]
+ },
+ {
+  tt: [1917, 1939], y: '1917–1939', hist: 1920, t: 'A promessa britânica', nopin: 1,
+  beats: [
+   { t: 'Na Primeira Guerra Mundial, os britânicos tomaram a região dos otomanos. Em 1917, o governo britânico prometeu, numa carta assinada pelo ministro Arthur Balfour, apoiar um “lar nacional para o povo judeu” na Palestina.', cam: [35, 31.6, 40], at: [35.23, 31.78], s: 'r', img: { i: 0 } },
+   { t: 'A mesma carta dizia que os direitos das comunidades não judaicas deviam ser respeitados. Mas os árabes da Palestina, que eram a maioria, não foram consultados.', at: [35.23, 31.78], s: 'r', img: { off: 1 } },
+   { np: 1, t: 'Com o governo britânico, a imigração judaica cresceu, principalmente depois que os nazistas subiram ao poder na Alemanha, em 1933. Entre 1936 e 1939, os árabes palestinos se revoltaram contra os britânicos e a imigração, e foram duramente reprimidos.', at: [35, 32.2], s: 'r' }
+  ],
+  img: [{ f: 'img/israel/balfour.jpg', fr: 'documento', tl: 'A Declaração Balfour', c: 'A carta de 2 de novembro de 1917 em que o ministro britânico Arthur Balfour prometeu apoio a um “lar nacional para o povo judeu” na Palestina.', a: 'Governo do Reino Unido, 1917 · domínio público, via Wikimedia Commons' }],
+  cam: [35, 31.6, 40],
+  marks: [{ p: [35.23, 31.78], n: 'Jerusalém', k: 'city', at: 'r' }]
+ },
+ {
+  tt: [1939, 1947], y: '1939–1947', t: 'A partilha da ONU', nopin: 1,
+  beats: [
+   { t: 'Na Segunda Guerra Mundial, os nazistas mataram cerca de 6 milhões de judeus na Europa: o Holocausto. Depois da guerra, muitos sobreviventes queriam ir para a Palestina, e cresceu no mundo o apoio a um Estado judeu.', cam: [22, 42, 3], at: [19.2, 50.03], s: 'r' },
+   { t: 'Em 1947, a ONU, a Organização das Nações Unidas, aprovou um plano para dividir a Palestina em dois Estados, um judeu e um árabe, com Jerusalém sob controle internacional. O brasileiro Oswaldo Aranha presidiu a sessão que aprovou o plano.', cam: [35, 31.6, 40], at: [35, 31.6], s: 'r', img: { i: 0 } },
+   { np: 1, t: 'Os líderes judeus aceitaram. Os líderes árabes recusaram: diziam que a maioria árabe perderia mais da metade da terra. Logo começaram os combates entre os dois lados.', at: [35, 31.6], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/israel/partilha.jpg', fr: 'mapa', tl: 'O plano de partilha', c: 'O mapa do plano de partilha da ONU de 1947: em laranja, o Estado árabe; em azul, o Estado judeu; Jerusalém ficaria sob controle internacional.', a: 'ONU, Resolução 181, 1947 · domínio público, via Wikimedia Commons' }],
+  cam: [22, 42, 3],
+  marks: [{ p: [19.2, 50.03], n: 'Auschwitz', k: 'church', at: 'r', out: 1 }, { p: [35.23, 31.78], n: 'Jerusalém (internacional)', k: 'city', at: 'r', b: 1 }]
+ },
+ {
+  tt: [1948, 1949], y: '1948–1949', t: '1948: independência e Nakba', nopin: 1,
+  beats: [
+   { t: 'Em 14 de maio de 1948, David Ben-Gurion proclamou o Estado de Israel. No dia seguinte, exércitos do Egito, da Jordânia, da Síria, do Iraque e do Líbano entraram na guerra. Israel venceu e ficou com cerca de 78% da antiga Palestina.', cam: [35.3, 31.8, 26], at: [34.78, 32.08], s: 'l', img: { i: 0 } },
+   { t: 'Cerca de 700 mil palestinos fugiram ou foram expulsos das suas casas, e centenas de aldeias foram destruídas. Os palestinos chamam isso de Nakba, “a catástrofe”. Os refugiados e os seus descendentes são hoje milhões.', at: [35.3, 32.9], s: 'r', img: { i: 1 } },
+   { np: 1, t: 'A Cisjordânia ficou com a Jordânia, e Gaza, com o Egito. Nos anos seguintes, centenas de milhares de judeus deixaram os países árabes, muitos sob pressão, e foram viver em Israel.', at: [35.3, 32.0], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/israel/bengurion.jpg', fr: 'foto', tl: 'A independência de Israel', c: 'David Ben-Gurion lê a declaração de independência de Israel no museu de Tel Aviv, em 14 de maio de 1948.', a: 'Rudi Weissenstein, 1948 · CC BY-SA 3.0, via Wikimedia Commons (Gabinete de Imprensa do Governo de Israel)' }, { f: 'img/israel/refugiados.jpg', fr: 'foto', tl: 'Refugiados palestinos', c: 'Refugiados palestinos saem da Galileia a caminho do Líbano, em outubro ou novembro de 1948.', a: 'Fred Csasznik, 1948 · domínio público, via Wikimedia Commons' }],
+  cam: [35.3, 31.8, 26],
+  hl: [{ id: 'ISR', k: 'r' }, { id: 'PSE', k: 'o', b: 2 }],
+  lines: [{ k: 's', n: 'Refugiados', v: 'pe', at: .5, b: 1, out: 2, p: [[35.3, 32.9], [35.4, 33.2], [35.5, 33.6]] }, { k: 's', v: 'pe', b: 1, out: 2, p: [[34.75, 31.9], [34.6, 31.6], [34.42, 31.45]] }, { k: 's', v: 'pe', b: 1, out: 2, p: [[34.95, 31.95], [35.15, 32.0], [35.6, 32.0], [35.95, 31.95]] }],
+  zones: [{ c: [35.3, 32.0], r: .0001, ol: 0, n: 'Cisjordânia (Jordânia)', b: 2 }, { c: [34.2, 31.2], r: .0001, ol: 0, n: 'Gaza (Egito)', b: 2 }],
+  marks: [{ p: [34.78, 32.08], n: 'Tel Aviv', k: 'cap', at: 'l' }, { p: [35.5, 33.6], n: 'Líbano', k: 'city', at: 'r', b: 1, out: 2 }, { p: [35.95, 31.95], n: 'Amã, Jordânia', k: 'city', at: 'r', b: 1, out: 2 }]
+ },
+ {
+  tt: [1967, 1982], y: '1967–1982', t: 'A Guerra dos Seis Dias', nopin: 1,
+  beats: [
+   { t: 'Em junho de 1967, depois de semanas de tensão com o Egito, Israel atacou primeiro e, em seis dias, venceu o Egito, a Jordânia e a Síria. Tomou a Cisjordânia e Jerusalém Oriental, a Faixa de Gaza, a península do Sinai e as colinas de Golã.', cam: [34.6, 31, 14], at: [35.3, 32.0], s: 'r', img: { i: 0 } },
+   { t: 'Desde então, milhões de palestinos vivem sob ocupação militar israelense. Israel começou a construir colônias, os assentamentos, nos territórios ocupados. A ONU e a maioria dos países consideram os assentamentos ilegais; Israel discorda.', cam: [35.3, 31.8, 26], at: [35.25, 31.95], s: 'r', img: { off: 1 } },
+   { np: 1, t: 'Em 1979, Israel e Egito assinaram a paz, e o Sinai foi devolvido aos egípcios em 1982. A Cisjordânia, Gaza e o Golã continuaram com Israel.', cam: [34.6, 31, 14], at: [33.8, 29.6], s: 'l' }
+  ],
+  img: [{ f: 'img/israel/1967.jpg', fr: 'mapa', tl: 'A frente da Jordânia', c: 'Mapa militar americano dos combates entre Israel e Jordânia, de 5 a 7 de junho de 1967, que terminaram com a Cisjordânia nas mãos de Israel.', a: 'Academia Militar dos EUA (West Point) · domínio público, via Wikimedia Commons' }],
+  cam: [34.6, 31, 14],
+  hl: [{ id: 'ISR', k: 'r' }, { id: 'PSE', k: 's' }],
+  zones: [{ c: [35.75, 33.0], r: .18, k: 's', n: 'Golã' }, { c: [33.8, 29.6], r: 1.1, k: 's', n: 'Sinai (devolvido em 1982)', out: 1 }],
+  marks: [{ p: [35.23, 31.78], n: 'Jerusalém Oriental', k: 'city', at: 'r', b: 1 }]
+ },
+ {
+  tt: [1987, 2005], y: '1987–2005', t: 'Intifadas e a paz de Oslo', nopin: 1,
+  beats: [
+   { t: 'Em 1987, os palestinos dos territórios ocupados se levantaram contra Israel, com greves, protestos e pedras: a primeira intifada, palavra árabe para “sacudida”.', cam: [35.3, 31.8, 26], at: [35.3, 32.0], s: 'r' },
+   { t: 'Em 1993, nos Acordos de Oslo, o primeiro-ministro israelense Yitzhak Rabin e o líder palestino Yasser Arafat se reconheceram e criaram a Autoridade Palestina, para governar partes dos territórios. Em 1995, Rabin foi assassinado por um extremista israelense contrário ao acordo.', cam: [-30, 30, 1.6], at: [-77.04, 38.9], s: 'r', img: { i: 0 } },
+   { np: 1, t: 'As negociações finais fracassaram em 2000, e veio a segunda intifada, com atentados suicidas em Israel e operações militares nos territórios. Israel ergueu uma barreira de muros e cercas em volta e dentro da Cisjordânia.', cam: [35.3, 31.8, 26], at: [35.2, 31.72], s: 'r', img: { i: 1 } }
+  ],
+  img: [{ f: 'img/israel/oslo.jpg', fr: 'foto', tl: 'O aperto de mão', c: 'Yitzhak Rabin e Yasser Arafat se cumprimentam diante do presidente americano Bill Clinton, na Casa Branca, em 13 de setembro de 1993.', a: 'Vince Musi, Casa Branca, 1993 · domínio público, via Wikimedia Commons' }, { f: 'img/israel/barreira.jpg', fr: 'foto', tl: 'A barreira em Belém', c: 'Um trecho de muro e uma torre de vigia da barreira israelense, vistos de Belém, na Cisjordânia, em 2009.', a: 'Daniel Case, 2009 · CC BY-SA 3.0, via Wikimedia Commons' }],
+  cam: [35.3, 31.8, 26],
+  hl: [{ id: 'ISR', k: 'r' }, { id: 'PSE', k: 'o' }],
+  marks: [{ p: [-77.04, 38.9], n: 'Washington', k: 'cap', at: 'r', b: 1, out: 2 }, { p: [35.2, 31.72], n: 'Belém', k: 'city', at: 'r', b: 2 }]
+ },
+ {
+  tt: [2005, 2023], y: '2005–2023', t: 'Gaza cercada', nopin: 1,
+  beats: [
+   { t: 'A Faixa de Gaza tem uns 40 quilômetros de comprimento, e cerca de 2 milhões de pessoas. Em 2005, Israel retirou os seus colonos e soldados de lá.', cam: [34.45, 31.42, 200], at: [34.42, 31.45], s: 'r' },
+   { t: 'Em 2006, o Hamas, um grupo islâmico armado que não reconhece Israel, venceu as eleições palestinas. Em 2007, depois de combates com o partido rival, o Fatah, tomou o controle de Gaza. Muitos países, como os Estados Unidos e os da União Europeia, consideram o Hamas um grupo terrorista.', at: [34.42, 31.45], s: 'r' },
+   { np: 1, t: 'Israel e o Egito passaram a controlar e bloquear as fronteiras de Gaza. Houve guerras em 2008, 2012, 2014 e 2021, com foguetes lançados contra Israel e bombardeios israelenses sobre Gaza.', at: [34.42, 31.45], s: 'r', img: { off: 1 } }
+  ],
+  cam: [34.45, 31.42, 200],
+  hl: [{ id: 'PSE', k: 'o' }],
+  marks: [{ p: [34.46, 31.52], n: 'Cidade de Gaza', k: 'city', at: 'l' }, { p: [34.25, 31.29], n: 'Rafah (fronteira com o Egito)', k: 'city', at: 'l', b: 2 }]
+ },
+ {
+  tt: [2023, 2025], y: 'out. 2023 – out. 2025', t: 'O 7 de outubro e a guerra', nopin: 1,
+  beats: [
+   { t: 'Em 7 de outubro de 2023, combatentes do Hamas e de outros grupos atravessaram a cerca de Gaza e atacaram cidades, kibutzim e uma festa de música no sul de Israel. Mataram cerca de 1.200 pessoas, na maioria civis, e levaram 251 reféns.', cam: [34.45, 31.42, 200], at: [34.4, 31.31], s: 'r', img: { i: 0 } },
+   { t: 'Israel respondeu com uma guerra de dois anos em Gaza. Segundo o Ministério da Saúde local, ligado ao Hamas, mais de 70 mil palestinos morreram, muitos deles crianças. A ONU considera esses números em geral confiáveis.', at: [34.42, 31.45], s: 'r', img: { i: 1 } },
+   { np: 1, t: 'Quase toda a população foi forçada a deixar a casa, e a maior parte dos prédios foi danificada ou destruída. Em 2025, especialistas ligados à ONU declararam fome na Cidade de Gaza. A África do Sul acusou Israel de genocídio na Corte Internacional de Justiça; Israel nega, e o caso ainda não foi julgado.', at: [34.46, 31.52], s: 'l' }
+  ],
+  img: [{ f: 'img/israel/niroz.jpg', fr: 'foto', tl: 'Nir Oz depois do ataque', c: 'Casas queimadas no kibutz Nir Oz, perto de Gaza, depois do ataque de 7 de outubro de 2023. Um quarto dos moradores foi morto ou sequestrado.', a: 'Zeev Stein, 2023 · CC BY 2.5, via Wikimedia Commons (PikiWiki Israel)' }, { f: 'img/israel/gaza.jpg', fr: 'foto', tl: 'Gaza bombardeada', c: 'Prédios destruídos por bombardeios israelenses no bairro de Rimal, na Cidade de Gaza, em 10 de outubro de 2023.', a: 'WAFA (APAimages), 2023 · CC BY-SA 3.0, via Wikimedia Commons' }],
+  cam: [34.45, 31.42, 200],
+  hl: [{ id: 'PSE', k: 's' }],
+  marks: [{ p: [34.4, 31.31], n: 'Nir Oz', k: 'battle', at: 'r' }, { p: [34.46, 31.52], n: 'Cidade de Gaza', k: 'city', at: 'l', b: 1 }]
+ },
+ {
+  kind: 'epi', y: 'out. 2025 a dez. 2026', t: 'Um cessar-fogo frágil', nopin: 1,
+  beats: [
+   { t: 'Em 10 de outubro de 2025, começou um cessar-fogo negociado pelos Estados Unidos, com Egito, Catar e Turquia. Os reféns vivos foram libertados três dias depois, em troca de quase 2 mil presos palestinos. O corpo do último refém foi devolvido em janeiro de 2026.', cam: [34.45, 31.42, 200], at: [34.42, 31.45], s: 'r', img: { i: 0 } },
+   { t: 'Mas a paz não chegou. Em dezembro de 2026, tropas israelenses ainda ocupavam mais da metade de Gaza, atrás de uma linha chamada de “linha amarela”, e os ataques continuavam: mais de 1.700 palestinos foram mortos depois do cessar-fogo, segundo as autoridades locais.', at: [34.4, 31.4], s: 'r', img: { off: 1 } },
+   { t: 'Em 2025, países como França, Reino Unido, Canadá e Austrália reconheceram o Estado da Palestina, como o Brasil já tinha feito em 2010. Em 10 de dezembro de 2026, depois de uma eleição, Gadi Eisenkot tomou posse como primeiro-ministro de Israel, no lugar de Benjamin Netanyahu.', cam: [35, 31.5, 40], at: [35.23, 31.78], s: 'r' },
+   { ask: 1 },
+   { np: 1, t: 'Israelenses e palestinos disputam a mesma terra porque os dois povos têm nela a sua história, a sua religião e as suas casas, e cada um viveu a perda ou o medo de perder o seu lugar.', at: [35.23, 31.78], s: 'r' },
+   { t: 'E tem sido difícil dividi-la por causa das guerras e dos ataques, dos assentamentos, dos refugiados que querem voltar e de Jerusalém, que os dois querem como capital. Quando este conto foi escrito, em dezembro de 2026, não havia acordo de paz.', at: [35.23, 31.78], s: 'r' }
+  ],
+  img: [{ f: 'img/israel/khanyunis.jpg', fr: 'foto', tl: 'Ruínas em Khan Yunis', c: 'Palestinos andam entre as ruínas de um prédio destruído por bombardeios em Khan Yunis, no sul de Gaza, em 8 de outubro de 2023.', a: 'Mahmoud Fareed, WAFA (APAimages), 2023 · CC BY-SA 3.0, via Wikimedia Commons' }],
+  quiz: [
+   { q: 'Por que os líderes árabes recusaram o plano de partilha da ONU de 1947?', o: ['Porque achavam que a maioria árabe perderia mais da metade da terra', 'Porque queriam que Jerusalém fosse de Israel', 'Porque o plano não criava nenhum Estado judeu'], a: 0, e: 'O plano dava ao Estado judeu mais da metade do território, embora os judeus fossem cerca de um terço da população.' },
+   { q: 'O que aconteceu com a Cisjordânia e Gaza depois da guerra de 1967?', o: ['Viraram um Estado palestino independente', 'Passaram a ser ocupadas por Israel', 'Foram devolvidas ao Egito e à Jordânia'], a: 1, e: 'Israel tomou os dois territórios em 1967 e passou a ocupá-los, construindo assentamentos na Cisjordânia.' },
+   { q: 'Por que é tão difícil chegar a um acordo de paz?', o: ['Porque a região não tem nenhum valor', 'Porque os dois lados já concordam em tudo', 'Porque há disputas sobre fronteiras, assentamentos, refugiados e Jerusalém, além da desconfiança deixada pelas guerras'], a: 2, e: 'Cada um desses pontos é difícil por si só, e décadas de violência fazem cada lado desconfiar das intenções do outro.' }
+  ],
+  cam: [34.45, 31.42, 200],
+  hl: [{ id: 'PSE', k: 'o' }],
+  lines: [{ k: 'd', n: 'Linha amarela (aproximada)', arrow: false, at: .5, b: 1, out: 2, p: [[34.5, 31.57], [34.45, 31.48], [34.38, 31.4], [34.32, 31.33], [34.28, 31.27]] }],
+  marks: [{ p: [34.46, 31.52], n: 'Cidade de Gaza', k: 'city', at: 'l', out: 2 }, { p: [35.23, 31.78], n: 'Jerusalém', k: 'cap', at: 'r', b: 2 }, { p: [34.78, 32.08], n: 'Tel Aviv', k: 'city', at: 'l', b: 2 }]
+ }
+ ]
 }
 ];
 
@@ -4318,8 +4462,6 @@ window.STORIES_SOON = [
  { id: 'chernobyl', group: 'Mundo', y0: 1986, title: 'Chernobyl', period: '26 abr. 1986', place: 'Pripyat, Ucrânia', at: [30.1, 51.39], zoom: 2500,
    lead: 'Um teste noturno numa usina nuclear soviética terminou na explosão de um reator. A nuvem radioativa cruzou a Europa, e uma cidade inteira foi abandonada.' },
  /* Geopolítica hoje */
- { id: 'israel', group: 'Geopolítica hoje', y0: 2023, title: 'Israel e Palestina', period: '1917–hoje', place: 'Terra Santa', at: [35.0, 31.6], zoom: 2400,
-   lead: 'Duas nações reivindicam a mesma faixa de terra entre o rio Jordão e o mar. O mapa mudou em 1948, em 1967 e muitas vezes depois: o conto mostra como e por quê.' },
  { id: 'taiwan', group: 'Geopolítica hoje', y0: 2024, title: 'China e Taiwan', period: '1949–hoje', place: 'Estreito de Taiwan', at: [120.5, 24], zoom: 1300,
    lead: 'Uma ilha a 130 km da China tem governo, exército e eleições próprios, e fabrica a maior parte dos chips avançados do mundo. Pequim diz que ela é parte da China.' },
  { id: 'marsul', group: 'Geopolítica hoje', y0: 2016, title: 'O mar do Sul da China', period: '1947–hoje', place: 'Mar do Sul da China', at: [114, 12], zoom: 700,

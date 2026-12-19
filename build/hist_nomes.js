@@ -41,6 +41,7 @@ Achaemenid Empire|Império Aquemênida (Pérsia)
 Inuit|Inuítes
 Ottoman Empire|Império Otomano
 Ottoman Sultanate|Sultanato Otomano
+Mandatory Palestine|Mandato da Palestina
 French West Africa|África Ocidental Francesa
 French Equatorial Africa|África Equatorial Francesa
 Chinese Warlords|Senhores da guerra chineses
