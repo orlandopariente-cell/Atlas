@@ -6520,6 +6520,109 @@ window.STORIES = [
   marks: [{ p: [-61.95, -10.88], n: 'Ji-Paraná', k: 'city', at: 'r' }, { p: [-67.81, -9.97], n: 'Rio Branco', k: 'cap', at: 'r', b: 1 }, { p: [-72.67, -7.63], n: 'Cruzeiro do Sul', k: 'town', at: 'r', b: 1 }]
  }
  ]
+},
+/* Do Território do Guaporé ao estado: datas das leis (Decreto-Lei 5.812/1943, Lei 2.731/1956, Lei 6.448/1977, Lei Complementar 41/1981). A área dos garimpos de cassiterita no mapa é aproximada. */
+{
+ id: 'estado', cover: 'img/capas/estado.jpg', thumb: 'img/capas/estado-p.jpg', group: 'Rondônia', y0: 1943, lay: ['rios'],
+ som: ['calmo', 'tenso', 'calmo', 'tenso', 'viagem', 'epico', 'calmo'],
+ title: 'Do Território do Guaporé ao estado',
+ period: '1943–1982',
+ place: 'Rondônia',
+ lead: 'Criado em 1943 como Território Federal do Guaporé, rebatizado de Rondônia em 1956, virou estado em 1981 e ganhou seu primeiro governo em 1982.',
+ ask: 'Por que Rondônia começou como um território governado de longe, e por que levou quase 40 anos para virar estado?',
+ pin: { p: [-63.9, -8.76], n: 'Porto Velho' },
+ legend: { r: 'Rondônia', s: 'Garimpos e conflitos', o: 'Territórios federais' },
+ sources: 'Decreto-Lei n.º 5.812 (13/9/1943); Lei n.º 2.731 (17/2/1956); Lei n.º 6.448 (11/10/1977); Lei Complementar n.º 41 (22/12/1981); Marco Antônio Domingues Teixeira e Dante Ribeiro da Fonseca, _História regional: Rondônia_ (1998); Governo de Rondônia, histórico oficial; IBGE, Censos Demográficos.',
+ steps: [
+ {
+  kind: 'intro', y: '4 de janeiro de 1982', t: 'Um estado novo', nopin: 1,
+  beats: [
+   { t: 'Em 4 de janeiro de 1982, em Porto Velho, foi instalado o estado de Rondônia, o 23.º do Brasil. Até ali, Rondônia era um território federal: uma área sem governador eleito, administrada por alguém escolhido pelo presidente da República.', cam: [-63.2, -9.6, 22], at: [-63.9, -8.76], s: 'r', img: { i: 0 } },
+   { t: 'A história tinha começado quase 40 anos antes, quando nem o nome Rondônia existia, e a região estava dividida entre os estados do Amazonas e de Mato Grosso.', cam: [-62, -10.5, 7], at: [-62.8, -10.9], s: 'r', img: { off: 1 } },
+   { ask: 1 }
+  ],
+  img: [{ f: 'img/estado/palacio.jpg', fr: 'foto', tl: 'O Palácio Getúlio Vargas', c: 'O Palácio Getúlio Vargas, em Porto Velho, por décadas sede do governo do território e depois do estado, em 2009.', a: 'Cleber Rech, 2009 · CC BY 2.0, via Wikimedia Commons' }],
+  cam: [-63.2, -9.6, 22],
+  hl: [{ id: 'RO', k: 'r', b: 1 }, { id: 'AM', k: 'o', b: 1 }, { id: 'MT', k: 'o', b: 1 }],
+  marks: [{ p: [-63.9, -8.76], n: 'Porto Velho', k: 'cap', at: 'r' }]
+ },
+ {
+  tt: [1940, 1943], y: '1940–1943', t: 'Um território na fronteira', nopin: 1,
+  beats: [
+   { t: 'Antes de 1943, Porto Velho pertencia ao Amazonas, e Guajará-Mirim, a Mato Grosso. Eram cidades pequenas, que tinham crescido com a ferrovia Madeira-Mamoré e com a borracha, muito longe das capitais dos seus estados.', cam: [-62, -10.5, 7], at: [-65.34, -10.78], s: 'l' },
+   { t: 'O presidente Getúlio Vargas queria ocupar o interior do país, na chamada Marcha para o Oeste, e proteger as fronteiras durante a Segunda Guerra Mundial. Em 1940, visitou Porto Velho. Em 13 de setembro de 1943, um decreto criou cinco territórios federais nas fronteiras, governados diretamente pelo Rio de Janeiro, então a capital.', cam: [-55, -12, 2.4], at: [-63.9, -8.76], s: 'r', img: { i: 0 } },
+   { np: 1, t: 'Um deles foi o Território Federal do Guaporé, formado com pedaços do Amazonas e de Mato Grosso, com capital em Porto Velho. O primeiro governador foi o major Aluízio Ferreira, que antes dirigia a ferrovia Madeira-Mamoré.', cam: [-62, -10.5, 7], at: [-63.9, -8.76], s: 'r' }
+  ],
+  img: [{ f: 'img/estado/vargas.jpg', fr: 'foto', tl: 'Vargas em Porto Velho', c: 'Getúlio Vargas cercado de crianças durante a visita a Porto Velho, em 1940, quando a cidade ainda pertencia ao Amazonas.', a: 'autor desconhecido, 1940 · CC0, via Wikimedia Commons' }],
+  cam: [-62, -10.5, 7],
+  hl: [{ id: 'AM', k: 'o', out: 2 }, { id: 'MT', k: 'o', out: 2 }, { id: 'RO', k: 'r', b: 2 }],
+  marks: [{ p: [-63.9, -8.76], n: 'Porto Velho', k: 'cap', at: 'r' }, { p: [-65.34, -10.78], n: 'Guajará-Mirim', k: 'town', at: 'l' }, { p: [-51.07, 0.03], n: 'Amapá', k: 'town', at: 'r', b: 1, out: 2 }, { p: [-60.67, 2.82], n: 'Rio Branco (hoje Roraima)', k: 'town', at: 'r', b: 1, out: 2 }, { p: [-55.72, -22.53], n: 'Ponta Porã', k: 'town', at: 'r', b: 1, out: 2 }, { p: [-52.42, -25.41], n: 'Iguaçu', k: 'town', at: 'r', b: 1, out: 2 }, { p: [-43.2, -22.9], n: 'Rio de Janeiro, a capital', k: 'cap', at: 'r', b: 1, out: 2 }]
+ },
+ {
+  tt: [1956, 1958], y: '1956', t: 'O nome de Rondon', nopin: 1,
+  beats: [
+   { t: 'Em 17 de fevereiro de 1956, uma lei mudou o nome do território para Rondônia, em homenagem ao marechal Cândido Rondon. Ele tinha aberto, no começo do século, a linha do telégrafo que atravessava a região e foi o primeiro a mapear boa parte dela.', cam: [-62, -10.5, 7], at: [-62.8, -10.9], s: 'r', img: { i: 0 } },
+   { t: 'Rondon estava vivo e tinha 90 anos. Ficou conhecido também por defender os povos indígenas, com o lema “morrer se preciso for, matar nunca”. Morreu em janeiro de 1958, no Rio de Janeiro.', at: [-62.8, -10.9], s: 'r' }
+  ],
+  img: [{ f: 'img/rondon/retrato.jpg', fr: 'foto', tl: 'Cândido Rondon', c: 'Cândido Mariano da Silva Rondon por volta de 1910, quando chefiava a comissão do telégrafo.', a: 'autor desconhecido, c. 1910 · domínio público, via Wikimedia Commons' }],
+  cam: [-62, -10.5, 7],
+  hl: [{ id: 'RO', k: 'r' }],
+  marks: [{ p: [-63.9, -8.76], n: 'Porto Velho', k: 'cap', at: 'r' }]
+ },
+ {
+  tt: [1952, 1971], y: 'anos 1950 a 1971', t: 'A febre da cassiterita', nopin: 1,
+  beats: [
+   { t: 'Nos anos 1950, foi descoberta em Rondônia a cassiterita, uma pedra escura de onde se tira o estanho, metal usado em latas, soldas e ligas. Milhares de garimpeiros chegaram para cavar os leitos de rios e igarapés, perto de onde hoje fica Ariquemes.', cam: [-63.1, -9.8, 22], at: [-63.03, -9.91], s: 'r', img: { i: 0 } },
+   { t: 'Em 1970 e 1971, o governo militar proibiu o garimpo manual de cassiterita e entregou as jazidas a grandes empresas de mineração. Os garimpeiros, que viviam dali, foram expulsos, muitas vezes pela polícia. Muitos ficaram sem trabalho, longe de casa.', at: [-63.03, -9.91], s: 'r', img: { off: 1 } },
+   { np: 1, t: 'Ao mesmo tempo, garimpeiros e mineradoras avançavam sobre terras indígenas, e os seringueiros perdiam espaço. Quem já vivia na floresta foi o primeiro a sentir a mudança.', at: [-63.03, -9.91], s: 'r' }
+  ],
+  img: [{ f: 'img/estado/cassiterita.jpg', fr: 'foto', tl: 'Cassiterita', c: 'Cristais de cassiterita, o minério de onde se extrai o estanho.', a: 'Serviço Geológico dos EUA · domínio público, via Wikimedia Commons' }],
+  cam: [-63.1, -9.8, 22],
+  zones: [{ c: [-63.1, -9.8], r: .5, k: 's', n: 'Garimpos de cassiterita (região aproximada)' }],
+  marks: [{ p: [-63.03, -9.91], n: 'Ariquemes', k: 'town', at: 'r' }]
+ },
+ {
+  tt: [1970, 1981], y: '1970–1981', t: 'Gente demais para um território', nopin: 1,
+  beats: [
+   { t: 'Nos anos 1970, com a abertura da BR-364 e os projetos de colonização do governo, centenas de milhares de migrantes chegaram de outras regiões. Em 1970, o território tinha cerca de 111 mil moradores; em 1980, quase 500 mil.', cam: [-62, -10.5, 7], at: [-61.95, -10.88], s: 'r' },
+   { t: 'Até 1977, Rondônia tinha só dois municípios: Porto Velho e Guajará-Mirim. Naquele ano, uma lei criou mais cinco, nas novas cidades da estrada: Ariquemes, Ji-Paraná, Cacoal, Pimenta Bueno e Vilhena.', at: [-61.44, -11.43], s: 'r' },
+   { np: 1, t: 'Mas os moradores não podiam eleger o próprio governador nem uma assembleia. As decisões vinham de Brasília. Políticos, empresários e moradores começaram a pedir que Rondônia virasse estado.', cam: [-55, -13, 3.2], at: [-47.86, -15.8], s: 'r' }
+  ],
+  cam: [-62, -10.5, 7],
+  hl: [{ id: 'RO', k: 'r' }],
+  lines: [{ k: 'o', n: 'Migrantes pela BR-364', v: 'caminhao', at: .5, p: [[-56.1, -15.6], [-59.0, -13.5], [-60.15, -12.74], [-61.44, -11.43], [-61.95, -10.88], [-63.03, -9.91]] }],
+  marks: [{ p: [-63.9, -8.76], n: 'Porto Velho', k: 'cap', at: 'r' }, { p: [-65.34, -10.78], n: 'Guajará-Mirim', k: 'town', at: 'l' }, { p: [-63.03, -9.91], n: 'Ariquemes', k: 'town', at: 'r', b: 1 }, { p: [-61.95, -10.88], n: 'Ji-Paraná', k: 'town', at: 'r', b: 1 }, { p: [-61.44, -11.43], n: 'Cacoal', k: 'town', at: 'r', b: 1 }, { p: [-61.19, -11.67], n: 'Pimenta Bueno', k: 'town', at: 'r', b: 1 }, { p: [-60.15, -12.74], n: 'Vilhena', k: 'town', at: 'r', b: 1 }, { p: [-47.86, -15.8], n: 'Brasília', k: 'cap', at: 'r', b: 2 }]
+ },
+ {
+  tt: [1981, 1987], y: '1981–1987', t: 'Nasce o estado', nopin: 1,
+  beats: [
+   { t: 'Em 22 de dezembro de 1981, o presidente João Figueiredo, o último da ditadura militar, assinou a lei que transformou Rondônia em estado. Em 4 de janeiro de 1982, o estado foi instalado em Porto Velho.', cam: [-63.2, -9.6, 22], at: [-63.9, -8.76], s: 'r' },
+   { t: 'O primeiro governador, Jorge Teixeira de Oliveira, o “Teixeirão”, não foi eleito: era o governador do território desde 1979 e foi nomeado pelo presidente. Ele organizou o novo governo, a assembleia e a justiça do estado.', at: [-63.9, -8.76], s: 'r', img: { i: 0 } },
+   { np: 1, t: 'Em 1982, os rondonienses elegeram pela primeira vez deputados e senadores do estado. Em 1986, elegeram o primeiro governador, Jerônimo Santana, que tomou posse em 1987.', at: [-63.9, -8.76], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/estado/teixeira.jpg', fr: 'foto', tl: 'Jorge Teixeira', c: 'Jorge Teixeira de Oliveira, governador do território e primeiro governador do estado de Rondônia, em 1979.', a: 'Rosinaldo Machado, 1979 · CC0, via Wikimedia Commons' }],
+  cam: [-63.2, -9.6, 22],
+  marks: [{ p: [-63.9, -8.76], n: 'Porto Velho, capital do estado', k: 'cap', at: 'r' }]
+ },
+ {
+  kind: 'epi', y: 'hoje', t: 'Rondônia hoje', nopin: 1,
+  beats: [
+   { t: 'Hoje, Rondônia tem 52 municípios e cerca de 1,6 milhão de moradores. A maioria descende de migrantes que chegaram nos anos 1970 e 1980. Porto Velho, na beira do rio Madeira, é a maior cidade.', cam: [-63, -10.6, 10], at: [-63.9, -8.76], s: 'r', img: { i: 0 } },
+   { ask: 1 },
+   { np: 1, t: 'Rondônia começou como território porque, em 1943, o governo Vargas queria controlar diretamente as fronteiras e ocupar uma região quase vazia de não indígenas, longe das capitais do Amazonas e de Mato Grosso.', cam: [-62, -10.5, 7], at: [-62.8, -10.9], s: 'r', img: { off: 1 } },
+   { t: 'E levou quase 40 anos para virar estado porque, para isso, precisava de gente, cidades e economia próprias. Isso só veio com a cassiterita, a BR-364 e a grande migração dos anos 1970.', at: [-61.95, -10.88], s: 'r' }
+  ],
+  img: [{ f: 'img/estado/portovelho.jpg', fr: 'foto', tl: 'Porto Velho', c: 'Porto Velho e o rio Madeira vistos do alto, em 2009. À esquerda, em azul e branco, o Palácio Getúlio Vargas.', a: 'Cleber Rech, 2009 · CC BY 2.0, via Wikimedia Commons' }],
+  quiz: [
+   { q: 'Por que Vargas criou territórios federais nas fronteiras em 1943?', o: ['Para controlar diretamente e ocupar regiões de fronteira quase vazias, durante a Segunda Guerra', 'Para vendê-los a outros países', 'Porque os estados pediram para perder terras'], a: 0, e: 'Guaporé, Amapá, Rio Branco, Ponta Porã e Iguaçu ficaram sob o governo do Rio de Janeiro.' },
+   { q: 'Por que o território passou a se chamar Rondônia em 1956?', o: ['Por causa de um rio chamado Rondônia', 'Em homenagem a Cândido Rondon, que abriu a linha do telégrafo e mapeou a região', 'Porque era o nome de uma cidade indígena'], a: 1, e: 'Rondon ainda estava vivo, com 90 anos.' },
+   { q: 'O que tornou possível transformar Rondônia em estado em 1981?', o: ['A descoberta de petróleo', 'A mudança da capital do Brasil para Porto Velho', 'O enorme crescimento da população e das cidades com a BR-364 e a migração dos anos 1970'], a: 2, e: 'De 111 mil moradores em 1970, Rondônia passou a quase 500 mil em 1980.' }
+  ],
+  cam: [-63, -10.6, 10],
+  hl: [{ id: 'RO', k: 'r' }],
+  marks: [{ p: [-63.9, -8.76], n: 'Porto Velho', k: 'cap', at: 'r' }]
+ }
+ ]
 }
 ];
 
@@ -6528,8 +6631,6 @@ window.STORIES = [
 window.STORIES_SOON = [
  /* Brasil */
  /* Rondônia */
- { id: 'estado', group: 'Rondônia', y0: 1943, title: 'Do Território do Guaporé ao estado', period: '1943–1982', place: 'Rondônia', at: [-62.8, -10.9], zoom: 1000, thumb: 'flags/RO.png',
-   lead: 'Criado em 1943 como Território Federal do Guaporé, rebatizado de Rondônia em 1956, virou estado em 1981 e ganhou seu primeiro governo em 1982.' },
  /* Mundo */
  /* Geopolítica hoje */
  { id: 'marsul', group: 'Geopolítica hoje', y0: 2016, title: 'O mar do Sul da China', period: '1947–hoje', place: 'Mar do Sul da China', at: [114, 12], zoom: 700,
