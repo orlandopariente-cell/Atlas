@@ -29,3 +29,4 @@ Recortes feitos com `build/capas.py` a partir de imagens do Wikimedia Commons.
 | Tenochtitlan: astecas e espanhóis | A conquista de Tenochtitlan (pintura) | Artista desconhecido, século XVII (Biblioteca do Congresso, coleção Kislak) | domínio público |
 | Quem construiu as pirâmides | As pirâmides de Gizé (foto) | Ricardo Liberato, 2006 | CC BY-SA 2.0 |
 | O Dia D | “Into the Jaws of Death”, praia de Omaha (foto) | Robert F. Sargent, Guarda Costeira dos EUA, 1944 | domínio público |
+| Haiti: a revolta que venceu | _Batalha de Santo Domingo_ (pintura) | January Suchodolski, 1845 | domínio público |

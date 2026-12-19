@@ -3994,6 +3994,150 @@ window.STORIES = [
   marks: [{ p: [-0.62, 49.34], n: 'Arromanches', k: 'city', at: 't', out: 1 }, { p: [2.35, 48.86], n: 'Paris', k: 'cap', at: 'b', b: 1, out: 3 }, { p: [13.4, 52.52], n: 'Berlim', k: 'cap', at: 'r', b: 1, out: 3 }, { p: [-0.855, 49.359], n: 'Cemitério americano', k: 'church', at: 'b', b: 3 }]
  }
  ]
+},
+/* Haiti: números da população de 1789, do tráfico e das mortes são estimativas dos historiadores (Geggus, Dubois). A cerimônia de Bois Caïman é contada por fontes tardias: detalhes incertos. */
+{
+ id: 'haiti', cover: 'img/capas/haiti.jpg', thumb: 'img/capas/haiti-p.jpg', group: 'Mundo', y0: 1791,
+ som: ['misterio', 'calmo', 'triste', 'tenso', 'epico', 'calmo', 'tenso', 'triste', 'epico', 'calmo'],
+ title: 'Haiti: a revolta que venceu',
+ period: '1791–1804',
+ place: 'Saint-Domingue (Haiti)',
+ lead: 'Na colônia mais rica do mundo, pessoas escravizadas se rebelaram, venceram os exércitos da França e fundaram o primeiro país livre da escravidão nas Américas.',
+ ask: 'Como pessoas escravizadas conseguiram derrotar a França e fundar o Haiti, e por que isso assustou os donos de escravos de toda a América?',
+ pin: { p: [-72.2, 19.76], n: 'Cap-Français' },
+ legend: { s: 'Colônia francesa / França', r: 'Revoltosos e o Haiti livre' },
+ sources: 'Laurent Dubois, _Avengers of the New World: the story of the Haitian Revolution_ (2004); C. L. R. James, _Os jacobinos negros_ (1938); David Geggus, _Haitian Revolutionary Studies_ (2002); Sudhir Hazareesingh, _Black Spartacus: the epic life of Toussaint Louverture_ (2020); Banco de dados do tráfico transatlântico de escravos (slavevoyages.org).',
+ steps: [
+ {
+  kind: 'intro', y: '1791–1804', t: 'A colônia que virou país', nopin: 1,
+  beats: [
+   { t: 'No mar do Caribe, a ilha de Hispaniola é dividida hoje entre dois países: a República Dominicana, a leste, e o Haiti, a oeste. No século 18, o lado oeste era uma colônia da França chamada Saint-Domingue.', cam: [-71, 19, 20], at: [-72.6, 19], s: 'r', img: { i: 0 } },
+   { t: 'Ali, entre 1791 e 1804, aconteceu algo que nunca tinha acontecido: pessoas escravizadas se revoltaram, venceram os exércitos de grandes potências e criaram o seu próprio país.', at: [-72.6, 19], s: 'r', img: { off: 1 } },
+   { ask: 1 }
+  ],
+  img: [{ f: 'img/haiti/mapa.jpg', fr: 'mapa', tl: 'A ilha de Saint-Domingue', c: 'Mapa da ilha de Hispaniola, que os franceses chamavam de Saint-Domingue, feito pelo cartógrafo francês Jacques-Nicolas Bellin em 1758.', a: 'Jacques-Nicolas Bellin, 1758 · domínio público, via Wikimedia Commons (Biblioteca do Congresso dos EUA)' }],
+  cam: [-71, 19, 20],
+  hl: [{ id: 'HTI', k: 's' }],
+  marks: [{ p: [-72.2, 19.76], n: 'Cap-Français', k: 'city', at: 'r' }, { p: [-72.34, 18.54], n: 'Port-au-Prince', k: 'city', at: 'r' }, { p: [-69.9, 18.48], n: 'Santo Domingo (Espanha)', k: 'city', at: 'r' }]
+ },
+ {
+  tt: [1697, 1789], y: '1697–1789', t: 'A colônia mais rica do mundo', nopin: 1,
+  beats: [
+   { t: 'A França ficou com o oeste da ilha em 1697. Em menos de cem anos, Saint-Domingue virou a colônia mais lucrativa do mundo: dava perto de 40% do açúcar e mais da metade do café consumidos na Europa.', cam: [-72.6, 19, 26], at: [-72.3, 19.4], s: 'r' },
+   { t: 'Toda essa riqueza vinha do trabalho de pessoas escravizadas nos engenhos de açúcar e nas fazendas de café. Em 1789, eram cerca de 500 mil escravizados, para uns 30 mil brancos e uns 28 mil negros e mulatos livres.', at: [-72.27, 19.68], s: 'r', img: { i: 0 } },
+   { np: 1, t: 'Os brancos ricos tinham terras e escravos; os brancos pobres, pouco. Os negros e mulatos livres, mesmo os ricos, não tinham os mesmos direitos dos brancos. E os escravizados não tinham direito nenhum.', at: [-72.2, 19.76], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/haiti/engenho.jpg', fr: 'gravura', tl: 'Um engenho no Caribe', c: 'Pessoas escravizadas trabalham num engenho de açúcar movido a vento na ilha britânica de Antígua, no Caribe, em 1823. Os engenhos de Saint-Domingue funcionavam de modo parecido.', a: 'William Clark, 1823 · domínio público (CC0), via Wikimedia Commons (Biblioteca Britânica)' }],
+  cam: [-72.6, 19, 26],
+  hl: [{ id: 'HTI', k: 's' }],
+  zones: [{ c: [-72.27, 19.62], r: .12, k: 's', n: '' }, { c: [-72.3, 19.35], r: .0001, ol: 0, n: 'Planície do Norte: engenhos' }],
+  marks: [{ p: [-72.2, 19.76], n: 'Cap-Français', k: 'city', at: 'r' }]
+ },
+ {
+  tt: [1700, 1790], y: 'século 18', t: 'Uma colônia que devorava gente', nopin: 1,
+  beats: [
+   { t: 'O trabalho nos canaviais era tão duro, e a comida tão pouca, que muitos escravizados morriam poucos anos depois de chegar. Nasciam menos crianças do que morriam adultos.', cam: [-30, 8, 1.6], at: [-72.3, 19.2], s: 'l' },
+   { t: 'Para repor os mortos, navios traziam cada vez mais gente da África. No fim da década de 1780, chegavam dezenas de milhares de africanos por ano. Por isso, em 1791, a maioria dos escravizados da colônia tinha nascido na África.', at: [5, 2], s: 'r', img: { i: 0 } },
+   { np: 1, t: 'Muitos fugiam para as montanhas, onde formavam grupos livres, os marrons. E falavam uma língua nova, nascida da mistura do francês com línguas africanas: o crioulo haitiano, hoje a língua do país.', cam: [-72.6, 19, 26], at: [-72.6, 19.2], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/haiti/navio.jpg', fr: 'gravura', tl: 'Um navio negreiro', c: 'Desenho do navio negreiro britânico Brookes, publicado em 1787 por quem lutava contra a escravidão, para mostrar como os africanos eram amontoados na travessia.', a: 'James Phillips, Londres, 1787 · domínio público, via Wikimedia Commons (Biblioteca Britânica)' }],
+  cam: [-30, 8, 1.6],
+  lines: [{ k: 's', n: 'Tráfico de escravizados', v: 'nau', at: .5, b: 1, out: 2, p: [[2.1, 6.3], [-10, 5], [-30, 8], [-50, 13], [-65, 17], [-72.2, 19.76]] }, { k: 's', v: 'nau', b: 1, out: 2, p: [[12.3, -6], [0, -4], [-25, 2], [-50, 12], [-72.2, 19.6]] }],
+  zones: [{ c: [-72.4, 18.85], r: .0001, ol: 0, n: 'montanhas: refúgio dos marrons', b: 2 }],
+  marks: [{ p: [2.1, 6.3], n: 'Golfo do Benim', k: 'city', at: 'r', b: 1, out: 2 }, { p: [12.3, -6], n: 'Costa do Congo', k: 'city', at: 'r', b: 1, out: 2 }]
+ },
+ {
+  tt: [1789, 1791], y: '1789–1791', t: 'A noite de agosto', nopin: 1,
+  beats: [
+   { t: 'Em 1789, começou a Revolução Francesa, que proclamou que os homens nascem livres e iguais em direitos. Em Saint-Domingue, os negros e mulatos livres exigiram os mesmos direitos dos brancos e foram reprimidos.', cam: [-72.6, 19, 26], at: [-72.2, 19.76], s: 'r' },
+   { t: 'Na noite de 22 de agosto de 1791, milhares de escravizados da Planície do Norte se levantaram ao mesmo tempo. Dias antes, segundo relatos tardios, houve uma reunião religiosa secreta num lugar chamado Bois Caïman. Os detalhes são incertos.', cam: [-72.3, 19.6, 90], at: [-72.27, 19.68], s: 'r', img: { i: 0 } },
+   { np: 1, t: 'Os revoltosos incendiaram centenas de engenhos e mataram senhores e capatazes. Os brancos responderam com massacres. Em poucas semanas, a planície mais rica do mundo estava em chamas.', at: [-72.27, 19.68], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/haiti/revolta.jpg', fr: 'gravura', tl: 'A planície em chamas', c: 'O incêndio da Planície do Norte, numa gravura francesa de 1833. O título original fala só no massacre de brancos pelos negros: mostra o ponto de vista dos colonos.', a: 'Aaron Martinet e Alphonse-Charles Masson, 1833 · domínio público, via Wikimedia Commons' }],
+  cam: [-72.6, 19, 26],
+  zones: [{ c: [-72.27, 19.65], r: .1, town: 2, n: '', b: 1 }, { c: [-72.5, 19.55], r: .0001, ol: 0, n: 'Planície do Norte', b: 1 }],
+  marks: [{ p: [-72.2, 19.76], n: 'Cap-Français', k: 'city', at: 'r' }, { p: [-72.25, 19.7], n: 'Bois Caïman (local incerto)', k: 'star', at: 'l', b: 1 }]
+ },
+ {
+  tt: [1791, 1798], y: '1791–1798', t: 'Toussaint Louverture', nopin: 1,
+  beats: [
+   { t: 'Entre os líderes da revolta apareceu Toussaint Louverture, um homem que tinha nascido escravizado, conseguira a liberdade e trabalhava como cocheiro. Sabia ler e escrever, coisa rara entre os escravizados, e mostrou ser um grande comandante.', cam: [-72.6, 19, 26], at: [-72.3, 19.5], s: 'r', img: { i: 0 } },
+   { t: 'A França, em guerra com a Espanha e com a Grã-Bretanha, precisava dos ex-escravizados para defender a colônia. Em 1793, os enviados franceses aboliram a escravidão em Saint-Domingue, e em 1794 a França a aboliu em todas as suas colônias.', cam: [-30, 30, 1.6], at: [2.35, 48.86], s: 'l', img: { off: 1 } },
+   { np: 1, t: 'Toussaint, que tinha lutado do lado espanhol, passou para o lado francês. Nos anos seguintes, derrotou os espanhóis e expulsou os britânicos, que tinham invadido a ilha e perderam milhares de soldados para a febre amarela.', cam: [-72.6, 19, 26], at: [-72.34, 18.54], s: 'r' }
+  ],
+  img: [{ f: 'img/haiti/toussaint.jpg', fr: 'gravura', tl: 'Toussaint Louverture', c: 'Toussaint Louverture numa gravura alemã de 1806, feita para uma história do Haiti. Não se conhece nenhum retrato dele feito ao vivo.', a: 'Gravura de 1806 · digitalização de Regge & Meineck, CC BY-SA 4.0, via Wikimedia Commons' }],
+  cam: [-72.6, 19, 26],
+  hl: [{ id: 'HTI', k: 'r' }, { id: 'FRA', k: 's', b: 1, out: 2 }],
+  marks: [{ p: [-72.2, 19.76], n: 'Cap-Français', k: 'city', at: 'r' }, { p: [2.35, 48.86], n: 'Paris', k: 'cap', at: 'r', b: 1, out: 2 }, { p: [-72.34, 18.54], n: 'Port-au-Prince', k: 'city', at: 'r', b: 2 }, { p: [-77.3, 18.1], n: 'Jamaica (britânica)', k: 'city', at: 'b', b: 2 }]
+ },
+ {
+  tt: [1798, 1801], y: '1798–1801', t: 'O governador', nopin: 1,
+  beats: [
+   { t: 'Em 1801, Toussaint governava a colônia quase como um país independente. Ocupou também o lado espanhol da ilha e fez uma constituição que proibia a escravidão para sempre e o nomeava governador pelo resto da vida.', cam: [-71, 19, 20], at: [-69.9, 18.48], s: 'l', img: { i: 0 } },
+   { t: 'Para salvar a economia, ele obrigou os ex-escravizados a continuar trabalhando nas fazendas, agora em troca de parte da colheita. Eram livres, mas não podiam sair de onde estavam. Muitos se revoltaram contra isso.', at: [-72.3, 19.4], s: 'r', img: { off: 1 } },
+   { np: 1, t: 'Do outro lado do oceano, porém, o novo governante da França, Napoleão Bonaparte, não aceitava perder o controle da colônia mais rica do mundo.', cam: [-30, 30, 1.6], at: [2.35, 48.86], s: 'l' }
+  ],
+  img: [{ f: 'img/haiti/toussaint2.jpg', fr: 'gravura', tl: 'O general Toussaint', c: 'Retrato de Toussaint Louverture com uniforme de general, gravura feita entre 1802 e 1810.', a: 'Anônimo, c. 1802–1810 · domínio público (CC0), via Wikimedia Commons (Rijksmuseum)' }],
+  cam: [-71, 19, 20],
+  hl: [{ id: 'HTI', k: 'r' }, { id: 'DOM', k: 'r' }],
+  marks: [{ p: [-69.9, 18.48], n: 'Santo Domingo', k: 'city', at: 'r' }, { p: [2.35, 48.86], n: 'Paris: Napoleão', k: 'cap', at: 'r', b: 2 }]
+ },
+ {
+  tt: 1802, y: '1802–1803', t: 'A expedição de Napoleão', nopin: 1,
+  beats: [
+   { t: 'No começo de 1802, uma grande frota francesa chegou com mais de 20 mil soldados, comandados pelo general Charles Leclerc, cunhado de Napoleão. Os revoltosos queimaram Cap-Français antes de recuar para as montanhas.', cam: [-50, 30, 1.8], at: [-72.2, 19.76], s: 'r' },
+   { t: 'Houve batalhas duríssimas, como a do forte de Crête-à-Pierrot, onde poucos defensores resistiram durante semanas a milhares de franceses. Em maio, Toussaint aceitou um acordo de paz.', cam: [-72.6, 19, 26], at: [-72.48, 19.13], s: 'r', img: { i: 0 } },
+   { np: 1, t: 'Em junho, ele foi chamado para uma reunião, preso à traição e mandado para a França. Morreu em abril de 1803 numa cela gelada do forte de Joux, nas montanhas perto da Suíça.', cam: [-30, 30, 1.6], at: [6.39, 46.87], s: 'l', img: { i: 1 } }
+  ],
+  img: [{ f: 'img/haiti/crete.jpg', fr: 'gravura', tl: 'Crête-à-Pierrot', c: 'Combate no forte de Crête-à-Pierrot, em março de 1802, numa gravura francesa de 1839.', a: 'Auguste Raffet e Ernest Hébert, 1839 · domínio público, via Wikimedia Commons' }, { f: 'img/haiti/joux.jpg', fr: 'foto', tl: 'A cela de Toussaint', c: 'Busto de Toussaint Louverture na cela onde ele morreu, no forte de Joux, na França, em 2011.', a: 'Christophe Finot, 2011 · CC BY-SA 3.0, via Wikimedia Commons' }],
+  cam: [-50, 30, 1.8],
+  lines: [{ k: 's', n: 'Frota de Leclerc', v: 'nau', at: .4, out: 1, p: [[-4.5, 48.4], [-20, 40], [-45, 28], [-65, 21], [-72.2, 19.76]] }, { k: 'd', n: 'Toussaint, preso', v: 'nau', at: .5, b: 2, p: [[-72.6, 19.4], [-60, 30], [-30, 42], [-4.5, 48.4], [6.39, 46.87]] }],
+  marks: [{ p: [-72.2, 19.76], n: 'Cap-Français', k: 'city', at: 'r', out: 1 }, { p: [-72.48, 19.13], n: 'Crête-à-Pierrot', k: 'battle', at: 'r', b: 1, out: 2 }, { p: [6.39, 46.87], n: 'Forte de Joux', k: 'church', at: 'r', b: 2 }]
+ },
+ {
+  tt: [1802, 1803], y: '1802–1803', t: 'A guerra sem piedade', nopin: 1,
+  beats: [
+   { t: 'Em 1802, chegou a notícia de que Napoleão tinha restabelecido a escravidão na Guadalupe, outra colônia francesa no Caribe. Em Saint-Domingue, todos entenderam que o mesmo os esperava, e a guerra recomeçou.', cam: [-66, 18, 9], at: [-61.55, 16.25], s: 'l' },
+   { t: 'Os soldados franceses, recém-chegados da Europa, morriam aos milhares de febre amarela, uma doença transmitida por mosquitos. O próprio Leclerc morreu dela em novembro de 1802.', cam: [-72.6, 19, 26], at: [-72.2, 19.76], s: 'r', img: { off: 1 } },
+   { np: 1, t: 'O general que o substituiu, Rochambeau, travou uma guerra de terror: afogamentos em massa, execuções e cães de caça trazidos de Cuba para atacar prisioneiros. Os dois lados cometeram atrocidades, e quem mais sofreu foi a gente comum da colônia.', cam: [-75.5, 20, 12], at: [-72.2, 19.76], s: 'r', img: { i: 0 } }
+  ],
+  img: [{ f: 'img/haiti/caes.jpg', fr: 'gravura', tl: 'Cães de guerra', c: 'Gravura de um livro britânico de 1805 sobre a guerra, mostrando o treino dos cães de caça usados pelas tropas francesas contra os revoltosos.', a: 'Marcus Rainsford, 1805 · domínio público, via Wikimedia Commons' }],
+  cam: [-66, 18, 9],
+  marks: [{ p: [-61.55, 16.25], n: 'Guadalupe', k: 'city', at: 'r', out: 1 }, { p: [-72.2, 19.76], n: 'Cap-Français', k: 'city', at: 'r', b: 1 }, { p: [-79.5, 21.8], n: 'Cuba (espanhola)', k: 'city', at: 'l', b: 2 }]
+ },
+ {
+  tt: [1803, 1804], y: '1803–1804', t: 'Vertières e a independência', nopin: 1,
+  beats: [
+   { t: 'O novo líder dos revoltosos era Jean-Jacques Dessalines, que também tinha nascido escravizado. Em 18 de novembro de 1803, o seu exército venceu a batalha de Vertières, na entrada de Cap-Français, e os franceses se renderam e foram embora.', cam: [-72.4, 19.5, 60], at: [-72.21, 19.73], s: 'r', img: { off: 1 } },
+   { t: 'Em 1.º de janeiro de 1804, na cidade de Gonaïves, Dessalines proclamou a independência. O país recebeu o nome de Haiti, como os povos indígenas taínos chamavam a ilha antes da chegada dos europeus.', cam: [-72.6, 19, 26], at: [-72.69, 19.45], s: 'r', img: { i: 0 } },
+   { np: 1, t: 'Nos meses seguintes, Dessalines mandou matar a maioria dos franceses que tinham ficado no país, alguns milhares de pessoas, entre elas mulheres e crianças. Foi uma vingança terrível, e os inimigos do Haiti a usaram durante muito tempo contra ele.', at: [-72.34, 18.54], s: 'r' }
+  ],
+  img: [{ f: 'img/haiti/ato.jpg', fr: 'documento', tl: '“Liberdade ou morte”', c: 'Primeira página do Ato de Independência do Haiti, impresso em 1804. No alto, o lema “Liberdade ou morte” e “Exército indígena”, como se chamava o exército de Dessalines.', a: 'Impresso em Port-au-Prince, 1804 · domínio público, via Wikimedia Commons' }],
+  cam: [-72.4, 19.5, 60],
+  hl: [{ id: 'HTI', k: 'r' }],
+  marks: [{ p: [-72.21, 19.73], n: 'Vertières', k: 'battle', at: 'r' }, { p: [-72.69, 19.45], n: 'Gonaïves', k: 'star', at: 'l', b: 1 }, { p: [-72.34, 18.54], n: 'Port-au-Prince', k: 'city', at: 'r', b: 2 }]
+ },
+ {
+  kind: 'epi', y: '1804 em diante', t: 'O preço da liberdade', nopin: 1,
+  beats: [
+   { t: 'O Haiti nasceu cercado. Os Estados Unidos, a Grã-Bretanha e a Espanha, que tinham escravos nas suas terras, se recusaram a reconhecer o novo país. Com medo de uma volta dos franceses, os haitianos ergueram fortalezas nas montanhas, como a Cidadela.', cam: [-72.6, 19, 26], at: [-72.244, 19.573], s: 'r', img: { i: 0 } },
+   { t: 'Em 1825, navios de guerra franceses exigiram uma indenização enorme, de 150 milhões de francos, para pagar os antigos donos de terras e de escravos. O Haiti aceitou e passou mais de um século pagando essa dívida e os empréstimos feitos para pagá-la.', cam: [-40, 30, 1.6], at: [2.35, 48.86], s: 'l', img: { off: 1 } },
+   { t: 'Em toda a América, inclusive no Brasil, os donos de escravos passaram a temer “um novo Haiti”. O medo levou a leis mais duras, mas também mostrou que a escravidão podia ser vencida.', cam: [-55, 2, 1.2], at: [-43.2, -22.9], s: 'r' },
+   { ask: 1 },
+   { np: 1, t: 'Os escravizados venceram porque eram muitos, estavam organizados por líderes como Toussaint e Dessalines, conheciam as montanhas e lutavam pela própria liberdade. A febre amarela matou boa parte dos soldados franceses.', cam: [-72.6, 19, 26], at: [-72.6, 19.2], s: 'r' },
+   { t: 'E o Haiti assustou os donos de escravos porque provou que a escravidão podia acabar pela força dos próprios escravizados, e não só por uma lei dos governos.', at: [-72.6, 19.2], s: 'r' }
+  ],
+  img: [{ f: 'img/haiti/cidadela.jpg', fr: 'foto', tl: 'A Cidadela', c: 'A Cidadela Laferrière, no alto de uma montanha do norte do Haiti, construída entre 1805 e 1820 para defender o país de uma nova invasão. Foto de 2010.', a: 'Gibran Torres, Exército dos EUA, 2010 · domínio público, via Wikimedia Commons' }],
+  quiz: [
+   { q: 'Por que havia tantos africanos recém-chegados em Saint-Domingue em 1791?', o: ['Porque os escravizados morriam tanto que os senhores traziam mais gente da África o tempo todo', 'Porque os africanos vinham por vontade própria trabalhar nos engenhos', 'Porque a França tinha proibido o tráfico'], a: 0, e: 'O trabalho brutal matava muitos em poucos anos, e as mortes eram repostas com novos africanos trazidos pelo tráfico.' },
+   { q: 'Por que a guerra recomeçou em 1802, depois que Toussaint aceitou a paz?', o: ['Porque Toussaint fugiu da prisão', 'Porque Napoleão restabeleceu a escravidão na Guadalupe, e os ex-escravizados entenderam que seriam os próximos', 'Porque a Espanha invadiu a ilha'], a: 1, e: 'A notícia da volta da escravidão numa colônia vizinha mostrou o que a França planejava, e os ex-escravizados voltaram a lutar.' },
+   { q: 'O que ajudou os revoltosos a vencer o exército de Napoleão?', o: ['O apoio da marinha francesa', 'A ajuda dos Estados Unidos', 'A febre amarela, que matou milhares de soldados europeus, e o conhecimento das montanhas'], a: 2, e: 'Os soldados vindos da Europa não tinham defesa contra a doença, enquanto os revoltosos lutavam no seu terreno.' }
+  ],
+  cam: [-72.6, 19, 26],
+  hl: [{ id: 'HTI', k: 'r' }],
+  marks: [{ p: [-72.244, 19.573], n: 'Cidadela Laferrière', k: 'church', at: 'r', out: 1 }, { p: [2.35, 48.86], n: 'Paris', k: 'cap', at: 'r', b: 1, out: 2 }, { p: [-43.2, -22.9], n: 'Rio de Janeiro', k: 'cap', at: 'r', b: 2, out: 3 }]
+ }
+ ]
 }
 ];
 
@@ -4027,8 +4171,6 @@ window.STORIES_SOON = [
    lead: 'Os reis do Egito quiseram juntar todos os livros do mundo numa só cidade. Ali se mediu o tamanho da Terra. E o fim da biblioteca não foi um incêndio só.' },
  { id: 'revfrancesa', group: 'Mundo', y0: 1789, title: 'A Revolução Francesa', period: '1789–1799', place: 'Paris', at: [2.35, 48.86], zoom: 1500,
    lead: 'Um reino falido, o pão caro e ideias novas: em 1789, os franceses tomaram a Bastilha, declararam os direitos do homem e, quatro anos depois, guilhotinaram o rei.' },
- { id: 'haiti', group: 'Mundo', y0: 1791, title: 'Haiti: a revolta que venceu', period: '1791–1804', place: 'Saint-Domingue (Haiti)', at: [-72.3, 19.0], zoom: 2000,
-   lead: 'Na colônia mais rica do mundo, pessoas escravizadas se rebelaram, venceram os exércitos da França e fundaram o primeiro país livre da escravidão nas Américas.' },
  { id: 'ww1', group: 'Mundo', y0: 1914, title: 'A Primeira Guerra Mundial', period: '1914–1918', place: 'Europa', at: [12, 48], zoom: 450,
    lead: 'Um tiro em Sarajevo arrastou as potências da Europa para uma guerra de trincheiras que matou cerca de 10 milhões de soldados e redesenhou o mapa.' },
  { id: 'india', group: 'Mundo', y0: 1947, title: 'A partilha da Índia', period: '1947', place: 'Índia e Paquistão', at: [76, 27], zoom: 650,
