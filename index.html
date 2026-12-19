@@ -614,10 +614,13 @@ let F=[],SF=[],byId={},hover=null,L50=null,spin=!reduce&&S.pts.length===0&&S.mod
 const Q={recent:[],prog:false,rev:null,ri:0,ra:null,rok:0,on:false,kind:'name',target:null,bad:null,state:'ask',score:0,tries:0,streak:0,best:0,queue:[],scope:'',n:0,diff:'facil',miss:0,over:false};if(S.qdiff)Q.diff=S.qdiff;
 
 /* ---------- flags ---------- */
-let FL={ids:[]},FLI={};const FIMG=new Image();
+let FL={ids:[]},FLI={},FG={f:{}};const FIMG=new Image();
 function flagHTML(id,w=28){
  const i=FLI[id];if(i==null)return '';const h=w*.75,c=FL.cols;
- if(w>=40)return id.length===2?`<img class="fl" src="flags/${id}.png" width="${w}" alt="Bandeira" style="height:auto">`:`<img class="fl" src="flags/${id}.png" width="${w}" height="${h}" alt="Bandeira" style="object-fit:cover">`;
+ const g=w>=40&&FG.f[id];
+ if(g){/* bandeira grande: recorte de flagsg.png (build/flags_atlas.py) */
+  const [j,fw,fh]=g,col=j%FG.cols,row=Math.floor(j/FG.cols),st=id.length===2,sc=st?w/fw:Math.max(w/fw,h/fh),H=st?fh*sc:h,r2=v=>Math.round(v*100)/100;
+  return `<span class="fl" style="width:${w}px;height:${r2(H)}px;background-image:url(flagsg.png);background-size:${r2(FG.cols*FG.cw*sc)}px auto;background-position:-${r2(col*FG.cw*sc+(fw*sc-w)/2)}px -${r2(row*FG.ch*sc+(fh*sc-H)/2)}px" role="img" aria-label="Bandeira"></span>`}
  return `<span class="fl" style="width:${w}px;height:${h}px;background-image:url(flags.png);background-size:${c*w}px auto;background-position:-${(i%c)*w}px -${Math.floor(i/c)*h}px" role="img" aria-label="Bandeira"></span>`;
 }
 function flagDraw(id,x,y,w){
@@ -2475,7 +2478,7 @@ async function load(){
  const grab=async url=>{const res=await fetch(url);const rd=res.body.getReader(),parts=[];let n=0;
   for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;got+=value.length;$('#load').textContent=`Carregando o mapa… ${nf.format(got/1024)} KB`}
   const buf=new Uint8Array(n);let o=0;for(const p of parts){buf.set(p,o);o+=p.length}return JSON.parse(new TextDecoder().decode(buf))};
- [F,SF,FL]=await Promise.all([grab('countries.json'),grab('states.json'),grab('flags.json').catch(()=>({ids:[]}))]);
+ [F,SF,FL]=await Promise.all([grab('countries.json'),grab('states.json'),grab('flags.json').catch(()=>({ids:[]}))]);grab('flagsg.json').then(d=>{FG=d}).catch(()=>{});
  FL.ids.forEach((id,i)=>FLI[id]=i);FIMG.onload=req;FIMG.src='flags.png';
  for(const f of F.concat(SF)){
   byId[f.properties.id]=f;
