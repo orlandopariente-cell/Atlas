@@ -5731,6 +5731,120 @@ window.STORIES = [
   marks: [{ p: [44.36, 33.31], n: 'Bagdá', k: 'cap', at: 'r', out: 1 }, { p: [44.42, 32.54], n: 'Babilônia', k: 'city', at: 'r', b: 1 }, { p: [35.23, 31.78], n: 'Jerusalém', k: 'city', at: 'l' }]
  }
  ]
+},
+/* A Biblioteca de Alexandria: quase tudo o que se sabe vem de autores antigos posteriores (Estrabão, Sêneca, Plutarco, Galeno, Ateneu, Amiano Marcelino) e muitos números são incertos. A história do califa Omar mandando queimar os livros só aparece por escrito no século 13 e é considerada lenda. */
+{
+ id: 'alexandria', cover: 'img/capas/alexandria.jpg', thumb: 'img/capas/alexandria-p.jpg', group: 'Mundo', y0: -290,
+ som: ['misterio', 'epico', 'calmo', 'calmo', 'triste', 'tenso', 'triste', 'calmo'],
+ title: 'A Biblioteca de Alexandria',
+ period: 'séc. III a.C. – séc. IV',
+ place: 'Alexandria, Egito',
+ lead: 'Os reis do Egito quiseram juntar todos os livros do mundo numa só cidade. Ali se mediu o tamanho da Terra. E o fim da biblioteca não foi um incêndio só.',
+ ask: 'Se a Biblioteca de Alexandria não acabou num único grande incêndio, o que fez ela desaparecer?',
+ pin: { p: [29.91, 31.205], n: 'Alexandria' },
+ legend: { r: 'Egito dos Ptolomeus', s: 'Guerra e destruição', o: 'Livros e sábios' },
+ sources: 'Estrabão, _Geografia_ 17.1; Sêneca, _Da tranquilidade da alma_ 9; Plutarco, _César_ 49; Galeno, comentário às _Epidemias_ de Hipócrates; Ateneu, _Banquete dos sábios_ 4.184; Amiano Marcelino 22.16; Roger Bagnall, “Alexandria: Library of Dreams” (2002); Roy MacLeod (org.), _The Library of Alexandria_ (2000); Edward J. Watts, _Hypatia_ (2017).',
+ steps: [
+ {
+  kind: 'intro', y: '2002', t: 'Uma biblioteca nova sobre a antiga', nopin: 1,
+  beats: [
+   { t: 'Em 2002, o Egito inaugurou em Alexandria, à beira do mar Mediterrâneo, uma biblioteca enorme, com lugar para milhões de livros: a Bibliotheca Alexandrina. Ela foi construída perto de onde, há mais de 2 mil anos, existiu a biblioteca mais famosa da Antiguidade.', cam: [29.91, 31.2, 500], at: [29.909, 31.209], s: 'r', img: { i: 0 } },
+   { t: 'Da biblioteca antiga não sobrou nenhuma parede, nenhum livro, nem um desenho do prédio. Sabemos dela pelo que escreveram autores da época. E muitos dizem que ela sumiu num grande incêndio. Mas a história verdadeira é mais longa.', cam: [28, 33, 6], at: [29.92, 31.2], s: 'r', img: { off: 1 } },
+   { ask: 1 }
+  ],
+  img: [{ f: 'img/alexandria/nova.jpg', fr: 'foto', tl: 'A Bibliotheca Alexandrina', c: 'O grande salão de leitura da Bibliotheca Alexandrina, inaugurada em 2002 em homenagem à biblioteca antiga.', a: 'Mono Abo-Abda, 2018 (edição de Radomianin) · CC BY-SA 4.0, via Wikimedia Commons' }],
+  cam: [29.91, 31.2, 500],
+  hl: [{ id: 'EGY', k: 'r', b: 1 }],
+  marks: [{ p: [29.909, 31.209], n: 'Bibliotheca Alexandrina', k: 'star', at: 'r', out: 1 }, { p: [29.92, 31.2], n: 'Alexandria', k: 'city', at: 'r', b: 1 }]
+ },
+ {
+  tt: [-331, -283], y: '331–283 a.C.', t: 'A cidade de Alexandre', nopin: 1,
+  beats: [
+   { t: 'Em 331 a.C., o rei macedônio Alexandre, o Grande, conquistou o Egito e fundou uma cidade com seu nome, na costa, entre o mar e um lago. Oito anos depois, ele morreu na Babilônia, e seu império foi dividido entre seus generais.', cam: [29, 35, 3.6], at: [29.92, 31.2], s: 'r', hist: -323 },
+   { t: 'O Egito ficou com o general Ptolomeu. Ele virou rei e fez de Alexandria sua capital. Seus descendentes, os Ptolomeus, governaram o Egito por quase 300 anos. Eram gregos e falavam grego, mas se apresentavam aos egípcios como faraós.', cam: [29.91, 31.2, 300], at: [29.91, 31.205], s: 'r', hist: 0, img: { i: 0 } },
+   { np: 1, t: 'Na entrada do porto, numa ilha chamada Faros, os Ptolomeus ergueram um farol de talvez mais de 100 metros, uma das Sete Maravilhas do Mundo Antigo. E, perto do palácio, criaram o Museu, casa das Musas, onde sábios viviam pagos pelo rei. Junto dele ficava a biblioteca.', at: [29.885, 31.214], s: 'r', img: { i: 1 } }
+  ],
+  img: [{ f: 'img/alexandria/ptolomeu.jpg', fr: 'escultura', tl: 'Ptolomeu I', c: 'Busto de Ptolomeu I, general de Alexandre e primeiro rei grego do Egito, feito no século 3 a.C.', a: 'escultor desconhecido · Museu do Louvre, foto de Marie-Lan Nguyen, domínio público, via Wikimedia Commons' }, { f: 'img/alexandria/farol.jpg', fr: 'desenho', tl: 'O Farol de Alexandria', c: 'O Farol de Alexandria, desenhado em 1909 pelo arqueólogo alemão Hermann Thiersch a partir de descrições e moedas antigas. É uma reconstrução imaginada.', a: 'Hermann Thiersch, 1909 · domínio público, via Wikimedia Commons' }],
+  cam: [29, 35, 3.6],
+  lines: [{ k: 'r', n: 'Alexandre chega ao Egito', v: 'tropa', at: .45, out: 1, p: [[22.52, 40.76], [26.4, 40.2], [30.5, 39.6], [34.6, 37.2], [36.2, 36.84], [35.2, 33.27], [34.45, 31.5], [32.3, 31.03], [29.92, 31.2]] }],
+  marks: [{ p: [22.52, 40.76], n: 'Macedônia', k: 'cap', at: 'l', out: 1 }, { p: [29.92, 31.2], n: 'Alexandria', k: 'city', at: 'r' }, { p: [29.885, 31.214], n: 'Farol, na ilha de Faros', k: 'star', at: 't', b: 2 }, { p: [29.91, 31.205], n: 'Palácio, Museu e Biblioteca', k: 'cap', at: 'r', b: 2 }]
+ },
+ {
+  tt: [-285, -222], y: 'século 3 a.C.', t: 'Todos os livros do mundo', nopin: 1,
+  beats: [
+   { t: 'Os Ptolomeus queriam ter todos os livros escritos em grego, e também obras de outros povos. Os livros eram rolos de papiro, uma folha feita de uma planta que crescia nas margens do Nilo. Cada rolo tinha de ser copiado à mão.', cam: [29.91, 31.2, 300], at: [29.91, 31.205], s: 'r' },
+   { t: 'Segundo o médico Galeno, os navios que chegavam ao porto eram revistados: os livros a bordo eram copiados, e o rei ficava com o original. Ptolomeu III pediu emprestados a Atenas os textos oficiais das grandes tragédias gregas, deixou uma fortuna em garantia e nunca os devolveu.', cam: [27, 35, 5], at: [23.73, 37.98], s: 'l' },
+   { np: 1, t: 'Diz a tradição que ali a Bíblia hebraica foi traduzida para o grego. Autores antigos dão números muito diferentes de rolos, de 40 mil a 700 mil. Ninguém sabe o total verdadeiro, mas era o maior acervo do seu tempo. A rival era Pérgamo, no atual território da Turquia.', at: [27.18, 39.13], s: 'r' }
+  ],
+  cam: [29.91, 31.2, 300],
+  lines: [{ k: 'o', n: 'As tragédias de Atenas', v: 'nau', at: .5, b: 1, p: [[23.65, 37.94], [24.2, 36.6], [26.5, 34.6], [29.88, 31.22]] }],
+  marks: [{ p: [29.91, 31.205], n: 'Biblioteca', k: 'cap', at: 'r' }, { p: [23.73, 37.98], n: 'Atenas', k: 'city', at: 'l', b: 1 }, { p: [27.18, 39.13], n: 'Pérgamo, a rival', k: 'city', at: 'r', b: 2 }]
+ },
+ {
+  tt: [-300, -240], y: 'c. 300–240 a.C.', t: 'Medir a Terra', nopin: 1,
+  beats: [
+   { t: 'Os sábios do Museu estudavam de tudo. Por volta de 300 a.C., Euclides escreveu ali os Elementos, um livro de geometria usado nas escolas por mais de 2 mil anos. Médicos como Herófilo estudaram o corpo humano abrindo cadáveres, algo raro na Antiguidade.', cam: [29.91, 31.2, 300], at: [29.91, 31.205], s: 'r', img: { i: 0 } },
+   { t: 'Por volta de 240 a.C., o chefe da biblioteca era Eratóstenes. Ele soube que, em Siene, no sul do Egito, ao meio-dia do dia mais longo do ano, o Sol iluminava o fundo dos poços: estava bem no alto. Em Alexandria, no mesmo momento, as sombras mostravam que o Sol estava inclinado cerca de 7 graus.', cam: [31, 27.6, 4.2], at: [32.9, 24.09], s: 'r', img: { off: 1 } },
+   { np: 1, t: 'Sete graus é 1/50 de um círculo. Então a distância de Alexandria a Siene, que ele calculou em 5 mil estádios, seria 1/50 da volta da Terra: 250 mil estádios. Não sabemos o tamanho exato do estádio que ele usou, mas o resultado fica perto dos 40 mil quilômetros reais.', at: [31.4, 27.6], s: 'r' }
+  ],
+  img: [{ f: 'img/alexandria/euclides.jpg', fr: 'objeto', tl: 'Os Elementos de Euclides', c: 'Um pedaço de papiro com um trecho dos Elementos de Euclides, copiado por volta do ano 100 e achado em Oxirrinco, no Egito.', a: 'Universidade da Pensilvânia · domínio público, via Wikimedia Commons' }],
+  cam: [29.91, 31.2, 300],
+  lines: [{ k: 'd', n: '5 mil estádios', arrow: false, at: .5, b: 1, p: [[29.92, 31.2], [32.9, 24.09]] }],
+  marks: [{ p: [29.92, 31.2], n: 'Alexandria: sombra de 7°', k: 'city', at: 'r' }, { p: [32.9, 24.09], n: 'Siene (Assuã): sem sombra', k: 'star', at: 'r', b: 1 }]
+ },
+ {
+  tt: [-145, -145], y: '145 a.C.', t: 'Os sábios expulsos', nopin: 1,
+  beats: [
+   { t: 'A biblioteca dependia do rei. Em 145 a.C., numa briga pelo trono, o rei Ptolomeu VIII perseguiu os grupos que tinham apoiado seus rivais. Entre eles estavam os sábios da cidade. O chefe da biblioteca, Aristarco, fugiu para a ilha de Chipre e morreu lá.', cam: [29.91, 31.2, 300], at: [29.91, 31.205], s: 'r' },
+   { t: 'Professores, filósofos, médicos e gramáticos foram expulsos ou fugiram. Um autor antigo, Ateneu, escreveu com ironia que o rei “encheu as ilhas e cidades” de homens instruídos. Eles não decidiram a guerra, mas perderam casa, trabalho e alunos.', cam: [30, 34, 4.6], at: [28.22, 36.44], s: 'l' },
+   { np: 1, t: 'A biblioteca continuou existindo, mas nunca mais teve o mesmo brilho. Outros centros, como Rodes, Pérgamo e, mais tarde, Roma, passaram a atrair os estudiosos.', at: [28.22, 36.44], s: 'l' }
+  ],
+  cam: [29.91, 31.2, 300],
+  lines: [{ k: 's', n: 'Fuga dos sábios', v: 'nau', at: .5, b: 1, p: [[29.88, 31.22], [31.5, 33.2], [33.36, 34.92]] }, { k: 's', n: '', v: 'nau', at: .5, b: 1, p: [[29.88, 31.22], [28.4, 33.5], [28.22, 36.44]] }],
+  marks: [{ p: [29.91, 31.205], n: 'Biblioteca', k: 'cap', at: 'r' }, { p: [33.36, 34.92], n: 'Chipre', k: 'town', at: 'r', b: 1 }, { p: [28.22, 36.44], n: 'Rodes', k: 'town', at: 'r', b: 1 }]
+ },
+ {
+  tt: [-48, 272], y: '48 a.C. – 272 d.C.', t: 'Fogo no porto', nopin: 1,
+  beats: [
+   { t: 'Em 48 a.C., o general romano Júlio César se meteu numa guerra pelo trono do Egito, ao lado da rainha Cleópatra. Cercado em Alexandria, ele mandou incendiar os navios inimigos no porto. O fogo se espalhou para prédios perto do cais.', cam: [22, 37, 2.6], at: [29.92, 31.2], s: 'r', hist: -1 },
+   { t: 'O filósofo Sêneca escreveu, um século depois, que 40 mil livros queimaram ali. Muitos estudiosos acham que eram rolos guardados em depósitos do porto, e não a biblioteca inteira: por volta de 25 a.C., o geógrafo Estrabão visitou o Museu e o descreveu funcionando.', cam: [29.91, 31.2, 500], at: [29.9, 31.212], s: 'r', hist: 0 },
+   { np: 1, t: 'O Egito virou província romana. Em 272, numa guerra civil, o imperador Aureliano destruiu o bairro do palácio, onde ficavam o Museu e a biblioteca. Depois disso, as fontes antigas não falam mais dela como um lugar que existia.', at: [29.91, 31.205], s: 'r' }
+  ],
+  cam: [22, 37, 2.6],
+  zones: [{ c: [29.904, 31.212], r: .006, k: 's', n: 'Incêndio no porto, 48 a.C.', b: 1, out: 2 }, { c: [29.913, 31.204], r: .007, k: 's', n: 'Bairro do palácio, destruído em 272', b: 2 }],
+  lines: [{ k: 's', n: 'César chega de Roma', v: 'nau', at: .5, out: 1, p: [[12.5, 41.9], [15.6, 38.2], [20, 35.5], [26, 33], [29.88, 31.22]] }],
+  marks: [{ p: [12.5, 41.9], n: 'Roma', k: 'cap', at: 'l', out: 1 }, { p: [29.92, 31.2], n: 'Alexandria', k: 'city', at: 'r', out: 1 }]
+ },
+ {
+  tt: [391, 415], y: '391–415', t: 'O Serapeu e Hipátia', nopin: 1,
+  beats: [
+   { t: 'Havia ainda uma biblioteca menor no Serapeu, o grande templo do deus Serápis, numa colina da cidade. No fim do século 4, o cristianismo tinha virado a religião oficial do Império Romano, e o imperador Teodósio proibiu os cultos antigos.', cam: [29.9, 31.19, 900], at: [29.896, 31.182], s: 'r', img: { i: 0 } },
+   { t: 'Em 391, depois de conflitos entre cristãos e pagãos, um grupo de cristãos liderado pelo bispo Teófilo destruiu o Serapeu. Não se sabe quantos livros ainda havia ali, nem se foram queimados ou já tinham se perdido. Hoje restam colunas e uma grande coluna de granito.', at: [29.896, 31.182], s: 'r' },
+   { np: 1, t: 'Em 415, a filósofa e matemática Hipátia, uma das professoras mais respeitadas da cidade, foi assassinada por uma multidão de cristãos, no meio de uma disputa política entre o bispo Cirilo e o governador romano. Ela não morreu na biblioteca, mas sua morte virou símbolo do fim de uma era.', cam: [29.91, 31.2, 500], at: [29.905, 31.198], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/alexandria/serapeu.jpg', fr: 'foto', tl: 'As ruínas do Serapeu', c: 'Restos de colunas do Serapeu de Alexandria, o templo onde ficava a biblioteca menor, em 2017.', a: 'Hatem Moushir, 2017 · CC BY-SA 4.0, via Wikimedia Commons' }],
+  cam: [29.9, 31.19, 900],
+  zones: [{ c: [29.896, 31.182], r: .003, k: 's', n: 'Destruído em 391', b: 1 }],
+  marks: [{ p: [29.896, 31.182], n: 'Serapeu', k: 'church', at: 'r' }]
+ },
+ {
+  kind: 'epi', y: 'hoje', t: 'Um fim lento', nopin: 1,
+  beats: [
+   { t: 'Em 641, os árabes conquistaram Alexandria. Uma história famosa diz que o califa Omar mandou queimar os livros que sobravam. Mas ela só aparece por escrito uns 600 anos depois, e os historiadores a consideram uma lenda.', cam: [29.91, 31.2, 300], at: [29.91, 31.205], s: 'r' },
+   { t: 'Muitos textos da biblioteca se perderam. Outros sobreviveram porque foram copiados e levados para outras cidades, como Constantinopla e Bagdá, e chegaram até nós por manuscritos gregos, árabes e latinos.', cam: [33, 36, 3.4], at: [29.92, 31.2], s: 'r' },
+   { ask: 1 },
+   { np: 1, t: 'A biblioteca morreu aos poucos. Dependia do dinheiro e do humor dos reis; perdeu seus sábios em 145 a.C.; sofreu com guerras, como a de César e a de Aureliano; e o Serapeu foi destruído em 391.', cam: [29.91, 31.2, 500], at: [29.91, 31.205], s: 'r' },
+   { t: 'E o papiro dura pouco: cada rolo precisava ser recopiado a cada geração. Quando faltou quem pagasse e quem copiasse, os livros foram se perdendo, um a um.', at: [29.91, 31.205], s: 'r' }
+  ],
+  quiz: [
+   { q: 'Por que a Biblioteca de Alexandria cresceu tanto?', o: ['Porque os reis Ptolomeus pagavam os sábios e mandavam copiar livros de todo lugar, até dos navios no porto', 'Porque era a única cidade com escrita', 'Porque os romanos a construíram'], a: 0, e: 'Os Ptolomeus usaram a biblioteca como sinal de poder e prestígio, e investiram muito dinheiro nela.' },
+   { q: 'Como Eratóstenes conseguiu medir o tamanho da Terra sem sair do Egito?', o: ['Navegando em volta do mundo', 'Comparando a inclinação do Sol em Alexandria e em Siene no mesmo dia e usando a distância entre as duas', 'Perguntando aos viajantes'], a: 1, e: 'A diferença de cerca de 7 graus era 1/50 de um círculo, então a Terra teria 50 vezes a distância entre as cidades.' },
+   { q: 'Por que se diz que a biblioteca teve um “fim lento”?', o: ['Porque um terremoto a derrubou devagar', 'Porque os livros foram vendidos para Roma', 'Porque perdeu o dinheiro dos reis e os sábios, sofreu várias guerras e os rolos de papiro não foram mais recopiados'], a: 2, e: 'Não houve um incêndio único: foram séculos de perdas, de 145 a.C. ao fim do Serapeu em 391.' }
+  ],
+  cam: [29.91, 31.2, 300],
+  marks: [{ p: [29.91, 31.205], n: 'Alexandria', k: 'city', at: 'r' }, { p: [28.98, 41.01], n: 'Constantinopla', k: 'city', at: 'r', b: 1, out: 3 }, { p: [44.36, 33.31], n: 'Bagdá', k: 'city', at: 'r', b: 1, out: 3 }]
+ }
+ ]
 }
 ];
 
@@ -5748,8 +5862,6 @@ window.STORIES_SOON = [
  { id: 'br364', group: 'Rondônia', y0: 1968, title: 'A BR-364 e a corrida para Rondônia', period: '1960–1990', place: 'BR-364', at: [-61.5, -11.5], zoom: 650, route: [[[-56.1, -15.6], [-59.0, -13.5], [-60.15, -12.74], [-61.44, -11.43], [-61.95, -10.88], [-63.03, -9.91], [-63.9, -8.76]]],
    lead: 'A estrada que liga Cuiabá a Porto Velho trouxe centenas de milhares de migrantes do Sul e do Sudeste em busca de terra. Cidades surgiram em poucos anos, e a floresta recuou.' },
  /* Mundo */
- { id: 'alexandria', group: 'Mundo', y0: -290, title: 'A Biblioteca de Alexandria', period: 'séc. III a.C. – séc. IV', place: 'Alexandria, Egito', at: [29.9, 31.2], zoom: 1500,
-   lead: 'Os reis do Egito quiseram juntar todos os livros do mundo numa só cidade. Ali se mediu o tamanho da Terra. E o fim da biblioteca não foi um incêndio só.' },
  { id: 'india', group: 'Mundo', y0: 1947, title: 'A partilha da Índia', period: '1947', place: 'Índia e Paquistão', at: [76, 27], zoom: 650,
    lead: 'Quando os britânicos saíram, uma linha traçada em poucas semanas dividiu a Índia em dois países. Milhões de pessoas fugiram de um lado para o outro.' },
  /* Geopolítica hoje */

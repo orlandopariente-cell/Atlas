@@ -41,3 +41,4 @@ Recortes feitos com `build/capas.py` a partir de imagens do Wikimedia Commons.
 | A Revolução Francesa | A tomada da Bastilha, 1789 (pintura) | Jean-Pierre Houël | domínio público |
 | Gilgamesh e as primeiras cidades | A Tabuinha do Dilúvio, Museu Britânico (foto) | Osama Shukir Muhammed Amin | CC BY-SA 4.0 |
 | Jerusalém e o exílio na Babilônia | A marcha dos prisioneiros, c. 1896–1902 (pintura) | James Tissot | domínio público |
+| A Biblioteca de Alexandria | O Farol de Alexandria, reconstrução de 1909 (desenho) | Hermann Thiersch | domínio público |
