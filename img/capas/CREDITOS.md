@@ -17,3 +17,4 @@ Recortes feitos com `build/capas.py` a partir de imagens do Wikimedia Commons.
 | A primeira volta ao mundo | Maris Pacifici (com a nau Victoria) | Abraham Ortelius, 1589 | Domínio público |
 | O Titanic | Der Untergang der Titanic | Willy Stöwer, revista _Die Gartenlaube_, 1912 | Domínio público |
 | Alexandre, o Grande | Mosaico de Alexandre (Casa do Fauno, Pompeia) | Autor desconhecido, c. 100 a.C. (Museu Arqueológico Nacional de Nápoles) | Domínio público |
+| Pompeia: a cidade que o vulcão guardou | O último dia de Pompeia | Karl Briullov, 1830–1833 (Museu Russo, São Petersburgo) | Domínio público |

@@ -57,6 +57,7 @@ const AIDA = [[22.52, 40.76], [23.85, 40.82], [25.5, 40.8], [26.4, 40.2], [27.3,
  [52.89, 29.93], [48.5, 34.8], [52.0, 35.6], [54.3, 36.17], [62.2, 34.35], [62.1, 32.37], [65.7, 31.6], [69.2, 34.5], [66.9, 36.76], [66.97, 39.65], [69.62, 40.28], [66.9, 36.76], [69.2, 34.6], [71.5, 34.0], [72.8, 33.75], [73.73, 32.93], [75.3, 31.5]];
 const AVOL = [[75.3, 31.5], [73.73, 32.93], [72.1, 31.2], [71.0, 29.4], [69.0, 27.5], [68.4, 25.4], [66.5, 25.5], [63.5, 25.3], [60.6, 27.2], [57.0, 29.5], [52.89, 29.93], [48.25, 32.19], [44.42, 32.54]];
 
+const PLVE = [[14.083, 40.785], [14.16, 40.775], [14.25, 40.79], [14.31, 40.79], [14.33, 40.775], [14.37, 40.745], [14.42, 40.72], [14.455, 40.706], [14.472, 40.703]];
 window.STORIES = [
 /* Tordesilhas: a linha do tratado aparece em vários capítulos com a mesma definição (TL), assim ela fica na tela entre eles.
    Este conto tem roteiro para o modo filme (beats): cada beat é um trecho narrado, com câmera, âncora e elementos. */
@@ -2244,6 +2245,155 @@ window.STORIES = [
   marks: [{ p: [29.92, 31.2], n: 'Alexandria', k: 'star', at: 'l', b: 2 }]
  }
  ]
+},
+/* Pompeia: erupção do Vesúvio em 79 d.C., segundo as duas cartas de Plínio, o Jovem, a Tácito e a arqueologia de Pompeia e Herculano. */
+{
+ id: 'pompeia', cover: 'img/capas/pompeia.jpg', thumb: 'img/capas/pompeia-p.jpg', group: 'Mundo', y0: 79,
+ som: ['misterio', 'calmo', 'misterio', 'tenso', 'tenso', 'mar', 'triste', 'triste', 'misterio', 'calmo'],
+ title: 'Pompeia: a cidade que o vulcão guardou',
+ period: '62–79 d.C.',
+ place: 'Baía de Nápoles, Itália',
+ lead: 'Em 79 d.C., o Vesúvio enterrou Pompeia e Herculano. Um jovem do outro lado da baía escreveu o que viu, e as cidades ficaram guardadas debaixo da terra por quase 1.700 anos.',
+ ask: 'Por que uma cidade inteira ficou guardada debaixo da terra por tanto tempo, e por que tanta gente não conseguiu fugir?',
+ pin: { p: [14.485, 40.749], n: 'Pompeia' },
+ legend: { s: 'Nuvens ardentes', r: 'Barcos de Plínio, o Velho' },
+ sources: 'Plínio, o Jovem, _Cartas_, livro VI, 16 e 20 (c. 106–107 d.C.); Mary Beard, _Pompeii: The Life of a Roman Town_ (2008); Haraldur Sigurdsson e outros, “The eruption of Vesuvius in A.D. 79”, _National Geographic Research_ (1985); Parque Arqueológico de Pompeia; Pilli e outros, _Current Biology_ (2024).',
+ steps: [
+ {
+  kind: 'intro', y: 'hoje', t: 'Gente feita de gesso',
+  beats: [
+   { t: 'Perto de Nápoles, no sul da Itália, milhões de turistas andam todo ano pelas ruas de uma cidade romana de quase 2 mil anos: Pompeia.', cam: [13.6, 41.2, 16], at: [14.485, 40.749], s: 'r' },
+   { t: 'Há casas com pinturas nas paredes, padarias com fornos, bares com balcões de pedra e ruas com marcas de rodas de carroça.', cam: [14.45, 40.77, 420], at: [14.485, 40.749], s: 'r' },
+   { np: 1, t: 'E há figuras de gesso de pessoas deitadas, encolhidas, algumas cobrindo o rosto. São moldes de quem morreu ali no ano 79 depois de Cristo, quando o vulcão Vesúvio, a 10 km da cidade, entrou em [[erupção|quando um vulcão lança para fora rocha derretida, pedras, cinzas e gases]].', at: [14.485, 40.749], s: 'r', img: { i: 0 } },
+   { ask: 1 }
+  ],
+  img: [{ f: 'img/pompeia/moldes.jpg', fr: 'foto', tl: 'Moldes de vítimas', c: 'Moldes de gesso de vítimas da erupção, expostos em Pompeia. O gesso preencheu o buraco que cada corpo deixou nas cinzas endurecidas.', a: 'Photo2023, 2022 · CC BY 4.0, via Wikimedia Commons' }],
+  cam: [13.6, 41.2, 16],
+  marks: [{ p: [14.426, 40.821], n: 'Vesúvio', k: 'volcano', at: 't', b: 2 }]
+ },
+ {
+  tt: [70, 79], y: 'século I d.C.', t: 'Uma cidade na baía',
+  beats: [
+   { t: 'No século I, Pompeia era uma cidade do Império Romano, cuja capital, Roma, ficava a uns 240 km. O imperador era Tito, que tinha assumido em junho de 79.', cam: [13.6, 41.2, 16], at: [12.5, 41.9], s: 'r', hist: 100 },
+   { t: 'Pompeia ficava perto da foz do rio Sarno, numa baía cheia de portos e casas de campo de gente rica. Na época, o mar chegava mais perto da cidade do que hoje.', cam: [14.3, 40.77, 260], at: [14.485, 40.749], s: 'r', hist: 0 },
+   { np: 1, t: 'Viviam ali talvez uns 10 mil moradores, mas as estimativas variam bastante. Uma parte deles era [[escravizada|pessoas tratadas como propriedade de outras, obrigadas a trabalhar sem salário e sem liberdade]].', at: [14.485, 40.749], s: 'r', img: { i: 0, at: [14.485, 40.749], s: 'b' } },
+   { np: 1, t: 'A cidade vendia vinho e [[garum|molho salgado feito de peixe fermentado, muito usado pelos romanos]]. Nas paredes, os moradores pintavam propagandas de candidatos às eleições da cidade.', at: [14.485, 40.749], s: 'r', img: { off: 1 } },
+   { t: 'Do outro lado da baía, em Miseno, ficava a base da principal frota de guerra romana. A oeste do Vesúvio ficava uma cidade menor, Herculano.', at: [14.083, 40.785], s: 'r' }
+  ],
+  img: [{ f: 'img/pompeia/vesuvio.jpg', fr: 'foto', tl: 'O Vesúvio visto de Pompeia', c: 'O fórum de Pompeia, a praça principal da cidade, com o Vesúvio ao fundo. O topo da montanha era diferente em 79: a erupção mudou sua forma.', a: 'Morn the Gorn, 1998 · CC BY-SA 3.0, via Wikimedia Commons' }],
+  cam: [14.3, 40.77, 260],
+  marks: [{ p: [12.5, 41.9], n: 'Roma', k: 'cap', at: 'l', out: 1 }, { p: [14.083, 40.785], n: 'Miseno', k: 'city', at: 'l', b: 4 }, { p: [14.348, 40.806], n: 'Herculano', k: 'city', at: 'l', b: 4 }, { p: [14.426, 40.821], n: 'Vesúvio', k: 'volcano', at: 't', b: 1 }, { p: [14.25, 40.84], n: 'Nápoles', k: 'city', at: 't', b: 1 }]
+ },
+ {
+  tt: [62, 79.6], y: '62–79 d.C.', t: 'A montanha verde',
+  beats: [
+   { t: 'O Vesúvio era uma montanha coberta de vinhedos. Os moradores não sabiam que era um [[vulcão|abertura na crosta da Terra por onde sai rocha derretida do interior]]: ele não entrava em erupção havia séculos.', cam: [14.43, 40.805, 520], at: [14.426, 40.821], s: 'r', img: { i: 0 } },
+   { t: 'O geógrafo grego Estrabão, que morreu décadas antes, achou que o topo parecia queimado e supôs que ali tinha havido fogo. Mas ninguém achava que ele podia voltar.', at: [14.426, 40.821], s: 'r' },
+   { t: 'Em 62 ou 63, um terremoto forte derrubou casas e templos em Pompeia. Em 79, muitos prédios ainda estavam sendo consertados.', at: [14.485, 40.749], s: 'r' },
+   { np: 1, t: 'Nos dias antes da erupção, a terra tremeu várias vezes. Segundo Plínio, o Jovem, ninguém se assustou muito, porque tremores eram comuns naquela região.', at: [14.485, 40.749], s: 'r' }
+  ],
+  img: [{ f: 'img/pompeia/baco.jpg', fr: 'quadro', tl: 'Baco e a montanha', c: 'Pintura de parede de uma casa de Pompeia: o deus do vinho, Baco, coberto de uvas, ao lado de uma montanha cheia de vinhedos. Muitos estudiosos acham que a montanha é o Vesúvio antes da erupção, mas não há certeza.', a: 'Casa do Centenário, Pompeia, século I · Museu Arqueológico Nacional de Nápoles · foto ArchaiOptix, CC BY-SA 4.0, via Wikimedia Commons' }],
+  cam: [14.43, 40.805, 520],
+  marks: [{ p: [14.426, 40.821], n: 'Vesúvio', k: 'volcano', at: 't' }]
+ },
+ {
+  tt: 79.8, y: '79 d.C., 1º dia, 13h', t: 'Uma nuvem como um pinheiro', nopin: 1,
+  beats: [
+   { t: 'No começo da tarde, por volta das 13h, o Vesúvio explodiu. A data tradicional é 24 de agosto de 79, mas uma inscrição achada em 2018 fez muitos pesquisadores acharem que foi em outubro.', cam: [14.3, 40.77, 260], at: [14.426, 40.821], s: 'r' },
+   { t: 'Em Miseno, a uns 30 km, estava Plínio, o Jovem, de 17 anos, com a mãe e o tio, Plínio, o Velho, comandante da frota e autor de uma enorme obra sobre a natureza.', at: [14.083, 40.785], s: 'r', img: { i: 0 } },
+   { np: 1, t: 'A mãe viu uma nuvem de tamanho e forma estranhos. Plínio comparou a nuvem a um [[pinheiro-manso|árvore de tronco alto e reto que se abre em copa larga lá em cima]]: subia como um tronco e se abria no alto.', at: [14.426, 40.821], s: 'r' },
+   { t: 'Uns 25 anos depois, ele contou tudo em duas cartas ao historiador Tácito. São o único relato de alguém que viu a erupção. Por causa delas, erupções assim hoje se chamam “plinianas”.', at: [14.083, 40.785], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/pompeia/plinio.jpg', fr: 'quadro', tl: 'Plínio, o Jovem, imaginado em 1785', c: 'Detalhe de um quadro da pintora suíça Angelica Kauffmann: Plínio, o Jovem, escreve enquanto a mãe aponta o perigo. É uma cena imaginada, feita a partir das cartas dele, mais de 1.700 anos depois.', a: 'Angelica Kauffmann, _Plínio, o Jovem, e sua mãe em Miseno, 79 d.C._, 1785 · Museu de Arte da Universidade de Princeton · domínio público, via Wikimedia Commons' }],
+  cam: [14.3, 40.77, 260],
+  zones: [{ c: [14.426, 40.821], r: .03, k: 'r', n: 'A nuvem da erupção', b: 2 }],
+  marks: [{ p: [14.426, 40.821], n: 'Vesúvio', k: 'volcano', at: 't' }, { p: [14.083, 40.785], n: 'Miseno', k: 'city', at: 'l', b: 1 }]
+ },
+ {
+  tt: 79.81, y: '1º dia, tarde e noite', t: 'Chuva de pedras',
+  beats: [
+   { t: 'O vento soprava para o sudeste, na direção de Pompeia. Sobre a cidade começou a cair [[pedra-pomes|pedra muito leve, cheia de buraquinhos, que se forma quando a lava esfria cheia de gás]] e cinza, e o dia ficou escuro.', cam: [14.45, 40.75, 360], at: [14.485, 40.749], s: 'r' },
+   { t: 'A chuva de pedras durou umas 18 horas. A camada passou de 2,5 metros, e muitos telhados desabaram com o peso.', at: [14.485, 40.749], s: 'r' },
+   { np: 1, t: 'Muita gente fugiu nessas horas, e os pesquisadores acham que a maioria dos moradores escapou. Outros se abrigaram dentro de casa, esperaram passar ou voltaram para buscar coisas.', at: [14.485, 40.749], s: 'r', img: { i: 0 } },
+   { t: 'Ninguém sabia o que era aquilo nem o que viria depois. Não havia aviso, nem plano de fuga.', at: [14.485, 40.749], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/pompeia/briullov.jpg', fr: 'quadro', tl: 'O último dia de Pompeia, imaginado', c: 'Quadro do russo Karl Briullov, que visitou Pompeia em 1828. É uma cena imaginada, com raios, fogo e templos caindo; não mostra como foi de verdade.', a: 'Karl Briullov, _O último dia de Pompeia_, 1830–1833 · Museu Russo, São Petersburgo · domínio público, via Wikimedia Commons' }],
+  cam: [14.45, 40.75, 360],
+  zones: [{ c: [14.57, 40.69], r: .11, n: 'Onde caiu mais pedra-pomes (aproximado)' }],
+  marks: [{ p: [14.426, 40.821], n: 'Vesúvio', k: 'volcano', at: 't' }]
+ },
+ {
+  tt: 79.82, y: '1º e 2º dias', t: 'O almirante vai ao vulcão', nopin: 1,
+  beats: [
+   { t: 'Plínio, o Velho, quis ver a nuvem de perto. Então chegou um recado de Rectina, uma mulher cuja casa ficava ao pé da montanha, pedindo socorro.', cam: [14.3, 40.77, 260], at: [14.083, 40.785], s: 'r' },
+   { t: 'Ele mandou sair os [[quadrirremes|grandes navios de guerra movidos a remo, com fileiras de remadores]] para salvar gente na costa. Perto de Herculano, a chuva de pedras e o mar raso impediram o desembarque.', at: [14.3, 40.785], s: 'b' },
+   { np: 1, t: 'Seguiu então para Estábia, ao sul, à casa de um amigo, Pomponiano. Ali passaram a noite. Para sair, amarraram almofadas na cabeça, contra as pedras que caíam.', at: [14.48, 40.703], s: 'r' },
+   { t: 'No dia seguinte, na praia, Plínio, o Velho, caiu e morreu. Pode ter sido pelos gases ou por um problema de saúde; não se sabe. O corpo foi achado dois dias depois.', at: [14.48, 40.703], s: 'r' }
+  ],
+  cam: [14.3, 40.77, 260],
+  lines: [{ k: 'r', n: 'Barcos de Plínio, o Velho', v: 'nau', at: .5, b: 1, p: PLVE }],
+  zones: [{ c: [14.57, 40.69], r: .11, n: 'Chuva de pedra-pomes' }],
+  marks: [{ p: [14.426, 40.821], n: 'Vesúvio', k: 'volcano', at: 't' }, { p: [14.083, 40.785], n: 'Miseno', k: 'city', at: 'l' }, { p: [14.348, 40.806], n: 'Herculano', k: 'city', at: 'l', b: 1 }, { p: [14.48, 40.703], n: 'Estábia', k: 'city', at: 'r', b: 2 }]
+ },
+ {
+  tt: 79.83, y: '2º dia, madrugada', t: 'Herculano, de noite', nopin: 1,
+  beats: [
+   { t: 'De madrugada, a coluna da erupção começou a desabar. Desceram pela montanha as [[nuvens ardentes|avalanches de gás muito quente, cinza e pedras que descem um vulcão a mais de 100 km/h]].', cam: [14.39, 40.81, 700], at: [14.426, 40.821], s: 'r' },
+   { t: 'A primeira cidade atingida foi Herculano, mais perto da montanha. Centenas de pessoas tinham se juntado na praia e nos galpões de barcos, esperando socorro pelo mar.', at: [14.348, 40.806], s: 'l', img: { i: 0 } },
+   { np: 1, t: 'O calor matou quase na hora. A partir de 1980, os arqueólogos acharam ali uns 300 esqueletos: homens, mulheres, crianças, gente livre e escravizada, muitos juntos uns dos outros.', at: [14.348, 40.806], s: 'l' },
+   { t: 'Não tiveram escolha: o socorro não chegou, e não havia para onde correr.', at: [14.348, 40.806], s: 'l', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/pompeia/herculano.jpg', fr: 'foto', tl: 'Os galpões de Herculano', c: 'Esqueletos de moradores que se abrigaram nos galpões de barcos da praia de Herculano. Ficaram como foram encontrados pelos arqueólogos.', a: 'Ad Meskens, 2019 · CC BY-SA 4.0, via Wikimedia Commons' }],
+  cam: [14.39, 40.81, 700],
+  lines: [{ k: 's', n: 'Nuvem ardente', p: [[14.426, 40.821], [14.39, 40.815], [14.352, 40.806]] }],
+  marks: [{ p: [14.426, 40.821], n: 'Vesúvio', k: 'volcano', at: 't' }, { p: [14.348, 40.806], n: 'Herculano', k: 'town', at: 'l' }]
+ },
+ {
+  tt: 79.84, y: '2º dia, manhã', t: 'A manhã em Pompeia',
+  beats: [
+   { t: 'De manhã, por volta das 7h ou 8h, as nuvens ardentes chegaram a Pompeia. Quem ainda estava ali morreu em minutos, pelo calor e pela falta de ar.', cam: [14.45, 40.78, 520], at: [14.485, 40.749], s: 'r' },
+   { t: 'Até hoje foram achados uns 1.150 corpos na cidade. Como parte dela ainda não foi escavada, o total de mortos não se sabe.', at: [14.485, 40.749], s: 'r' },
+   { np: 1, t: 'Num pomar perto de um dos portões, treze pessoas morreram juntas, tentando sair da cidade. Entre elas havia crianças.', at: [14.485, 40.749], s: 'r', img: { i: 0 } },
+   { t: 'Do outro lado da baía, Plínio, o Jovem, e a mãe fugiram a pé no meio de uma multidão, numa escuridão total, e sobreviveram. Ele escreveu que muitos achavam que era o fim do mundo.', cam: [14.3, 40.77, 260], at: [14.083, 40.785], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/pompeia/fugitivos.jpg', fr: 'foto', tl: 'O Jardim dos Fugitivos', c: 'Moldes de vítimas no chamado Jardim dos Fugitivos, perto do portão de Nocera, em Pompeia.', a: 'Lancevortex · CC BY-SA 3.0, via Wikimedia Commons' }],
+  cam: [14.45, 40.78, 520],
+  lines: [{ k: 's', n: 'Nuvem ardente', p: [[14.426, 40.821], [14.455, 40.79], [14.48, 40.755]] }],
+  marks: [{ p: [14.426, 40.821], n: 'Vesúvio', k: 'volcano', at: 't' }, { p: [14.083, 40.785], n: 'Miseno', k: 'city', at: 'l', b: 3 }]
+ },
+ {
+  tt: [1738, 2024], y: '1738–2024', t: 'Moldes de gesso',
+  beats: [
+   { t: 'As cidades ficaram enterradas por quase 1.700 anos. Em 1738, o rei de Nápoles mandou escavar Herculano; em 1748, Pompeia. Uma inscrição achada em 1763 confirmou o nome da cidade.', cam: [14.45, 40.77, 420], at: [14.485, 40.749], s: 'r' },
+   { t: 'No começo, os escavadores procuravam estátuas e pinturas para os palácios e museus. Muita coisa foi tirada do lugar.', at: [14.485, 40.749], s: 'r' },
+   { np: 1, t: 'Em 1863, o arqueólogo Giuseppe Fiorelli notou que os corpos tinham apodrecido dentro das cinzas endurecidas, deixando buracos. Ele mandou encher esses buracos com gesso líquido.', at: [14.485, 40.749], s: 'r', img: { i: 0 } },
+   { t: 'Assim surgiram os moldes, com a forma exata das pessoas no último momento.', at: [14.485, 40.749], s: 'r', img: { i: 1 } },
+   { np: 1, t: 'Em 2024, um estudo de DNA mostrou que algumas histórias contadas sobre os moldes estavam erradas: quem se achava ser a mãe de uma criança era um homem sem parentesco com ela.', at: [14.485, 40.749], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/pompeia/fiorelli.jpg', fr: 'foto', tl: 'Giuseppe Fiorelli', c: 'O arqueólogo italiano Giuseppe Fiorelli, que dirigiu as escavações de Pompeia e criou a técnica dos moldes de gesso.', a: 'Autor desconhecido, século XIX · domínio público, via Wikimedia Commons' }, { f: 'img/pompeia/sommer.jpg', fr: 'foto', tl: 'Um molde, fotografado no século XIX', c: 'Molde de uma vítima achada em 1868, num cartão para ver em 3D, com duas fotos quase iguais lado a lado.', a: 'Giorgio Sommer, c. 1868–1870 · domínio público, via Wikimedia Commons' }],
+  cam: [14.45, 40.77, 420],
+  marks: [{ p: [14.426, 40.821], n: 'Vesúvio', k: 'volcano', at: 't' }, { p: [14.348, 40.806], n: 'Herculano', k: 'city', at: 'l' }]
+ },
+ {
+  kind: 'epi', y: '79–hoje', t: 'O vulcão continua lá',
+  beats: [
+   { t: 'O Vesúvio entrou em erupção muitas outras vezes. A última foi em março de 1944, durante a Segunda Guerra Mundial: a lava destruiu vilas e danificou aviões dos Aliados num aeroporto perto dali.', cam: [14.3, 40.77, 260], at: [14.426, 40.821], s: 'r', img: { i: 0 } },
+   { t: 'Hoje, mais de meio milhão de pessoas vivem na zona mais perigosa em volta dele. Cientistas vigiam a montanha dia e noite, e a Itália tem um plano para retirar essa gente se ela der sinais de erupção.', at: [14.426, 40.821], s: 'r', img: { off: 1 } },
+   { ask: 1, cam: [14.45, 40.77, 420] },
+   { np: 1, t: 'Pompeia ficou guardada porque metros de pedra-pomes e cinza a cobriram em menos de um dia e a lacraram. Casas, pães, pinturas e até a forma dos corpos ficaram ali.', at: [14.485, 40.749], s: 'r' },
+   { t: 'E muitos não fugiram porque ninguém sabia que a montanha era um vulcão nem o que aconteceria. A chuva de pedras parecia algo de que se podia escapar dentro de casa; as nuvens ardentes vieram horas depois, rápidas demais. E nem todos podiam escolher: escravizados, doentes e crianças dependiam de outros.', at: [14.485, 40.749], s: 'r' }
+  ],
+  img: [{ f: 'img/pompeia/1944.jpg', fr: 'foto', tl: 'O Vesúvio em 1944', c: 'A erupção de março de 1944, vista de Nápoles. A foto foi feita por um militar americano durante a Segunda Guerra Mundial.', a: 'Melvin C. Shaffer, 1944 · DeGolyer Library, Southern Methodist University · sem restrições conhecidas, via Wikimedia Commons' }],
+  quiz: [
+   { q: 'Por que os moradores não fugiram logo que a montanha começou a tremer?', o: ['Porque tremores eram comuns na região e ninguém sabia que o Vesúvio era um vulcão', 'Porque o imperador proibiu a saída', 'Porque já sabiam a hora exata da erupção'], a: 0, e: 'O Vesúvio não entrava em erupção havia séculos. Plínio, o Jovem, conta que os tremores não assustaram muito, porque eram comuns.' },
+   { q: 'O que matou quem ainda estava em Pompeia na manhã do segundo dia?', o: ['A lava que escorreu devagar pelas ruas', 'As nuvens ardentes, de gás muito quente e cinza, que desceram rápido a montanha', 'Uma onda gigante vinda do mar'], a: 1, e: 'As nuvens ardentes chegaram a mais de 100 km/h. Quem estava na cidade morreu em minutos, pelo calor e pela falta de ar.' },
+   { q: 'Por que Pompeia ficou tão bem guardada?', o: ['Porque os romanos a abandonaram antes da erupção', 'Porque foi coberta por um lago', 'Porque metros de pedra-pomes e cinza a cobriram em menos de um dia e a lacraram'], a: 2, e: 'A camada de pedra-pomes e cinza lacrou a cidade, e ela ficou enterrada até as escavações começarem em 1748.' }
+  ],
+  cam: [14.3, 40.77, 260],
+  zones: [{ c: [14.426, 40.821], r: .12, k: 'r', n: 'Zona de maior perigo (aproximada)', b: 1, out: 2 }],
+  marks: [{ p: [14.426, 40.821], n: 'Vesúvio', k: 'volcano', at: 't' }, { p: [14.25, 40.84], n: 'Nápoles', k: 'city', at: 't' }, { p: [14.348, 40.806], n: 'Herculano', k: 'city', at: 'l' }]
+ }
+ ]
 }
 ];
 
@@ -2281,8 +2431,6 @@ window.STORIES_SOON = [
    lead: 'Os reis do Egito quiseram juntar todos os livros do mundo numa só cidade. Ali se mediu o tamanho da Terra. E o fim da biblioteca não foi um incêndio só.' },
  { id: 'anibal', group: 'Mundo', y0: -218, title: 'Aníbal e os elefantes nos Alpes', period: '218–202 a.C.', place: 'Da Espanha à Itália', at: [5, 42], zoom: 700, route: [[[-0.98, 37.6], [0.6, 40.7], [3.0, 42.5], [4.8, 44.0], [6.9, 45.2], [7.7, 45.1], [9.2, 45.0], [12.0, 43.2], [16.1, 41.3]]],
    lead: 'Para atacar Roma por onde ninguém esperava, um general de Cartago atravessou os Pireneus e os Alpes com um exército e dezenas de elefantes de guerra.' },
- { id: 'pompeia', group: 'Mundo', y0: 79, title: 'Pompeia: a cidade que o vulcão guardou', period: '62–79 d.C.', place: 'Baía de Nápoles', at: [14.48, 40.75], zoom: 3000,
-   lead: 'Em 79 d.C., o Vesúvio enterrou Pompeia em cinzas. Um jovem do outro lado da baía escreveu o que viu, e a cidade ficou parada no tempo por quase 1.700 anos.' },
  { id: 'vikings', group: 'Mundo', y0: 1000, title: 'Vikings na América', period: 'c. 985–1021', place: 'Da Noruega à Terra Nova', at: [-30, 60], zoom: 300, route: [[[5.3, 60.4], [-7, 62], [-21.9, 64.1], [-45.5, 61.2], [-61, 57], [-55.5, 51.6]]],
    lead: 'Quinhentos anos antes de Colombo, navegadores nórdicos foram da Islândia à Groenlândia e chegaram à América. Uma madeira cortada em 1021 prova a data.' },
  { id: 'mongois', group: 'Mundo', y0: 1206, title: 'Gêngis Khan e o império mongol', period: '1206–1279', place: 'Da Mongólia à Europa', at: [80, 45], zoom: 180,

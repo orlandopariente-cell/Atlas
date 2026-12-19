@@ -682,7 +682,10 @@ const grat=d3.geoGraticule10();
 const tissot=[];for(let la=-60;la<=60;la+=30)for(let lo=-180;lo<180;lo+=30)tissot.push(d3.geoCircle().center([lo,la]).radius(5)());
 const STARS=(()=>{const r=rng(42),a=[];for(let i=0;i<420;i++)a.push([r(),r(),r()<.08?1.6:r()*.9+.3,.25+r()*.75]);return a})();
 let VIS=()=>true;
-const geo=f=>(S.k>2.2&&f.g50)||f;
+// contorno 1:10 milhões de alguns países (countries10.json), carregado só quando a câmera chega bem perto
+const G10K=50;let L10=null;
+function load10(){L10=fetch('countries10.json').then(r=>r.json()).then(o=>{for(const id in o)if(byId[id])byId[id].g10={type:'Feature',properties:byId[id].properties,geometry:o[id]};req()}).catch(()=>{})}
+const geo=f=>{if(S.k>G10K){if(!L10)load10();if(f.g10)return f.g10}return (S.k>2.2&&f.g50)||f};
 function draw(){
  setup();
  const st=STYLES[sty()];
@@ -1269,7 +1272,7 @@ function arrowHead(a,ang,col){
 }
 // map pins ("broches"): a teardrop whose tip touches the place, with an icon for the kind of place
 const PINS={town:{r:15,bg:'#ff5a36',fg:'#fff',ln:'#fff'},star:{r:13,bg:'#ff5a36',fg:'#fff',ln:'#fff'},battle:{r:12,bg:'#1f3b57',fg:'#fff',ln:'#fff'},church:{r:11,bg:'#fff',fg:'#1f3b57',ln:'#1f3b57'},
- cap:{r:11,bg:'#1f3b57',fg:'#fff',ln:'#fff'},city:{r:9,bg:'#fff',fg:'#1f3b57',ln:'#1f3b57'}};
+ cap:{r:11,bg:'#1f3b57',fg:'#fff',ln:'#fff'},volcano:{r:13,bg:'#8a3b12',fg:'#fff',ln:'#fff'},city:{r:9,bg:'#fff',fg:'#1f3b57',ln:'#1f3b57'}};
 function pinShape(g,x,y,k,sc=1){
  const P=PINS[k]||PINS.city,r=P.r*sc,d=r+10*sc,hy=y-d,th=Math.acos(r/d);
  g.save();
@@ -1286,6 +1289,8 @@ function pinShape(g,x,y,k,sc=1){
   const poly=pts=>{g.beginPath();pts.forEach((q,i)=>{const [px,py]=L(q[0],q[1]);i?g.lineTo(px,py):g.moveTo(px,py)});g.closePath();g.fill()};
   poly([[-9,7],[-9,1],[-5.5,-2.5],[-2,1],[-2,7]]);poly([[2,7],[2,2],[5.5,-1.5],[9,2],[9,7]]);poly([[-2.2,7],[-2.2,-3],[0,-5.5],[2.2,-3],[2.2,7]]);
   g.beginPath();const [c0x,c0y]=L(0,-11),[c1x,c1y]=L(0,-5.5),[h0x,h0y]=L(-2.2,-8.6),[h1x,h1y]=L(2.2,-8.6);g.moveTo(c0x,c0y);g.lineTo(c1x,c1y);g.moveTo(h0x,h0y);g.lineTo(h1x,h1y);g.stroke()}
+ else if(k==='volcano'){g.beginPath();g.moveTo(x-u*.62,hy+u*.45);g.lineTo(x-u*.16,hy-u*.22);g.lineTo(x+u*.16,hy-u*.22);g.lineTo(x+u*.62,hy+u*.45);g.closePath();g.fill();
+  g.lineWidth=1.6*sc;g.beginPath();g.moveTo(x,hy-u*.3);g.quadraticCurveTo(x-u*.22,hy-u*.5,x,hy-u*.68);g.quadraticCurveTo(x+u*.22,hy-u*.84,x+u*.04,hy-u*.98);g.stroke()}
  else if(k==='cap'){g.lineWidth=1.8*sc;g.beginPath();g.arc(x,hy,u*.5,0,7);g.stroke();g.beginPath();g.arc(x,hy,u*.2,0,7);g.fill()}
  else{g.beginPath();g.arc(x,hy,u*.36,0,7);g.fill()}
  g.restore();return {hy,r};
@@ -2230,7 +2235,7 @@ const IC_CHEV='<svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
  IC_GLOBE='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>',
  IC_TARGET='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>';
 // a janela inicial é um menu
-const APP_VER='28',APP_DATE='dezembro de 2026';
+const APP_VER='29',APP_DATE='dezembro de 2026';
 const IC_RULER='<svg class="i" viewBox="0 0 24 24"><path d="M3 16.5 16.5 3 21 7.5 7.5 21z"/><path d="m7 12.5 2 2M9.8 9.7l2.6 2.6M12.6 6.9l2 2"/></svg>',
  IC_BR='<svg class="i" viewBox="0 0 24 24"><path d="M4 9.5 9 4l6 1.5 5 4.5-2 6-6.5 4.5L6 17z"/><path d="M9 4.2 11 11l-5 6M11 11l7.8-1M11 11l1.5 9.4"/></svg>',
  IC_PAL='<svg class="i" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.1" fill="currentColor"/><circle cx="10" cy="7.5" r="1.1" fill="currentColor"/><circle cx="14.6" cy="7.5" r="1.1" fill="currentColor"/></svg>';
