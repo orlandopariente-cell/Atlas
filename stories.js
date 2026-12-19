@@ -39,6 +39,24 @@ const PT = b => ({ id: 'PRT', k: 's', b }), CA = b => ({ id: 'ESP', k: 'r', b })
 
 const RAPOSO = { k: 's', v: 'canoa', n: 'Raposo Tavares, 1648–1651', np: [-60.5, -9.5], p: [[-46.63, -23.55], [-49.5, -22.0], [-51.4, -20.67], [-54.0, -21.6], [-57.6, -21.5], [-60.5, -19.5], [-63.2, -17.8], [-64.9, -14.8], [-65.3, -11.0], [-64.4, -9.3], [-63.9, -8.76], [-61.0, -5.5], [-58.8, -3.4], [-55.0, -2.2], [-51.65, -1.4]] };
 
+// Napoleão na Rússia: cidades do gráfico de Minard. A volta corre um pouco ao sul da ida, como no gráfico.
+const NADV = [[23.9, 54.9], [25.28, 54.69], [26.6, 55.0], [27.69, 55.14], [29.0, 55.3], [30.2, 55.19], [31.1, 54.95], [32.05, 54.78], [33.29, 54.92], [34.3, 55.21], [35.0, 55.55], [35.82, 55.52], [36.03, 55.5], [36.9, 55.65], [37.62, 55.75]];
+const NRET = [[37.62, 55.75], [37.0, 55.35], [36.47, 55.01], [36.1, 55.25], [36.03, 55.4], [35.0, 55.42], [34.3, 55.08], [33.29, 54.8], [32.05, 54.66], [31.43, 54.5], [30.42, 54.45], [29.27, 54.28], [28.36, 54.32], [27.6, 54.35], [26.85, 54.31], [26.4, 54.48], [25.28, 54.58], [23.9, 54.82]];
+
+// A primeira volta ao mundo: a ida da frota (MIDA) e a volta da Victoria (MVOL), pelos lugares do diário de Pigafetta.
+const MIDA = [[-6.35, 36.78], [-16.5, 28.3], [-20, 15], [-28, 0], [-36, -12], [-43.17, -22.9], [-56.5, -35], [-63, -41], [-67.72, -49.3], [-68.2, -51.5], [-68.35, -52.33], [-69.5, -52.5], [-70.2, -52.7], [-70.9, -53.15], [-71.3, -53.9], [-72.2, -53.6], [-73.2, -53.1], [-75, -52.6],
+ [-77, -40], [-90, -30], [-115, -20], [-138.8, -14.8], [-160, -8], [-178, 4], [144.75, 13.45], [125.72, 10.73], [125.07, 9.93], [123.9, 10.3], [124.2, 9.75], [121.5, 8.6], [118.7, 9.6], [114.94, 4.89], [119.5, 5.8], [124.5, 6.2], [125.5, 3.6], [127.4, 0.68]];
+const MVOL = [[127.4, 0.68], [126.5, -3.5], [124.3, -9.4], [110, -20], [80, -35], [50, -40], [18.47, -35.2], [5, -22], [-12, -2], [-23.7, 14.6], [-30, 26], [-25, 36], [-12, 37.2], [-6.35, 36.78]];
+
+// O Titanic: Southampton, Cherbourg, Queenstown e a "rota do sul" até o lugar do naufrágio.
+const TIDA = [[-1.4, 50.9], [-1.3, 50.6], [-1.5, 50.2], [-1.62, 49.67], [-3.5, 49.6], [-5.8, 50.0], [-7.0, 51.0], [-8.25, 51.79], [-8.5, 51.55], [-9.6, 51.35], [-25, 47.5], [-47, 42], [-49, 41.8], [-49.95, 41.73]];
+
+// Alexandre: a ida (AIDA) e a volta (AVOL) pelas cidades e batalhas citadas por Arriano.
+const AIDA = [[22.52, 40.76], [23.85, 40.82], [25.5, 40.8], [26.4, 40.2], [27.3, 40.2], [28.03, 38.49], [27.28, 37.53], [27.42, 37.04], [30.7, 36.9], [31.99, 39.65], [32.85, 39.93], [34.9, 36.92], [36.2, 36.84],
+ [36.1, 35.5], [35.2, 33.27], [34.45, 31.5], [32.3, 31.0], [31.25, 29.85], [29.92, 31.2], [32.3, 31.0], [34.45, 31.5], [35.2, 33.27], [36.3, 33.5], [38.4, 35.95], [41.0, 36.9], [43.45, 36.36], [44.0, 36.19], [44.42, 32.54], [48.25, 32.19],
+ [52.89, 29.93], [48.5, 34.8], [52.0, 35.6], [54.3, 36.17], [62.2, 34.35], [62.1, 32.37], [65.7, 31.6], [69.2, 34.5], [66.9, 36.76], [66.97, 39.65], [69.62, 40.28], [66.9, 36.76], [69.2, 34.6], [71.5, 34.0], [72.8, 33.75], [73.73, 32.93], [75.3, 31.5]];
+const AVOL = [[75.3, 31.5], [73.73, 32.93], [72.1, 31.2], [71.0, 29.4], [69.0, 27.5], [68.4, 25.4], [66.5, 25.5], [63.5, 25.3], [60.6, 27.2], [57.0, 29.5], [52.89, 29.93], [48.25, 32.19], [44.42, 32.54]];
+
 window.STORIES = [
 /* Tordesilhas: a linha do tratado aparece em vários capítulos com a mesma definição (TL), assim ela fica na tela entre eles.
    Este conto tem roteiro para o modo filme (beats): cada beat é um trecho narrado, com câmera, âncora e elementos. */
@@ -1582,6 +1600,650 @@ window.STORIES = [
   marks: [{ p: [31.24, 30.04], n: 'Cairo, 1964', k: 'star', at: 'r', b: 1 }]
  }
  ]
+},
+/* Napoleão na Rússia: a ida (r) e a volta (s) seguem as cidades do gráfico de Minard; a volta corre um pouco ao sul da ida, como no gráfico. */
+{
+ id: 'napoleao', cover: 'img/capas/napoleao.jpg', thumb: 'img/capas/napoleao-p.jpg', group: 'Mundo', y0: 1812,
+ som: ['misterio', 'calmo', 'viagem', 'tenso', 'epico', 'triste', 'tenso', 'tenso', 'triste', 'calmo'],
+ title: 'Napoleão na Rússia',
+ period: '1806–1815',
+ place: 'Do rio Neman a Moscou',
+ lead: 'Em 1812, o maior exército que a Europa já tinha reunido entrou na Rússia. Seis meses depois, voltaram poucos milhares. Um gráfico de 1869 conta essa tragédia numa única imagem.',
+ ask: 'Como o maior exército que a Europa já tinha reunido encolheu de 422 mil para uns 10 mil homens em seis meses?',
+ pin: { p: [37.62, 55.75], n: 'Moscou' },
+ legend: { r: 'Ida (avanço)', s: 'Volta (retirada)', m: 'Trajeto' },
+ lay: ['rios'],
+ sources: 'Charles Joseph Minard, _Carte figurative des pertes successives en hommes de l’Armée française dans la campagne de Russie 1812–1813_ (1869); Adam Zamoyski, _1812: Napoleon’s Fatal March on Moscow_ (2004); Dominic Lieven, _Russia Against Napoleon_ (2009); Edward Tufte, _The Visual Display of Quantitative Information_ (1983); Christian Wilhelm von Faber du Faur, desenhos da campanha (1812), publicados em _Blätter aus meinem Portefeuille_ (1831–1843).',
+ steps: [
+ {
+  kind: 'intro', y: 'hoje', t: 'Uma faixa que fica fina',
+  beats: [
+   { t: 'Em 1869, um engenheiro francês aposentado, Charles Minard, de 88 anos, desenhou um gráfico sobre uma guerra que tinha acontecido quando ele era jovem.', cam: [31, 55.2, 18], at: [30.5, 56.3], s: 't', img: { i: 0 } },
+   { t: 'A faixa clara é um exército marchando da fronteira da Rússia até Moscou. A faixa escura é o mesmo exército voltando. A largura mostra quantos homens restavam.', at: [24.5, 55.6], s: 'tr' },
+   { np: 1, t: 'Pelos números de Minard, eram 422 mil na partida. Voltaram uns 10 mil: menos de três em cada cem.', at: [37.62, 55.75], s: 'tl' },
+   { t: 'O exército era de Napoleão Bonaparte, imperador da França. A ida e a volta duraram menos de seis meses, em 1812.', at: [23.9, 54.9], s: 'tr' },
+   { ask: 1 }
+  ],
+  img: [{ f: 'img/napoleao/minard.jpg', fr: 'doc', tl: 'O gráfico de Minard, 1869', c: 'A faixa bege é o exército indo, da fronteira (à esquerda) até Moscou (à direita); a preta, o exército voltando. Cada milímetro de largura valia 10 mil homens. Embaixo, a temperatura da volta. O especialista em gráficos Edward Tufte escreveu que talvez seja o melhor gráfico estatístico já desenhado.', a: 'Charles Joseph Minard, _Carte figurative des pertes successives en hommes de l’Armée française dans la campagne de Russie 1812–1813_, publicada em 20 de novembro de 1869 · domínio público, via Wikimedia Commons' }],
+  cam: [31, 55.2, 18],
+  lines: [{ k: 'r', n: 'Ida, jun.–set. 1812', b: 1, at: .35, p: NADV }, { k: 's', n: 'Volta, out.–dez. 1812', b: 1, at: .62, p: NRET }],
+  marks: [{ p: [23.9, 54.9], n: 'Kovno', k: 'city', at: 'l', b: 1 }]
+ },
+ {
+  tt: [1806, 1810.99], y: '1806–1810', t: 'Um bloqueio contra uma ilha', nopin: 1,
+  beats: [
+   { t: 'No começo do século XIX, Napoleão, um general que tinha se coroado imperador da França em 1804, dominava quase toda a Europa.', cam: [12, 49, 2.9], at: [2.35, 48.86], s: 'l', img: { i: 0 } },
+   { t: 'Só não conseguia vencer o Reino Unido, protegido pelo mar e pela marinha mais forte do mundo.', at: [-1.5, 53.5], s: 'l' },
+   { np: 1, t: 'Então, em 1806, tentou vencê-lo pelo bolso: proibiu a Europa sob seu controle e seus aliados de comprar e vender com os britânicos. Foi o [[Bloqueio Continental|a proibição, decretada por Napoleão em 1806, de todo comércio da Europa com o Reino Unido]].', at: [10, 51], s: 'r', img: { off: 1 } },
+   { t: 'Portugal, velho aliado dos britânicos, não obedeceu. Em 1807, tropas francesas invadiram o país, e a família real portuguesa fugiu de navio para o Brasil.', cam: [-22, 14, 1.25], at: [-9.14, 38.72], s: 'r', img: { i: 1, at: [-30, 0], s: 'r' } },
+   { np: 1, t: 'A Rússia tinha aderido ao bloqueio em 1807. Mas os russos vendiam trigo e madeira aos britânicos e perdiam dinheiro sem eles. No fim de 1810, o [[czar|título do imperador da Rússia]] Alexandre I voltou a abrir os portos russos a navios de outros países.', cam: [16, 52, 2.6], at: [30.32, 59.94], s: 'r', img: { i: 2 } },
+   { t: 'Para Napoleão, era uma traição. E ele decidiu obrigar a Rússia, pela força, a voltar ao bloqueio.', at: [24, 55], s: 'l' }
+  ],
+  img: [{ f: 'img/napoleao/napoleao.jpg', fr: 'quadro', tl: 'Napoleão, 1812', c: 'Napoleão Bonaparte, imperador da França, em seu gabinete de trabalho no palácio das Tulherias, em Paris. O relógio marca quatro e treze da madrugada: o pintor quis mostrá-lo como alguém que trabalha a noite toda. Pintado em 1812, o ano da campanha da Rússia.', a: 'Jacques-Louis David, _O imperador Napoleão em seu gabinete nas Tulherias_, 1812 · National Gallery of Art, Washington · domínio público, via Wikimedia Commons' },
+   { f: 'img/napoleao/corte.jpg', fr: 'quadro', tl: 'A corte parte para o Brasil', c: 'O príncipe regente dom João e a família real portuguesa embarcam em Lisboa, no fim de novembro de 1807, enquanto as tropas francesas se aproximam. Chegaram ao Brasil no começo de 1808. Gravura publicada em Londres em 1812.', a: 'Henri L’Évêque (desenho) e Francesco Bartolozzi (gravura), _Departure of H.R.H. the Prince Regent of Portugal for the Brazils_, em _Campaigns of the British Army in Portugal_, Londres, 1812 · domínio público, via Wikimedia Commons' },
+   { f: 'img/napoleao/alexandre.jpg', fr: 'quadro', tl: 'O czar Alexandre I', c: 'Alexandre I, imperador da Rússia de 1801 a 1825. Retrato pintado em 1826, um ano depois da morte dele.', a: 'George Dawe, _Retrato de Alexandre I_, 1826 · Palácio de Peterhof · domínio público, via Wikimedia Commons' }],
+  cam: [12, 49, 2.9],
+  hl: [{ id: 'FRA', k: 'r' }, { id: 'GBR', k: 's', b: 1 }, { id: 'PRT', k: 'o', b: 3 }, { id: 'RUS', k: 'o', b: 4 }],
+  lines: [{ k: 'm', n: 'A corte para o Brasil, 1807–1808', v: 'nau', b: 3, at: .5, p: [[-9.3, 38.6], [-17, 30], [-26, 10], [-33, -6], [-38.5, -12.97], [-43.17, -22.9]] }],
+  marks: [{ p: [2.35, 48.86], n: 'Paris', k: 'cap', at: 'r' }, { p: [-0.13, 51.5], n: 'Londres', k: 'cap', at: 'l', b: 1 }, { p: [-9.14, 38.72], n: 'Lisboa', k: 'cap', at: 'l', b: 3 },
+   { p: [-43.17, -22.9], n: 'Rio de Janeiro', k: 'city', at: 'r', b: 3 }, { p: [30.32, 59.94], n: 'São Petersburgo', k: 'cap', at: 'r', b: 4 }]
+ },
+ {
+  tt: 1812.48, y: '24 jun. 1812', t: 'Um exército de muitos povos',
+  beats: [
+   { t: '24 de junho de 1812. Perto da cidade de Kovno, na atual Lituânia, soldados começaram a cruzar o rio Neman, a fronteira da Rússia, por pontes montadas para a ocasião.', cam: [26.4, 55, 19], at: [23.9, 54.9], s: 'b', img: { i: 0, at: [23.9, 54.9], s: 'tl' } },
+   { t: 'Era a [[Grande Armée|o “Grande Exército”, nome do exército de Napoleão]]. Os números variam: Minard contou 422 mil homens; outros historiadores falam em uns 450 mil só nessa primeira leva.', at: [25, 54.2], s: 'b' },
+   { np: 1, t: 'Menos da metade era francesa. Havia poloneses, alemães, italianos, austríacos e soldados de muitos outros povos que o império dominava ou tinha como aliados. Muitos não tinham escolhido estar ali.', at: [23, 53.4], s: 'b' },
+   { np: 1, t: 'O plano de Napoleão era vencer depressa: derrotar o exército russo numa grande batalha perto da fronteira e forçar o czar a assinar a paz.', at: [25.28, 54.69], s: 'r', img: { off: 1 } },
+   { t: 'Só que um exército desse tamanho precisava de toneladas de comida por dia, e as carroças de mantimentos não acompanhavam a marcha. E os russos não quiseram lutar.', at: [26.5, 55.4], s: 'tr' }
+  ],
+  img: [{ f: 'img/napoleao/niemen.jpg', fr: 'figurinha', tl: 'Na margem do Neman, 25 jun. 1812', c: 'Soldados na margem do Neman, no dia seguinte ao começo da travessia. O autor, Christian Wilhelm von Faber du Faur, era oficial de artilharia do reino de Württemberg, aliado de Napoleão, e desenhou o que viu durante a campanha. Os desenhos viraram gravuras entre 1831 e 1843.', a: 'Christian Wilhelm von Faber du Faur, _Aux bords du Niémen, le 25 juin 1812_ (desenho de 1812, gravura de 1831–1843; reprodução de 1895) · domínio público, via Wikimedia Commons' }],
+  cam: [26.4, 55, 19],
+  lines: [{ k: 'r', n: 'Ida', v: 'tropa', b: 3, at: .6, p: NADV.slice(0, 2) }],
+  marks: [{ p: [23.9, 54.9], n: 'Kovno', k: 'city', at: 'l' }, { p: [25.28, 54.69], n: 'Vilna', k: 'city', at: 'b', b: 3 }]
+ },
+ {
+  tt: [1812.5, 1812.63], y: 'jul.–ago. 1812', t: 'Um inimigo que recua',
+  beats: [
+   { t: 'Os russos recuaram para o leste, sem aceitar a grande batalha que Napoleão queria. A Grande Armée foi atrás deles.', cam: [28.8, 55, 30], at: [27.69, 55.14], s: 't' },
+   { t: 'Pelo caminho, os russos queimavam plantações, armazéns e aldeias, para que os invasores não achassem o que comer. É a [[terra arrasada|tática de destruir tudo o que possa servir ao inimigo antes de recuar]].', at: [29.2, 54.6], s: 'b' },
+   { np: 1, t: 'Era verão, com calor forte e poeira. Os soldados bebiam água suja, e a [[disenteria|infecção do intestino, com diarreia forte, causada por água e comida contaminadas]] e o [[tifo|doença transmitida por piolhos, comum em exércitos amontoados e sem banho]] se espalharam. Milhares de cavalos morreram por falta de pasto.', at: [26.5, 54.4], s: 'b' },
+   { np: 1, t: 'Em agosto, os russos defenderam Smolensk por dois dias e depois deixaram a cidade em chamas.', at: [32.05, 54.78], s: 'b', img: { i: 0, at: [32.05, 54.78], s: 'tr' } },
+   { t: 'Pelos números de Minard, a coluna principal, que tinha 422 mil homens na fronteira, chegou a Smolensk com 145 mil. Parte tinha sido deixada para guardar o caminho; mas milhares tinham morrido de doença, fome e calor, ou desertado, e a grande batalha ainda não tinha acontecido.', at: [29, 54.3], s: 'b' }
+  ],
+  img: [{ f: 'img/napoleao/smol.jpg', fr: 'figurinha', tl: 'Smolensk, 18 ago. 1812', c: 'Artilheiros de Napoleão diante de uma torre da muralha de Smolensk, em 18 de agosto de 1812, quando a cidade já tinha sido abandonada pelos russos. Desenho de Faber du Faur, que estava lá.', a: 'Christian Wilhelm von Faber du Faur, _Smolensk, 18 de agosto de 1812_ (desenho de 1812; gravura publicada até 1857) · domínio público, via Wikimedia Commons' }],
+  cam: [28.8, 55, 30],
+  zones: [{ c: [29.4, 55.0], r: 1.2, n: 'Aldeias e campos queimados', k: 's', b: 1 }],
+  lines: [{ k: 'r', n: 'Ida', arrow: false, p: NADV.slice(0, 2) }, { k: 'r', n: 'Ida', v: 'tropa', at: .4, p: NADV.slice(1, 8) }],
+  marks: [{ p: [25.28, 54.69], n: 'Vilna', k: 'city', at: 'b' }, { p: [30.2, 55.19], n: 'Vitebsk', k: 'city', at: 't' }, { p: [32.05, 54.78], n: 'Smolensk, 16–18 ago.', k: 'battle', at: 'r', b: 3 }]
+ },
+ {
+  tt: 1812.69, y: '7 set. 1812', t: 'Borodino, o dia mais sangrento',
+  beats: [
+   { t: 'Os russos tinham um novo comandante, o velho general Mikhail Kutuzov, de 66 anos. Perto da aldeia de Borodino, a pouco mais de 100 km de Moscou, ele enfim aceitou a batalha.', cam: [35.3, 55.3, 40], at: [35.82, 55.52], s: 'b', img: { i: 0 } },
+   { np: 1, t: '7 de setembro de 1812. Cerca de 250 mil soldados lutaram durante um dia inteiro. Ao anoitecer, havia mais de 70 mil mortos e feridos, somando os dois lados: o dia mais sangrento das guerras de Napoleão.', at: [35.4, 55.1], s: 'b', img: { i: 1, at: [35.82, 55.52], s: 'tl' } },
+   { np: 1, t: 'Os russos recuaram, mas o exército deles não foi destruído. Então Kutuzov decidiu algo que chocou a Rússia: abandonar Moscou sem lutar, para salvar o que restava das tropas.', at: [37.62, 55.75], s: 'b', img: { off: 1 } },
+   { t: 'Napoleão ia entrar na maior cidade russa. Mas o que ele encontraria lá?', at: [36.7, 55.2], s: 'b' }
+  ],
+  img: [{ f: 'img/napoleao/kutuzov.jpg', fr: 'quadro', tl: 'O general Kutuzov', c: 'Mikhail Kutuzov, comandante do exército russo a partir de agosto de 1812. Retrato pintado em 1829, para a galeria de heróis da guerra no Palácio de Inverno, em São Petersburgo.', a: 'George Dawe, _Retrato de Mikhail Kutuzov_, 1829 · Museu Hermitage, São Petersburgo · domínio público, via Wikimedia Commons' },
+   { f: 'img/napoleao/boro.jpg', fr: 'figurinha', tl: 'Borodino, 7 set. 1812', c: 'O campo de batalha diante da aldeia de Semenovskoie, em Borodino: soldados, canhões e mortos no meio da fumaça. Desenho de Faber du Faur, que lutou ali.', a: 'Christian Wilhelm von Faber du Faur, _Sur le champ de bataille de la Moskowa devant Séménowskoï, le 7 septembre 1812_ (desenho de 1812, gravura de 1831–1843; reprodução de 1895) · domínio público, via Wikimedia Commons' }],
+  cam: [35.3, 55.3, 40],
+  lines: [{ k: 'r', n: 'Ida', arrow: false, p: NADV.slice(1, 8) }, { k: 'r', n: 'Ida', v: 'tropa', at: .5, p: NADV.slice(7, 12) }],
+  marks: [{ p: [32.05, 54.78], n: 'Smolensk', k: 'city', at: 'b' }, { p: [35.82, 55.52], n: 'Borodino, 7 set.', k: 'battle', at: 'l' }]
+ },
+ {
+  tt: [1812.71, 1812.8], y: 'set.–out. 1812', t: 'Moscou vazia, Moscou em chamas',
+  beats: [
+   { t: '14 de setembro de 1812. A Grande Armée entrou numa Moscou quase vazia: a maior parte dos moradores tinha fugido.', cam: [37.4, 55.6, 60], at: [37.62, 55.75], s: 'b' },
+   { t: 'Na mesma noite começaram incêndios que duraram quatro dias e destruíram boa parte da cidade, talvez três quartos dela. A explicação mais aceita é que o governador russo, Fiódor Rostopchin, mandou atear o fogo, mas isso ainda se discute.', at: [37.62, 55.75], s: 'l', img: { i: 0, at: [37.62, 55.75], s: 'tr' } },
+   { np: 1, t: 'Napoleão esperou mais de um mês no Kremlin, o palácio fortificado dos czares. Mandou propostas de paz a Alexandre I, em São Petersburgo. Nenhuma teve resposta.', cam: [34, 57.9, 20], at: [30.32, 59.94], s: 'r', img: { off: 1 } },
+   { np: 1, t: 'Sem paz e sem comida para passar o inverno tão longe de casa, em 19 de outubro ele mandou o exército voltar. Pelos números de Minard, tinham chegado a Moscou uns 100 mil homens.', cam: [37.4, 55.6, 60], at: [37.0, 55.3], s: 'b' }
+  ],
+  img: [{ f: 'img/napoleao/mosc.jpg', fr: 'quadro', tl: 'Moscou em chamas', c: 'Napoleão e suas tropas diante de Moscou em chamas, numa pintura popular do século XIX, feita em guache com pedaços de tecido colados nas chamas. Talvez fosse uma atração de feira. É uma imagem imaginada, feita décadas depois.', a: 'Autor desconhecido, _Napoleão diante de Moscou em chamas_, século XIX · Dorotheum, Viena · domínio público, via Wikimedia Commons' }],
+  cam: [37.4, 55.6, 60],
+  zones: [{ c: [37.62, 55.75], r: .14, n: 'Incêndio, 14–18 set.', town: 2, b: 1 }],
+  lines: [{ k: 'r', n: 'Ida', arrow: false, p: NADV.slice(7, 12) }, { k: 'r', n: 'Ida', v: 'tropa', at: .5, p: NADV.slice(11) }, { k: 'm', n: 'Propostas de paz', b: 2, out: 3, at: .5, p: [[37.62, 55.75], [34.5, 57.5], [30.32, 59.94]] }],
+  marks: [{ p: [35.82, 55.52], n: 'Borodino', k: 'battle', at: 'l' }, { p: [30.32, 59.94], n: 'São Petersburgo', k: 'cap', at: 'r', b: 2 }]
+ },
+ {
+  tt: [1812.81, 1812.88], y: 'out.–nov. 1812', t: 'A volta pelo caminho destruído',
+  beats: [
+   { t: 'Napoleão queria voltar pelo sul, por terras que a guerra ainda não tinha devastado. Mas, em 24 de outubro, os russos o barraram em Maloyaroslavets.', cam: [36.6, 55.3, 50], at: [36.47, 55.01], s: 'b' },
+   { t: 'Com isso, o exército teve de voltar pela mesma estrada da ida, onde já não havia quase nada para comer.', cam: [34.2, 55, 34], at: [34.3, 55.05], s: 'b' },
+   { np: 1, t: 'No começo de novembro caiu a primeira neve. Os cavalos morriam de fome e de frio, e sem eles era preciso abandonar canhões e carroças. Grupos de [[cossacos|cavaleiros das estepes do sul da Rússia, famosos pelos ataques rápidos]] atacavam quem ficava para trás.', at: [32.6, 54.4], s: 'b', img: { i: 0, at: [31.43, 54.56], s: 'tl' } },
+   { t: 'Perto de Smolensk, em 14 de novembro, Minard anotou 21 graus abaixo de zero na escala da época, a [[Réaumur|escala de temperatura usada na França no começo do século XIX; para ter graus Celsius, multiplica-se por 1,25]]: uns 26 graus negativos em Celsius.', at: [32.05, 54.6], s: 'b' }
+  ],
+  img: [{ f: 'img/napoleao/krasn.jpg', fr: 'figurinha', tl: 'Acampamento em Krasnói, 16 nov. 1812', c: 'Soldados enrolados em capotes e cobertas, num acampamento na neve perto de Krasnói, a oeste de Smolensk. Desenho de Faber du Faur, que fazia a retirada.', a: 'Christian Wilhelm von Faber du Faur, _Bivouac de Krasnoï, le 16 novembre 1812_ (desenho de 1812, gravura de 1831–1843; reprodução de 1895) · domínio público, via Wikimedia Commons' }],
+  cam: [36.6, 55.3, 50],
+  lines: [{ k: 'r', n: 'Ida', arrow: false, p: NADV }, { k: 's', n: 'Volta', v: 'tropa', at: .5, p: NRET.slice(0, 3) }, { k: 's', n: 'Volta', v: 'tropa', b: 1, at: .45, p: NRET.slice(2, 10) }],
+  marks: [{ p: [36.47, 55.01], n: 'Maloyaroslavets, 24 out.', k: 'battle', at: 'b' }, { p: [34.3, 55.21], n: 'Viazma', k: 'city', at: 't', b: 1 }, { p: [32.05, 54.78], n: 'Smolensk', k: 'city', at: 't', b: 1 }, { p: [31.43, 54.56], n: 'Krasnói', k: 'city', at: 'b', b: 2 }]
+ },
+ {
+  tt: 1812.9, y: '26–29 nov. 1812', t: 'As pontes do Berezina', nopin: 1,
+  beats: [
+   { t: 'No fim de novembro, a coluna chegou ao rio Berezina. Os russos tinham queimado a ponte da cidade de Borisov, e dois exércitos russos se aproximavam, um de cada lado.', cam: [28.6, 54.3, 50], at: [28.5, 54.23], s: 'b' },
+   { t: 'Perto da aldeia de Studianka, uns 400 [[pontoneiros|soldados especializados em construir pontes]], muitos deles holandeses, entraram na água gelada para montar duas pontes de madeira. Muitos morreram depois, de frio e exaustão.', at: [28.36, 54.32], s: 'l' },
+   { np: 1, t: 'De 26 a 29 de novembro, o que restava do exército atravessou sob ataque.', at: [28.1, 54.45], s: 'l', img: { i: 0, at: [28.36, 54.32], s: 'tr' } },
+   { t: 'Na manhã do dia 29, as pontes foram incendiadas para que os russos não as usassem. Milhares de pessoas ficaram do outro lado, entre elas feridos, doentes e civis que seguiam o exército.', at: [28.6, 54.05], s: 'b' }
+  ],
+  img: [{ f: 'img/napoleao/bere.jpg', fr: 'figurinha', tl: 'A travessia do Berezina, 28 nov. 1812', c: 'Soldados, cavalos e carroças se espremem na margem do Berezina, entre feridos e mortos, para chegar às pontes. Desenho de Faber du Faur, que atravessou ali.', a: 'Christian Wilhelm von Faber du Faur, _A travessia do Berezina, 28 de novembro de 1812_ (desenho de 1812, gravura de 1831–1834) · domínio público, via Wikimedia Commons' }],
+  cam: [28.6, 54.3, 50],
+  lines: [{ k: 's', n: 'Volta', v: 'tropa', at: .3, p: NRET.slice(9, 13) }],
+  marks: [{ p: [28.5, 54.23], n: 'Borisov', k: 'city', at: 'b' }, { p: [28.36, 54.32], n: 'Studianka: as pontes', k: 'battle', at: 'l', b: 1 }]
+ },
+ {
+  tt: 1812.95, y: 'dez. 1812', t: 'O que voltou', nopin: 1,
+  beats: [
+   { t: 'Em 5 de dezembro, em Smorgon, Napoleão deixou o exército e partiu de trenó para Paris. Queria chegar antes da notícia da derrota e reunir um exército novo.', cam: [14, 52, 9], at: [26.4, 54.48], s: 'b' },
+   { t: 'No dia seguinte, o frio chegou ao pior ponto da retirada: Minard anotou 30 graus abaixo de zero na escala Réaumur, quase 38 graus negativos em Celsius.', cam: [25.6, 54.6, 52], at: [26.85, 54.31], s: 'b' },
+   { np: 1, t: 'Em meados de dezembro, os últimos soldados da coluna principal cruzaram de volta o Neman, em Kovno. Pelos números de Minard, eram uns 10 mil.', at: [23.9, 54.9], s: 'l' },
+   { t: 'Outros milhares voltaram por outros caminhos, e muitos foram feitos prisioneiros. As estimativas variam, mas a Grande Armée perdeu bem mais de 300 mil homens na Rússia.', at: [24.5, 54.0], s: 'b' },
+   { np: 1, t: 'Do lado russo, morreram pelo menos 150 mil soldados e um número que ninguém sabe de camponeses, cujas aldeias ficaram no caminho dos dois exércitos.', cam: [31, 55.2, 18], at: [33, 54.4], s: 'b' }
+  ],
+  cam: [25.6, 54.6, 52],
+  lines: [{ k: 'r', n: 'Ida', arrow: false, b: 4, p: NADV }, { k: 's', n: 'Volta', arrow: false, b: 4, p: NRET }, { k: 's', n: 'Volta', v: 'tropa', b: 1, at: .5, p: NRET.slice(12) }, { k: 'm', n: 'Napoleão volta a Paris', b: 0, out: 1, at: .5, p: [[26.4, 54.48], [21, 52.2], [13.4, 52.5], [8.7, 50.1], [2.35, 48.86]] }],
+  marks: [{ p: [26.4, 54.48], n: 'Smorgon', k: 'city', at: 't' }, { p: [2.35, 48.86], n: 'Paris', k: 'cap', at: 'r', out: 1 }, { p: [26.85, 54.31], n: 'Molodechno', k: 'city', at: 'b', b: 1 }, { p: [23.9, 54.9], n: 'Kovno', k: 'city', at: 'l', b: 2 }]
+ },
+ {
+  kind: 'epi', y: '1813–hoje', t: 'O frio chegou por último',
+  beats: [
+   { t: 'A derrota na Rússia animou os inimigos de Napoleão. A Prússia e a Áustria mudaram de lado, e em 1814 os exércitos aliados entraram em Paris. Napoleão perdeu o trono, voltou em 1815 e foi vencido de vez em Waterloo, na atual Bélgica.', cam: [12, 50, 2.9], at: [4.4, 50.68], s: 'l' },
+   { t: 'Depois, os vencedores redesenharam o mapa da Europa. O mapa mostra agora as fronteiras de 1815.', hist: 1815, at: [16, 50], s: 'r' },
+   { np: 1, t: 'E a família real portuguesa? Ficou no Brasil até 1821. Por treze anos, o Rio de Janeiro foi a sede da monarquia portuguesa.', hist: 0, cam: [-22, 14, 1.25], at: [-43.17, -22.9], s: 'r' },
+   { ask: 1, cam: [31, 55.2, 18] },
+   { np: 1, t: 'O inverno ajudou a destruir o exército, mas chegou no fim. A Grande Armée encolhia desde o verão: era grande demais para ser alimentada tão longe de casa, e a fome, as doenças e o calor mataram mais do que as balas.', at: [29, 56.2], s: 't' },
+   { t: 'Os russos recuaram, destruíram o que havia pelo caminho e nunca aceitaram a paz. Quando a neve caiu, o que restava estava faminto, a pé e longe de tudo.', at: [34.5, 54.4], s: 'b' },
+   { np: 1, t: 'Em francês, “c’est la Bérézina”, “é o Berezina”, ainda quer dizer “é um desastre completo”. E a faixa que afina no gráfico de Minard é usada até hoje para ensinar a contar histórias com números.', at: [28.36, 54.32], s: 'b' }
+  ],
+  quiz: [
+   { q: 'Por que Napoleão invadiu a Rússia em 1812?', o: ['Porque a Rússia tinha invadido a França', 'Porque a Rússia voltou a comerciar com o Reino Unido e saiu do Bloqueio Continental', 'Porque queria o ouro de Moscou'], a: 1, e: 'Napoleão queria vencer o Reino Unido cortando o comércio dele com a Europa. Quando a Rússia reabriu os portos, ele resolveu obrigá-la pela força a voltar ao bloqueio.' },
+   { q: 'Pelos números de Minard, quando a maior parte dos soldados se perdeu?', o: ['Já na ida, no verão, antes de chegar a Moscou', 'Só na volta, com a neve', 'Toda de uma vez, na batalha de Borodino'], a: 0, e: 'Dos 422 mil da partida, só uns 100 mil chegaram a Moscou. Fome, doenças, calor e deserções levaram a maioria antes de o inverno começar.' },
+   { q: 'Por que o exército teve de voltar pela mesma estrada da ida?', o: ['Porque era o único caminho com pontes', 'Porque Napoleão queria passar de novo por Borodino', 'Porque os russos barraram o caminho do sul em Maloyaroslavets'], a: 2, e: 'Barrado em Maloyaroslavets, o exército voltou pela estrada que ele mesmo e os russos já tinham devastado na ida, onde não havia o que comer.' }
+  ],
+  cam: [12, 50, 2.9],
+  lines: [{ k: 'r', n: 'Ida', arrow: false, b: 3, p: NADV }, { k: 's', n: 'Volta', arrow: false, b: 3, p: NRET }],
+  marks: [{ p: [4.4, 50.68], n: 'Waterloo, 1815', k: 'battle', at: 'l' }, { p: [2.35, 48.86], n: 'Paris', k: 'cap', at: 'l' }, { p: [-43.17, -22.9], n: 'Rio de Janeiro', k: 'city', at: 'r', b: 2 }, { p: [28.36, 54.32], n: 'Berezina', k: 'battle', at: 'b', b: 3 }]
+ }
+ ]
+},
+/* A primeira volta ao mundo: rota pelas datas e lugares do diário de Antonio Pigafetta. */
+{
+ id: 'magalhaes', cover: 'img/capas/magalhaes.jpg', thumb: 'img/capas/magalhaes-p.jpg', group: 'Mundo', y0: 1519,
+ som: ['misterio', 'calmo', 'viagem', 'tenso', 'mar', 'triste', 'tenso', 'tenso', 'calmo', 'mar', 'calmo'],
+ title: 'A primeira volta ao mundo',
+ period: '1519–1522',
+ place: 'Todos os oceanos',
+ lead: 'Cinco navios saíram da Espanha atrás de um tempero que só nascia em umas poucas ilhas do outro lado do mundo. Três anos depois, um único navio voltou, com 18 homens, pelo lado oposto.',
+ ask: 'Como uma viagem atrás de um tempero acabou dando a primeira volta ao mundo, e por que só 18 de uns 240 homens voltaram?',
+ pin: { p: [-6.35, 36.78], n: 'Sanlúcar de Barrameda' },
+ legend: { r: 'Viagem da frota', s: 'Volta da Victoria', m: 'Outros trajetos', d: 'Linha de Tordesilhas' },
+ sources: 'Antonio Pigafetta, _Relazione del primo viaggio intorno al mondo_ (c. 1524–1525); carta de Juan Sebastián Elcano ao imperador Carlos V, 6 de setembro de 1522; Laurence Bergreen, _Over the Edge of the World_ (2003); Martín Fernández de Navarrete, _Colección de los viages y descubrimientos_ (1825–1837); Samuel Eliot Morison, _The European Discovery of America: The Southern Voyages_ (1974).',
+ steps: [
+ {
+  kind: 'intro', y: 'hoje', t: 'Um navio, dezoito homens',
+  beats: [
+   { t: '6 de setembro de 1522. Um navio pequeno e estragado entrou no porto de Sanlúcar de Barrameda, no sul da Espanha. Chamava-se Victoria.', cam: [-6.35, 36.9, 30], at: [-6.35, 36.78], s: 'l', img: { i: 0 } },
+   { t: 'Três anos antes, tinha partido dali com outros quatro navios e uns 240 homens. Voltava sozinho, com 18.', at: [-7.2, 36.3], s: 'b' },
+   { np: 1, t: 'E voltava pelo lado oposto: tinha saído navegando para o oeste e chegava pelo leste. Era a primeira vez que alguém dava a volta inteira ao mundo.', cam: [-40, 0, 1], at: [-30, 5], s: 'r', img: { off: 1 } },
+   { ask: 1 }
+  ],
+  img: [{ f: 'img/magalhaes/victoria.jpg', fr: 'doc', tl: 'A Victoria num mapa de 1590', c: 'A Victoria desenhada no oceano Pacífico de um mapa do cartógrafo flamengo Abraham Ortelius. Os versos em latim dizem, em resumo: “Fui a primeira a navegar em volta do mundo; meu nome é Victoria”.', a: 'Abraham Ortelius, detalhe do mapa _Maris Pacifici_, 1589–1590 · domínio público, via Wikimedia Commons' }],
+  cam: [-6.35, 36.9, 30],
+  lines: [{ k: 'r', n: 'A frota, 1519–1521', b: 2, arrow: false, p: MIDA }, { k: 's', n: 'A Victoria, 1521–1522', b: 2, arrow: false, p: MVOL }],
+  marks: []
+ },
+ {
+  tt: [1494, 1518.99], y: '1494–1518', t: 'Uma ilha de cravo', nopin: 1,
+  beats: [
+   { t: 'Na Europa daquele tempo, os temperos do Oriente valiam fortunas. O mais caro era o [[cravo|o botão seco da flor de uma árvore, usado para dar sabor e conservar alimentos e como remédio]], que só crescia em umas poucas ilhas do outro lado do mundo: as Molucas, na atual Indonésia.', cam: [127.4, 0.7, 4], at: [127.4, 0.7], s: 'l', img: { i: 0, at: [127.4, 0.7], s: 'r' } },
+   { t: 'Em 1494, no Tratado de Tordesilhas, Portugal e Espanha tinham dividido entre si as terras a descobrir por uma linha que cortava o Atlântico.', cam: [-30, 10, 1], at: [-46.5, 0], s: 'r', img: { off: 1 } },
+   { np: 1, t: 'Os portugueses chegaram ao Oriente pelo leste, contornando a África. Em 1512 já compravam cravo nas Molucas.', at: [8, -22], s: 'l' },
+   { np: 1, t: 'Um deles era Fernão de Magalhães, um nobre português que tinha lutado na Índia e na Malásia. Brigado com o rei de Portugal, foi para a Espanha em 1517.', cam: [10, 25, 1.4], at: [-5.99, 37.39], s: 'l', img: { i: 1 } },
+   { t: 'Lá, fez uma proposta ao rei Carlos I: chegar às Molucas navegando para o oeste. Do outro lado do mundo, ninguém sabia onde passava a linha de Tordesilhas, e Magalhães dizia que as ilhas ficavam na metade espanhola. Ninguém sabia, também, o tamanho do mar que havia no caminho.', at: [-3.7, 40.4], s: 'l' }
+  ],
+  img: [{ f: 'img/magalhaes/cravo.jpg', fr: 'quadro', tl: 'O cravo', c: 'Ramo do craveiro, a árvore do cravo, com botões e flores. O tempero é o botão colhido antes de abrir e posto para secar ao sol. Ilustração de uma revista inglesa de botânica de 1827.', a: 'Prancha 2749 da _Curtis’s Botanical Magazine_, Londres, 1827 · domínio público, via Wikimedia Commons (Biodiversity Heritage Library)' },
+   { f: 'img/magalhaes/magalhaes.jpg', fr: 'quadro', tl: 'Fernão de Magalhães', c: 'Fernão de Magalhães com um globo e um compasso, numa gravura antiga. Não existe nenhum retrato dele feito em vida: todos foram imaginados depois.', a: 'Gravura, autor desconhecido · Library of Congress, Washington · domínio público, via Wikimedia Commons' }],
+  cam: [127.4, 0.7, 4],
+  hl: [{ id: 'IDN', k: 's' }, { id: 'PRT', k: 'r', b: 1 }, { id: 'ESP', k: 'o', b: 3 }],
+  lines: [{ k: 'd', n: 'Linha de Tordesilhas, 1494', b: 1, p: [[-46.5, 75], [-46.5, -60]] }, { k: 'm', n: 'Os portugueses pelo leste', v: 'nau', b: 2, at: .5, p: [[-9.14, 38.72], [-18, 20], [-10, -5], [5, -28], [18.47, -35.2], [40, -25], [55, -5], [73.8, 15.5], [80, 4.5], [95, 6], [101.4, 2.2], [110, -5], [122, -5], [127.4, 0.7]] }],
+  marks: [{ p: [127.4, 0.7], n: 'Molucas', k: 'star', at: 'r' }, { p: [-9.14, 38.72], n: 'Lisboa', k: 'cap', at: 'l', b: 2 }, { p: [-5.99, 37.39], n: 'Sevilha', k: 'city', at: 'b', b: 3 }]
+ },
+ {
+  tt: [1519.6, 1519.99], y: 'ago.–dez. 1519', t: 'Cinco navios para o oeste',
+  beats: [
+   { t: 'Em 1519, Magalhães saiu de Sevilha com cinco navios: Trinidad, San Antonio, Concepción, Victoria e Santiago. Em 20 de setembro, deixaram o porto de Sanlúcar e entraram no mar.', cam: [-20, 15, 2.2], at: [-6.35, 36.78], s: 'r' },
+   { t: 'Os homens eram uns 240 (as listas da época variam), de muitos lugares: espanhóis, portugueses, italianos, gregos, franceses, africanos e outros. Quase nenhum sabia direito para onde ia.', at: [-16.5, 28.3], s: 'r' },
+   { np: 1, t: 'Um dos passageiros, o italiano Antonio Pigafetta, escrevia um diário. É dele quase tudo o que se sabe da viagem.', at: [-22, 12], s: 'r' },
+   { np: 1, t: 'Em dezembro, a frota parou na baía onde hoje fica o Rio de Janeiro. Os indígenas tupis trocaram comida por anzóis, facas e espelhos. Depois, os navios seguiram para o sul, procurando uma passagem para o outro lado da América.', cam: [-43, -23, 14], at: [-43.17, -22.9], s: 'r' }
+  ],
+  cam: [-20, 15, 2.2],
+  lines: [{ k: 'r', n: 'A frota', v: 'nau', at: .5, p: MIDA.slice(0, 6) }],
+  marks: [{ p: [-16.5, 28.3], n: 'Canárias', k: 'city', at: 'l', b: 1 }, { p: [-43.17, -22.9], n: 'Baía de Guanabara, dez. 1519', k: 'city', at: 'r', b: 3 }]
+ },
+ {
+  tt: [1520, 1520.65], y: 'jan.–ago. 1520', t: 'O inverno da Patagônia',
+  beats: [
+   { t: 'A frota entrou no rio da Prata achando que era a passagem. Era só a boca de um rio enorme.', cam: [-62, -42, 4.2], at: [-56.5, -35], s: 'r' },
+   { t: 'Mais para o sul, o frio apertou. No fim de março de 1520, Magalhães mandou parar na baía de San Julián, na [[Patagônia|a região fria e ventosa do extremo sul da América do Sul]], para esperar o fim do inverno.', at: [-67.72, -49.3], s: 'r' },
+   { np: 1, t: 'Na noite de 1º de abril, três capitães espanhóis se revoltaram contra o comandante português. Magalhães retomou os navios: um dos capitães morreu na luta, outro foi executado, e o terceiro foi abandonado ali, com um padre, quando a frota partiu.', at: [-66.5, -47.5], s: 'r' },
+   { np: 1, t: 'O Santiago, mandado na frente para explorar, naufragou. E dois homens do povo [[tehuelche|indígenas caçadores da Patagônia, muito altos para os europeus; Pigafetta os chamou de gigantes]] foram presos à força para serem levados à Espanha. Nenhum dos dois chegou vivo.', at: [-68.8, -50.5], s: 'r' }
+  ],
+  cam: [-62, -42, 4.2],
+  lines: [{ k: 'r', n: 'A frota', arrow: false, p: MIDA.slice(0, 6) }, { k: 'r', n: 'A frota', v: 'nau', at: .5, p: MIDA.slice(5, 9) }],
+  marks: [{ p: [-56.5, -35], n: 'Rio da Prata', k: 'city', at: 'r' }, { p: [-67.72, -49.3], n: 'San Julián: o inverno e a revolta', k: 'battle', at: 'r', b: 1 }, { p: [-68.5, -50.1], n: 'Naufrágio do Santiago', k: 'battle', at: 'l', b: 3 }]
+ },
+ {
+  tt: [1520.8, 1520.91], y: 'out.–nov. 1520', t: 'O estreito',
+  beats: [
+   { t: '21 de outubro de 1520. Perto de um cabo que chamaram de Cabo das Virgens, a frota achou a entrada de um canal estreito entre montanhas.', cam: [-71.6, -53.3, 26], at: [-68.35, -52.33], s: 'b', img: { i: 0, at: [-68.35, -52.33], s: 'tr' } },
+   { t: 'Durante 38 dias, os navios avançaram por um labirinto de canais e ilhas, uns 570 km, com ventos fortes e frio. À noite, viam fogueiras dos moradores nas margens: daí veio, mais tarde, o nome Terra do Fogo.', at: [-70.6, -53.9], s: 'b', img: { off: 1 } },
+   { np: 1, t: 'Num desses dias, a tripulação do San Antonio, o navio com mais comida, prendeu o capitão e voltou escondida para a Espanha.', at: [-70.9, -53.15], s: 'r' },
+   { np: 1, t: 'Em 28 de novembro, os três navios que restavam saíram do outro lado, num mar desconhecido. Como as águas estavam calmas, Magalhães o chamou de Pacífico.', at: [-75, -52.6], s: 'l', img: { i: 1 } }
+  ],
+  img: [{ f: 'img/magalhaes/estreito.jpg', fr: 'doc', tl: 'O primeiro mapa do estreito', c: 'O estreito no mapa desenhado por Pigafetta, com o sul para cima: o Atlântico (“Mare oceano”) à esquerda, o Pacífico à direita e o “Stretto patagonico” no alto. Cópia de uma edição de 1800 do diário.', a: 'Antonio Pigafetta, mapa do estreito, 1520, na edição de Carlo Amoretti do _Primo viaggio intorno al globo terracqueo_, Milão, 1800 · domínio público, via Wikimedia Commons (World Digital Library)' },
+   { f: 'img/magalhaes/stradanus.jpg', fr: 'quadro', tl: 'Magalhães no estreito, uma alegoria', c: 'Gravura de uns 70 anos depois da viagem: Magalhães no navio, cercado de figuras da mitologia; na margem, um fogo e um indígena patagão. Não é uma cena real, é uma homenagem.', a: 'Jan van der Straet (Stradanus), _Ferdinandus Magalanes Lusitanus_, série _Americae Retectio_, c. 1592 · Biblioteca Nacional da Espanha · domínio público, via Wikimedia Commons' }],
+  cam: [-71.6, -53.3, 26],
+  lines: [{ k: 'r', n: 'A frota', v: 'nau', at: .5, p: MIDA.slice(8, 18) }, { k: 'm', n: 'O San Antonio volta à Espanha', v: 'nau', b: 2, at: .6, p: [[-70.9, -53.15], [-70.2, -52.7], [-69.5, -52.5], [-68.35, -52.33]] }],
+  marks: [{ p: [-68.35, -52.33], n: 'Cabo das Virgens', k: 'city', at: 'r' }, { p: [-75, -52.6], n: 'Saída para o Pacífico', k: 'star', at: 'l', b: 3 }]
+ },
+ {
+  tt: [1520.91, 1521.17], y: 'nov. 1520–mar. 1521', t: 'O mar que não acabava',
+  beats: [
+   { t: 'Magalhães achava que as Molucas estavam perto. Mas o Pacífico é o maior oceano da Terra: cobre quase um terço do planeta.', cam: [-160, -5, 1.05], at: [-150, -10], s: 'r', img: { i: 0 } },
+   { t: 'Foram 98 dias sem tocar terra habitada. Viram só duas ilhas pequenas e desertas, sem água nem comida.', at: [-138.8, -14.8], s: 'b', img: { off: 1 } },
+   { np: 1, t: 'Pigafetta conta que comiam biscoito podre, cheio de bichos, o couro que protegia as cordas, amolecido no mar, e serragem. Os ratos eram vendidos a bordo.', at: [-170, 2], s: 'b' },
+   { np: 1, t: 'Muitos tiveram [[escorbuto|doença causada pela falta de vitamina C, de frutas e verduras frescas: as gengivas incham, os dentes caem, e sem tratamento a pessoa morre]]. Pelas contas de Pigafetta, 19 homens morreram na travessia, e outros 25 ou 30 ficaram muito doentes.', at: [175, 9], s: 'b' }
+  ],
+  img: [{ f: 'img/magalhaes/ortelius.jpg', fr: 'doc', tl: 'O Pacífico num mapa de 1589', c: 'O primeiro mapa impresso só do oceano Pacífico, feito quase 70 anos depois da viagem. A Victoria aparece desenhada no meio do mar.', a: 'Abraham Ortelius, _Maris Pacifici_, Antuérpia, 1589 · domínio público, via Wikimedia Commons' }],
+  cam: [-160, -5, 1.05],
+  lines: [{ k: 'r', n: 'A frota', v: 'nau', at: .55, p: MIDA.slice(17, 25) }],
+  marks: [{ p: [-138.8, -14.8], n: 'Ilha deserta, jan. 1521', k: 'city', at: 'b', b: 1 }, { p: [144.75, 13.45], n: 'Guam', k: 'city', at: 'l', b: 3 }]
+ },
+ {
+  tt: [1521.17, 1521.25], y: 'mar. 1521', t: 'As ilhas dos Ladrões',
+  beats: [
+   { t: '6 de março de 1521. A frota chegou à ilha de Guam, no meio do Pacífico. Os moradores, o povo [[chamorro|os nativos das ilhas Marianas, navegadores em canoas muito rápidas]], vieram em canoas e levaram objetos dos navios, entre eles um bote.', cam: [134, 12, 6], at: [144.75, 13.45], s: 'l', img: { i: 0, at: [144.75, 13.45], s: 'r' } },
+   { t: 'Não se sabe se para eles aquilo era roubo ou um jeito de trocar. Magalhães desembarcou com homens armados: segundo Pigafetta, queimaram de 40 a 50 casas e mataram sete pessoas. E deram ao lugar o nome de Ilhas dos Ladrões.', at: [145.2, 12.6], s: 'l', img: { off: 1 } },
+   { np: 1, t: 'Dez dias depois, chegaram às ilhas que hoje formam as Filipinas. Ali, o escravo de Magalhães, Henrique, comprado anos antes na Malásia, conseguiu falar com os moradores em malaio.', cam: [128, 11, 9], at: [125.72, 10.73], s: 'l' },
+   { t: 'Se Henrique tinha nascido naquela região, como alguns historiadores acham, foi ele o primeiro a voltar ao ponto de partida dando a volta ao mundo. Mas não há certeza sobre onde ele nasceu.', at: [125.07, 9.93], s: 'l' }
+  ],
+  img: [{ f: 'img/magalhaes/ladroes.jpg', fr: 'doc', tl: 'As ilhas dos Ladrões, por Pigafetta', c: 'Mapa das ilhas dos Ladrões (as atuais Marianas) no diário de Pigafetta, com uma das canoas dos chamorros, com vela e flutuador. Como nos outros mapas dele, o sul fica para cima.', a: 'Antonio Pigafetta, manuscrito da _Relazione del primo viaggio_, década de 1520 · domínio público, via Wikimedia Commons (Library of Congress, World Digital Library)' }],
+  cam: [134, 12, 6],
+  lines: [{ k: 'r', n: 'A frota', arrow: false, p: MIDA.slice(21, 25) }, { k: 'r', n: 'A frota', v: 'nau', b: 2, at: .5, p: MIDA.slice(24, 27) }],
+  marks: [{ p: [144.75, 13.45], n: 'Guam', k: 'battle', at: 'r' }, { p: [125.72, 10.73], n: 'Homonhon', k: 'city', at: 'r', b: 2 }, { p: [125.07, 9.93], n: 'Limasawa', k: 'city', at: 'b', b: 3 }]
+ },
+ {
+  tt: 1521.32, y: 'abr. 1521', t: 'Mactan',
+  beats: [
+   { t: 'Na ilha de Cebu, o rajá, o chefe local, Humabon, fez aliança com Magalhães. Ele e centenas de moradores foram batizados cristãos.', cam: [123.95, 10.2, 45], at: [123.9, 10.3], s: 'l' },
+   { t: 'Magalhães quis que os outros chefes da região também obedecessem a Humabon e ao rei da Espanha. Lapulapu, chefe da ilha vizinha de Mactan, recusou.', at: [124.0, 10.3], s: 'r' },
+   { np: 1, t: '27 de abril de 1521. Magalhães atacou Mactan com uns 50 homens. Os recifes impediram os navios de chegar perto, e os soldados tiveram de andar com água pela cintura até a praia.', at: [124.02, 10.27], s: 'r' },
+   { t: 'Pigafetta, que estava lá e foi ferido, escreveu que os guerreiros de Lapulapu eram mais de 1.500. Magalhães foi morto na água, junto com alguns companheiros.', at: [124.05, 10.25], s: 'r' },
+   { np: 1, t: 'Dias depois, num banquete em Cebu, os homens de Humabon mataram cerca de 27 europeus. Os motivos não estão claros. Hoje, Lapulapu é um herói nacional das Filipinas.', at: [123.9, 10.3], s: 'l' }
+  ],
+  cam: [123.95, 10.2, 45],
+  lines: [{ k: 'r', n: 'A frota', v: 'nau', at: .6, p: MIDA.slice(26, 28) }, { k: 'm', n: 'O ataque', v: 'tropa', b: 2, at: .7, p: [[123.93, 10.31], [123.99, 10.29], [124.03, 10.27]] }],
+  marks: [{ p: [123.9, 10.3], n: 'Cebu', k: 'city', at: 'l' }, { p: [124.03, 10.27], n: 'Mactan, 27 abr. 1521', k: 'battle', at: 'r', b: 1 }]
+ },
+ {
+  tt: [1521.35, 1521.97], y: 'mai.–dez. 1521', t: 'O cravo de Tidore', nopin: 1,
+  beats: [
+   { t: 'Sobravam uns 115 homens, poucos para três navios. Queimaram o Concepción e seguiram com o Trinidad e a Victoria, perdidos por meses entre as ilhas, até a ilha de Bornéu.', cam: [121, 5, 6], at: [114.94, 4.89], s: 'l' },
+   { np: 1, t: 'Enfim, em 8 de novembro de 1521, chegaram a Tidore, uma das ilhas Molucas. O sultão, que governava a ilha, recebeu bem os europeus. Encheram os porões de cravo.', at: [127.4, 0.68], s: 'r' },
+   { np: 1, t: 'O Trinidad estava com água entrando no casco e ficou para o conserto. Mais tarde, tentou voltar pelo Pacífico, não conseguiu e foi capturado pelos portugueses.', at: [128.5, 2], s: 'r' },
+   { np: 1, t: 'A Victoria partiria sozinha, com uns 60 homens, comandada por um espanhol do País Basco: Juan Sebastián Elcano, um dos revoltosos de San Julián, que Magalhães tinha perdoado.', at: [127.4, 0.68], s: 'l', img: { i: 0, at: [127.4, 0.68], s: 'r' } }
+  ],
+  img: [{ f: 'img/magalhaes/elcano.jpg', fr: 'quadro', tl: 'Juan Sebastián Elcano', c: 'Elcano numa gravura feita mais de 250 anos depois da viagem. Assim como de Magalhães, não há retrato dele feito em vida.', a: 'Luis Fernández Noseret (gravura), a partir de desenho de José López Enguídanos, 1791 · domínio público, via Wikimedia Commons' }],
+  cam: [121, 5, 6],
+  lines: [{ k: 'r', n: 'A frota', v: 'nau', at: .5, p: MIDA.slice(27) }],
+  marks: [{ p: [124.2, 9.75], n: 'Concepción queimado', k: 'battle', at: 'r' }, { p: [114.94, 4.89], n: 'Bornéu', k: 'city', at: 'l' }, { p: [127.4, 0.68], n: 'Tidore', k: 'star', at: 'r', b: 1 }]
+ },
+ {
+  tt: [1521.97, 1522.68], y: 'dez. 1521–set. 1522', t: 'A volta pelo caminho proibido',
+  beats: [
+   { t: 'Em 21 de dezembro de 1521, a Victoria deixou Tidore. Para voltar, Elcano escolheu o caminho dos portugueses: atravessar o oceano Índico e contornar a África.', cam: [60, -15, 1.25], at: [127.4, 0.68], s: 'l' },
+   { t: 'Era um caminho perigoso para eles. Aqueles mares eram da metade portuguesa, e os portugueses prendiam os navios espanhóis. Por isso, a Victoria evitou todos os portos.', at: [80, -30], s: 'l' },
+   { np: 1, t: 'Contornou o cabo da Boa Esperança em maio de 1522, com tempestades. A comida acabou, e o escorbuto voltou. Dezenas morreram.', at: [18.47, -34.36], s: 'r' },
+   { np: 1, t: 'Em julho, desesperados, pararam nas ilhas de Cabo Verde, que eram portuguesas, dizendo que vinham da América. Descobertos, 13 homens foram presos em terra.', cam: [-15, 15, 2.4], at: [-23.5, 14.92], s: 'r' },
+   { t: 'Ali, perceberam algo estranho: pelo diário de bordo era quarta-feira, mas em terra era quinta. Navegando sempre para o oeste, em volta do mundo, tinham “perdido” um dia.', at: [-23.5, 14.92], s: 'l' },
+   { np: 1, t: 'Em 6 de setembro de 1522, a Victoria chegou a Sanlúcar, com 18 homens.', at: [-6.35, 36.78], s: 'r' }
+  ],
+  cam: [60, -15, 1.25],
+  lines: [{ k: 's', n: 'A Victoria', v: 'nau', at: .4, p: MVOL.slice(0, 7) }, { k: 's', n: 'A Victoria', v: 'nau', b: 3, at: .5, p: MVOL.slice(6) }],
+  marks: [{ p: [127.4, 0.68], n: 'Tidore', k: 'star', at: 'r' }, { p: [18.47, -34.36], n: 'Cabo da Boa Esperança', k: 'city', at: 'r', b: 2 }, { p: [-23.5, 14.92], n: 'Cabo Verde', k: 'battle', at: 'l', b: 3 }]
+ },
+ {
+  kind: 'epi', y: '1522–hoje', t: 'O mundo era maior',
+  beats: [
+   { t: 'No dia da chegada, Elcano escreveu ao imperador Carlos V, o rei Carlos I: “chegamos apenas dezoito homens, com uma só das cinco naus”. Pelas contas da época, o cravo da Victoria pagou os gastos da viagem.', cam: [-6.35, 36.9, 30], at: [-6.35, 36.78], s: 'l', img: { i: 0 } },
+   { t: 'Depois, os presos de Cabo Verde foram soltos, e alguns homens do Trinidad voltaram anos mais tarde. Mesmo assim, foram poucas dezenas de sobreviventes.', at: [-7.2, 36.3], s: 'b', img: { off: 1 } },
+   { np: 1, t: 'Portugal e Espanha brigaram pelas Molucas até 1529. Pelo Tratado de Saragoça, a Espanha desistiu delas em troca de 350 mil ducados. Mas, a partir de 1565, conquistou as Filipinas, nome dado em honra do rei Filipe II.', cam: [120, 5, 3], at: [127.4, 0.68], s: 'r' },
+   { ask: 1, cam: [-40, 0, 1] },
+   { np: 1, t: 'A viagem queria só achar um caminho até o cravo. Ninguém imaginava que, no caminho, havia o maior oceano do planeta.', cam: [-150, -5, 1.05], at: [-150, -5], s: 'r' },
+   { t: 'Foi essa distância que matou a maioria: fome e escorbuto nos meses sem terra, além das lutas, dos naufrágios e de um navio que fugiu. Mas os sobreviventes provaram, na prática, que todos os mares se ligam e que a Terra é bem maior do que se pensava.', cam: [-40, 0, 1], at: [-30, 10], s: 'r' }
+  ],
+  img: [{ f: 'img/magalhaes/carta.jpg', fr: 'doc', tl: 'A carta de Elcano', c: 'Começo da carta que Elcano escreveu ao imperador em Sanlúcar, em 6 de setembro de 1522. Em espanhol antigo, conta que voltaram dezoito homens com uma só das cinco naus.', a: 'Juan Sebastián Elcano, carta a Carlos V, 6 de setembro de 1522 · Archivo General de Indias, Sevilha · domínio público, via Wikimedia Commons' }],
+  quiz: [
+   { q: 'Por que a expedição foi para o oeste, e não pelo caminho da África?', o: ['Porque o caminho da África era mais longo', 'Porque o caminho da África ficava na metade portuguesa, e a Espanha queria chegar às Molucas pela sua metade', 'Porque Magalhães queria provar que a Terra era redonda'], a: 1, e: 'Pelo Tratado de Tordesilhas, o caminho pela África era dos portugueses. Magalhães propôs à Espanha chegar ao cravo pelo outro lado, e dizia que as Molucas ficavam na metade espanhola.' },
+   { q: 'O que matou mais homens na travessia do Pacífico?', o: ['Fome e escorbuto, pela falta de comida fresca', 'Ataques de piratas', 'O frio'], a: 0, e: 'Foram 98 dias sem achar terra habitada. Sem frutas e verduras, os homens tiveram escorbuto, e a comida que havia estava podre.' },
+   { q: 'Por que a Victoria evitou os portos no caminho de volta?', o: ['Porque não precisava de comida', 'Porque as cidades estavam em guerra entre si', 'Porque aqueles mares eram da metade portuguesa, e os portugueses prendiam os navios espanhóis'], a: 2, e: 'A volta pela África passava pela metade portuguesa do mundo. Quando, sem comida, a Victoria parou em Cabo Verde, 13 homens foram presos.' }
+  ],
+  cam: [-6.35, 36.9, 30],
+  lines: [{ k: 'r', n: 'A frota', arrow: false, b: 3, p: MIDA }, { k: 's', n: 'A Victoria', arrow: false, b: 3, p: MVOL }],
+  marks: [{ p: [127.4, 0.68], n: 'Molucas', k: 'star', at: 'r', b: 2 }]
+ }
+ ]
+},
+/* O Titanic: rota pela "rota do sul" de 1912 (do Fastnet até "a esquina", 42° N 47° O, e dali para Nova York); naufrágio na posição dos destroços. */
+{
+ id: 'titanic', cover: 'img/capas/titanic.jpg', thumb: 'img/capas/titanic-p.jpg', group: 'Mundo', y0: 1912,
+ som: ['misterio', 'calmo', 'viagem', 'tenso', 'tenso', 'triste', 'triste', 'mar', 'calmo'],
+ title: 'O Titanic',
+ period: '10–15 abr. 1912',
+ place: 'Atlântico Norte',
+ lead: 'O maior navio do mundo saiu da Inglaterra para Nova York e afundou na quarta noite, depois de bater num iceberg. Morreram cerca de 1.500 pessoas, e o mar mudou de regras.',
+ ask: 'Por que o maior navio do mundo, que muitos achavam quase impossível de afundar, afundou na primeira viagem, e por que morreu tanta gente?',
+ pin: { p: [-49.95, 41.73], n: 'O naufrágio' },
+ legend: { r: 'Viagem do Titanic', m: 'Rota planejada', s: 'Carpathia' },
+ sources: 'Senado dos Estados Unidos, _“Titanic” Disaster: Hearings_ (1912); British Wreck Commissioner, _Report on the Loss of the “Titanic”_ (1912); Walter Lord, _A Night to Remember_ (1955); Robert Ballard, _The Discovery of the Titanic_ (1987); _Encyclopedia Titanica_.',
+ steps: [
+ {
+  kind: 'intro', y: 'hoje', t: 'Um navio a 3.800 metros',
+  beats: [
+   { t: '1º de setembro de 1985. Uma equipe americana e francesa, chefiada por Robert Ballard e Jean-Louis Michel, filmou com uma câmera puxada por cabo o fundo do Atlântico Norte, a 3.800 metros de profundidade. Na tela apareceu uma caldeira de navio.', cam: [-49.95, 43.5, 7], at: [-49.95, 41.73], s: 'r' },
+   { t: 'Era o Titanic, o maior navio do mundo em 1912. Tinha afundado na primeira viagem, 73 anos antes, a uns 600 km da ilha da Terra Nova, hoje parte do Canadá.', at: [-52.7, 47.56], s: 'r' },
+   { np: 1, t: 'Das umas 2.220 pessoas a bordo, morreram cerca de 1.500. Sobreviveram uns 710.', at: [-49.95, 41.73], s: 'l', img: { i: 0 } },
+   { ask: 1 }
+  ],
+  img: [{ f: 'img/titanic/naufragio.jpg', fr: 'quadro', tl: 'O naufrágio, imaginado em 1912', c: 'O Titanic afundando, desenhado pelo alemão Willy Stöwer para uma revista no mesmo ano do desastre. É uma cena imaginada: o artista não estava lá, e hoje se sabe que o navio se partiu em dois antes de sumir.', a: 'Willy Stöwer, _Der Untergang der Titanic_, revista _Die Gartenlaube_, 1912 · domínio público, via Wikimedia Commons' }],
+  cam: [-49.95, 43.5, 7],
+  marks: [{ p: [-52.7, 47.56], n: 'Terra Nova', k: 'city', at: 'r', b: 1 }]
+ },
+ {
+  tt: [1909, 1912.2], y: '1909–1912', t: 'O maior navio do mundo', nopin: 1,
+  beats: [
+   { t: 'No começo do século XX, milhões de europeus atravessavam o Atlântico para tentar a vida nos Estados Unidos, e as empresas de navios disputavam esses passageiros, dos mais pobres aos milionários.', cam: [-35, 47, 2.2], at: [-35, 46], s: 'b' },
+   { t: 'A companhia britânica White Star Line encomendou ao estaleiro Harland and Wolff, em Belfast, na Irlanda, então parte do Reino Unido, dois navios gigantes: o Olympic e o Titanic.', cam: [-4.5, 53, 13], at: [-5.93, 54.6], s: 'r', img: { i: 0, at: [-5.93, 54.6], s: 'l' } },
+   { np: 1, t: 'O Titanic ficou pronto no começo de 1912. Tinha 269 metros de comprimento, quase três campos de futebol enfileirados, e era o maior navio do mundo.', at: [-6.5, 54.2], s: 'r' },
+   { np: 1, t: 'O casco era dividido em 16 compartimentos, separados por paredes com portas que se fechavam por um botão na ponte de comando. Uma revista de engenharia chamou o navio de “praticamente inafundável”.', at: [-5.93, 54.6], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/titanic/dique.jpg', fr: 'foto', tl: 'O Titanic em Belfast, 1912', c: 'O Titanic no estaleiro Harland and Wolff, em Belfast, nos meses finais da construção. A foto é do fotógrafo oficial do estaleiro.', a: 'Robert John Welch, fevereiro–março de 1912 · domínio público, via Wikimedia Commons' }],
+  cam: [-35, 47, 2.2],
+  lines: [{ k: 'm', n: 'Europa–Nova York', b: 0, out: 1, at: .5, p: [[-8.3, 51.6], [-30, 47], [-50, 42.5], [-74, 40.6]] }],
+  marks: [{ p: [-5.93, 54.6], n: 'Belfast', k: 'city', at: 'l', b: 1 }, { p: [-74, 40.7], n: 'Nova York', k: 'city', at: 'l', out: 1 }]
+ },
+ {
+  tt: [1912.27, 1912.28], y: '10–11 abr. 1912', t: 'Três classes, um navio', nopin: 1,
+  beats: [
+   { t: '10 de abril de 1912, meio-dia. O Titanic partiu de Southampton, no sul da Inglaterra, rumo a Nova York.', cam: [-4.6, 51, 14], at: [-1.4, 50.9], s: 'r', img: { i: 0, at: [-1.4, 50.9], s: 'tr' } },
+   { t: 'À noite, parou em Cherbourg, na França. Na manhã seguinte, em Queenstown, na Irlanda, hoje chamada Cobh. Depois, entrou no oceano.', at: [-8.29, 51.85], s: 'b', img: { off: 1 } },
+   { np: 1, t: 'A bordo, havia umas 2.220 pessoas: cerca de 1.300 passageiros e 900 tripulantes. Os da primeira classe tinham salões, restaurantes e até piscina; muitos eram milionários.', at: [-4.5, 49.5], s: 'b' },
+   { t: 'Na terceira classe, a mais barata, iam sobretudo emigrantes: irlandeses, ingleses, suecos, libaneses e gente de muitos outros lugares, que ia começar a vida na América.', at: [-8.29, 51.85], s: 'l' },
+   { np: 1, t: 'O comandante era Edward Smith, de 62 anos, um dos capitães mais experientes da companhia.', at: [-6, 50.3], s: 'b', img: { i: 1 } }
+  ],
+  img: [{ f: 'img/titanic/partida.jpg', fr: 'foto', tl: 'A partida, 10 abr. 1912', c: 'O Titanic deixando Southampton, em 10 de abril de 1912, no começo da primeira e única viagem.', a: 'Francis Godolphin Osbourne Stuart, 10 de abril de 1912 · domínio público, via Wikimedia Commons' },
+   { f: 'img/titanic/smith.jpg', fr: 'foto', tl: 'O comandante Edward Smith', c: 'Edward John Smith, comandante do Titanic. Morreu no naufrágio.', a: 'Autor desconhecido, 1912 · domínio público, via Wikimedia Commons' }],
+  cam: [-4.6, 51, 14],
+  lines: [{ k: 'r', n: 'Viagem do Titanic', v: 'vapor', at: .5, p: TIDA.slice(0, 10) }],
+  marks: [{ p: [-1.4, 50.9], n: 'Southampton', k: 'city', at: 'r' }, { p: [-1.62, 49.65], n: 'Cherbourg', k: 'city', at: 'b', b: 1 }, { p: [-8.29, 51.85], n: 'Queenstown (Cobh)', k: 'city', at: 't', b: 1 }]
+ },
+ {
+  tt: 1912.284, y: '14 abr. 1912', t: 'Avisos de gelo',
+  beats: [
+   { t: 'O navio tinha 20 botes salva-vidas, com lugar para 1.178 pessoas: metade de quem estava a bordo. Cumpria as regras britânicas, mas elas eram de 1894, feitas para navios bem menores.', cam: [-38, 48, 2.6], at: [-25, 47.3], s: 'b' },
+   { t: 'Achava-se que os botes só levariam as pessoas, aos poucos, até um navio de socorro.', at: [-30, 46], s: 'b' },
+   { np: 1, t: 'Na primavera de 1912, muitos icebergs soltos das geleiras da Groenlândia tinham descido com a corrente do Labrador até a rota dos navios.', at: [-55, 53], s: 'r' },
+   { np: 1, t: 'Em 14 de abril, os operadores do rádio, Jack Phillips e Harold Bride, receberam vários avisos de gelo. Eles eram da empresa Marconi e passavam horas enviando mensagens dos passageiros. Pelo menos um aviso não chegou à ponte de comando.', cam: [-49.5, 42, 16], at: [-49.4, 41.9], s: 'r' },
+   { t: 'Por volta das 23h, o operador do Californian, um navio parado no gelo ali perto, chamou o Titanic para avisar. Segundo ele, Phillips, ocupado, respondeu que se calasse.', at: [-50.12, 42.08], s: 'r' },
+   { t: 'O Titanic seguia a uns 22 nós, cerca de 41 km/h, perto da velocidade máxima. Era comum, então, não diminuir à noite com o céu limpo.', at: [-49.4, 41.7], s: 'r' }
+  ],
+  cam: [-38, 48, 2.6],
+  zones: [{ c: [-50.45, 41.95], r: .45, n: 'Campo de gelo', k: 'r', b: 3 }],
+  lines: [{ k: 'r', n: 'Viagem do Titanic', v: 'vapor', at: .55, p: TIDA }, { k: 'w', n: 'Corrente do Labrador', b: 2, out: 3, at: .5, p: [[-62, 64], [-58, 57], [-53, 51], [-50.5, 44]] }],
+  marks: [{ p: [-50.12, 42.08], n: 'Californian (parado)', k: 'city', at: 't', b: 4 }]
+ },
+ {
+  tt: 1912.285, y: '14 abr., 23h40', t: 'Iceberg à frente',
+  beats: [
+   { t: 'Era uma noite sem lua, e o mar estava totalmente calmo. Sem ondas batendo na base dos icebergs, era mais difícil vê-los no escuro. Os vigias, no alto do mastro, não tinham binóculos.', cam: [-50, 41.8, 40], at: [-49.95, 41.73], s: 'r' },
+   { t: 'Às 23h40, o vigia Frederick Fleet viu um iceberg bem à frente e avisou a ponte. O oficial William Murdoch mandou virar o navio. Ele virou, mas não o bastante.', at: [-49.95, 41.73], s: 'r', img: { i: 0, at: [-49.95, 41.73], s: 'l' } },
+   { np: 1, t: 'O iceberg raspou o lado direito do casco por alguns segundos. Abriu rasgos e soltou chapas numa faixa de uns 90 metros.', at: [-49.95, 41.73], s: 'r', img: { off: 1 } },
+   { np: 1, t: 'A água entrou em cinco ou seis compartimentos da frente. O navio aguentaria quatro. E, como as paredes entre eles não iam até o teto, a água transbordava de um para o seguinte, como numa forma de gelo inclinada.', at: [-49.95, 41.73], s: 'r', img: { i: 1 } },
+   { t: 'O projetista do navio, Thomas Andrews, estava a bordo. Calculou que o Titanic afundaria em uma ou duas horas.', at: [-49.95, 41.73], s: 'l' }
+  ],
+  img: [{ f: 'img/titanic/iceberg.jpg', fr: 'foto', tl: 'O iceberg?', c: 'Iceberg fotografado na manhã de 15 de abril, perto do lugar do naufrágio, pelo chefe dos camareiros do navio Prinz Adalbert, que ainda não sabia do desastre. Ele viu uma mancha de tinta vermelha na base. Não há certeza de que seja o iceberg do Titanic.', a: 'Chefe dos camareiros do navio _Prinz Adalbert_, 15 de abril de 1912 · domínio público, via Wikimedia Commons' },
+   { f: 'img/titanic/planta.jpg', fr: 'doc', tl: 'Os compartimentos', c: 'Corte lateral do Titanic, com as paredes que dividiam o casco (linhas vermelhas). As letras marcam os compartimentos, da proa (à direita) para a popa. O iceberg abriu os da frente.', a: 'Plano lateral publicado na revista _Engineering_, vol. 91, 1911, com legendas em inglês acrescentadas depois · domínio público, via Wikimedia Commons' }],
+  cam: [-50, 41.8, 40],
+  zones: [{ c: [-50.45, 41.95], r: .45, n: 'Campo de gelo', k: 'r' }],
+  lines: [{ k: 'r', n: 'Viagem do Titanic', arrow: false, p: TIDA.slice(11) }],
+  marks: [{ p: [-50.12, 42.08], n: 'Californian (parado)', k: 'city', at: 't' }]
+ },
+ {
+  tt: 1912.2852, y: '15 abr., 0h–2h', t: 'Mulheres e crianças primeiro',
+  beats: [
+   { t: 'Pouco depois da meia-noite, o comandante Smith mandou preparar os botes e pedir socorro pelo rádio. Phillips e Bride enviaram os sinais de perigo da época, o CQD, e o novo SOS.', cam: [-49.9, 41.7, 22], at: [-49.95, 41.73], s: 'r' },
+   { t: 'O navio que respondeu e veio foi o Carpathia, a 107 km. Levaria umas quatro horas para chegar.', at: [-49.2, 41.17], s: 'r' },
+   { np: 1, t: 'O Californian estava mais perto, talvez a uns 30 km; a distância ainda se discute. Seu único operador de rádio tinha ido dormir. Os tripulantes viram foguetes no céu, mas o navio não foi ajudar.', at: [-50.12, 42.08], s: 'l' },
+   { np: 1, t: 'O primeiro bote desceu à 0h45, com 28 pessoas em 65 lugares. Muitos passageiros não acreditavam que o navio fosse afundar e preferiam ficar no calor.', at: [-49.95, 41.73], s: 'r', img: { i: 0, at: [-49.95, 41.73], s: 'l' } },
+   { t: 'Os oficiais seguiram a regra de “mulheres e crianças primeiro”. De um lado do navio, quase só elas subiam nos botes; do outro, homens também, quando sobrava lugar.', at: [-49.95, 41.73], s: 'r' }
+  ],
+  img: [{ f: 'img/titanic/bote.jpg', fr: 'foto', tl: 'Um bote do Titanic', c: 'O bote desmontável D, o último a sair do navio, chegando ao Carpathia na manhã de 15 de abril. Foto de um passageiro do Carpathia.', a: 'Louis M. Ogden, 15 de abril de 1912 · Arquivos Nacionais dos Estados Unidos · domínio público, via Wikimedia Commons' }],
+  cam: [-49.9, 41.7, 22],
+  zones: [{ c: [-50.45, 41.95], r: .45, n: 'Campo de gelo', k: 'r' }],
+  lines: [{ k: 'r', n: 'Viagem do Titanic', arrow: false, p: TIDA.slice(11) }, { k: 'm', n: 'Pedido de socorro', b: 0, out: 1, at: .5, p: [[-49.95, 41.73], [-49.2, 41.17]] }],
+  marks: [{ p: [-49.2, 41.17], n: 'Carpathia', k: 'city', at: 'r', b: 1 }, { p: [-50.12, 42.08], n: 'Californian (parado)', k: 'city', at: 't', b: 2 }]
+ },
+ {
+  tt: 1912.2853, y: '15 abr., 2h20', t: 'Os que ficaram',
+  beats: [
+   { t: 'Os passageiros da terceira classe ficavam nos andares mais baixos, longe dos botes, num labirinto de corredores. Muitos chegaram tarde ao convés. Alguns sobreviventes contaram que portões foram fechados no caminho; até que ponto isso aconteceu ainda se discute.', cam: [-49.95, 41.73, 40], at: [-49.95, 41.73], s: 'r' },
+   { t: 'Lá embaixo, maquinistas e foguistas mantiveram as caldeiras e as luzes funcionando até o fim. Nenhum dos oficiais das máquinas sobreviveu.', at: [-49.95, 41.73], s: 'l' },
+   { np: 1, t: 'Às 2h20 de 15 de abril, o Titanic se partiu em dois e afundou. Mais de mil pessoas ficaram na água, a dois graus abaixo de zero. Quase todas morreram de frio em menos de meia hora.', at: [-49.95, 41.73], s: 'r' },
+   { t: 'Só um bote voltou para buscar quem estava na água, e chegou tarde: tirou dela poucas pessoas vivas.', at: [-49.95, 41.73], s: 'l' },
+   { np: 1, t: 'Sobreviveram 6 em cada 10 passageiros da primeira classe, 4 em cada 10 da segunda e só 1 em cada 4 da terceira. Da tripulação, menos de 1 em cada 4.', at: [-49.95, 41.73], s: 'r' }
+  ],
+  cam: [-49.95, 41.73, 40],
+  zones: [{ c: [-50.45, 41.95], r: .45, n: 'Campo de gelo', k: 'r' }],
+  lines: [{ k: 'r', n: 'Viagem do Titanic', arrow: false, p: TIDA.slice(11) }],
+  marks: []
+ },
+ {
+  tt: [1912.2855, 1912.3], y: '15–18 abr. 1912', t: 'O Carpathia',
+  beats: [
+   { t: 'O Carpathia, um navio de passageiros comandado por Arthur Rostron, correu a toda a velocidade durante a noite, desviando de icebergs.', cam: [-49.6, 41.5, 30], at: [-49.2, 41.17], s: 'r' },
+   { t: 'No caminho, Rostron mandou preparar cobertores, bebidas quentes, camas e os três médicos de bordo para receber os náufragos.', at: [-49.5, 41.4], s: 'r' },
+   { t: 'Chegou perto das 4h da manhã, quando o Titanic já tinha sumido. Até as 8h30, recolheu os botes, um por um: uns 710 sobreviventes.', at: [-49.95, 41.73], s: 'r', img: { i: 0, at: [-49.6, 41.4], s: 'r' } },
+   { np: 1, t: 'Na noite de 18 de abril, o Carpathia chegou a Nova York. Uma multidão esperava no porto para saber quem estava vivo.', cam: [-62, 42, 4.2], at: [-74, 40.7], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/titanic/carpathia.jpg', fr: 'foto', tl: 'O Carpathia', c: 'O Carpathia, da companhia britânica Cunard. Fazia a viagem de Nova York para o mar Mediterrâneo quando ouviu o pedido de socorro.', a: 'Autor e data desconhecidos · Smithsonian, Museu Nacional de História Americana · domínio público, via Wikimedia Commons' }],
+  cam: [-49.6, 41.5, 30],
+  lines: [{ k: 's', n: 'Carpathia', v: 'vapor', at: .6, p: [[-49.2, 41.17], [-49.9, 41.7]] }, { k: 's', n: 'Carpathia', v: 'vapor', b: 3, at: .5, p: [[-49.95, 41.73], [-55, 41.4], [-62, 41], [-69, 40.4], [-74, 40.6]] }],
+  marks: [{ p: [-74, 40.7], n: 'Nova York', k: 'city', at: 't', b: 3 }]
+ },
+ {
+  kind: 'epi', y: '1912–hoje', t: 'Botes para todos',
+  beats: [
+   { t: 'Os Estados Unidos e o Reino Unido investigaram o desastre. Em 1914, vários países assinaram a primeira Convenção Internacional para a Salvaguarda da Vida Humana no Mar.', cam: [-35, 47, 2.2], at: [-30, 47], s: 'b' },
+   { t: 'Dali em diante, os navios passaram a levar botes para todos a bordo e a manter o rádio ligado dia e noite. E foi criada a Patrulha Internacional do Gelo, que vigia os icebergs do Atlântico Norte até hoje.', at: [-50, 45], s: 'r' },
+   { ask: 1, cam: [-49.95, 43.5, 7] },
+   { np: 1, t: 'O Titanic afundou porque bateu num iceberg visto tarde demais, numa noite difícil, em alta velocidade, apesar dos avisos de gelo. E o casco não resistia a tantos compartimentos cheios.', at: [-49.95, 41.73], s: 'r' },
+   { t: 'Morreu tanta gente porque havia botes para metade, muitos saíram meio vazios, o navio mais perto não ouviu o rádio e a água gelada matava em minutos. E morreram mais os que viajavam lá embaixo: a terceira classe e quem trabalhava nas máquinas.', at: [-49.95, 41.73], s: 'l' }
+  ],
+  quiz: [
+   { q: 'Por que havia botes só para metade das pessoas?', o: ['Porque os botes ocupariam a piscina', 'Porque as regras eram antigas, feitas para navios menores, e se achava que os botes só levariam pessoas até outro navio', 'Porque os botes do Titanic eram os maiores do mundo'], a: 1, e: 'As regras britânicas eram de 1894. O Titanic tinha até mais botes do que elas pediam, mas só para 1.178 pessoas.' },
+   { q: 'Por que o Californian, que estava perto, não ajudou?', o: ['Porque seu operador de rádio estava dormindo e o pedido de socorro não foi ouvido', 'Porque estava sem combustível', 'Porque estava proibido de navegar à noite'], a: 0, e: 'O rádio do Californian estava desligado. Os tripulantes viram foguetes, mas o navio não foi.' },
+   { q: 'Por que morreram mais passageiros da terceira classe?', o: ['Porque eram menos numerosos', 'Porque não sabiam nadar', 'Porque ficavam nos andares mais baixos, longe dos botes, e muitos chegaram tarde ao convés'], a: 2, e: 'Os botes ficavam no alto do navio. Quem estava lá embaixo, num labirinto de corredores, chegou quando muitos botes já tinham saído.' }
+  ],
+  cam: [-35, 47, 2.2],
+  lines: [{ k: 'r', n: 'Viagem do Titanic', arrow: false, p: TIDA }, { k: 'm', n: 'Rota planejada', arrow: false, p: [[-49.95, 41.73], [-60, 41], [-70, 40.4], [-74, 40.6]] }],
+  marks: [{ p: [-74, 40.7], n: 'Nova York', k: 'city', at: 'l' }]
+ }
+ ]
+},
+/* Alexandre, o Grande: rota pelas cidades e batalhas citadas por Arriano (Anábase); a volta passa pelo Indo e pelo deserto da Gedrósia. */
+{
+ id: 'alexandre', cover: 'img/capas/alexandre.jpg', thumb: 'img/capas/alexandre-p.jpg', group: 'Mundo', y0: -334,
+ som: ['misterio', 'calmo', 'epico', 'epico', 'tenso', 'epico', 'triste', 'tenso', 'triste', 'triste', 'calmo'],
+ title: 'Alexandre, o Grande',
+ period: '334–323 a.C.',
+ place: 'Da Grécia à Índia',
+ lead: 'Aos 21 anos, um rei da Macedônia atravessou para a Ásia com uns 37 mil soldados. Em onze anos, derrubou o maior império do mundo e chegou à Índia. Morreu aos 32, e o império se partiu.',
+ ask: 'Como um rei de um reino pequeno do norte da Grécia conquistou o maior império do mundo em dez anos, e por que esse império se desfez logo depois da morte dele?',
+ pin: { p: [44.42, 32.54], n: 'Babilônia' },
+ legend: { r: 'Ida (334–326 a.C.)', s: 'Volta (326–323 a.C.)', m: 'Outros trajetos' },
+ sources: 'Arriano, _Anábase de Alexandre_ (século II d.C.); Plutarco, _Vida de Alexandre_ (c. 100 d.C.); Quinto Cúrcio Rufo, _História de Alexandre_ (século I d.C.); Diodoro Sículo, _Biblioteca histórica_, livro 17; Robin Lane Fox, _Alexander the Great_ (1973); A. B. Bosworth, _Conquest and Empire_ (1988).',
+ steps: [
+ {
+  kind: 'intro', y: 'hoje', t: 'Um rosto num mosaico',
+  beats: [
+   { t: 'Em 1831, escavando as ruínas de Pompeia, na Itália, arqueólogos acharam no chão de uma casa um mosaico enorme, feito de mais de um milhão de pedrinhas.', cam: [14.49, 40.75, 120], at: [14.49, 40.75], s: 'r' },
+   { t: 'Ele mostra uma batalha. À esquerda, de cabeça descoberta, vem a cavalo um jovem rei: Alexandre, da Macedônia. Do outro lado, num carro de guerra, foge Dario III, o rei dos persas.', at: [14.49, 40.75], s: 'r', img: { i: 0 } },
+   { np: 1, t: 'O mosaico foi feito por volta de 100 a.C., mais de 200 anos depois da batalha, talvez copiando uma pintura grega mais antiga.', at: [14.49, 40.75], s: 'r' },
+   { np: 1, t: 'Em onze anos de guerra, Alexandre levou seu exército da Grécia até a Índia, numa marcha de mais de 20 mil quilômetros.', cam: [45, 33, 2.2], at: [50, 32], s: 'b', img: { off: 1 } },
+   { ask: 1 }
+  ],
+  img: [{ f: 'img/alexandre/alexandre.jpg', fr: 'quadro', tl: 'Alexandre no mosaico', c: 'Detalhe do mosaico da Casa do Fauno, em Pompeia: Alexandre a cavalo, de armadura. O mosaico está hoje no Museu Arqueológico de Nápoles.', a: 'Mosaico de Alexandre, Casa do Fauno, Pompeia, c. 100 a.C. · Museu Arqueológico Nacional de Nápoles · domínio público, via Wikimedia Commons' }],
+  cam: [14.49, 40.75, 120],
+  lines: [{ k: 'r', n: 'Ida', b: 3, arrow: false, p: AIDA }, { k: 's', n: 'Volta', b: 3, arrow: false, p: AVOL }],
+  marks: [{ p: [14.49, 40.75], n: 'Pompeia', k: 'city', at: 'l' }]
+ },
+ {
+  tt: [-356, -335], y: '356–336 a.C.', t: 'O filho de Filipe', hist: -500,
+  beats: [
+   { t: 'No século IV antes de Cristo, a Grécia não era um país: era um monte de cidades independentes, como Atenas e Esparta, sempre em briga.', cam: [26, 39.5, 9], at: [23.73, 37.98], s: 'r' },
+   { t: 'Ao norte ficava a Macedônia, um reino de pastores e cavaleiros. O rei Filipe II o transformou numa potência: criou a [[falange|formação de soldados de infantaria bem juntos, com lanças de uns 5 metros, a sarissa]] e, em 338 a.C., venceu as cidades gregas.', at: [22.52, 40.76], s: 'r' },
+   { np: 1, t: 'O filho dele, Alexandre, nasceu em 356 a.C., na capital, Pela. Na adolescência, teve como professor o filósofo Aristóteles.', at: [22.52, 40.76], s: 'l', img: { i: 0 } },
+   { np: 1, t: 'Do outro lado do mar Egeu estava o Império Persa, o maior do mundo, do Egito até a Índia. Fazia 150 anos, os persas tinham invadido a Grécia e queimado Atenas. Filipe preparava uma guerra contra eles.', cam: [45, 33, 2.2], at: [52.89, 29.93], s: 'b', img: { off: 1 } },
+   { t: 'Em 336 a.C., Filipe foi assassinado numa festa. Alexandre virou rei aos 20 anos e herdou o plano do pai.', cam: [26, 39.5, 9], at: [22.52, 40.76], s: 'r' }
+  ],
+  img: [{ f: 'img/alexandre/busto.jpg', fr: 'foto', tl: 'Um retrato de Alexandre', c: 'Cabeça de mármore de Alexandre, uma cópia romana de um retrato grego. Os artistas o mostravam sempre jovem, sem barba e com a cabeleira jogada para trás.', a: 'Foto: Carole Raddato, 2013 · Ny Carlsberg Glyptotek, Copenhague · CC BY-SA 2.0, via Wikimedia Commons' }],
+  cam: [26, 39.5, 9],
+  zones: [{ c: [22.3, 40.6], r: 1.3, n: 'Macedônia', k: 's', ol: 0, b: 1 }],
+  marks: [{ p: [23.73, 37.98], n: 'Atenas', k: 'city', at: 'r' }, { p: [22.43, 37.07], n: 'Esparta', k: 'city', at: 'l' }, { p: [22.52, 40.76], n: 'Pela', k: 'cap', at: 'l', b: 1 }, { p: [52.89, 29.93], n: 'Persépolis', k: 'cap', at: 'b', b: 3, out: 4 }]
+ },
+ {
+  tt: [-334, -333], y: '334–333 a.C.', t: 'A travessia para a Ásia',
+  beats: [
+   { t: 'Na primavera de 334 a.C., Alexandre atravessou o estreito do Helesponto, hoje Dardanelos, com uns 37 mil soldados. Era a passagem da Europa para a Ásia.', cam: [29, 39.4, 10], at: [26.4, 40.15], s: 'r' },
+   { t: 'Segundo os escritores antigos, ele parou nas ruínas de Troia, a cidade da Ilíada, o poema de Homero que levava consigo.', at: [26.24, 39.96], s: 'l' },
+   { np: 1, t: 'Perto do rio Granico, venceu o primeiro exército persa. Depois, as cidades gregas da costa da atual Turquia, que os persas governavam, abriram as portas para ele.', at: [27.3, 40.2], s: 'b' },
+   { np: 1, t: 'Em Górdio, conta-se que havia um nó tão complicado que quem o desatasse dominaria a Ásia. Alexandre o teria cortado com a espada. Os autores antigos contam a cena de jeitos diferentes, e ela pode ser só lenda.', at: [31.99, 39.65], s: 'r', img: { i: 0 } }
+  ],
+  img: [{ f: 'img/alexandre/gordio.jpg', fr: 'quadro', tl: 'O nó de Górdio, imaginado', c: 'Alexandre cortando o nó de Górdio, num desenho de 1898. É uma cena imaginada mais de 2.200 anos depois.', a: 'André Castaigne, _Alexander cutting the Gordian knot_, 1898–1899 · domínio público, via Wikimedia Commons' }],
+  cam: [29, 39.4, 10],
+  lines: [{ k: 'r', n: 'Ida', v: 'tropa', at: .5, p: AIDA.slice(0, 10) }],
+  marks: [{ p: [26.24, 39.96], n: 'Troia', k: 'city', at: 'l', b: 1 }, { p: [27.3, 40.2], n: 'Granico, 334 a.C.', k: 'battle', at: 't', b: 2 }, { p: [31.99, 39.65], n: 'Górdio', k: 'city', at: 'r', b: 3 }]
+ },
+ {
+  tt: -333.1, y: 'nov. 333 a.C.', t: 'Isso: o rei que fugiu',
+  beats: [
+   { t: 'O rei dos persas, Dario III, reuniu um exército muito maior. Os números dos autores antigos, de centenas de milhares de soldados, são certamente exagerados.', cam: [35.6, 37.2, 18], at: [36.2, 36.84], s: 'r' },
+   { t: 'Em novembro de 333 a.C., os dois exércitos se enfrentaram em Isso, numa faixa estreita entre as montanhas e o mar, no sul da atual Turquia. Ali, o tamanho do exército persa não ajudava.', at: [36.2, 36.84], s: 'r', img: { i: 0 } },
+   { np: 1, t: 'Alexandre atacou com a cavalaria bem na direção de Dario. O rei persa fugiu, e seu exército se desfez.', at: [36.4, 36.6], s: 'r', img: { off: 1 } },
+   { t: 'Dario deixou para trás a mãe, a mulher e as filhas. Segundo os autores antigos, Alexandre as tratou com respeito, como rainhas.', at: [36.2, 36.84], s: 'l' }
+  ],
+  img: [{ f: 'img/alexandre/isso.jpg', fr: 'quadro', tl: 'O mosaico inteiro', c: 'O mosaico de Pompeia completo: Alexandre à esquerda e Dario, no carro, à direita. Talvez mostre a batalha de Isso, talvez a de Gaugamela; não se sabe.', a: 'Mosaico de Alexandre, Casa do Fauno, Pompeia, c. 100 a.C. · Museu Arqueológico Nacional de Nápoles · foto de Berthold Werner, domínio público, via Wikimedia Commons' }],
+  cam: [35.6, 37.2, 18],
+  lines: [{ k: 'r', n: 'Ida', arrow: false, p: AIDA.slice(0, 10) }, { k: 'r', n: 'Ida', v: 'tropa', at: .5, p: AIDA.slice(9, 13) }],
+  marks: [{ p: [36.2, 36.84], n: 'Isso, 333 a.C.', k: 'battle', at: 'r' }]
+ },
+ {
+  tt: [-332, -331.3], y: '332–331 a.C.', t: 'Tiro e o Egito',
+  beats: [
+   { t: 'Em vez de perseguir Dario, Alexandre desceu pela costa. Queria tomar os portos da marinha persa.', cam: [33.5, 32, 11], at: [35.6, 34.5], s: 'r' },
+   { t: 'A cidade de Tiro, no atual Líbano, ficava numa ilha e se recusou a abrir as portas. Para chegar até ela, os macedônios construíram no mar um [[molhe|uma faixa de pedras e terra que avança mar adentro]] de quase um quilômetro. O cerco durou sete meses.', at: [35.2, 33.27], s: 'r' },
+   { np: 1, t: 'Quando a cidade caiu, em 332 a.C., milhares de moradores foram mortos. Segundo o historiador Arriano, uns 30 mil, entre eles mulheres e crianças, foram vendidos como escravos. O molhe ficou, e Tiro deixou de ser ilha.', at: [35.2, 33.27], s: 'l' },
+   { np: 1, t: 'No Egito, governado pelos persas, Alexandre foi recebido sem luta. Na costa, em 331 a.C., fundou uma cidade com seu nome: Alexandria.', at: [29.92, 31.2], s: 'l' },
+   { t: 'Depois, atravessou o deserto até o oásis de Siuá, onde havia um templo do deus Amon. Segundo os autores antigos, ali ele foi saudado como filho do deus.', at: [25.52, 29.2], s: 'r' }
+  ],
+  cam: [33.5, 32, 11],
+  lines: [{ k: 'r', n: 'Ida', arrow: false, p: AIDA.slice(9, 13) }, { k: 'r', n: 'Ida', v: 'tropa', at: .5, p: AIDA.slice(12, 19) }, { k: 'm', n: 'Ida a Siuá', v: 'pe', b: 4, at: .5, p: [[29.92, 31.2], [27.2, 31.35], [25.52, 29.2]] }],
+  marks: [{ p: [35.2, 33.27], n: 'Tiro, cerco de 332 a.C.', k: 'battle', at: 'r', b: 1 }, { p: [34.45, 31.5], n: 'Gaza', k: 'city', at: 'r', b: 2 }, { p: [29.92, 31.2], n: 'Alexandria, 331 a.C.', k: 'star', at: 't', b: 3 }, { p: [31.25, 29.85], n: 'Mênfis', k: 'city', at: 'r', b: 3 }, { p: [25.52, 29.2], n: 'Siuá', k: 'church', at: 'b', b: 4 }]
+ },
+ {
+  tt: -331.25, y: '1º out. 331 a.C.', t: 'Gaugamela',
+  beats: [
+   { t: 'Dario reuniu um novo exército e esperou numa planície perto de Gaugamela, no norte do atual Iraque. Tinha carros de guerra com lâminas nas rodas e até elefantes.', cam: [42, 34.5, 9], at: [43.45, 36.36], s: 'r' },
+   { t: 'Em 1º de outubro de 331 a.C., Alexandre repetiu a tática de Isso: abriu caminho com a cavalaria na direção do rei. E Dario fugiu de novo.', at: [43.45, 36.36], s: 'r' },
+   { np: 1, t: 'Era o fim do poder de Dario. Babilônia, uma das maiores cidades do mundo, abriu as portas sem lutar. Em Susa, a capital persa, Alexandre achou tesouros enormes de ouro e prata.', at: [44.42, 32.54], s: 'l' }
+  ],
+  cam: [42, 34.5, 9],
+  lines: [{ k: 'r', n: 'Ida', arrow: false, p: AIDA.slice(12, 19) }, { k: 'r', n: 'Ida', v: 'tropa', at: .5, p: AIDA.slice(18, 29) }],
+  marks: [{ p: [43.45, 36.36], n: 'Gaugamela, 331 a.C.', k: 'battle', at: 'r' }, { p: [48.25, 32.19], n: 'Susa', k: 'cap', at: 'r', b: 2 }]
+ },
+ {
+  tt: -330.3, y: '330 a.C.', t: 'Persépolis em chamas', nopin: 1,
+  beats: [
+   { t: 'No começo de 330 a.C., Alexandre chegou a Persépolis, a cidade dos grandes palácios dos reis persas, nas montanhas do atual Irã.', cam: [50, 31.5, 8], at: [52.89, 29.93], s: 'l', img: { i: 0, at: [52.89, 29.93], s: 'r' } },
+   { t: 'Meses depois, os palácios foram incendiados. Por quê? Os autores antigos não concordam: vingança pela queima de Atenas pelos persas, um plano para mostrar que o império tinha caído, ou uma festa com muito vinho que acabou em fogo.', at: [52.89, 29.93], s: 'l' },
+   { np: 1, t: 'No mesmo ano, Dario, em fuga para o leste, foi assassinado por um de seus próprios nobres, Besso.', at: [53.5, 36.2], s: 'r', img: { off: 1 } },
+   { t: 'Alexandre passou a se apresentar como o novo rei da Ásia. Começou a usar roupas persas e a pôr nobres persas no governo, o que irritou muitos de seus soldados macedônios.', at: [50.5, 33.5], s: 'r' }
+  ],
+  img: [{ f: 'img/alexandre/persepolis.jpg', fr: 'foto', tl: 'Persépolis hoje', c: 'A Porta de Todas as Nações, nas ruínas de Persépolis, no Irã. Foi construída pelo rei persa Xerxes, uns 150 anos antes da chegada de Alexandre.', a: 'Foto: Arnf88, 2009 · CC BY-SA 4.0, via Wikimedia Commons' }],
+  cam: [50, 31.5, 8],
+  zones: [{ c: [52.89, 29.93], r: .2, town: 2, b: 1 }],
+  lines: [{ k: 'r', n: 'Ida', arrow: false, p: AIDA.slice(18, 29) }, { k: 'r', n: 'Ida', v: 'tropa', at: .5, p: AIDA.slice(28, 30) }, { k: 'r', n: 'Ida', v: 'tropa', b: 2, at: .5, p: AIDA.slice(29, 33) }],
+  marks: [{ p: [52.89, 29.93], n: 'Persépolis', k: 'cap', at: 'b' }, { p: [53.5, 36.2], n: 'Dario é morto, 330 a.C.', k: 'battle', at: 'r', b: 2 }]
+ },
+ {
+  tt: [-329, -326], y: '329–326 a.C.', t: 'Até a Índia',
+  beats: [
+   { t: 'Por três anos, Alexandre lutou nas montanhas da Báctria e da Sogdiana, nos atuais Afeganistão, Uzbequistão e Tajiquistão, contra chefes locais que atacavam e sumiam.', cam: [66, 35.5, 5.5], at: [66.9, 36.76], s: 'l' },
+   { t: 'Ali, casou-se com Roxana, filha de um nobre da região. E fundou várias cidades chamadas Alexandria, entre elas a mais distante, a Alexandria do Fim do Mundo.', at: [69.62, 40.28], s: 'l' },
+   { np: 1, t: 'Em 326 a.C., atravessou as montanhas e entrou na Índia. Às margens do rio Hidaspes, no atual Paquistão, enfrentou o rei Poro, que tinha elefantes de guerra.', at: [73.73, 32.93], s: 'r', img: { i: 0 } },
+   { t: 'Os cavalos tinham medo dos elefantes, e a batalha foi dura. Alexandre venceu e deixou Poro governar como seu aliado. Ali morreu também seu cavalo preferido, Bucéfalo.', at: [73.73, 32.93], s: 'r' }
+  ],
+  img: [{ f: 'img/alexandre/medalhao.jpg', fr: 'foto', tl: 'A moeda do elefante', c: 'Moeda de prata cunhada depois da campanha da Índia. De um lado, um cavaleiro, talvez o próprio Alexandre, ataca um elefante montado por dois guerreiros. Do outro, Alexandre com um raio na mão, como o deus Zeus.', a: 'Decadracma de Poro, c. 322 a.C. · foto: ILCNA, 2023 · CC BY-SA 4.0, via Wikimedia Commons' }],
+  cam: [66, 35.5, 5.5],
+  lines: [{ k: 'r', n: 'Ida', arrow: false, p: AIDA.slice(28, 33) }, { k: 'r', n: 'Ida', v: 'tropa', at: .5, p: AIDA.slice(32, 40) }, { k: 'r', n: 'Ida', v: 'tropa', b: 2, at: .5, p: AIDA.slice(39, 45) }],
+  marks: [{ p: [66.9, 36.76], n: 'Bactra', k: 'city', at: 'b' }, { p: [66.97, 39.65], n: 'Maracanda (Samarcanda)', k: 'city', at: 'l' }, { p: [69.62, 40.28], n: 'Alexandria do Fim do Mundo', k: 'star', at: 'r', b: 1 }, { p: [73.73, 32.93], n: 'Hidaspes, 326 a.C.', k: 'battle', at: 'r', b: 2 }]
+ },
+ {
+  tt: [-326, -324.5], y: '326–325 a.C.', t: 'O exército diz não',
+  beats: [
+   { t: 'Alexandre queria seguir para o leste. Mas, à beira do rio Hífase, o exército se recusou a continuar.', cam: [66, 28.5, 4.4], at: [75.3, 31.5], s: 'l' },
+   { t: 'Fazia oito anos que os soldados estavam longe de casa. Tinham lutado em dezenas de batalhas, andavam com as roupas e as armas gastas, e as chuvas das monções não paravam havia semanas. Depois de dias de raiva, Alexandre cedeu.', at: [75.3, 31.5], s: 'l' },
+   { np: 1, t: 'A volta foi por outro caminho. Uma frota desceu o rio Indo até o mar, e parte do exército seguiu por terra, pelo deserto da Gedrósia, no sul dos atuais Paquistão e Irã.', at: [64, 26], s: 'r', img: { i: 0 } },
+   { np: 1, t: 'Foram uns dois meses de calor, sede e areia. Morreram soldados, animais e muitas das mulheres, crianças e servos que seguiam o exército. Arriano escreveu que ali eles sofreram mais do que em toda a guerra na Ásia.', at: [61, 26.6], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/alexandre/gedrosia.jpg', fr: 'mapa', tl: 'O caminho da volta num mapa de 1823', c: 'Mapa americano de 1823 com a rota de Alexandre no leste: a Báctria no alto, o rio Indo à direita e a Gedrósia, embaixo, à beira do mar.', a: 'Fielding Lucas Jr., parte do mapa _Alexandri Magni Itinera_, 1823 · domínio público, via Wikimedia Commons' }],
+  cam: [66, 28.5, 4.4],
+  lines: [{ k: 'r', n: 'Ida', arrow: false, p: AIDA.slice(32) }, { k: 's', n: 'Volta', v: 'canoa', at: .5, p: AVOL.slice(0, 6) }, { k: 's', n: 'Volta', v: 'pe', b: 2, at: .5, p: AVOL.slice(5, 10) }],
+  marks: [{ p: [75.3, 31.5], n: 'Rio Hífase: o exército para', k: 'battle', at: 'r' }, { p: [68.4, 25.4], n: 'Pátala, foz do Indo', k: 'city', at: 'r', b: 2 }, { p: [62, 26.2], n: 'Deserto da Gedrósia', k: 'city', at: 't', b: 3 }]
+ },
+ {
+  tt: [-324, -323.45], y: '324–323 a.C.', t: 'A morte na Babilônia',
+  beats: [
+   { t: 'De volta a Susa, em 324 a.C., Alexandre fez uma festa de casamentos: ele e uns 80 de seus oficiais se casaram com mulheres da nobreza persa. Queria unir os dois povos no governo do império.', cam: [49, 31.5, 6.5], at: [48.25, 32.19], s: 'r' },
+   { t: 'Depois, foi para a Babilônia, que queria fazer de capital, e começou a planejar uma expedição à Arábia.', at: [44.42, 32.54], s: 'l' },
+   { np: 1, t: 'Em junho de 323 a.C., depois de um banquete, caiu doente, com febre. Morreu dias depois, aos 32 anos.', at: [44.42, 32.54], s: 'l' },
+   { t: 'Até hoje não se sabe do quê: malária, febre tifoide, uma infecção, o excesso de bebida e de ferimentos, ou veneno, como alguns diziam na época.', at: [44.42, 32.54], s: 'r' }
+  ],
+  cam: [49, 31.5, 6.5],
+  lines: [{ k: 's', n: 'Volta', v: 'pe', at: .5, p: AVOL.slice(9) }],
+  marks: [{ p: [48.25, 32.19], n: 'Susa, 324 a.C.', k: 'cap', at: 'r' }]
+ },
+ {
+  kind: 'epi', y: '323 a.C.–hoje', t: 'Um império partido, uma língua espalhada',
+  beats: [
+   { t: 'Alexandre não deixou um herdeiro adulto. O filho dele com Roxana nasceu meses depois da sua morte. O mapa mostra agora o império no ano em que ele morreu.', cam: [45, 33, 2.2], hist: -323, at: [50, 33], s: 'b' },
+   { t: 'Os generais disputaram o império por mais de 40 anos e o dividiram em reinos. O do general Ptolomeu, no Egito, durou até 30 a.C.: a última rainha dele foi Cleópatra.', at: [30, 29], s: 'l' },
+   { np: 1, t: 'Mas a língua e a cultura gregas se espalharam do Egito ao Afeganistão. Alexandria virou um dos maiores centros de estudo do mundo antigo. E foi no grego comum dessa época que, séculos depois, foram escritos os livros do Novo Testamento.', hist: 0, at: [29.92, 31.2], s: 'l', img: { i: 0 } },
+   { ask: 1 },
+   { np: 1, t: 'Alexandre herdou do pai um exército treinado como nenhum outro. Atacava direto o rei inimigo, e duas vezes Dario fugiu, levando o exército persa a se desfazer. E muitas cidades, cansadas dos persas, abriram as portas.', at: [43.45, 36.36], s: 'r', img: { off: 1 } },
+   { t: 'Mas o império dependia dele. Não havia herdeiro, nem leis comuns, nem um governo além do próprio rei. Quando ele morreu, os generais o repartiram entre si.', at: [44.42, 32.54], s: 'l' }
+  ],
+  img: [{ f: 'img/alexandre/moeda.jpg', fr: 'foto', tl: 'Uma moeda de Alexandre', c: 'Tetradracma de prata com o nome de Alexandre, cunhada depois da morte dele. Moedas assim circularam por todo o antigo império e ajudaram a espalhar a língua grega.', a: 'Tetradracma de Anfípolis, c. 315–294 a.C. · foto: Ancientcoincollector · CC BY-SA 4.0, via Wikimedia Commons' }],
+  quiz: [
+   { q: 'Por que, em Isso e em Gaugamela, o exército persa se desfez?', o: ['Porque os persas não tinham armas', 'Porque Alexandre atacou direto o rei Dario, que fugiu', 'Porque uma tempestade separou os persas'], a: 1, e: 'Nas duas batalhas, a cavalaria de Alexandre avançou na direção de Dario. Quando o rei fugiu, seu enorme exército perdeu o comando.' },
+   { q: 'Por que Alexandre desistiu de seguir para o leste da Índia?', o: ['Porque Poro o derrotou', 'Porque o mar impedia a passagem', 'Porque os soldados, exaustos e longe de casa havia oito anos, se recusaram a continuar'], a: 2, e: 'À beira do rio Hífase, o exército disse não. Depois de dias, Alexandre aceitou voltar.' },
+   { q: 'Por que o império se dividiu logo depois da morte dele?', o: ['Porque não havia herdeiro adulto nem governo além do próprio rei, e os generais o disputaram', 'Porque os persas o reconquistaram no ano seguinte', 'Porque Alexandre o dividiu em testamento entre os filhos'], a: 0, e: 'O filho de Alexandre nasceu depois da morte dele. Os generais lutaram entre si por décadas e criaram seus próprios reinos.' }
+  ],
+  cam: [45, 33, 2.2],
+  lines: [{ k: 'r', n: 'Ida', arrow: false, b: 3, p: AIDA }, { k: 's', n: 'Volta', arrow: false, b: 3, p: AVOL }],
+  marks: [{ p: [29.92, 31.2], n: 'Alexandria', k: 'star', at: 'l', b: 2 }]
+ }
+ ]
 }
 ];
 
@@ -1607,10 +2269,59 @@ window.STORIES_SOON = [
  /* Mundo */
  { id: 'seda', group: 'Mundo', y0: -130, title: 'A Rota da Seda', period: 'séc. II a.C. a séc. XV', place: 'Da China ao Mediterrâneo', at: [65, 38], zoom: 180, route: [[[108.94, 34.34], [94.66, 40.14], [75.99, 39.47], [66.97, 39.65], [59.6, 36.3], [44.36, 33.31], [36.3, 33.5], [28.98, 41.01]]],
    lead: 'Por mais de mil anos, caravanas levaram seda, especiarias, papel, religiões e doenças entre a China e a Europa. Marco Polo foi um de muitos viajantes.' },
- { id: 'magalhaes', group: 'Mundo', y0: 1519, title: 'A primeira volta ao mundo', period: '1519–1522', place: 'Todos os oceanos', at: [-60, -20], zoom: 120, route: [[[-6.35, 36.78], [-25, 10], [-43.2, -22.9], [-67.5, -49.3], [-70.9, -53.5], [-90, -40]], [[150, 13], [123.9, 10.3], [127.4, 0.8], [100, -15], [18.5, -36], [-10, 10], [-6.35, 36.78]]],
-   lead: 'Fernão de Magalhães partiu da Espanha com cinco navios e 239 homens. Três anos depois, um único navio voltou, com 18 sobreviventes: a Terra era redonda, e enorme.' },
- { id: 'napoleao', cover: 'img/capas/napoleao.jpg', thumb: 'img/capas/napoleao-p.jpg', group: 'Mundo', y0: 1812, title: 'Napoleão na Rússia', period: '1812', place: 'Do rio Neman a Moscou', at: [30, 55], zoom: 650, route: [[[23.9, 54.9], [25.3, 54.7], [30.2, 55.2], [32.05, 54.78], [35.9, 55.5], [37.62, 55.75]]],
-   lead: 'Mais de 400 mil soldados entraram na Rússia; poucos milhares voltaram. Um famoso gráfico de 1869 conta essa tragédia numa única imagem.' },
  { id: 'muro', group: 'Mundo', y0: 1961, title: 'O Muro de Berlim', period: '1961–1989', place: 'Berlim', at: [13.38, 52.52], zoom: 2200,
-   lead: 'Durante 28 anos, um muro cortou uma cidade ao meio e virou o símbolo da Guerra Fria. Em 9 de novembro de 1989, multidões o derrubaram.' }
+   lead: 'Durante 28 anos, um muro cortou uma cidade ao meio e virou o símbolo da Guerra Fria. Em 9 de novembro de 1989, multidões o derrubaram.' },
+ { id: 'gilgamesh', group: 'Mundo', y0: -2700, title: 'Gilgamesh e as primeiras cidades', period: 'c. 3200–1200 a.C.', place: 'Mesopotâmia (Iraque)', at: [45.6, 31.3], zoom: 900,
+   lead: 'Entre os rios Tigre e Eufrates nasceram as primeiras cidades e a escrita. Numa delas, Uruk, reinou Gilgamesh, herói da história escrita mais antiga que conhecemos.' },
+ { id: 'piramides', group: 'Mundo', y0: -2560, title: 'Quem construiu as pirâmides', period: 'c. 2600–2500 a.C.', place: 'Gizé, Egito', at: [31.13, 29.98], zoom: 1400,
+   lead: 'Não foram escravos nem extraterrestres: as vilas dos trabalhadores, os diários de um barqueiro e as pedreiras contam como o Egito ergueu as maiores construções do mundo antigo.' },
+ { id: 'babilonia', group: 'Mundo', y0: -587, title: 'Jerusalém e o exílio na Babilônia', period: '597–538 a.C.', place: 'De Jerusalém à Babilônia', at: [40, 32.5], zoom: 700, route: [[[35.23, 31.78], [36.7, 34.7], [38.0, 36.3], [40.1, 35.3], [44.42, 32.54]]],
+   lead: 'A Bíblia e as crônicas babilônicas contam a mesma história de lados opostos: Nabucodonosor tomou Jerusalém, destruiu o Templo e levou o povo de Judá para a Babilônia.' },
+ { id: 'alexandria', group: 'Mundo', y0: -290, title: 'A Biblioteca de Alexandria', period: 'séc. III a.C. – séc. IV', place: 'Alexandria, Egito', at: [29.9, 31.2], zoom: 1500,
+   lead: 'Os reis do Egito quiseram juntar todos os livros do mundo numa só cidade. Ali se mediu o tamanho da Terra. E o fim da biblioteca não foi um incêndio só.' },
+ { id: 'anibal', group: 'Mundo', y0: -218, title: 'Aníbal e os elefantes nos Alpes', period: '218–202 a.C.', place: 'Da Espanha à Itália', at: [5, 42], zoom: 700, route: [[[-0.98, 37.6], [0.6, 40.7], [3.0, 42.5], [4.8, 44.0], [6.9, 45.2], [7.7, 45.1], [9.2, 45.0], [12.0, 43.2], [16.1, 41.3]]],
+   lead: 'Para atacar Roma por onde ninguém esperava, um general de Cartago atravessou os Pireneus e os Alpes com um exército e dezenas de elefantes de guerra.' },
+ { id: 'pompeia', group: 'Mundo', y0: 79, title: 'Pompeia: a cidade que o vulcão guardou', period: '62–79 d.C.', place: 'Baía de Nápoles', at: [14.48, 40.75], zoom: 3000,
+   lead: 'Em 79 d.C., o Vesúvio enterrou Pompeia em cinzas. Um jovem do outro lado da baía escreveu o que viu, e a cidade ficou parada no tempo por quase 1.700 anos.' },
+ { id: 'vikings', group: 'Mundo', y0: 1000, title: 'Vikings na América', period: 'c. 985–1021', place: 'Da Noruega à Terra Nova', at: [-30, 60], zoom: 300, route: [[[5.3, 60.4], [-7, 62], [-21.9, 64.1], [-45.5, 61.2], [-61, 57], [-55.5, 51.6]]],
+   lead: 'Quinhentos anos antes de Colombo, navegadores nórdicos foram da Islândia à Groenlândia e chegaram à América. Uma madeira cortada em 1021 prova a data.' },
+ { id: 'mongois', group: 'Mundo', y0: 1206, title: 'Gêngis Khan e o império mongol', period: '1206–1279', place: 'Da Mongólia à Europa', at: [80, 45], zoom: 180,
+   lead: 'Um chefe nômade unificou as tribos da Mongólia e, em duas gerações, seus cavaleiros formaram o maior império de terras contínuas da história.' },
+ { id: 'peste', group: 'Mundo', y0: 1347, title: 'A Peste Negra', period: '1346–1353', place: 'Do mar Negro à Europa', at: [20, 45], zoom: 450, route: [[[35.4, 45.0], [29.0, 41.0], [15.1, 38.2], [5.4, 43.3], [2.35, 48.85], [-0.1, 51.5], [10.7, 59.9]]],
+   lead: 'Navios saídos do mar Negro levaram uma doença que matou talvez um terço da Europa em cinco anos. Pulgas, ratos e rotas de comércio explicam o caminho.' },
+ { id: 'constantinopla', group: 'Mundo', y0: 1453, title: 'A queda de Constantinopla', period: '1451–1453', place: 'Istambul', at: [28.98, 41.01], zoom: 3000,
+   lead: 'A cidade de muralhas que resistiu por mil anos caiu diante de canhões gigantes e de navios arrastados por terra. Acabava o Império Bizantino.' },
+ { id: 'tenochtitlan', group: 'Mundo', y0: 1519, title: 'Tenochtitlan: astecas e espanhóis', period: '1519–1521', place: 'Vale do México', at: [-99.13, 19.43], zoom: 1500, route: [[[-96.13, 19.2], [-97.0, 19.5], [-98.2, 19.3], [-99.13, 19.43]]],
+   lead: 'Uma cidade construída sobre um lago era maior que qualquer cidade da Espanha. Em dois anos, uma aliança de espanhóis e povos inimigos dos astecas, e uma epidemia, a derrubaram.' },
+ { id: 'revfrancesa', group: 'Mundo', y0: 1789, title: 'A Revolução Francesa', period: '1789–1799', place: 'Paris', at: [2.35, 48.86], zoom: 1500,
+   lead: 'Um reino falido, o pão caro e ideias novas: em 1789, os franceses tomaram a Bastilha, declararam os direitos do homem e, quatro anos depois, guilhotinaram o rei.' },
+ { id: 'haiti', group: 'Mundo', y0: 1791, title: 'Haiti: a revolta que venceu', period: '1791–1804', place: 'Saint-Domingue (Haiti)', at: [-72.3, 19.0], zoom: 2000,
+   lead: 'Na colônia mais rica do mundo, pessoas escravizadas se rebelaram, venceram os exércitos da França e fundaram o primeiro país livre da escravidão nas Américas.' },
+ { id: 'ww1', group: 'Mundo', y0: 1914, title: 'A Primeira Guerra Mundial', period: '1914–1918', place: 'Europa', at: [12, 48], zoom: 450,
+   lead: 'Um tiro em Sarajevo arrastou as potências da Europa para uma guerra de trincheiras que matou cerca de 10 milhões de soldados e redesenhou o mapa.' },
+ { id: 'diad', group: 'Mundo', y0: 1944, title: 'O Dia D', period: '6 jun. 1944', place: 'Normandia, França', at: [-0.8, 49.35], zoom: 2200,
+   lead: 'Na maior invasão por mar da história, cerca de 156 mil soldados aliados desembarcaram em cinco praias da Normandia para abrir uma frente contra a Alemanha nazista.' },
+ { id: 'india', group: 'Mundo', y0: 1947, title: 'A partilha da Índia', period: '1947', place: 'Índia e Paquistão', at: [76, 27], zoom: 650,
+   lead: 'Quando os britânicos saíram, uma linha traçada em poucas semanas dividiu a Índia em dois países. Milhões de pessoas fugiram de um lado para o outro.' },
+ { id: 'lua', group: 'Mundo', y0: 1969, title: 'A corrida para a Lua', period: '1957–1969', place: 'Baikonur e Cabo Canaveral', at: [-20, 38], zoom: 160,
+   lead: 'Em doze anos, a disputa entre Estados Unidos e União Soviética levou do primeiro satélite, o Sputnik, aos primeiros passos de um ser humano na Lua.' },
+ { id: 'chernobyl', group: 'Mundo', y0: 1986, title: 'Chernobyl', period: '26 abr. 1986', place: 'Pripyat, Ucrânia', at: [30.1, 51.39], zoom: 2500,
+   lead: 'Um teste noturno numa usina nuclear soviética terminou na explosão de um reator. A nuvem radioativa cruzou a Europa, e uma cidade inteira foi abandonada.' },
+ /* Geopolítica hoje */
+ { id: 'ucrania', group: 'Geopolítica hoje', y0: 2022, title: 'Rússia e Ucrânia', period: '1991–hoje', place: 'Ucrânia', at: [33, 48.5], zoom: 900,
+   lead: 'Por que a Rússia anexou a Crimeia em 2014 e invadiu a Ucrânia em 2022? A resposta passa pelo fim da União Soviética, pela OTAN, pelo gás e pelo mar Negro.' },
+ { id: 'ormuz', group: 'Geopolítica hoje', y0: 2019, title: 'O estreito de Ormuz', period: '1980–hoje', place: 'Golfo Pérsico', at: [56.4, 26.6], zoom: 1500,
+   lead: 'Por um canal de cerca de 40 km de largura passa um quinto do petróleo do mundo. Por isso cada crise entre o Irã e os Estados Unidos mexe no preço da gasolina.' },
+ { id: 'israel', group: 'Geopolítica hoje', y0: 2023, title: 'Israel e Palestina', period: '1917–hoje', place: 'Terra Santa', at: [35.0, 31.6], zoom: 2400,
+   lead: 'Duas nações reivindicam a mesma faixa de terra entre o rio Jordão e o mar. O mapa mudou em 1948, em 1967 e muitas vezes depois: o conto mostra como e por quê.' },
+ { id: 'taiwan', group: 'Geopolítica hoje', y0: 2024, title: 'China e Taiwan', period: '1949–hoje', place: 'Estreito de Taiwan', at: [120.5, 24], zoom: 1300,
+   lead: 'Uma ilha a 130 km da China tem governo, exército e eleições próprios, e fabrica a maior parte dos chips avançados do mundo. Pequim diz que ela é parte da China.' },
+ { id: 'marsul', group: 'Geopolítica hoje', y0: 2016, title: 'O mar do Sul da China', period: '1947–hoje', place: 'Mar do Sul da China', at: [114, 12], zoom: 700,
+   lead: 'Uma linha de nove traços desenhada num mapa chinês reivindica quase um mar inteiro. Ilhas artificiais, pescadores e porta-aviões disputam recifes e rotas.' },
+ { id: 'coreias', group: 'Geopolítica hoje', y0: 1953, title: 'As duas Coreias', period: '1945–hoje', place: 'Península da Coreia', at: [127.5, 37.8], zoom: 1500,
+   lead: 'Um paralelo escolhido às pressas em 1945 virou uma das fronteiras mais vigiadas do mundo. A guerra de 1950 a 1953 nunca terminou com um tratado de paz.' },
+ { id: 'marvermelho', group: 'Geopolítica hoje', y0: 2024, title: 'Mar Vermelho: o atalho do comércio', period: '1869–hoje', place: 'De Suez a Bab el-Mandeb', at: [40, 20], zoom: 700,
+   lead: 'Navios entre a Ásia e a Europa cortam caminho pelo canal de Suez e pelo mar Vermelho. Desde o fim de 2023, ataques a navios obrigaram muitos a dar a volta na África.' },
+ { id: 'artico', group: 'Geopolítica hoje', y0: 2025, title: 'A corrida pelo Ártico', period: '2007–hoje', place: 'Oceano Ártico', at: [0, 80], zoom: 400,
+   lead: 'Com o gelo derretendo, rotas de navegação, petróleo e bases militares fazem o polo Norte valer cada vez mais. Até a Groenlândia virou assunto de presidentes.' }
 ];

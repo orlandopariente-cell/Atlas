@@ -7,7 +7,7 @@ FOCO = {
  'canudos': (.68, .5), 'cantino': (.27, .55), 'farroupilha': (.42, .5), 'paraguai': (.55, .55),
  'inconfidencia': (.42, .3), 'bandeirantes': (.35, .25), 'mamore': (.5, .5), 'rondon': (.5, .3),
  'napoleao': (.5, .45), 'africa': (.5, .32), 'muro': (.5, .5), 'brasilia': (.5, .5), 'forte': (.5, .5),
- 'borracha': (.5, .4), 'magalhaes': (.5, .35), 'seda': (.5, .5),
+ 'borracha': (.5, .4), 'magalhaes': (.64, .6), 'titanic': (.55, .45), 'alexandre': (.3, .4), 'seda': (.5, .5),
 }
 def crop(im, ratio, cx, cy):
     w, h = im.size

@@ -14,3 +14,6 @@ Recortes feitos com `build/capas.py` a partir de imagens do Wikimedia Commons.
 | Rondon | Cândido Mariano da Silva Rondon | Fotografia, c. 1910 | Domínio público |
 | Napoleão na Rússia | Carte figurative des pertes successives en hommes de l'Armée Française dans la campagne de Russie | Charles Joseph Minard, 1869 | Domínio público |
 | A partilha da África | The Rhodes Colossus | Edward Linley Sambourne, revista _Punch_, 1892 | Domínio público |
+| A primeira volta ao mundo | Maris Pacifici (com a nau Victoria) | Abraham Ortelius, 1589 | Domínio público |
+| O Titanic | Der Untergang der Titanic | Willy Stöwer, revista _Die Gartenlaube_, 1912 | Domínio público |
+| Alexandre, o Grande | Mosaico de Alexandre (Casa do Fauno, Pompeia) | Autor desconhecido, c. 100 a.C. (Museu Arqueológico Nacional de Nápoles) | Domínio público |
