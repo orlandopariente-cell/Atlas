@@ -3278,6 +3278,147 @@ window.STORIES = [
   marks: [{ p: [12.48, 41.89], n: 'Roma', k: 'cap', at: 'r' }]
  }
  ]
+},
+/* Constantinopla: as fontes principais são cronistas que viveram o cerco ou escreveram logo depois (Nicolò Barbaro, Jorge Esfrantzes, Ducas, Critobulo, Leonardo de Quios); os números variam muito entre eles. */
+{
+ id: 'constantinopla', cover: 'img/capas/constantinopla.jpg', thumb: 'img/capas/constantinopla-p.jpg', group: 'Mundo', y0: 1453,
+ som: ['misterio', 'calmo', 'tenso', 'tenso', 'epico', 'tenso', 'mar', 'epico', 'triste', 'calmo'],
+ title: 'A queda de Constantinopla',
+ period: '1451–1453',
+ place: 'Istambul',
+ lead: 'A cidade de muralhas que resistiu por mil anos caiu diante de canhões gigantes e de navios arrastados por terra. Acabava o Império Bizantino.',
+ ask: 'Como uma cidade que resistiu a cercos por mais de mil anos caiu em menos de dois meses?',
+ pin: { p: [28.98, 41.008], n: 'Constantinopla' },
+ legend: { s: 'Otomanos', r: 'Bizantinos' },
+ sources: 'Nicolò Barbaro, _Diário do cerco de Constantinopla_ (1453); Jorge Esfrantzes, _Crônica_; Ducas, _História_; Critobulo de Imbros, _Vida de Maomé, o Conquistador_; Steven Runciman, _The Fall of Constantinople 1453_ (1965); Roger Crowley, _Constantinople: The Last Great Siege, 1453_ (2005); Jonathan Harris, _The End of Byzantium_ (2010).',
+ steps: [
+ {
+  kind: 'intro', y: 'abril de 1453', t: 'A cidade das muralhas', nopin: 1,
+  beats: [
+   { t: 'Na primavera de 1453, um exército enorme acampou diante de Constantinopla, a cidade que hoje se chama Istambul, na Turquia. Ela fica num triângulo de terra entre dois mares, onde a Europa quase encosta na Ásia.', cam: [28.97, 41.02, 900], at: [28.98, 41.008], s: 'r' },
+   { t: 'Do lado da terra, a cidade era protegida por muralhas que tinham mil anos e nunca tinham sido rompidas. Do lado de fora estava o sultão Maomé II, chefe do Império Otomano. Tinha 21 anos.', at: [28.925, 41.012], s: 'r' },
+   { ask: 1 }
+  ],
+  cam: [28.97, 41.02, 900],
+  lines: [{ k: 'w', n: 'Chifre de Ouro', arrow: false, at: .6, p: [[28.982, 41.019], [28.972, 41.022], [28.961, 41.028], [28.95, 41.034], [28.942, 41.041], [28.934, 41.047]] }, { k: 'r', n: 'Muralhas de terra', arrow: false, at: .5, b: 1, p: [[28.9405, 41.0365], [28.932, 41.026], [28.925, 41.012], [28.921, 40.996]] }],
+  marks: [{ p: [28.98, 41.008], n: 'Constantinopla', k: 'cap', at: 'r' }]
+ },
+ {
+  tt: [330, 1204], y: '330–1204', t: 'A Nova Roma', nopin: 1, hist: 400,
+  beats: [
+   { t: 'No ano 330, o imperador romano Constantino fez da pequena cidade grega de Bizâncio a nova capital do Império Romano e lhe deu o próprio nome: Constantinopla. O mapa mostra o ano 400, com o império já dividido em duas metades.', cam: [22, 40, 3.2], at: [28.98, 41.008], s: 'r' },
+   { t: 'A metade de Roma, no ocidente, caiu no século V. A do oriente, com capital em Constantinopla, durou mais mil anos. Os historiadores a chamam de Império Bizantino; os seus habitantes falavam grego, eram cristãos ortodoxos e se diziam romanos.', at: [12.48, 41.89], s: 'r' },
+   { np: 1, t: 'No ano 537, o imperador Justiniano terminou a Santa Sofia, a maior igreja do mundo cristão por quase mil anos. Mas, em 1204, a cidade foi saqueada por cruzados, cavaleiros cristãos vindos do ocidente. Nunca mais recuperou a força de antes.', cam: [28.97, 41.02, 900], at: [28.98, 41.008], s: 'r', img: { i: 0 } }
+  ],
+  img: [{ f: 'img/constantinopla/sofia.jpg', fr: 'foto', tl: 'A Santa Sofia', c: 'A Santa Sofia em 2013. A grande cúpula é do século VI; os minaretes, as torres finas em volta, foram acrescentados pelos otomanos depois de 1453.', a: 'Arild Vågen, 2013 · CC BY-SA 3.0, via Wikimedia Commons' }],
+  cam: [22, 40, 3.2],
+  marks: [{ p: [28.98, 41.008], n: 'Constantinopla', k: 'cap', at: 'r' }, { p: [12.48, 41.89], n: 'Roma', k: 'city', at: 'l', b: 1 }, { p: [28.98, 41.008], n: 'Santa Sofia', k: 'church', at: 'r', b: 2 }]
+ },
+ {
+  tt: [1354, 1451], y: '1354–1451', t: 'Uma ilha cercada', nopin: 1, hist: 1400,
+  beats: [
+   { t: 'Enquanto o Império Bizantino encolhia, crescia o dos otomanos, um povo turco muçulmano da Anatólia, a parte asiática da Turquia de hoje. O nome vem do fundador da família, Osman.', cam: [26, 40, 7], at: [29.06, 40.19], s: 'r' },
+   { t: 'Em 1354, os otomanos atravessaram para a Europa por Galípoli. Conquistaram a Grécia do norte, a Bulgária e a Sérvia, e mudaram a capital para Edirne. O mapa mostra o ano 1400: Constantinopla tinha virado uma ilha cercada por terras otomanas.', at: [26.555, 41.677], s: 'r' },
+   { np: 1, t: 'Em 1451, um novo sultão subiu ao trono: Maomé II, de 19 anos. Desde o começo, ele queria uma coisa: tomar Constantinopla.', at: [26.555, 41.677], s: 'r', img: { i: 0 } }
+  ],
+  img: [{ f: 'img/constantinopla/mehmed.jpg', fr: 'pintura', tl: 'Maomé II', c: 'Maomé II pintado em 1480 por Gentile Bellini, um pintor de Veneza que passou mais de um ano na corte do sultão.', a: 'Gentile Bellini, 1480 · National Gallery, Londres · domínio público, via Wikimedia Commons' }],
+  cam: [26, 40, 7],
+  marks: [{ p: [29.06, 40.19], n: 'Bursa', k: 'city', at: 'r' }, { p: [26.67, 40.41], n: 'Galípoli, 1354', k: 'battle', at: 'l', b: 1 }, { p: [26.555, 41.677], n: 'Edirne', k: 'cap', at: 'l', b: 1 }, { p: [28.98, 41.008], n: 'Constantinopla', k: 'city', at: 'r', b: 1 }]
+ },
+ {
+  tt: 1452, y: '1452', t: 'O castelo que corta a garganta', nopin: 1,
+  beats: [
+   { t: 'Constantinopla recebia comida pelo mar, principalmente pelo Bósforo, o estreito que liga o mar Negro ao Mediterrâneo. Em 1452, Maomé mandou construir um castelo na margem europeia do estreito, em frente a outro que os otomanos já tinham do lado asiático.', cam: [29.02, 41.05, 320], at: [29.056, 41.085], s: 'l' },
+   { t: 'Milhares de trabalhadores o levantaram em uns quatro meses. Os otomanos o chamavam de “corta-garganta”: com canhões nas duas margens, nenhum navio passava sem permissão.', at: [29.056, 41.085], s: 'l', img: { i: 0 } },
+   { np: 1, t: 'Em novembro, um navio de Veneza tentou passar sem parar e foi afundado a tiros de canhão. Segundo os cronistas, o capitão foi executado. Era o aviso de que a guerra tinha começado.', at: [29.06, 41.1], s: 'l' }
+  ],
+  img: [{ f: 'img/constantinopla/rumeli.jpg', fr: 'foto', tl: 'O castelo no Bósforo', c: 'O castelo de Rumeli, construído por Maomé II em 1452 na margem europeia do Bósforo, em 2005.', a: 'Dennis G. Jarvis, 2005 · CC BY-SA 2.0, via Wikimedia Commons' }],
+  cam: [29.02, 41.05, 320],
+  lines: [{ k: 'w', n: 'Bósforo', arrow: false, at: .2, p: [[29.13, 41.22], [29.06, 41.1], [29.05, 41.075], [29.0, 41.03], [28.99, 41.015]] }],
+  marks: [{ p: [29.056, 41.085], n: 'Castelo de Rumeli, 1452', k: 'battle', at: 'l' }, { p: [29.066, 41.082], n: 'Castelo da Anatólia', k: 'city', at: 'r' }, { p: [28.98, 41.008], n: 'Constantinopla', k: 'cap', at: 'l' }]
+ },
+ {
+  tt: [413, 1453], y: 'inverno de 1452–1453', t: 'Muralhas contra canhões', nopin: 1,
+  beats: [
+   { t: 'As muralhas do lado da terra tinham sido construídas no século V, no tempo do imperador Teodósio II. Eram três barreiras, uma atrás da outra: um fosso, uma muralha menor e uma muralha maior, cheia de torres, de um mar até o outro.', cam: [28.95, 41.02, 900], at: [28.928, 41.02], s: 'r', img: { i: 0 } },
+   { t: 'Mas o mundo tinha mudado: havia canhões. Um fundidor de canhões chamado Urbano, talvez húngaro, ofereceu os seus serviços primeiro ao imperador bizantino, que não podia pagá-lo. Foi então trabalhar para o sultão.', at: [26.555, 41.677], cam: [27.9, 41.3, 18], s: 'r' },
+   { np: 1, t: 'Urbano fundiu para Maomé um canhão gigante. Segundo os cronistas, tinha uns 8 metros e atirava pedras de várias centenas de quilos; foi puxado de Edirne até Constantinopla por dezenas de bois. Atirava poucas vezes por dia, mas cada tiro derrubava pedaços da muralha.', cam: [28.95, 41.02, 900], at: [28.925, 41.012], s: 'r', img: { i: 1 } }
+  ],
+  img: [{ f: 'img/constantinopla/muralha.jpg', fr: 'foto', tl: 'As muralhas de Teodósio', c: 'Um trecho das muralhas de terra de Constantinopla, em Istambul, em 2017.', a: 'Carole Raddato, 2017 · CC BY-SA 2.0, via Wikimedia Commons' }, { f: 'img/constantinopla/canhao.jpg', fr: 'foto', tl: 'Um canhão como o de Urbano', c: 'O Grande Canhão dos Dardanelos, fundido para os otomanos em 1464, onze anos depois do cerco, no mesmo estilo dos canhões de Urbano. Hoje está na Inglaterra.', a: 'The Land, 2007 · domínio público, via Wikimedia Commons' }],
+  cam: [28.95, 41.02, 900],
+  lines: [{ k: 'w', arrow: false, p: [[28.982, 41.019], [28.972, 41.022], [28.961, 41.028], [28.95, 41.034], [28.942, 41.041], [28.934, 41.047]] }, { k: 'r', n: 'Muralhas de Teodósio', arrow: false, at: .5, p: [[28.9405, 41.0365], [28.932, 41.026], [28.925, 41.012], [28.921, 40.996]] }, { k: 's', n: 'O canhão gigante', v: 'tropa', at: .5, b: 1, out: 2, p: [[26.555, 41.677], [27.2, 41.4], [27.9, 41.15], [28.5, 41.05], [28.92, 41.016]] }],
+  marks: [{ p: [26.555, 41.677], n: 'Edirne', k: 'cap', at: 'r', b: 1, out: 2 }, { p: [28.925, 41.012], n: 'Porta de São Romano', k: 'battle', at: 'l', b: 2 }]
+ },
+ {
+  tt: 1453, y: 'abril de 1453', t: 'O cerco começa', nopin: 1,
+  beats: [
+   { t: 'No começo de abril de 1453, o exército otomano cercou a cidade. Os historiadores de hoje calculam entre 50 mil e 80 mil soldados; os cronistas da época falam em muito mais. No mar havia uma frota de mais de cem navios.', cam: [28.95, 41.02, 900], at: [28.915, 41.02], s: 'l' },
+   { t: 'Dentro estava o imperador Constantino XI. Um dos seus ministros, Jorge Esfrantzes, contou os homens capazes de lutar: menos de 5 mil gregos e uns 2 mil estrangeiros. Entre estes estava o genovês Giovanni Giustiniani, que chegou com 700 soldados e assumiu a defesa das muralhas.', at: [28.98, 41.008], s: 'r', img: { i: 0 } },
+   { np: 1, t: 'A entrada do Chifre de Ouro, o braço de mar que forma o porto da cidade, foi fechada com uma grande corrente de ferro, presa a boias de madeira. Os navios otomanos não conseguiram rompê-la.', at: [28.978, 41.02], s: 'r', img: { i: 1 } }
+  ],
+  img: [{ f: 'img/constantinopla/constantino.jpg', fr: 'manuscrito', tl: 'Constantino XI', c: 'Constantino XI, o último imperador bizantino, num manuscrito do século XV.', a: 'Artista bizantino desconhecido, século XV · Biblioteca Estense, Módena · domínio público, via Wikimedia Commons' }, { f: 'img/constantinopla/corrente.jpg', fr: 'foto', tl: 'A corrente do Chifre de Ouro', c: 'Elos de uma corrente exposta no Museu Militar de Istambul como a que fechava o Chifre de Ouro em 1453. Não se sabe ao certo se é a mesma.', a: 'Dosseman, 2016 · CC BY-SA 4.0, via Wikimedia Commons' }],
+  cam: [28.95, 41.02, 900],
+  zones: [{ c: [28.905, 41.018], r: .012, k: 's', n: 'Exército otomano' }],
+  lines: [{ k: 'w', b: 2, arrow: false, p: [[28.982, 41.019], [28.972, 41.022], [28.961, 41.028], [28.95, 41.034], [28.942, 41.041], [28.934, 41.047]] }, { k: 'r', arrow: false, p: [[28.9405, 41.0365], [28.932, 41.026], [28.925, 41.012], [28.921, 40.996]] }, { k: 'r', n: 'Corrente', arrow: false, at: .5, b: 2, p: [[28.981, 41.0165], [28.976, 41.0225]] }],
+  marks: [{ p: [28.98, 41.008], n: 'Constantinopla', k: 'cap', at: 'r', b: 1 }, { p: [28.98, 41.0195], n: 'Entrada do porto', k: 'city', at: 'l', b: 2 }]
+ },
+ {
+  tt: 1453, y: '22 de abril de 1453', t: 'Navios por terra', nopin: 1,
+  beats: [
+   { t: 'Do outro lado do Chifre de Ouro ficava Gálata, uma cidade murada de comerciantes de Gênova, oficialmente neutra.', cam: [28.97, 41.03, 1100], at: [28.974, 41.026], s: 'r' },
+   { t: 'Como não conseguia romper a corrente, Maomé mandou abrir um caminho por trás de Gálata. Na noite de 21 para 22 de abril, cerca de 70 navios foram puxados por terra, morro acima, sobre troncos untados de gordura, e desceram na água do Chifre de Ouro.', at: [28.98, 41.044], s: 'r', img: { i: 0 } },
+   { np: 1, t: 'Para os defensores, foi um golpe enorme. Agora também tinham de vigiar as muralhas do lado do porto, e os poucos soldados ficaram ainda mais espalhados.', at: [28.955, 41.03], s: 'b', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/constantinopla/tavernier.jpg', fr: 'iluminura', tl: 'O cerco numa pintura de 1455', c: 'O cerco de Constantinopla pintado por Jean Le Tavernier pouco depois de 1455. Do lado esquerdo, aparecem navios sendo levados por terra.', a: 'Jean Le Tavernier, depois de 1455 · Biblioteca Nacional da França · domínio público, via Wikimedia Commons' }],
+  cam: [28.97, 41.03, 1100],
+  lines: [{ k: 'w', n: 'Chifre de Ouro', arrow: false, at: .6, p: [[28.982, 41.019], [28.972, 41.022], [28.961, 41.028], [28.95, 41.034], [28.942, 41.041], [28.934, 41.047]] }, { k: 'r', arrow: false, p: [[28.981, 41.0165], [28.976, 41.0225]] }, { k: 's', n: 'Navios por terra', v: 'nau', at: .5, b: 1, p: [[29.0, 41.038], [28.99, 41.046], [28.978, 41.046], [28.966, 41.039], [28.96, 41.031]] }],
+  marks: [{ p: [28.974, 41.026], n: 'Gálata', k: 'city', at: 'r' }]
+ },
+ {
+  tt: 1453, y: '29 de maio de 1453', t: 'O último ataque', nopin: 1,
+  beats: [
+   { t: 'O cerco durou sete semanas. Os canhões abriam buracos na muralha durante o dia; à noite, soldados e moradores os tapavam com pedras, terra e madeira. Os otomanos cavaram túneis por baixo das muralhas, e os defensores cavaram outros para encontrá-los.', cam: [28.95, 41.02, 900], at: [28.925, 41.012], s: 'r' },
+   { t: 'Antes do amanhecer de 29 de maio, Maomé lançou o ataque final, em três ondas. A última foi a dos janízaros, a tropa de elite do sultão.', at: [28.925, 41.012], s: 'r', img: { i: 0 } },
+   { np: 1, t: 'Giustiniani foi ferido e levado para fora da muralha; os seus homens recuaram, e os otomanos entraram. Constantino XI morreu lutando, mas ninguém sabe ao certo como, e o corpo nunca foi identificado com certeza.', at: [28.925, 41.012], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/constantinopla/muralha2.jpg', fr: 'foto', tl: 'A muralha restaurada', c: 'Um trecho restaurado das muralhas de Teodósio, em 2019, com o fosso e as duas linhas de muros.', a: 'Middle East Minorities, 2019 · CC BY 4.0, via Wikimedia Commons' }],
+  cam: [28.95, 41.02, 900],
+  lines: [{ k: 'w', arrow: false, p: [[28.982, 41.019], [28.972, 41.022], [28.961, 41.028], [28.95, 41.034], [28.942, 41.041], [28.934, 41.047]] }, { k: 'r', arrow: false, p: [[28.9405, 41.0365], [28.932, 41.026], [28.925, 41.012], [28.921, 40.996]] }, { k: 's', n: 'Ataque final', v: 'tropa', at: .3, b: 1, p: [[28.905, 41.016], [28.918, 41.013], [28.935, 41.012], [28.955, 41.011]] }],
+  marks: [{ p: [28.925, 41.012], n: 'Porta de São Romano', k: 'battle', at: 'l' }]
+ },
+ {
+  tt: 1453, y: '29 de maio de 1453', t: 'O dia do saque', nopin: 1,
+  beats: [
+   { t: 'Os soldados tinham recebido a promessa de saquear a cidade. Casas, igrejas e mosteiros foram roubados. Os cronistas da época dizem que milhares de pessoas foram mortas.', cam: [28.96, 41.015, 1100], at: [28.96, 41.015], s: 'r' },
+   { t: 'Muitos moradores correram para a Santa Sofia, esperando um milagre. Foram presos lá dentro. Quem mais sofreu foram as pessoas comuns: segundo os cronistas, a maior parte da população, talvez dezenas de milhares de homens, mulheres e crianças, foi levada como escrava e vendida.', at: [28.98, 41.008], s: 'r', img: { i: 0 } },
+   { np: 1, t: 'No mesmo dia, Maomé entrou na cidade e foi à Santa Sofia. Mandou transformá-la numa mesquita. Passou a ser chamado de Fatih, “o Conquistador”.', at: [28.98, 41.008], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/constantinopla/deesis.jpg', fr: 'foto', tl: 'Um mosaico da Santa Sofia', c: 'Mosaico do século XIII na galeria da Santa Sofia, com Jesus no centro. Depois de 1453, os mosaicos foram cobertos; muitos foram redescobertos no século XX.', a: 'Osama Shukir Muhammed Amin, 2018 · CC BY-SA 4.0, via Wikimedia Commons' }],
+  cam: [28.96, 41.015, 1100],
+  lines: [{ k: 'w', n: 'Chifre de Ouro', arrow: false, at: .6, p: [[28.982, 41.019], [28.972, 41.022], [28.961, 41.028], [28.95, 41.034], [28.942, 41.041], [28.934, 41.047]] }],
+  marks: [{ p: [28.98, 41.008], n: 'Santa Sofia', k: 'church', at: 'r' }]
+ },
+ {
+  kind: 'epi', y: 'depois', t: 'De Constantinopla a Istambul',
+  beats: [
+   { t: 'Maomé fez da cidade a capital do Império Otomano. Trouxe gente de outras partes do império para repovoá-la, muçulmanos, cristãos e judeus, e nomeou um patriarca, o chefe da Igreja Ortodoxa grega.', cam: [28.97, 41.02, 300], at: [28.98, 41.008], s: 'r' },
+   { t: 'O Império Otomano durou até 1922. A cidade passou a se chamar oficialmente Istambul em 1930. A Santa Sofia virou museu em 1934 e voltou a ser mesquita em 2020.', at: [28.98, 41.008], s: 'r', img: { i: 0 } },
+   { np: 1, t: 'Muitos historiadores usam 1453 para marcar o fim da Idade Média.', at: [28.98, 41.008], s: 'r', img: { off: 1 } },
+   { ask: 1 },
+   { np: 1, t: 'A cidade caiu porque estava sozinha: o império tinha encolhido até quase só a cidade, e a ajuda do ocidente cristão foi pequena. Os defensores eram talvez dez vezes menos que os atacantes.', cam: [28.95, 41.02, 900], at: [28.98, 41.008], s: 'r' },
+   { t: 'E as armas tinham mudado: os canhões abriram as muralhas que tinham resistido por mil anos, e os navios levados por terra obrigaram os poucos soldados a se espalhar.', at: [28.925, 41.012], s: 'r' }
+  ],
+  img: [{ f: 'img/constantinopla/buondelmonti.jpg', fr: 'mapa', tl: 'Constantinopla antes da queda', c: 'Mapa de Constantinopla desenhado por volta de 1420 pelo viajante italiano Cristoforo Buondelmonti, cerca de 30 anos antes do cerco. Gálata aparece do outro lado da água, no alto.', a: 'Cristoforo Buondelmonti, c. 1420 · Biblioteca Nacional da França · domínio público, via Wikimedia Commons' }],
+  quiz: [
+   { q: 'Por que Maomé II construiu o castelo de Rumeli, no Bósforo?', o: ['Para controlar os navios e cortar a comida que chegava à cidade pelo mar Negro', 'Para morar perto da cidade', 'Para proteger Constantinopla dos cruzados'], a: 0, e: 'Com canhões nas duas margens do estreito, nenhum navio passava sem permissão do sultão.' },
+   { q: 'Por que as muralhas de Teodósio, que resistiram por mil anos, não bastaram em 1453?', o: ['Porque tinham sido demolidas pelos cruzados', 'Porque os otomanos tinham canhões gigantes que abriam buracos nelas', 'Porque os bizantinos abriram as portas de propósito'], a: 1, e: 'As muralhas foram feitas antes da pólvora. Os canhões de Urbano derrubavam trechos inteiros.' },
+   { q: 'Por que levar navios por terra até o Chifre de Ouro ajudou os otomanos?', o: ['Porque assim os navios ficavam mais leves', 'Porque Gálata se rendeu', 'Porque os defensores, que já eram poucos, tiveram de se espalhar também pelas muralhas do porto'], a: 2, e: 'A corrente protegia o porto. Com os navios lá dentro, os bizantinos precisaram vigiar mais muralhas com o mesmo número de homens.' }
+  ],
+  cam: [28.97, 41.02, 300],
+  lines: [{ k: 'r', n: 'Muralhas', arrow: false, at: .5, b: 5, p: [[28.9405, 41.0365], [28.932, 41.026], [28.925, 41.012], [28.921, 40.996]] }, { k: 'w', arrow: false, p: [[28.982, 41.019], [28.972, 41.022], [28.961, 41.028], [28.95, 41.034], [28.942, 41.041], [28.934, 41.047]] }],
+  marks: [{ p: [28.98, 41.008], n: 'Istambul', k: 'cap', at: 'r' }]
+ }
+ ]
 }
 ];
 
@@ -3313,8 +3454,6 @@ window.STORIES_SOON = [
    lead: 'Os reis do Egito quiseram juntar todos os livros do mundo numa só cidade. Ali se mediu o tamanho da Terra. E o fim da biblioteca não foi um incêndio só.' },
  { id: 'vikings', group: 'Mundo', y0: 1000, title: 'Vikings na América', period: 'c. 985–1021', place: 'Da Noruega à Terra Nova', at: [-30, 60], zoom: 300, route: [[[5.3, 60.4], [-7, 62], [-21.9, 64.1], [-45.5, 61.2], [-61, 57], [-55.5, 51.6]]],
    lead: 'Quinhentos anos antes de Colombo, navegadores nórdicos foram da Islândia à Groenlândia e chegaram à América. Uma madeira cortada em 1021 prova a data.' },
- { id: 'constantinopla', group: 'Mundo', y0: 1453, title: 'A queda de Constantinopla', period: '1451–1453', place: 'Istambul', at: [28.98, 41.01], zoom: 3000,
-   lead: 'A cidade de muralhas que resistiu por mil anos caiu diante de canhões gigantes e de navios arrastados por terra. Acabava o Império Bizantino.' },
  { id: 'tenochtitlan', group: 'Mundo', y0: 1519, title: 'Tenochtitlan: astecas e espanhóis', period: '1519–1521', place: 'Vale do México', at: [-99.13, 19.43], zoom: 1500, route: [[[-96.13, 19.2], [-97.0, 19.5], [-98.2, 19.3], [-99.13, 19.43]]],
    lead: 'Uma cidade construída sobre um lago era maior que qualquer cidade da Espanha. Em dois anos, uma aliança de espanhóis e povos inimigos dos astecas, e uma epidemia, a derrubaram.' },
  { id: 'revfrancesa', group: 'Mundo', y0: 1789, title: 'A Revolução Francesa', period: '1789–1799', place: 'Paris', at: [2.35, 48.86], zoom: 1500,
