@@ -71,3 +71,4 @@ Os contos são feitos nesta ordem. Ao terminar um, ele sai do "Em breve" (`STORI
 - Haiti: a revolta que venceu (`haiti`)
 - A Rota da Seda (`seda`)
 - Israel e Palestina (`israel`)
+- China e Taiwan (`taiwan`)

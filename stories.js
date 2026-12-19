@@ -4422,6 +4422,153 @@ window.STORIES = [
   marks: [{ p: [34.46, 31.52], n: 'Cidade de Gaza', k: 'city', at: 'l', out: 2 }, { p: [35.23, 31.78], n: 'Jerusalém', k: 'cap', at: 'r', b: 2 }, { p: [34.78, 32.08], n: 'Tel Aviv', k: 'city', at: 'l', b: 2 }]
  }
  ]
+},
+/* China e Taiwan: conto de geopolítica atual, conferido na web em dezembro de 2026 (cúpula Trump–Xi de maio de 2026, eleições locais de 28 nov. 2026, manobras chinesas). Números de vítimas do 28 de fevereiro e do Terror Branco são estimativas e vêm marcados como tais. */
+{
+ id: 'taiwan', cover: 'img/capas/taiwan.jpg', thumb: 'img/capas/taiwan-p.jpg', group: 'Geopolítica hoje', y0: 2024,
+ som: ['misterio', 'mar', 'calmo', 'tenso', 'triste', 'tenso', 'calmo', 'epico', 'tenso', 'calmo'],
+ title: 'China e Taiwan',
+ period: '1949–hoje',
+ place: 'Estreito de Taiwan',
+ lead: 'Uma ilha a 130 km da China tem governo, exército e eleições próprios, e fabrica a maior parte dos chips avançados do mundo. Pequim diz que ela é parte da China.',
+ ask: 'Por que a China quer Taiwan, e por que uma guerra ali preocuparia o mundo inteiro?',
+ pin: { p: [121.56, 25.04], n: 'Taipé' },
+ legend: { r: 'Taiwan', s: 'República Popular da China', o: 'Manobras e ameaças' },
+ sources: 'Jonathan Manthorpe, _Forbidden Nation: a history of Taiwan_ (2005); Tonio Andrade, _How Taiwan Became Chinese_ (2008); Shelley Rigger, _Why Taiwan Matters_ (2011); Chris Miller, _A guerra dos chips_ (2022); Executive Yuan, relatório sobre o Incidente de 28 de Fevereiro (1992); ONU, Resolução 2758 (1971); reportagens da CNBC, Al Jazeera, Focus Taiwan e Taipei Times (2025–2026).',
+ steps: [
+ {
+  kind: 'intro', y: 'hoje', t: 'Uma ilha diante da China', nopin: 1,
+  beats: [
+   { t: 'Taiwan é uma ilha um pouco menor que o estado do Rio de Janeiro, com cerca de 23 milhões de habitantes. Fica a uns 130 quilômetros da China, do outro lado de um braço de mar, o estreito de Taiwan.', cam: [119.8, 24.4, 16], at: [120.9, 23.7], s: 'r', img: { i: 0 } },
+   { t: 'A ilha tem presidente, exército, moeda e eleições próprios. Mas o governo da China, em Pequim, diz que Taiwan é uma província chinesa e que um dia vai voltar a ser governada por ele, à força se for preciso.', cam: [116, 30, 5], at: [116.4, 39.9], s: 'r', img: { off: 1 } },
+   { ask: 1 }
+  ],
+  img: [{ f: 'img/taiwan/taipe.jpg', fr: 'foto', tl: 'Taipé à noite', c: 'Taipé, a capital de Taiwan, à noite, em 2018. O prédio mais alto é o Taipei 101, de 508 metros.', a: 'Heeheemalu, 2018 · CC BY-SA 4.0, via Wikimedia Commons' }],
+  cam: [119.8, 24.4, 16],
+  hl: [{ id: 'TWN', k: 'r' }, { id: 'CHN', k: 's', b: 1 }],
+  zones: [{ c: [119.6, 24.2], r: .0001, ol: 0, n: 'Estreito de Taiwan' }],
+  marks: [{ p: [121.56, 25.04], n: 'Taipé', k: 'cap', at: 'r' }, { p: [116.4, 39.9], n: 'Pequim', k: 'cap', at: 'r', b: 1 }]
+ },
+ {
+  tt: [1624, 1683], y: '1624–1683', hist: 1650, t: 'Povos da ilha, holandeses e chineses', nopin: 1,
+  beats: [
+   { t: 'Os primeiros moradores de Taiwan foram povos indígenas, que vivem lá há milhares de anos. Muitos linguistas acreditam que as línguas da família austronésia, faladas hoje do Havaí até Madagascar, nasceram nessa ilha.', cam: [120.9, 23.7, 30], at: [121.0, 23.5], s: 'r', img: { i: 0 } },
+   { t: 'Em 1624, a Companhia Holandesa das Índias Orientais construiu o forte Zeelândia, no sudoeste, e passou a trazer lavradores chineses da província de Fujian, do outro lado do estreito.', cam: [120.2, 23.6, 30], at: [120.16, 23.0], s: 'r', img: { i: 1 } },
+   { np: 1, t: 'Em 1662, Zheng Chenggong, conhecido como Koxinga, um chefe chinês fiel à antiga dinastia Ming, expulsou os holandeses. Em 1683, a nova dinastia da China, a Qing, tomou a ilha. Os imigrantes chineses viraram a maioria.', cam: [119.6, 24.0, 18], at: [118.09, 24.48], s: 'l', img: { i: 2 } }
+  ],
+  img: [{ f: 'img/taiwan/bunun.jpg', fr: 'foto', tl: 'Os bunun', c: 'Homens do povo bunun, um dos povos indígenas de Taiwan, no começo do século 20.', a: 'autor desconhecido, início do século 20 (restauração de ralph repo) · CC BY 2.0, via Wikimedia Commons' }, { f: 'img/taiwan/zeelandia.jpg', fr: 'foto', tl: 'O forte Zeelândia', c: 'O que restou do forte Zeelândia, construído pelos holandeses, em Anping, na cidade de Tainan, em 2015. A torre é de uma reforma posterior.', a: 'Uwe Aranas (CEphoto), 2015 · CC BY-SA 3.0, via Wikimedia Commons' }, { f: 'img/taiwan/koxinga.jpg', fr: 'pintura', tl: 'Koxinga', c: 'Retrato de Zheng Chenggong, o Koxinga, pintado em meados do século 17.', a: 'autor desconhecido, c. 1650 · domínio público, via Wikimedia Commons' }],
+  cam: [120.9, 23.7, 30],
+  lines: [{ k: 's', n: 'Koxinga, 1661', v: 'nau', at: .5, b: 2, p: [[118.09, 24.48], [119.0, 23.9], [119.6, 23.5], [120.1, 23.05]] }],
+  marks: [{ p: [120.16, 23.0], n: 'Forte Zeelândia', k: 'church', at: 'l', b: 1 }, { p: [118.09, 24.48], n: 'Xiamen, Fujian', k: 'city', at: 'l', b: 2 }]
+ },
+ {
+  tt: [1895, 1945], y: '1895–1945', hist: 1914, t: 'Cinquenta anos de Japão', nopin: 1,
+  beats: [
+   { t: 'Em 1895, o Japão venceu a China numa guerra. No tratado de paz, assinado na cidade japonesa de Shimonoseki, a China entregou Taiwan aos japoneses.', cam: [127, 31, 5], at: [130.94, 33.95], s: 'r', img: { i: 0 } },
+   { t: 'Durante cinquenta anos, Taiwan foi uma colônia do Japão. Os japoneses reprimiram revoltas com violência, mas também construíram ferrovias, portos e escolas, e a ilha passou a exportar arroz e açúcar.', cam: [120.9, 23.7, 30], at: [120.9, 23.7], s: 'r', img: { off: 1 } },
+   { np: 1, t: 'Em 1945, o Japão perdeu a Segunda Guerra Mundial e teve de devolver a ilha. Quem a recebeu foi o governo da República da China, chefiado pelo general Chiang Kai-shek e pelo seu partido, o Kuomintang, os nacionalistas.', at: [121.56, 25.04], s: 'r' }
+  ],
+  img: [{ f: 'img/taiwan/shimonoseki.jpg', fr: 'gravura', tl: 'O tratado de Shimonoseki', c: 'Gravura japonesa da época que mostra os enviados da China e do Japão na assinatura do tratado de Shimonoseki, em 1895.', a: 'gravura japonesa, c. 1895 · domínio público, via Wikimedia Commons' }],
+  cam: [125, 29, 7],
+  marks: [{ p: [130.94, 33.95], n: 'Shimonoseki', k: 'city', at: 'r', out: 1 }, { p: [121.56, 25.04], n: 'Taipé', k: 'city', at: 'r', b: 1 }]
+ },
+ {
+  tt: [1945, 1950], y: '1945–1950', hist: 1945, t: 'A fuga para a ilha', nopin: 1,
+  beats: [
+   { t: 'Na China, os nacionalistas de Chiang Kai-shek lutavam havia anos contra os comunistas de Mao Tsé-tung. Depois da Segunda Guerra, a guerra civil voltou, e os comunistas venceram.', cam: [114, 31, 4.5], at: [118.78, 32.06], s: 'r', img: { i: 0 } },
+   { t: 'Em 1º de outubro de 1949, Mao proclamou em Pequim a República Popular da China. Em dezembro, Chiang levou o seu governo para Taiwan, com tropas e cerca de 1 a 2 milhões de pessoas, e prometeu um dia retomar o continente.', cam: [114, 36, 4.5], at: [116.4, 39.9], s: 'r', img: { i: 1 } },
+   { np: 1, t: 'Desde então existem dois governos que se dizem chineses: a República Popular da China, no continente, e a República da China, em Taiwan. A guerra civil nunca terminou com um tratado de paz.', cam: [119.8, 26, 9], at: [121.56, 25.04], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/taiwan/chiang.jpg', fr: 'foto', tl: 'Chiang Kai-shek', c: 'O general Chiang Kai-shek, chefe dos nacionalistas chineses, nos anos 1940.', a: 'autor desconhecido, década de 1940 · domínio público, via Wikimedia Commons' }, { f: 'img/taiwan/mao.jpg', fr: 'foto', tl: 'Mao proclama a nova China', c: 'Mao Tsé-tung proclama a República Popular da China em Pequim, em 1º de outubro de 1949 (foto retocada, divulgada pelo governo chinês).', a: 'autor desconhecido, 1949 · domínio público, via Wikimedia Commons' }],
+  cam: [114, 31, 4.5],
+  hl: [{ id: 'CHN', k: 's', b: 1 }, { id: 'TWN', k: 'r', b: 2 }],
+  lines: [{ k: 'r', n: 'A retirada, 1949', v: 'vapor', at: .45, b: 1, p: [[118.78, 32.06], [121.5, 31.2], [122.4, 28.5], [121.75, 25.15]] }],
+  marks: [{ p: [118.78, 32.06], n: 'Nanquim, a capital nacionalista', k: 'city', at: 'r', out: 2 }, { p: [116.4, 39.9], n: 'Pequim', k: 'cap', at: 'r', b: 1 }, { p: [121.56, 25.04], n: 'Taipé', k: 'cap', at: 'r', b: 1 }]
+ },
+ {
+  tt: [1947, 1987], y: '1947–1987', t: 'O 28 de fevereiro e o Terror Branco', nopin: 1,
+  beats: [
+   { t: 'Os moradores da ilha logo se decepcionaram com o novo governo, acusado de corrupção. Em 27 de fevereiro de 1947, em Taipé, fiscais agrediram uma vendedora de cigarros, e um homem foi morto a tiros na confusão. No dia seguinte, os protestos se espalharam pela ilha.', cam: [120.9, 23.7, 30], at: [121.56, 25.04], s: 'r' },
+   { t: 'O governo mandou tropas do continente. Na repressão, milhares de pessoas foram mortas: um relatório oficial de 1992 estimou entre 18 mil e 28 mil, mas o número exato é desconhecido. Muitos eram estudantes, advogados e professores.', at: [121.0, 23.8], s: 'r' },
+   { np: 1, t: 'Em 1949, o governo decretou a lei marcial, que durou 38 anos. Nesse período, o Terror Branco, dezenas de milhares de pessoas foram presas por motivos políticos, e milhares foram executadas. Falar do 28 de fevereiro era proibido.', at: [121.49, 22.66], s: 'r' }
+  ],
+  cam: [120.9, 23.7, 30],
+  hl: [{ id: 'TWN', k: 's' }],
+  marks: [{ p: [121.56, 25.04], n: 'Taipé', k: 'battle', at: 'r' }, { p: [120.31, 22.62], n: 'Kaohsiung', k: 'battle', at: 'l', b: 1 }, { p: [120.45, 23.48], n: 'Chiayi', k: 'battle', at: 'l', b: 1 }, { p: [121.49, 22.66], n: 'Ilha Verde, prisão política', k: 'town', at: 'r', b: 2 }]
+ },
+ {
+  tt: [1950, 1979], y: '1950–1979', t: 'Duas Chinas no mundo', nopin: 1,
+  beats: [
+   { t: 'Em 1950, começou a Guerra da Coreia, e os Estados Unidos mandaram navios de guerra para o estreito, para impedir uma invasão. Em 1954 e em 1958, a China bombardeou as ilhas de Kinmen e Matsu, pertinho do continente e controladas por Taiwan.', cam: [119.8, 24.8, 18], at: [118.35, 24.44], s: 'r', img: { i: 0 } },
+   { t: 'Durante vinte anos, a ONU reconheceu o governo de Taiwan como o governo da China. Em 1971, uma votação deu a cadeira da China ao governo de Pequim, e Taiwan saiu da organização. Em 1972, o presidente americano Richard Nixon visitou a China.', cam: [110, 33, 2.4], at: [116.4, 39.9], s: 'r', img: { i: 1 } },
+   { np: 1, t: 'Em 1979, os Estados Unidos reconheceram oficialmente Pequim. Mas uma lei americana daquele ano manteve a venda de armas a Taiwan. O Brasil já tinha reconhecido Pequim em 1974. Hoje, só cerca de doze países reconhecem Taiwan.', at: [121.56, 25.04], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/taiwan/lexington.jpg', fr: 'foto', tl: 'Navios no estreito', c: 'O porta-aviões americano USS Lexington e outros navios durante a crise do estreito de Taiwan, em setembro de 1958.', a: 'Marinha dos EUA, 1958 · domínio público, via Wikimedia Commons' }, { f: 'img/taiwan/nixon.jpg', fr: 'foto', tl: 'Nixon em Pequim', c: 'O presidente americano Richard Nixon brinda com o primeiro-ministro chinês Zhou Enlai em Pequim, em 25 de fevereiro de 1972.', a: 'fotógrafo da Casa Branca, 1972 · domínio público, via Wikimedia Commons' }],
+  cam: [119.8, 24.8, 18],
+  hl: [{ id: 'TWN', k: 'r' }, { id: 'CHN', k: 's', b: 1 }],
+  zones: [{ c: [118.35, 24.44], r: .15, k: 's', n: '', out: 1 }, { c: [119.95, 26.2], r: .12, k: 's', n: '', out: 1 }],
+  marks: [{ p: [118.35, 24.44], n: 'Kinmen', k: 'battle', at: 'l', out: 1 }, { p: [119.95, 26.2], n: 'Matsu', k: 'battle', at: 'r', out: 1 }, { p: [116.4, 39.9], n: 'Pequim', k: 'cap', at: 'r', b: 1 }]
+ },
+ {
+  tt: [1987, 2000], y: '1987–2000', t: 'A ilha vira democracia', nopin: 1,
+  beats: [
+   { t: 'Em 1987, o presidente Chiang Ching-kuo, filho de Chiang Kai-shek, acabou com a lei marcial. Partidos de oposição foram permitidos, e os presos políticos foram soltos aos poucos.', cam: [120.9, 23.7, 30], at: [121.56, 25.04], s: 'r', img: { i: 0 } },
+   { t: 'Em 1996, os taiwaneses elegeram o presidente pelo voto direto pela primeira vez. Antes da votação, a China lançou mísseis no mar perto da ilha, e os Estados Unidos mandaram dois grupos de porta-aviões para a região.', cam: [120.3, 24, 18], at: [120.3, 23.9], s: 'r', img: { off: 1 } },
+   { np: 1, t: 'Em 2000, a oposição, o Partido Democrático Progressista, ganhou a presidência pela primeira vez. Esse partido defende que Taiwan já é um país à parte. Desde então, o poder passa de um partido a outro pelo voto.', cam: [120.9, 23.7, 30], at: [121.56, 25.04], s: 'r' }
+  ],
+  img: [{ f: 'img/taiwan/leimarcial.jpg', fr: 'televisão', tl: 'O fim da lei marcial', c: 'Aviso da televisão taiwanesa CTV, de 14 de julho de 1987: o presidente anuncia o fim da lei marcial à meia-noite do dia seguinte.', a: 'China Television (CTV), 1987 · domínio público, via Wikimedia Commons' }],
+  cam: [120.9, 23.7, 30],
+  hl: [{ id: 'TWN', k: 'r' }],
+  zones: [{ c: [121.95, 25.25], r: .2, k: 'o', n: 'Mísseis, 1996', b: 1, out: 2 }, { c: [120.0, 22.4], r: .2, k: 'o', n: 'Mísseis, 1996', b: 1, out: 2 }],
+  marks: [{ p: [121.56, 25.04], n: 'Taipé', k: 'cap', at: 'l' }]
+ },
+ {
+  tt: [1987, 2026], y: '1987–hoje', t: 'A fábrica de chips do mundo', nopin: 1,
+  beats: [
+   { t: 'Em 1987, o engenheiro Morris Chang fundou na cidade de Hsinchu a TSMC, uma empresa que fabrica chips, os pequenos circuitos que fazem funcionar celulares, computadores, carros e armas.', cam: [120.9, 24.3, 50], at: [120.97, 24.8], s: 'r', img: { i: 0 } },
+   { t: 'Hoje, segundo as estimativas mais citadas, Taiwan fabrica cerca de 90% dos chips mais avançados do mundo. Os Estados Unidos, a China, a Europa e o Brasil dependem dessas fábricas.', cam: [130, 25, 1.3], at: [120.97, 24.8], s: 'r', img: { off: 1 } },
+   { np: 1, t: 'Por isso, alguns chamam os chips de “escudo de silício”: uma guerra ali pararia boa parte da indústria do planeta, e todos teriam interesse em evitá-la. Outros acham que isso também torna a ilha ainda mais cobiçada.', at: [120.97, 24.8], s: 'r' }
+  ],
+  img: [{ f: 'img/taiwan/tsmc.jpg', fr: 'foto', tl: 'Uma fábrica da TSMC', c: 'Prédios de fábricas de chips da TSMC no parque científico de Hsinchu, em Taiwan.', a: '曾 成訓 · CC BY 2.0, via Wikimedia Commons' }],
+  cam: [120.9, 24.3, 50],
+  hl: [{ id: 'TWN', k: 'r' }],
+  lines: [{ k: 'r', n: 'chips para os EUA', v: 'aviao', b: 1, at: .12, p: [[120.97, 24.8], [-77.0, 38.9]] }, { k: 'r', n: 'para a Europa', v: 'aviao', b: 1, at: .2, p: [[120.97, 24.8], [8.7, 50.1]] }, { k: 'r', n: 'para o Brasil', v: 'aviao', b: 1, at: .15, p: [[120.97, 24.8], [-46.6, -23.5]] }],
+  marks: [{ p: [120.97, 24.8], n: 'Hsinchu', k: 'star', at: 'r' }]
+ },
+ {
+  tt: [2012, 2025], y: '2012–2025', t: 'A pressão aumenta', nopin: 1,
+  beats: [
+   { t: 'Desde 2012, a China é governada por Xi Jinping. Ele diz que a “reunificação” com Taiwan é inevitável e não descarta usar a força. A China propõe para a ilha o modelo de Hong Kong: “um país, dois sistemas”.', cam: [116, 27, 6], at: [114.17, 22.3], s: 'r' },
+   { t: 'Mas em Hong Kong, depois dos grandes protestos de 2019, Pequim impôs em 2020 uma lei de segurança que prendeu opositores e fechou jornais. Em Taiwan, pesquisas mostraram que poucos querem aquele modelo.', at: [114.17, 22.3], s: 'r' },
+   { np: 1, t: 'Em 2022, depois da visita de uma líder do Congresso americano, Nancy Pelosi, a China fez manobras militares em volta da ilha. Elas se repetiram depois da eleição do presidente Lai Ching-te, em 2024, e de novo em 2025, simulando um cerco.', cam: [123.2, 23.7, 20], at: [125.2, 23.6], s: 'r', img: { i: 0 } }
+  ],
+  img: [{ f: 'img/taiwan/lai.jpg', fr: 'foto', tl: 'A posse de Lai Ching-te', c: 'Lai Ching-te recebe o selo da República da China e toma posse como presidente de Taiwan, em 20 de maio de 2024.', a: 'Gabinete da Presidência de Taiwan, 2024 · CC BY 2.0, via Wikimedia Commons' }],
+  cam: [116, 27, 6],
+  hl: [{ id: 'TWN', k: 'r' }, { id: 'CHN', k: 's' }],
+  zones: [{ c: [121.9, 25.7], r: .35, k: 'o', n: '', b: 2 }, { c: [122.6, 24.3], r: .35, k: 'o', n: '', b: 2 }, { c: [121.6, 21.7], r: .35, k: 'o', n: '', b: 2 }, { c: [119.9, 22.4], r: .35, k: 'o', n: '', b: 2 }, { c: [119.5, 24.6], r: .35, k: 'o', n: '', b: 2 }, { c: [120.9, 20.9], r: .0001, ol: 0, n: 'Áreas de manobras, 2022 (aproximadas)', b: 2 }],
+  marks: [{ p: [114.17, 22.3], n: 'Hong Kong', k: 'city', at: 'l', out: 2 }]
+ },
+ {
+  kind: 'epi', y: '2025–2026', t: 'Uma paz armada', nopin: 1,
+  beats: [
+   { t: 'Em dezembro de 2025, os Estados Unidos aprovaram a maior venda de armas da história para Taiwan, de 11 bilhões de dólares. Em maio de 2026, numa reunião em Pequim com Donald Trump, Xi Jinping avisou que um erro sobre Taiwan poderia causar um “conflito”.', cam: [116, 30, 5], at: [116.4, 39.9], s: 'r' },
+   { t: 'Em novembro de 2026, segundo o governo de Taiwan, a China reuniu mais de cem navios militares e da guarda costeira na região, sem anunciar manobras. No dia 28, os taiwaneses votaram em eleições locais, e os dois grandes partidos dividiram as prefeituras.', cam: [119.8, 24.4, 16], at: [120.9, 23.7], s: 'r', img: { i: 0 } },
+   { ask: 1 },
+   { np: 1, t: 'A China quer Taiwan porque vê a ilha como a última parte da China perdida na guerra civil de 1949 e porque ela fica numa posição estratégica, no meio das rotas do Pacífico. Os taiwaneses, que vivem numa democracia, em geral preferem manter as coisas como estão.', at: [121.56, 25.04], s: 'r', img: { off: 1 } },
+   { t: 'E uma guerra ali preocuparia o mundo porque poderia envolver a China e os Estados Unidos, duas grandes potências com armas nucleares, e porque pararia as fábricas de chips de que o planeta inteiro depende.', at: [120.97, 24.8], s: 'r' }
+  ],
+  img: [{ f: 'img/taiwan/taipe.jpg', fr: 'foto', tl: 'Taipé à noite', c: 'Taipé, a capital de Taiwan, onde vivem, com a região em volta, quase 7 milhões de pessoas.', a: 'Heeheemalu, 2018 · CC BY-SA 4.0, via Wikimedia Commons' }],
+  quiz: [
+   { q: 'Por que existem dois governos que se dizem chineses?', o: ['Porque os nacionalistas perderam a guerra civil para os comunistas em 1949 e se refugiaram em Taiwan', 'Porque o Japão dividiu a China ao meio em 1945', 'Porque a ONU criou dois países em 1971'], a: 0, e: 'Chiang Kai-shek levou o governo da República da China para Taiwan, e a guerra civil nunca terminou com um acordo.' },
+   { q: 'Por que os chips de Taiwan importam para o mundo inteiro?', o: ['Porque Taiwan compra quase todos os chips do mundo', 'Porque a ilha fabrica a maior parte dos chips mais avançados, usados em celulares, carros e computadores', 'Porque os chips só funcionam em Taiwan'], a: 1, e: 'Empresas como a TSMC fabricam cerca de 90% dos chips mais avançados, segundo estimativas, e não há substituto rápido.' },
+   { q: 'Por que poucos taiwaneses aceitam o modelo “um país, dois sistemas”?', o: ['Porque o modelo proíbe exportações', 'Porque Taiwan já é governada por Hong Kong', 'Porque, em Hong Kong, Pequim restringiu liberdades depois de 2019, e Taiwan é uma democracia'], a: 2, e: 'A lei de segurança de 2020 em Hong Kong levou opositores à prisão, o que tornou a proposta pouco atraente para os taiwaneses.' }
+  ],
+  cam: [119.8, 24.4, 16],
+  hl: [{ id: 'TWN', k: 'r' }, { id: 'CHN', k: 's' }],
+  zones: [{ c: [119.6, 24.0], r: .0001, ol: 0, n: 'Mais de 100 navios chineses (nov. 2026)', b: 1, out: 2 }],
+  marks: [{ p: [116.4, 39.9], n: 'Pequim', k: 'cap', at: 'r', out: 1 }, { p: [121.56, 25.04], n: 'Taipé', k: 'cap', at: 'r', b: 1 }, { p: [120.97, 24.8], n: 'Hsinchu', k: 'star', at: 'l', b: 4 }]
+ }
+ ]
 }
 ];
 
@@ -4462,8 +4609,6 @@ window.STORIES_SOON = [
  { id: 'chernobyl', group: 'Mundo', y0: 1986, title: 'Chernobyl', period: '26 abr. 1986', place: 'Pripyat, Ucrânia', at: [30.1, 51.39], zoom: 2500,
    lead: 'Um teste noturno numa usina nuclear soviética terminou na explosão de um reator. A nuvem radioativa cruzou a Europa, e uma cidade inteira foi abandonada.' },
  /* Geopolítica hoje */
- { id: 'taiwan', group: 'Geopolítica hoje', y0: 2024, title: 'China e Taiwan', period: '1949–hoje', place: 'Estreito de Taiwan', at: [120.5, 24], zoom: 1300,
-   lead: 'Uma ilha a 130 km da China tem governo, exército e eleições próprios, e fabrica a maior parte dos chips avançados do mundo. Pequim diz que ela é parte da China.' },
  { id: 'marsul', group: 'Geopolítica hoje', y0: 2016, title: 'O mar do Sul da China', period: '1947–hoje', place: 'Mar do Sul da China', at: [114, 12], zoom: 700,
    lead: 'Uma linha de nove traços desenhada num mapa chinês reivindica quase um mar inteiro. Ilhas artificiais, pescadores e porta-aviões disputam recifes e rotas.' },
  { id: 'coreias', group: 'Geopolítica hoje', y0: 1953, title: 'As duas Coreias', period: '1945–hoje', place: 'Península da Coreia', at: [127.5, 37.8], zoom: 1500,

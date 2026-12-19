@@ -42,6 +42,7 @@ Inuit|Inuítes
 Ottoman Empire|Império Otomano
 Ottoman Sultanate|Sultanato Otomano
 Mandatory Palestine|Mandato da Palestina
+Dutch Formosa|Formosa holandesa
 French West Africa|África Ocidental Francesa
 French Equatorial Africa|África Equatorial Francesa
 Chinese Warlords|Senhores da guerra chineses
