@@ -5107,6 +5107,137 @@ window.STORIES = [
   marks: [{ p: [-64.23, -12.44], n: 'Costa Marques', k: 'city', at: 'r', out: 2 }, { p: [-64.418, -12.426], n: 'Forte Príncipe da Beira', k: 'star', at: 'l' }]
  }
  ]
+},
+/* Os Soldados da Borracha: o número de recrutados (em torno de 55 mil) é estimativa; o de mortos não tem contagem confiável e varia muito entre os autores. */
+{
+ id: 'borracha', cover: 'img/capas/borracha.jpg', thumb: 'img/capas/borracha-p.jpg', group: 'Rondônia', y0: 1942, lay: ['rios'],
+ som: ['triste', 'calmo', 'tenso', 'epico', 'viagem', 'triste', 'misterio', 'calmo', 'calmo'],
+ title: 'Os Soldados da Borracha',
+ period: '1942–1945',
+ place: 'Do Nordeste à Amazônia',
+ lead: 'Na Segunda Guerra, os Aliados precisavam de borracha. Dezenas de milhares de nordestinos foram levados para os seringais, e muitos nunca voltaram.',
+ ask: 'Por que uma guerra do outro lado do mundo levou milhares de nordestinos para o meio da floresta amazônica?',
+ pin: { p: [-63.9, -8.76], n: 'Porto Velho' },
+ legend: { r: 'Seringais', s: 'Guerra', o: 'Origem dos recrutados' },
+ sources: 'Lúcia Arrais Morales, _Vai e vem, vira e volta: as rotas dos soldados da borracha_ (2002); Seth Garfield, _In Search of the Amazon: Brazil, the United States, and the Nature of a Region_ (2013); Warren Dean, _A luta pela borracha no Brasil_ (1989); Greg Grandin, _Fordlândia_ (2009); Constituição de 1988, ADCT, art. 54; Emenda Constitucional 78 (2014).',
+ steps: [
+ {
+  kind: 'intro', y: '1942–1945', t: 'Uma batalha na floresta', nopin: 1,
+  beats: [
+   { t: 'Durante a Segunda Guerra Mundial, o Brasil mandou soldados para lutar na Itália. Mas mandou muito mais gente para outro lugar: a floresta amazônica. Estima-se que cerca de 55 mil homens, a maioria nordestinos, foram levados para tirar borracha das árvores.', cam: [-55, -7, 3.2], at: [-63.9, -8.76], s: 'r', img: { i: 0 } },
+   { t: 'O governo os chamou de soldados da borracha. Eles não usavam farda nem tinham armas, mas a borracha que tiravam ia para os pneus, os aviões e os equipamentos dos Aliados, os países que lutavam contra a Alemanha e o Japão.', at: [-63.9, -8.76], s: 'r', img: { off: 1 } },
+   { ask: 1 }
+  ],
+  img: [{ f: 'img/borracha/latex.jpg', fr: 'foto', tl: 'O látex', c: 'O látex, um líquido branco, escorre do corte no tronco de uma seringueira para uma tigela. Seco e defumado, ele vira borracha.', a: 'AxelBoldt, 2004 · CC0, via Wikimedia Commons' }],
+  cam: [-55, -7, 3.2],
+  hl: [{ id: 'RO', k: 'r' }, { id: 'AC', k: 'r' }, { id: 'AM', k: 'r' }, { id: 'CE', k: 'o', b: 1 }],
+  marks: [{ p: [-63.9, -8.76], n: 'Porto Velho', k: 'city', at: 'r' }, { p: [-38.52, -3.73], n: 'Fortaleza', k: 'city', at: 'r', b: 1 }]
+ },
+ {
+  tt: [1879, 1912], y: '1879–1912', t: 'O primeiro ciclo da borracha', nopin: 1,
+  beats: [
+   { t: 'A borracha vem do látex da seringueira, uma árvore nativa da Amazônia. No século 19, com a invenção da bicicleta e do automóvel, o mundo passou a querer pneus, e a Amazônia era o único lugar com muitas seringueiras.', cam: [-60, -5, 4.5], at: [-60.02, -3.1], s: 'r', img: { i: 0 } },
+   { t: 'Manaus e Belém ficaram ricas: Manaus ganhou luz elétrica, bondes e um teatro de ópera, inaugurado em 1896. Fugindo da grande seca de 1877, milhares de nordestinos foram para os seringais, muitos no Acre, que era boliviano e passou ao Brasil em 1903.', at: [-60.02, -3.1], s: 'r', img: { i: 1 } },
+   { np: 1, t: 'Mas em 1876 o inglês Henry Wickham levou cerca de 70 mil sementes de seringueira para Londres. As mudas foram plantadas em fileiras no Sudeste da Ásia. Por volta de 1912, as plantações asiáticas já produziam mais e mais barato, e a borracha amazônica quebrou.', cam: [45, 18, 1.2], at: [101.7, 3.15], s: 'l', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/borracha/hevea.jpg', fr: 'gravura', tl: 'A seringueira', c: 'A seringueira, _Hevea brasiliensis_, numa ilustração botânica de 1897: folhas, flores e frutos com as sementes.', a: 'Franz Eugen Köhler, _Köhler’s Medizinal-Pflanzen_, 1897 · domínio público, via Wikimedia Commons' }, { f: 'img/borracha/teatro.jpg', fr: 'foto', tl: 'O Teatro Amazonas', c: 'O Teatro Amazonas, em Manaus, construído com o dinheiro da borracha e inaugurado em 1896. Foto de 2024.', a: 'Ridiculopathy, 2024 · CC0, via Wikimedia Commons' }],
+  cam: [-60, -5, 4.5],
+  hl: [{ id: 'AC', k: 'r', b: 1 }],
+  lines: [{ k: 'r', n: 'Sementes de Wickham, 1876', v: 'nau', at: .3, b: 2, p: [[-54.7, -2.43], [-48.5, -1.45], [-30, 15], [-10, 45], [-0.3, 51.48]] }, { k: 'r', v: 'vapor', b: 2, p: [[-0.3, 51.48], [-5.6, 36], [32.5, 31.3], [43.4, 12.6], [79.86, 6.93]] }, { k: 'r', v: 'vapor', b: 2, p: [[79.86, 6.93], [95, 5.5], [103.8, 1.29]] }],
+  marks: [{ p: [-60.02, -3.1], n: 'Manaus', k: 'city', at: 'r' }, { p: [-48.5, -1.45], n: 'Belém', k: 'city', at: 'r' }, { p: [-67.81, -9.97], n: 'Acre', k: 'town', at: 'l', b: 1, out: 2 }, { p: [-0.3, 51.48], n: 'Londres (Kew)', k: 'city', at: 'r', b: 2 }, { p: [79.86, 6.93], n: 'Ceilão', k: 'town', at: 'b', b: 2 }, { p: [101.7, 3.15], n: 'Malásia', k: 'town', at: 'l', b: 2 }]
+ },
+ {
+  tt: [1928, 1942], y: '1928–1942', t: 'A guerra corta a borracha', nopin: 1,
+  beats: [
+   { t: 'Em 1928, o empresário americano Henry Ford tentou plantar seringueiras em fileiras na própria Amazônia, à beira do rio Tapajós, numa cidade que chamou de Fordlândia. Um fungo das folhas devastou as plantações, e o projeto fracassou.', cam: [-54, -3.5, 14], at: [-55.5, -3.83], s: 'r', img: { i: 0 } },
+   { t: 'Em dezembro de 1941, o Japão atacou os Estados Unidos e, nos meses seguintes, conquistou a Malásia e as Índias Holandesas, hoje a Indonésia. Ali estava quase toda a borracha natural do mundo.', cam: [115, 8, 2.4], at: [103.8, 1.29], s: 'l', img: { off: 1 } },
+   { np: 1, t: 'Sem borracha, os Aliados não teriam pneus para caminhões e aviões. A borracha artificial, feita de petróleo, ainda estava começando. A floresta amazônica, com suas seringueiras espalhadas e sem dono, voltou a ser importante.', cam: [-30, 5, 1.2], at: [-60.02, -3.1], s: 'r' }
+  ],
+  img: [{ f: 'img/borracha/fordlandia.jpg', fr: 'foto', tl: 'Fordlândia', c: 'Fordlândia vista de avião em 1934: casas, armazéns e o porto à beira do rio Tapajós.', a: 'Ford Motor Company, 1934 · domínio público, via Wikimedia Commons' }],
+  cam: [-54, -3.5, 14],
+  hl: [{ id: 'JPN', k: 's', b: 1 }, { id: 'MYS', k: 's', b: 1, out: 2 }, { id: 'IDN', k: 's', b: 1, out: 2 }],
+  zones: [{ c: [105, 0], r: 12, k: 's', n: 'Seringais da Ásia ocupados pelo Japão', b: 1, out: 2 }],
+  marks: [{ p: [-55.5, -3.83], n: 'Fordlândia', k: 'town', at: 'r', out: 1 }, { p: [-60.02, -3.1], n: 'Manaus', k: 'city', at: 'r', b: 2 }]
+ },
+ {
+  tt: [1942, 1943], y: '1942–1943', t: 'Os Acordos de Washington', nopin: 1,
+  beats: [
+   { t: 'Em março de 1942, o governo de Getúlio Vargas assinou com os Estados Unidos os Acordos de Washington. Os americanos dariam dinheiro, empréstimos e equipamentos; o Brasil venderia a eles sua borracha e outros materiais para a guerra.', cam: [-60, 10, 1.6], at: [-77.04, 38.9], s: 'r' },
+   { t: 'Em agosto, depois que submarinos alemães afundaram navios brasileiros, o Brasil declarou guerra à Alemanha e à Itália. Em janeiro de 1943, Vargas recebeu o presidente americano Franklin Roosevelt em Natal, onde os Estados Unidos tinham uma grande base aérea.', at: [-35.2, -5.79], s: 'r', img: { i: 0 } },
+   { np: 1, t: 'Para produzir borracha, faltava gente. Os seringais estavam quase vazios desde o fim do primeiro ciclo. Era preciso levar trabalhadores para a floresta, e rápido.', cam: [-55, -7, 3.2], at: [-63.9, -8.76], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/borracha/roosevelt.jpg', fr: 'foto', tl: 'Vargas e Roosevelt', c: 'Franklin Roosevelt (de chapéu) e Getúlio Vargas num jipe em Natal, em janeiro de 1943, durante uma inspeção das tropas dos dois países.', a: 'Marinha dos Estados Unidos, 1943 · domínio público, via Wikimedia Commons' }],
+  cam: [-60, 10, 1.6],
+  hl: [{ id: 'USA', k: 's', out: 2 }, { id: 'BRA', k: 'o', out: 2 }],
+  lines: [{ k: 'r', n: 'Borracha para os EUA', v: 'vapor', at: .5, b: 0, out: 1, p: [[-48.5, -1.45], [-55, 10], [-70, 28], [-74.0, 40.7]] }],
+  marks: [{ p: [-77.04, 38.9], n: 'Washington', k: 'cap', at: 'r', out: 1 }, { p: [-35.2, -5.79], n: 'Natal', k: 'city', at: 'r', b: 1, out: 2 }, { p: [-63.9, -8.76], n: 'Porto Velho', k: 'city', at: 'r', b: 2 }]
+ },
+ {
+  tt: [1942, 1945], y: '1942–1945', t: 'A viagem dos arigós', nopin: 1,
+  beats: [
+   { t: 'Em 1942, uma seca castigava o Ceará. No fim do ano, o governo criou em Fortaleza um serviço para recrutar trabalhadores para a Amazônia, o SEMTA. Cartazes e rádios prometiam boa vida e riqueza; para muitos jovens, também era um jeito de não ir para a guerra na Europa.', cam: [-42, -5.5, 9], at: [-38.52, -3.73], s: 'r' },
+   { t: 'Os recrutados, chamados de arigós, viajavam de navio pelo litoral até Belém, com medo dos submarinos alemães. Dali subiam o Amazonas em barcos até Manaus, e depois os rios Madeira, Purus, Juruá e Acre até os seringais.', cam: [-55, -6, 3.6], at: [-48.5, -1.45], s: 'r' },
+   { np: 1, t: 'A viagem podia levar meses. Muitos chegavam doentes. Alguns foram com a família, mas a maioria eram homens sozinhos, que nunca tinham visto a floresta.', at: [-67.81, -9.97], s: 'l' }
+  ],
+  cam: [-42, -5.5, 9],
+  hl: [{ id: 'CE', k: 'o' }, { id: 'RN', k: 'o', out: 1 }, { id: 'PB', k: 'o', out: 1 }, { id: 'PI', k: 'o', out: 1 }],
+  lines: [{ k: 'o', n: 'Pelo litoral', v: 'vapor', at: .5, b: 1, p: [[-38.52, -3.73], [-40.5, -2.6], [-43.5, -2.0], [-46.5, -0.6], [-48.5, -1.45]] }, { k: 'o', n: 'Subindo o Amazonas', v: 'vapor', at: .5, b: 1, p: [[-48.5, -1.45], [-51.65, -1.4], [-55, -2.2], [-58.8, -3.4], [-60.02, -3.1]] }, { k: 'o', v: 'canoa', b: 1, p: [[-60.02, -3.1], [-60.5, -5.0], [-63.9, -8.76]] }, { k: 'o', v: 'canoa', b: 1, p: [[-60.02, -3.1], [-61.6, -4.0], [-64.5, -6.5], [-67.5, -8.7], [-67.81, -9.97]] }],
+  marks: [{ p: [-38.52, -3.73], n: 'Fortaleza', k: 'city', at: 'r' }, { p: [-48.5, -1.45], n: 'Belém', k: 'city', at: 'r', b: 1 }, { p: [-60.02, -3.1], n: 'Manaus', k: 'city', at: 't', b: 1 }, { p: [-63.9, -8.76], n: 'Porto Velho', k: 'city', at: 'r', b: 1 }, { p: [-67.81, -9.97], n: 'Rio Branco', k: 'city', at: 'b', b: 1 }]
+ },
+ {
+  tt: [1943, 1945], y: '1943–1945', t: 'Presos pela dívida', nopin: 1,
+  beats: [
+   { t: 'No seringal, cada trabalhador cuidava de uma trilha de dezenas de seringueiras espalhadas pela mata. Saía de madrugada para cortar os troncos, voltava para recolher o látex e, à noite, o defumava em bolas de borracha sobre o fogo.', cam: [-66, -9.5, 14], at: [-67.81, -9.97], s: 'l', img: { i: 0 } },
+   { t: 'Tudo que comia e usava vinha do barracão do dono do seringal, a preços altos, anotados como dívida. A borracha era paga barata. Assim, a dívida quase nunca acabava, e quem devia não podia ir embora. Esse sistema se chamava aviamento.', at: [-67.81, -9.97], s: 'l', img: { i: 1 } },
+   { np: 1, t: 'Malária, febre amarela, picadas de cobra, fome e solidão mataram muitos. Quantos, ninguém sabe: não há registros confiáveis, e as estimativas variam de milhares a dezenas de milhares.', at: [-63.9, -8.76], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/borracha/sangria.jpg', fr: 'foto', tl: 'O corte da seringueira', c: 'O tronco de uma seringueira com os cortes em diagonal, por onde o látex escorre para a tigela.', a: 'Rojypala, 2010 · domínio público, via Wikimedia Commons' }, { f: 'img/borracha/barracao.jpg', fr: 'foto', tl: 'O barracão', c: 'Bolas de borracha defumada diante do barracão de um seringal no rio Acre, por volta de 1910. No barracão o dono vendia mercadorias e anotava as dívidas.', a: 'fotógrafo desconhecido, c. 1910 · CC BY-SA 4.0, via Wikimedia Commons' }],
+  cam: [-66, -9.5, 14],
+  zones: [{ c: [-68.5, -10.3], r: 1.1, k: 'r', n: 'Seringais do Acre' }, { c: [-64.3, -10.6], r: 1.0, k: 'r', n: 'Seringais do Guaporé e do Madeira' }],
+  marks: [{ p: [-67.81, -9.97], n: 'Rio Branco', k: 'city', at: 'b' }, { p: [-63.9, -8.76], n: 'Porto Velho', k: 'city', at: 'r' }, { p: [-65.34, -10.78], n: 'Guajará-Mirim', k: 'town', at: 'b' }]
+ },
+ {
+  tt: [1943, 1950], y: '1943–1950', t: 'Abandonados depois da guerra', nopin: 1,
+  beats: [
+   { t: 'Em 1943, para organizar a ocupação da fronteira, Vargas criou o Território Federal do Guaporé, com capital em Porto Velho, separado do Amazonas e de Mato Grosso. Ele é o começo do atual estado de Rondônia.', cam: [-63, -10.5, 9], at: [-63.9, -8.76], s: 'r', img: { i: 0 } },
+   { t: 'Em 1945, a guerra acabou e os Estados Unidos, que voltaram a receber borracha da Ásia e fabricavam borracha artificial, deixaram de comprar. Os recrutas tinham ouvido a promessa de voltar para casa, mas para muitos a viagem nunca foi paga.', at: [-63.9, -8.76], s: 'r', img: { off: 1 } },
+   { np: 1, t: 'Muitos ficaram na Amazônia, casaram e criaram famílias nos seringais e nas cidades. Seus filhos e netos estão hoje entre os moradores de Rondônia, do Acre e do Amazonas.', cam: [-63.5, -9, 6], at: [-63.9, -8.76], s: 'r' }
+  ],
+  img: [{ f: 'img/borracha/vargas.jpg', fr: 'foto', tl: 'Vargas em Porto Velho', c: 'Getúlio Vargas entre crianças em Porto Velho, em 1940, quando a cidade ainda pertencia ao Amazonas.', a: 'autor desconhecido, 1940 · domínio público, via Wikimedia Commons' }],
+  cam: [-63, -10.5, 9],
+  hl: [{ id: 'RO', k: 'r' }],
+  marks: [{ p: [-63.9, -8.76], n: 'Porto Velho', k: 'cap', at: 'r' }, { p: [-65.34, -10.78], n: 'Guajará-Mirim', k: 'town', at: 'b' }]
+ },
+ {
+  tt: [1970, 2014], y: '1970–2014', t: 'Os seringueiros se levantam', nopin: 1,
+  beats: [
+   { t: 'Os seringueiros continuaram na floresta depois da guerra. Nos anos 1970, fazendeiros começaram a derrubar a mata do Acre para criar gado. Em Xapuri, o seringueiro Chico Mendes organizou os trabalhadores para impedir as derrubadas, ficando de pé diante das motosserras.', cam: [-68, -10.4, 30], at: [-68.5, -10.65], s: 'r', img: { i: 0 } },
+   { t: 'Chico Mendes ficou conhecido no mundo como defensor da floresta. Em 22 de dezembro de 1988, foi assassinado em casa, a mando de um fazendeiro. Depois, foram criadas as reservas extrativistas, áreas onde quem vive da floresta pode usá-la sem derrubá-la.', at: [-68.5, -10.65], s: 'r', img: { i: 1 } },
+   { np: 1, t: 'Também em 1988, a nova Constituição deu aos soldados da borracha ainda vivos uma pensão de dois salários mínimos. Em 2014, uma emenda acrescentou uma indenização de 25 mil reais. Para muitos, veio tarde demais.', cam: [-63.5, -9, 6], at: [-63.9, -8.76], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/borracha/chicoseringa.jpg', fr: 'foto', tl: 'Chico Mendes', c: 'Chico Mendes mostra como cortar uma seringueira para tirar o látex, em julho de 1988, cinco meses antes de ser assassinado.', a: 'Miranda Smith, Miranda Productions, 1988 · CC BY-SA 3.0, via Wikimedia Commons' }, { f: 'img/borracha/chico.jpg', fr: 'foto', tl: 'Chico Mendes em casa', c: 'Chico Mendes em sua casa em Xapuri, no Acre, em 1988.', a: 'Miranda Smith, Miranda Productions, 1988 · CC BY-SA 3.0, via Wikimedia Commons' }],
+  cam: [-68, -10.4, 30],
+  zones: [{ c: [-69.3, -10.4], r: .6, k: 'r', n: 'Reserva Extrativista Chico Mendes', b: 1 }],
+  marks: [{ p: [-68.5, -10.65], n: 'Xapuri', k: 'town', at: 'l', out: 2 }, { p: [-67.81, -9.97], n: 'Rio Branco', k: 'city', at: 'r', out: 2 }, { p: [-63.9, -8.76], n: 'Porto Velho', k: 'city', at: 'r', b: 2 }]
+ },
+ {
+  kind: 'epi', y: 'hoje', t: 'A batalha esquecida', nopin: 1,
+  beats: [
+   { t: 'Hoje, os soldados da borracha que ainda vivem passam dos 100 anos. Em Rondônia e no Acre, há monumentos em sua memória, mas a história deles quase não aparece nos livros sobre a Segunda Guerra.', cam: [-55, -7, 3.2], at: [-63.9, -8.76], s: 'r' },
+   { ask: 1 },
+   { np: 1, t: 'Porque o Japão tomou os seringais da Ásia, e os Aliados precisavam de borracha para vencer. A Amazônia era o único lugar com seringueiras, e os Estados Unidos pagaram ao Brasil para produzir.', cam: [75, 10, 1.3], at: [103.8, 1.29], s: 'l' },
+   { t: 'E foram os nordestinos porque a seca de 1942 os empurrava para fora de casa, e o governo os recrutou com promessas que, para muitos, não foram cumpridas.', cam: [-55, -7, 3.2], at: [-38.52, -3.73], s: 'r' }
+  ],
+  quiz: [
+   { q: 'Por que, em 1942, os Aliados precisaram tanto da borracha da Amazônia?', o: ['Porque a borracha da Amazônia era mais barata', 'Porque o Japão tinha conquistado os seringais da Ásia, de onde vinha quase toda a borracha', 'Porque a Alemanha tinha comprado toda a borracha'], a: 1, e: 'A Malásia e as Índias Holandesas caíram em poder do Japão, e a borracha artificial ainda era pouca.' },
+   { q: 'Por que a borracha amazônica tinha quebrado em 1912?', o: ['Porque as sementes levadas para a Ásia viraram plantações que produziam mais barato', 'Porque as seringueiras morreram de frio', 'Porque o Brasil proibiu a venda'], a: 0, e: 'As mudas das sementes de Wickham, plantadas em fileiras no Sudeste da Ásia, superaram as árvores espalhadas da floresta.' },
+   { q: 'Por que tantos seringueiros não conseguiam sair dos seringais?', o: ['Porque eram proibidos por lei', 'Porque não sabiam o caminho', 'Porque deviam ao dono do seringal, e a dívida, feita de compras caras no barracão, quase nunca acabava'], a: 2, e: 'No aviamento, a borracha era paga barata e as mercadorias, cobradas caro; a dívida prendia o trabalhador.' }
+  ],
+  cam: [-55, -7, 3.2],
+  hl: [{ id: 'RO', k: 'r' }, { id: 'AC', k: 'r' }, { id: 'CE', k: 'o', b: 3 }, { id: 'MYS', k: 's', b: 2, out: 3 }, { id: 'IDN', k: 's', b: 2, out: 3 }],
+  marks: [{ p: [-63.9, -8.76], n: 'Porto Velho', k: 'city', at: 'r' }, { p: [-38.52, -3.73], n: 'Fortaleza', k: 'city', at: 'r', b: 3 }]
+ }
+ ]
 }
 ];
 
@@ -5119,8 +5250,6 @@ window.STORIES_SOON = [
  { id: 'brasilia', group: 'Brasil', y0: 1956, title: 'Brasília: uma capital no meio do mapa', period: '1956–1960', place: 'Planalto Central', at: [-47.9, -15.8], zoom: 700, route: [[[-43.2, -22.9], [-47.9, -15.8]]],
    lead: 'Como e por que o Brasil levou a capital do litoral para o cerrado, numa cidade erguida em poucos anos.' },
  /* Rondônia */
- { id: 'borracha', group: 'Rondônia', y0: 1942, title: 'Os Soldados da Borracha', period: '1942–1945', place: 'Do Nordeste à Amazônia', at: [-52, -5], zoom: 330, route: [[[-38.5, -3.7], [-48.5, -1.45], [-60.0, -3.1], [-63.9, -8.76]]],
-   lead: 'Na Segunda Guerra, os Aliados precisavam de borracha. Dezenas de milhares de nordestinos foram levados para os seringais, e muitos nunca voltaram.' },
  { id: 'estado', group: 'Rondônia', y0: 1943, title: 'Do Território do Guaporé ao estado', period: '1943–1982', place: 'Rondônia', at: [-62.8, -10.9], zoom: 1000, thumb: 'flags/RO.png',
    lead: 'Criado em 1943 como Território Federal do Guaporé, rebatizado de Rondônia em 1956, virou estado em 1981 e ganhou seu primeiro governo em 1982.' },
  { id: 'br364', group: 'Rondônia', y0: 1968, title: 'A BR-364 e a corrida para Rondônia', period: '1960–1990', place: 'BR-364', at: [-61.5, -11.5], zoom: 650, route: [[[-56.1, -15.6], [-59.0, -13.5], [-60.15, -12.74], [-61.44, -11.43], [-61.95, -10.88], [-63.03, -9.91], [-63.9, -8.76]]],
