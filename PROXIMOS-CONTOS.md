@@ -80,3 +80,4 @@ Os contos são feitos nesta ordem. Ao terminar um, ele sai do "Em breve" (`STORI
 - A Primeira Guerra Mundial (`ww1`)
 - A Revolução Francesa (`revfrancesa`)
 - Gilgamesh e as primeiras cidades (`gilgamesh`)
+- Jerusalém e o exílio na Babilônia (`babilonia`)

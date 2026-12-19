@@ -5627,6 +5627,110 @@ window.STORIES = [
   marks: [{ p: [44.36, 33.31], n: 'Bagdá', k: 'cap', at: 'r', out: 3 }, { p: [43.15, 36.36], n: 'Nínive', k: 'city', at: 'r' }, { p: [45.64, 31.32], n: 'Uruk', k: 'city', at: 'r' }]
  }
  ]
+},
+/* Jerusalém e o exílio na Babilônia: fontes bíblicas (Reis, Jeremias, Ezequiel, Esdras, Salmos) e babilônicas (Crônica de Nabucodonosor, tabuinhas de ração, tabuinhas de Al-Yahudu). Datas como a da destruição do Templo (587 ou 586 a.C.) são discutidas; números de deportados, incertos. */
+{
+ id: 'babilonia', cover: 'img/capas/babilonia.jpg', thumb: 'img/capas/babilonia-p.jpg', group: 'Mundo', y0: -587, lay: ['rios'],
+ som: ['misterio', 'tenso', 'tenso', 'triste', 'calmo', 'epico', 'calmo'],
+ title: 'Jerusalém e o exílio na Babilônia',
+ period: '597–538 a.C.',
+ place: 'De Jerusalém à Babilônia',
+ lead: 'A Bíblia e as crônicas babilônicas contam a mesma história de lados opostos: Nabucodonosor tomou Jerusalém, destruiu o Templo e levou o povo de Judá para a Babilônia.',
+ ask: 'Por que o rei da Babilônia destruiu Jerusalém e levou seu povo embora, e como esse povo não desapareceu?',
+ pin: { p: [44.42, 32.54], n: 'Babilônia' },
+ legend: { r: 'Império Babilônico', s: 'Guerra e deportação', o: 'Reino de Judá' },
+ sources: 'Bíblia: 2 Reis 24–25, Jeremias 39 e 52, Salmo 137, Esdras 1; Crônica babilônica ABC 5 (Museu Britânico); Laurie Pearce e Cornelia Wunsch, _Documents of Judean Exiles and West Semites in Babylonia_ (2014); Oded Lipschits, _The Fall and Rise of Jerusalem_ (2005); Irving Finkel (org.), _The Cyrus Cylinder_ (2013).',
+ steps: [
+ {
+  kind: 'intro', y: '1899–1917', t: 'Uma porta azul no deserto', nopin: 1,
+  beats: [
+   { t: 'Entre 1899 e 1917, o arqueólogo alemão Robert Koldewey escavou as ruínas da Babilônia, no atual Iraque. Encontrou milhares de tijolos esmaltados de azul, com touros e dragões. Eram da Porta de Ishtar, que hoje está montada num museu de Berlim.', cam: [44.42, 32.54, 120], at: [44.42, 32.54], s: 'r', img: { i: 0 } },
+   { t: 'Nas mesmas ruínas havia tabuinhas com listas de comida dada a prisioneiros estrangeiros. Uma delas cita “o rei da terra de Judá”. Era a prova, escrita pelos próprios babilônios, de uma história contada na Bíblia.', cam: [40, 32.5, 6], at: [35.23, 31.78], s: 'l', img: { off: 1 } },
+   { ask: 1 }
+  ],
+  img: [{ f: 'img/babilonia/ishtar.jpg', fr: 'foto', tl: 'A Porta de Ishtar', c: 'A Porta de Ishtar, construída por Nabucodonosor por volta de 575 a.C., remontada com os tijolos originais no Museu Pergamon, em Berlim.', a: 'Sinoulpgc, 2019 · CC0, via Wikimedia Commons' }],
+  cam: [44.42, 32.54, 120],
+  marks: [{ p: [44.42, 32.54], n: 'Babilônia', k: 'city', at: 'r' }, { p: [35.23, 31.78], n: 'Jerusalém', k: 'city', at: 'l', b: 1 }]
+ },
+ {
+  tt: [-605, -598], y: '605–598 a.C.', t: 'Entre dois impérios', nopin: 1,
+  beats: [
+   { t: 'Judá era um reino pequeno, nas montanhas em volta de Jerusalém. Ali ficava o Templo, construído segundo a Bíblia pelo rei Salomão, onde se adorava um só Deus. O reino ficava no caminho entre dois gigantes: o Egito e a Babilônia.', cam: [38, 32, 4.2], at: [35.23, 31.78], s: 'l' },
+   { t: 'Em 605 a.C., o príncipe babilônio Nabucodonosor venceu os egípcios em Carquemis, na beira do rio Eufrates. Logo virou rei, e os pequenos reinos da região, como Judá, passaram a lhe pagar tributo.', at: [38.0, 36.83], s: 'r' },
+   { np: 1, t: 'Mas os reis de Judá viviam em dúvida: obedecer à Babilônia ou se aliar ao Egito e se rebelar? O profeta Jeremias, segundo a Bíblia, aconselhava não se revoltar. Em 601 a.C., Judá parou de pagar.', at: [31.25, 29.85], s: 'l' }
+  ],
+  cam: [38, 32, 4.2],
+  zones: [{ c: [35.1, 31.6], r: .45, k: 'o', n: 'Judá' }],
+  lines: [{ k: 's', n: 'Avanço babilônio', v: 'tropa', at: .5, b: 1, p: [[44.42, 32.54], [42.5, 34.4], [40.1, 35.3], [38.0, 36.83]] }],
+  marks: [{ p: [35.23, 31.78], n: 'Jerusalém', k: 'city', at: 'l' }, { p: [44.42, 32.54], n: 'Babilônia', k: 'cap', at: 'r' }, { p: [38.0, 36.83], n: 'Carquemis, 605 a.C.', k: 'battle', at: 'r', b: 1 }, { p: [31.25, 29.85], n: 'Egito', k: 'cap', at: 'l', b: 2 }]
+ },
+ {
+  tt: [-597, -592], y: '597 a.C.', t: 'O rei levado para a Babilônia', nopin: 1,
+  beats: [
+   { t: 'Nabucodonosor marchou contra Jerusalém. Uma tabuinha babilônica, a Crônica, registra que ele tomou “a cidade de Judá” em março de 597 a.C. e pôs ali um rei escolhido por ele.', cam: [35.6, 32.2, 30], at: [35.23, 31.78], s: 'r' },
+   { t: 'O jovem rei Joaquin foi levado para a Babilônia com a família, os nobres, os soldados e os artesãos. A estratégia era comum na época: levar a elite de um povo vencido para que ele não tivesse líderes para se revoltar.', cam: [40, 33, 5], at: [44.42, 32.54], s: 'r' },
+   { np: 1, t: 'As tabuinhas de ração encontradas na Babilônia mostram Joaquin e seus filhos recebendo óleo do palácio por volta de 592 a.C. Ele estava vivo, preso, mas tratado como rei.', at: [44.42, 32.54], s: 'r', img: { i: 0 } }
+  ],
+  img: [{ f: 'img/babilonia/racao.jpg', fr: 'objeto', tl: 'A tabuinha de ração', c: 'Uma tabuinha da Babilônia, de cerca de 592 a.C., que registra o óleo dado a Joaquin, “rei da terra de Judá”, e a seus cinco filhos. Museu Pergamon, Berlim.', a: 'Scallaham, 2011 · CC BY-SA 4.0, via Wikimedia Commons' }],
+  cam: [35.6, 32.2, 30],
+  lines: [{ k: 's', n: 'Os primeiros deportados', v: 'pe', at: .5, b: 1, p: [[35.23, 31.78], [36.29, 33.51], [36.7, 34.7], [37.9, 36.0], [40.1, 35.3], [42.5, 34.4], [44.42, 32.54]] }],
+  marks: [{ p: [35.23, 31.78], n: 'Jerusalém, 597 a.C.', k: 'battle', at: 'r', out: 1 }, { p: [44.42, 32.54], n: 'Babilônia', k: 'cap', at: 'r', b: 1 }]
+ },
+ {
+  tt: [-589, -586], y: '589–586 a.C.', t: 'A queda de Jerusalém', nopin: 1,
+  beats: [
+   { t: 'O rei posto pela Babilônia, Sedecias, também se rebelou. O exército babilônio voltou e cercou Jerusalém por mais de um ano. Cartas escritas em cacos de cerâmica, achadas em Laquis, mostram soldados de Judá vendo as cidades caírem uma a uma.', cam: [35.1, 31.7, 60], at: [34.85, 31.56], s: 'l' },
+   { t: 'Dentro das muralhas, faltou comida. Em 587 ou 586 a.C., os babilônios abriram uma brecha e entraram. Queimaram o Templo, o palácio e as casas e derrubaram as muralhas. Sedecias fugiu, foi capturado e levado a Ribla, onde, segundo a Bíblia, mataram seus filhos e o cegaram.', cam: [35.6, 32.8, 18], at: [35.23, 31.78], s: 'r', img: { i: 0 } },
+   { np: 1, t: 'Milhares de pessoas foram levadas a pé até a Babilônia, cerca de 1.500 quilômetros pelo Crescente Fértil, evitando o deserto. Muitos pobres ficaram em Judá para cuidar das vinhas e dos campos; outros fugiram para o Egito.', cam: [40, 33, 5], at: [40.1, 35.3], s: 'r', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/babilonia/fuga.jpg', fr: 'pintura', tl: 'A marcha dos prisioneiros', c: 'Os prisioneiros deixam Jerusalém em chamas, numa pintura de James Tissot feita por volta de 1900. É uma cena imaginada, a partir do relato da Bíblia.', a: 'James Tissot, c. 1896–1902 · Museu Judaico de Nova York, domínio público, via Wikimedia Commons' }],
+  cam: [35.1, 31.7, 60],
+  lines: [{ k: 's', n: 'O caminho do exílio', v: 'pe', at: .45, b: 2, p: [[35.23, 31.78], [36.29, 33.51], [36.55, 34.45], [37.9, 36.0], [40.1, 35.3], [42.5, 34.4], [44.42, 32.54]] }, { k: 'o', n: 'Fuga para o Egito', v: 'pe', at: .5, b: 2, p: [[35.23, 31.78], [34.4, 31.3], [32.6, 30.9], [31.25, 29.85]] }],
+  marks: [{ p: [34.85, 31.56], n: 'Laquis', k: 'battle', at: 'l', out: 1 }, { p: [35.23, 31.78], n: 'Jerusalém', k: 'battle', at: 'r' }, { p: [36.55, 34.45], n: 'Ribla', k: 'town', at: 'r', b: 1 }, { p: [44.42, 32.54], n: 'Babilônia', k: 'cap', at: 'r', b: 2 }]
+ },
+ {
+  tt: [-586, -539], y: '586–539 a.C.', t: 'Junto aos rios da Babilônia', nopin: 1,
+  beats: [
+   { t: 'A Babilônia de Nabucodonosor era uma das maiores cidades do mundo, com muralhas duplas, a Porta de Ishtar e um zigurate, uma torre de templo em degraus, de talvez 90 metros, que muitos ligam à história da Torre de Babel.', cam: [44.42, 32.54, 120], at: [44.42, 32.54], s: 'r', img: { i: 0 } },
+   { t: 'Os exilados foram assentados em aldeias junto aos canais. Tabuinhas de um lugar chamado Al-Yahudu, “cidade de Judá”, mostram famílias de Judá plantando, pagando impostos e dando aos filhos nomes que lembravam seu Deus. Um salmo da Bíblia começa: “Junto aos rios da Babilônia, ali nos assentamos e choramos”.', cam: [44.8, 32.4, 40], at: [45.0, 32.25], s: 'r', img: { off: 1 } },
+   { np: 1, t: 'Longe do Templo, eles mantiveram a identidade com o sábado, as leis e a memória escrita. Muitos estudiosos pensam que boa parte da Bíblia hebraica foi reunida e editada nesse exílio.', at: [45.0, 32.25], s: 'r' }
+  ],
+  img: [{ f: 'img/babilonia/ruinas.jpg', fr: 'foto', tl: 'As ruínas da Babilônia', c: 'Ruínas do Palácio Norte de Nabucodonosor II, na Babilônia, perto da cidade iraquiana de Hilla, em 2012.', a: 'Osama Shukir Muhammed Amin, 2012 · CC BY-SA 4.0, via Wikimedia Commons' }],
+  cam: [44.42, 32.54, 120],
+  zones: [{ c: [45.0, 32.25], r: .3, k: 'o', n: 'Região de Al-Yahudu (local exato desconhecido)', b: 1 }],
+  marks: [{ p: [44.42, 32.54], n: 'Babilônia', k: 'cap', at: 'l' }]
+ },
+ {
+  tt: [-539, -515], y: '539–515 a.C.', t: 'Ciro e a volta', nopin: 1, hist: -500,
+  beats: [
+   { t: 'Em 539 a.C., o rei persa Ciro, o Grande, que já tinha um império do Irã à Turquia, venceu o exército babilônio em Ópis e entrou na Babilônia quase sem luta. Para os exilados, a Babilônia caiu.', cam: [46, 32, 3], at: [44.42, 32.54], s: 'r' },
+   { t: 'Num cilindro de barro, Ciro mandou escrever que devolveu as estátuas dos deuses a seus templos e deixou os povos deportados voltarem para casa. O cilindro não cita Judá, mas a Bíblia diz que, em 538 a.C., Ciro autorizou os judeus a reconstruir o Templo.', at: [44.42, 32.54], s: 'r', img: { i: 0 } },
+   { np: 1, t: 'Parte dos exilados voltou a Jerusalém. O Segundo Templo foi terminado por volta de 515 a.C. Mas muitos preferiram ficar na Babilônia, onde já tinham casas, terras e negócios.', cam: [40, 32.5, 5], at: [35.23, 31.78], s: 'l', img: { off: 1 } }
+  ],
+  img: [{ f: 'img/babilonia/ciro.jpg', fr: 'objeto', tl: 'O Cilindro de Ciro', c: 'O Cilindro de Ciro, escrito em babilônio por volta de 539 a.C., que conta a conquista da Babilônia pelos persas. Museu Britânico, Londres.', a: 'Mike Peel, 2010 · CC BY-SA 4.0, via Wikimedia Commons' }],
+  cam: [46, 32, 3],
+  lines: [{ k: 's', n: 'Ciro conquista a Babilônia', v: 'tropa', at: .5, out: 1, p: [[53.17, 30.2], [50.0, 32.0], [47.3, 33.2], [44.25, 33.4], [44.42, 32.54]] }, { k: 'o', n: 'A volta', v: 'pe', at: .5, b: 2, p: [[44.42, 32.54], [42.5, 34.4], [40.1, 35.3], [37.9, 36.0], [36.7, 34.7], [36.29, 33.51], [35.23, 31.78]] }],
+  marks: [{ p: [53.17, 30.2], n: 'Pasárgada, capital de Ciro', k: 'cap', at: 'r', out: 1 }, { p: [44.25, 33.4], n: 'Ópis', k: 'battle', at: 'r', out: 1 }, { p: [44.42, 32.54], n: 'Babilônia', k: 'city', at: 'r' }, { p: [35.23, 31.78], n: 'Jerusalém', k: 'city', at: 'l', b: 2 }]
+ },
+ {
+  kind: 'epi', y: 'hoje', t: 'Um povo que não desapareceu', nopin: 1,
+  beats: [
+   { t: 'Os judeus que ficaram na Babilônia formaram uma das comunidades judaicas mais importantes do mundo, que durou cerca de 2.500 anos. Por volta de 1950 e 1951, quase todos os judeus do Iraque, mais de 100 mil, deixaram o país, a maioria para Israel.', cam: [40, 32.5, 5], at: [44.36, 33.31], s: 'r' },
+   { t: 'As ruínas da Babilônia viraram patrimônio da humanidade pela UNESCO em 2019. A expressão “exílio na Babilônia” passou a significar, em muitas línguas, viver longe da própria terra.', at: [44.42, 32.54], s: 'r' },
+   { ask: 1 },
+   { np: 1, t: 'Nabucodonosor destruiu Jerusalém porque Judá, um reino pequeno entre a Babilônia e o Egito, se rebelou duas vezes. Levar a elite embora era a forma de impedir novas revoltas.', at: [35.23, 31.78], s: 'l' },
+   { t: 'E o povo não desapareceu porque manteve no exílio sua religião, suas leis e sua memória escrita, e porque os persas, ao vencer a Babilônia, deixaram os deportados voltarem.', at: [44.42, 32.54], s: 'r' }
+  ],
+  quiz: [
+   { q: 'Por que Nabucodonosor atacou Jerusalém?', o: ['Porque Judá deixou de pagar tributo e se rebelou, apostando numa aliança com o Egito', 'Porque Jerusalém tinha ouro no subsolo', 'Porque Judá invadiu a Babilônia'], a: 0, e: 'Judá ficava entre o Egito e a Babilônia; suas revoltas, em 601 e em 589 a.C., provocaram os dois cercos.' },
+   { q: 'Por que os babilônios levavam a elite dos povos vencidos?', o: ['Para torná-los reis da Babilônia', 'Para deixar o povo vencido sem líderes e evitar novas revoltas', 'Porque não havia comida em Judá'], a: 1, e: 'Nobres, soldados e artesãos foram levados; muitos camponeses pobres ficaram.' },
+   { q: 'Por que parte dos exilados pôde voltar a Jerusalém?', o: ['Porque Nabucodonosor se arrependeu', 'Porque o Egito venceu a Babilônia', 'Porque o persa Ciro conquistou a Babilônia em 539 a.C. e deixou os deportados voltarem'], a: 2, e: 'Segundo a Bíblia, Ciro autorizou a reconstrução do Templo; o Cilindro de Ciro fala da volta dos povos deportados.' }
+  ],
+  cam: [40, 32.5, 5],
+  hl: [{ id: 'IRQ', k: 'r', out: 2 }, { id: 'ISR', k: 'o', out: 1 }],
+  marks: [{ p: [44.36, 33.31], n: 'Bagdá', k: 'cap', at: 'r', out: 1 }, { p: [44.42, 32.54], n: 'Babilônia', k: 'city', at: 'r', b: 1 }, { p: [35.23, 31.78], n: 'Jerusalém', k: 'city', at: 'l' }]
+ }
+ ]
 }
 ];
 
@@ -5644,8 +5748,6 @@ window.STORIES_SOON = [
  { id: 'br364', group: 'Rondônia', y0: 1968, title: 'A BR-364 e a corrida para Rondônia', period: '1960–1990', place: 'BR-364', at: [-61.5, -11.5], zoom: 650, route: [[[-56.1, -15.6], [-59.0, -13.5], [-60.15, -12.74], [-61.44, -11.43], [-61.95, -10.88], [-63.03, -9.91], [-63.9, -8.76]]],
    lead: 'A estrada que liga Cuiabá a Porto Velho trouxe centenas de milhares de migrantes do Sul e do Sudeste em busca de terra. Cidades surgiram em poucos anos, e a floresta recuou.' },
  /* Mundo */
- { id: 'babilonia', group: 'Mundo', y0: -587, title: 'Jerusalém e o exílio na Babilônia', period: '597–538 a.C.', place: 'De Jerusalém à Babilônia', at: [40, 32.5], zoom: 700, route: [[[35.23, 31.78], [36.7, 34.7], [38.0, 36.3], [40.1, 35.3], [44.42, 32.54]]],
-   lead: 'A Bíblia e as crônicas babilônicas contam a mesma história de lados opostos: Nabucodonosor tomou Jerusalém, destruiu o Templo e levou o povo de Judá para a Babilônia.' },
  { id: 'alexandria', group: 'Mundo', y0: -290, title: 'A Biblioteca de Alexandria', period: 'séc. III a.C. – séc. IV', place: 'Alexandria, Egito', at: [29.9, 31.2], zoom: 1500,
    lead: 'Os reis do Egito quiseram juntar todos os livros do mundo numa só cidade. Ali se mediu o tamanho da Terra. E o fim da biblioteca não foi um incêndio só.' },
  { id: 'india', group: 'Mundo', y0: 1947, title: 'A partilha da Índia', period: '1947', place: 'Índia e Paquistão', at: [76, 27], zoom: 650,
