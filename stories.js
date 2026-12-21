@@ -16,6 +16,8 @@
    hl aceita {id, k: 's'|'r'|'o'} (cor de Portugal, Castela ou outros); zones aceitam k (cor) e ol: 0 (sem contorno); img aceita fr (moldura: quadro para pinturas | foto para fotos, objetos e esculturas | doc para papel: gravura, desenho, jornal, cartaz | mapa | figurinha para bandeiras e selos) e tl (título curto).
    zones com k: 'w' são água (cor do mar do estilo, sem contorno): para lagos que não existem mais, como o de Texcoco.
    lines aceitam v: veículo que acompanha a ponta da seta: 'nau' | 'vapor' | 'trem' | 'tropa' | 'pe' | 'canoa' | 'aviao' | 'foguete' | 'caminhao'.
+   dec (no capítulo): "O que você faria?", {b: trecho antes do qual o filme para, t: título, quem: quem decide e quando, c: a situação, o: [{t: opção, r: o que estava em jogo}], a: índice do que foi feito, w: o que aconteceu, f: fonte}.
+     Só para decisões de verdade, com opções que as fontes registram. A situação (c) não pode contar o que veio depois.
    Confira os contos com node tests/validar.js antes de testar no navegador.
    hh (no capítulo): [{n: nome no mapa de época (ou lista), y: ano de hist/ (-200 = 200 a.C.), k, lab, at, fill, b, out}] pinta um território de um mapa de época.
      Vários hh com b em sequência mostram um império crescendo (ex.: Roma em 200 a.C., 100 a.C. e 1 a.C., no fim do conto de Aníbal).
@@ -137,6 +139,12 @@ window.STORIES = [
  },
  {
   tt: 1492.6, y: '1492–1493', t: 'Colombo volta pelo caminho errado',
+  dec: { b: 3, t: 'Pagar a viagem de Colombo?', quem: 'Dom João II, rei de Portugal, por volta de 1484',
+   c: 'Há décadas os seus navios descem a costa da África atrás de um caminho para as Índias. Agora um navegador italiano, Cristóvão Colombo, pede navios e dinheiro para chegar lá pelo outro lado, indo sempre para oeste. Os seus especialistas refizeram as contas e dizem que ele errou: a Terra é bem maior do que ele pensa.',
+   o: [{ t: 'Pagar a viagem. Se der certo, Portugal chega primeiro', r: 'Era apostar dinheiro em contas erradas. Sem um continente no meio do caminho, que ninguém na Europa conhecia, os marinheiros morreriam de fome e sede antes de ver a Ásia.' },
+    { t: 'Recusar e continuar pela África', r: 'É o caminho lento, mas cada viagem já tinha dado frutos: feitorias, ouro e mapas melhores.' },
+    { t: 'Mandar um navio português testar a ideia em segredo', r: 'O filho de Colombo escreveu que isso foi feito, e que o navio voltou sem achar nada. Muitos historiadores desconfiam da história.' }],
+   a: 1, w: 'Dom João II recusou, e pelos motivos certos: as contas de Colombo estavam erradas. Uma boa decisão nem sempre dá o melhor resultado.', f: 'Hernando Colón, História do almirante; pareceres dos conselheiros citados por João de Barros' },
   beats: [
    { t: 'Cristóvão Colombo, um navegador italiano, tinha uma ideia ousada: chegar à Ásia navegando sempre para oeste.', cam: [-34, 30, 1.6], at: [-6.89, 37.23], s: 'tr' },
    { t: 'Que a Terra era redonda, os sábios da época já sabiam.' },
@@ -1379,6 +1387,12 @@ window.STORIES = [
  },
  {
   tt: [1907, 1910], y: '1907–1910', t: 'Flechas no caminho',
+  dec: { b: 2, t: 'Responder às flechas?', quem: 'Cândido Rondon, 22 de outubro de 1907',
+   c: 'A sua expedição foi atacada com flechas nas terras dos nambiquaras. Os soldados têm armas de fogo e querem revidar. Há pouca comida, e a linha do telégrafo precisa passar por ali.',
+   o: [{ t: 'Revidar com tiros', r: 'Era o que quase todos faziam na época. Fecharia de vez a chance de um contato pacífico.' },
+    { t: 'Proibir o revide e recuar', r: 'Atrasaria a obra e pareceria fraqueza aos olhos de muita gente.' },
+    { t: 'Continuar avançando, com os homens armados à frente', r: 'O telégrafo não atrasaria, mas o próximo encontro seria quase certamente uma luta.' }],
+   a: 1, w: 'Rondon proibiu os tiros, e a expedição voltou. No ano seguinte ele retornou à região e deixou presentes pelo caminho. O contato pacífico veio aos poucos, e a linha passou. Para os nambiquaras, ela trouxe também doenças e invasores.', f: 'Todd Diacon, Stringing Together a Nation (2004)' },
   beats: [
    { t: 'No caminho para o noroeste, a comissão entrou nas terras dos nambiquaras, um povo indígena que vivia entre os rios Juruena e Guaporé e que tinha tido pouco contato com os brancos.', cam: [-58.3, -13.6, 20], at: [-58.3, -13.1], s: 'r' },
    { t: 'Em 22 de outubro de 1907, uma parte da expedição foi atacada com flechas. Os relatos não concordam se uma delas acertou Rondon ou se cravou perto dele. A flecha foi guardada no Museu Nacional, no Rio de Janeiro.', at: [-59.0, -12.9], s: 'r' },
@@ -1712,6 +1726,12 @@ window.STORIES = [
  },
  {
   tt: [1812.71, 1812.8], y: 'set.–out. 1812', t: 'Moscou vazia, Moscou em chamas',
+  dec: { b: 2, t: 'Esperar, voltar ou avançar?', quem: 'Napoleão, setembro de 1812',
+   c: 'Você tomou a maior cidade da Rússia, mas ela está vazia e boa parte queimou. O czar não responde às suas cartas. Você tem uns 100 mil homens, está muito longe de casa e o inverno chega em poucas semanas.',
+   o: [{ t: 'Esperar em Moscou a resposta do czar', r: 'Se a paz viesse, a campanha teria valido a pena. Se não viesse, cada semana perdida deixava o inverno mais perto.' },
+    { t: 'Voltar logo, antes do frio', r: 'Salvaria boa parte do exército, mas pareceria uma derrota, e isso podia animar os inimigos na Europa.' },
+    { t: 'Marchar contra São Petersburgo, a capital', r: 'Napoleão falou nisso e chegou a mandar as tropas se prepararem. Os seus marechais o convenceram de que não havia tempo, estradas nem comida.' }],
+   a: 0, w: 'Ele esperou cerca de cinco semanas. Nenhuma resposta veio. Quando o exército enfim saiu, em 19 de outubro, o frio estava a poucos dias de distância.', f: 'Philippe-Paul de Ségur, História de Napoleão e do Grande Exército em 1812 (testemunha)' },
   beats: [
    { t: '14 de setembro de 1812. A Grande Armée entrou numa Moscou quase vazia: a maior parte dos moradores tinha fugido.', cam: [37.4, 55.6, 60], at: [37.62, 55.75], s: 'b' },
    { t: 'Na mesma noite começaram incêndios que duraram quatro dias e destruíram boa parte da cidade, talvez três quartos dela. A explicação mais aceita é que o governador russo, Fiódor Rostopchin, mandou atear o fogo, mas isso ainda se discute.', at: [37.62, 55.75], s: 'l', img: { i: 0, at: [37.62, 55.75], s: 'tr' } },
@@ -1853,6 +1873,12 @@ window.STORIES = [
  },
  {
   tt: [1520.8, 1520.91], y: 'out.–nov. 1520', t: 'O estreito',
+  dec: { b: 3, t: 'Seguir para um mar desconhecido?', quem: 'Fernão de Magalhães, novembro de 1520',
+   c: 'Você achou a passagem que procurava. Mas um navio naufragou e outro, o que levava mais comida, desapareceu. Restam três. Ninguém sabe o tamanho do mar que vem depois. Você manda perguntar por escrito a opinião dos seus oficiais.',
+   o: [{ t: 'Voltar à Espanha com a notícia da passagem', r: 'Era o que defendia Estêvão Gomes, piloto do navio que sumiu. Ele fez exatamente isso: voltou com o San Antonio.' },
+    { t: 'Avançar só até janeiro, enquanto durar o verão', r: 'Foi o conselho escrito de Andrés de San Martín, o astrônomo da frota: seguir até meados de janeiro e, se preciso, dar meia-volta.' },
+    { t: 'Seguir em frente, custe o que custar', r: 'Com pouca comida e sem mapa, era a opção de maior risco.' }],
+   a: 2, w: 'Magalhães leu as respostas e mandou seguir. O mar era muito maior do que ele imaginava: a frota passou mais de três meses sem comida fresca.', f: 'Parecer de Andrés de San Martín, publicado por João de Barros (Décadas da Ásia)' },
   beats: [
    { t: '21 de outubro de 1520. Perto de um cabo que chamaram de Cabo das Virgens, a frota achou a entrada de um canal estreito entre montanhas.', cam: [-71.6, -53.3, 26], at: [-68.35, -52.33], s: 'b', img: { i: 0, at: [-68.35, -52.33], s: 'tr' } },
    { t: 'Durante 38 dias, os navios avançaram por um labirinto de canais e ilhas, uns 570 km, com ventos fortes e frio. À noite, viam fogueiras dos moradores nas margens: daí veio, mais tarde, o nome Terra do Fogo.', at: [-70.6, -53.9], s: 'b', img: { off: 1 } },
@@ -2613,7 +2639,13 @@ window.STORIES = [
   marks: [{ p: [13.40, 52.52], n: 'Berlim', k: 'cap', at: 'r', out: 2 }]
  },
  {
-  tt: [1948, 1949], y: '1948–1949', t: 'Uma ponte no céu', nopin: 1,
+  tt: [1948, 1949], y: '1948–1949', t: 'Uma ponte no céu',
+  dec: { b: 2, t: 'Como salvar uma cidade cercada?', quem: 'Harry Truman, presidente dos Estados Unidos, junho de 1948',
+   c: 'Os soviéticos fecharam as estradas, os trilhos e os canais de Berlim Ocidental. Lá dentro há mais de 2 milhões de pessoas, com comida para poucas semanas. Um tiro errado pode começar uma terceira guerra mundial.',
+   o: [{ t: 'Sair de Berlim e deixar a cidade para os soviéticos', r: 'Evitaria a guerra. Mas abandonaria milhões de pessoas e mostraria que o bloqueio funciona.' },
+    { t: 'Mandar um comboio armado abrir a estrada', r: 'Era a proposta do general Lucius Clay, que comandava os americanos na Alemanha. Se os soviéticos atirassem, começaria uma guerra.' },
+    { t: 'Levar tudo de avião', r: 'Ninguém tinha abastecido uma cidade desse tamanho pelo ar. No próprio governo, muita gente achava impossível.' }],
+   a: 2, w: 'Truman escolheu os aviões: não recuava e deixava para os soviéticos a decisão de atirar primeiro. Eles não atiraram.', f: 'Truman Library e Departamento de Estado dos EUA, The Berlin Airlift' }, nopin: 1,
   beats: [
    { t: 'Logo os vencedores brigaram. De um lado, os Estados Unidos e seus aliados; do outro, a União Soviética, governada por comunistas. Começava a [[Guerra Fria|disputa de 1947 a 1991 entre os Estados Unidos e a União Soviética, sem guerra direta entre os dois]].', cam: [11, 52, 9], at: [13.40, 52.52], s: 'r' },
    { t: 'Em junho de 1948, os aliados ocidentais criaram uma moeda nova nas suas zonas. Em resposta, os soviéticos fecharam as estradas, os trilhos e os canais que levavam a Berlim Ocidental.', at: [13.40, 52.52], s: 'r' },
@@ -3243,7 +3275,13 @@ window.STORIES = [
   marks: [{ p: [16.13, 41.3], n: 'Canas', k: 'battle', at: 'r' }, { p: [12.48, 41.89], n: 'Roma', k: 'cap', at: 'l' }]
  },
  {
-  tt: [-216, -203], y: '216–203 a.C.', t: 'Quinze anos na Itália', nopin: 1,
+  tt: [-216, -203], y: '216–203 a.C.', t: 'Quinze anos na Itália',
+  dec: { b: 0, t: 'Marchar sobre Roma?', quem: 'Aníbal, agosto de 216 a.C., depois de Canas',
+   c: 'Você acaba de destruir o maior exército que Roma já juntou. A cidade está a uns 400 km, atrás de muralhas altas, e você não trouxe máquinas de cerco. Segundo o historiador Lívio, Maárbal, o chefe da sua cavalaria, quer partir já: promete que em cinco dias vocês jantarão em Roma.',
+   o: [{ t: 'Marchar já sobre Roma', r: 'Roma estava em pânico. Mas os soldados estavam exaustos, e um cerco sem máquinas podia durar meses, com o seu exército parado em terra inimiga.' },
+    { t: 'Ficar no sul e atrair os aliados de Roma', r: 'Roma vivia dos soldados das cidades aliadas. Sem elas, cairia sem cerco. O plano dependia de que quase todas mudassem de lado.' },
+    { t: 'Oferecer a paz', r: 'Quase todo povo daquele tempo aceitaria negociar depois de uma derrota assim.' }],
+   a: 1, w: 'Aníbal não marchou. Ficou no sul e também mandou oferecer a paz, mas o Senado nem recebeu o enviado. Lívio conta que Maárbal reclamou: “Você sabe vencer, Aníbal, mas não sabe usar a vitória”. Até hoje se discute quem tinha razão.', f: 'Tito Lívio, História de Roma, livro XXII' }, nopin: 1,
   beats: [
    { t: 'Depois de Canas, todos esperavam que Aníbal atacasse Roma. Ele não atacou: não tinha máquinas para derrubar muralhas tão grandes. Apostou que os aliados de Roma na Itália se rebelariam. Alguns passaram para o lado dele, como Cápua, mas a maioria continuou fiel a Roma.', cam: [14, 41.5, 7], at: [14.25, 41.08], s: 'r' },
    { t: 'Roma não pediu paz. Seguiu o plano do general Fábio Máximo: evitar batalhas grandes e cansar o inimigo, cortando a comida dele.', at: [12.48, 41.89], s: 'b' },
@@ -3387,7 +3425,13 @@ window.STORIES = [
   marks: [{ p: [28.974, 41.026], n: 'Gálata', k: 'city', at: 'r' }]
  },
  {
-  tt: 1453, y: '29 de maio de 1453', t: 'O último ataque', nopin: 1,
+  tt: 1453, y: '29 de maio de 1453', t: 'O último ataque',
+  dec: { b: 1, t: 'Entregar a cidade?', quem: 'Constantino XI, último imperador bizantino, maio de 1453',
+   c: 'O cerco já dura semanas. Restam poucos milhares de defensores contra um exército dez vezes maior, e a ajuda prometida não chega. O sultão manda um recado: se a cidade se entregar, os moradores serão poupados, e você poderá partir.',
+   o: [{ t: 'Entregar a cidade e salvar os moradores', r: 'Pela lei da guerra daquele tempo, uma cidade que se rendia era poupada; uma cidade tomada à força podia ser saqueada por três dias.' },
+    { t: 'Fugir pelo mar e buscar ajuda fora', r: 'Segundo alguns relatos, os conselheiros pediram que ele fizesse isso.' },
+    { t: 'Ficar e lutar', r: 'As muralhas tinham resistido mil anos. Mas nunca tinham enfrentado canhões como aqueles.' }],
+   a: 2, w: 'Constantino ofereceu pagar tributo, mas recusou a entrega. Segundo o cronista Ducas, respondeu que dar a cidade não cabia a ele nem a nenhum dos seus habitantes.', f: 'Ducas, História; Steven Runciman, The Fall of Constantinople 1453' }, nopin: 1,
   beats: [
    { t: 'O cerco durou sete semanas. Os canhões abriam buracos na muralha durante o dia; à noite, soldados e moradores os tapavam com pedras, terra e madeira. Os otomanos cavaram túneis por baixo das muralhas, e os defensores cavaram outros para encontrá-los.', cam: [28.95, 41.02, 900], at: [28.925, 41.012], s: 'r' },
    { t: 'Antes do amanhecer de 29 de maio, Maomé lançou o ataque final, em três ondas. A última foi a dos janízaros, a tropa de elite do sultão.', at: [28.925, 41.012], s: 'r', img: { i: 0 } },
@@ -3642,7 +3686,13 @@ window.STORIES = [
   marks: [{ p: [-96.41, 19.44], n: 'Cempoala', k: 'city', at: 'b' }, { p: [-98.24, 19.32], n: 'Tlaxcala', k: 'city', at: 't', b: 1 }, { p: [-98.3, 19.06], n: 'Cholula', k: 'battle', at: 'l', b: 2 }]
  },
  {
-  tt: [1519, 1520], y: 'novembro de 1519', t: 'O encontro', nopin: 1,
+  tt: [1519, 1520], y: 'novembro de 1519', t: 'O encontro',
+  dec: { b: 0, t: 'Receber os estranhos?', quem: 'Moctezuma II, governante dos mexicas, outubro de 1519',
+   c: 'Homens desconhecidos, com cavalos e armas que cospem fogo, marcham para a sua capital. São poucas centenas, mas trazem milhares de guerreiros de Tlaxcala, seus inimigos, e acabam de matar milhares de pessoas em Cholula. Você reúne o conselho.',
+   o: [{ t: 'Fechar a cidade e lutar', r: 'Foi o que defendeu Cuitláhuac, o seu irmão: não ponha dentro de casa quem vai tirar você dela.' },
+    { t: 'Recebê-los como enviados de um rei distante', r: 'Foi o que defendeu Cacama, o seu sobrinho: uma cidade tão poderosa não precisa ter medo de ouvir embaixadores.' },
+    { t: 'Mandar presentes e pedir que não venham', r: 'Moctezuma já tinha tentado isso várias vezes. O ouro só aumentou a vontade de chegar.' }],
+   a: 1, w: 'Moctezuma os recebeu na cidade. Meses depois, foi Cuitláhuac quem comandou a luta que expulsou os espanhóis.', f: 'Fernando de Alva Ixtlilxóchitl, História da nação chichimeca; frei Bernardino de Sahagún, Códice Florentino' }, nopin: 1,
   beats: [
    { t: 'Os espanhóis passaram entre dois vulcões, o Popocatépetl e o Iztaccíhuatl, e desceram para o vale. Em 8 de novembro de 1519, o governante dos mexicas, Moctezuma II, os recebeu na estrada do sul, à entrada da cidade.', cam: [-98.85, 19.25, 40], at: [-98.63, 19.1], s: 'r' },
    { t: 'Moctezuma hospedou os espanhóis e os seus aliados num palácio e lhes deu comida e ouro. Ninguém sabe ao certo o que ele pretendia: os relatos foram escritos depois, pelos vencedores e pelos vencidos, e se contradizem.', cam: [-99.08, 19.43, 160], at: [-99.133, 19.434], s: 'r', img: { i: 0 } },
@@ -3926,7 +3976,12 @@ window.STORIES = [
   marks: [{ p: [1.86, 50.95], n: 'Calais', k: 'city', at: 'r' }, { p: [1.31, 51.13], n: 'Dover', k: 'city', at: 't' }, { p: [-0.75, 49.35], n: 'Normandia', k: 'battle', at: 'b', b: 1 }, { p: [-1.62, 49.64], n: 'Cherbourg', k: 'city', at: 'l', b: 1 }]
  },
  {
-  tt: 1944, y: '4–5 jun. 1944', t: 'Uma brecha no mau tempo', nopin: 1,
+  tt: 1944, y: '4–5 jun. 1944', t: 'Uma brecha no mau tempo',
+  dec: { b: 1, t: 'Invadir com mau tempo?', quem: 'Dwight Eisenhower, noite de 4 de junho de 1944',
+   c: 'A maior invasão pelo mar da história está pronta, e você já a adiou por um dia por causa de uma tempestade. O meteorologista prevê uma melhora curta na manhã do dia 6, sem garantia. Se perder essa data, as marés só voltam a servir em duas semanas.',
+   o: [{ t: 'Atacar no dia 6, com a previsão incerta', r: 'Se o tempo piorasse, barcos virariam e os aviões não teriam como ajudar: milhares morreriam na água.' },
+    { t: 'Adiar para o período seguinte, por volta de 19 de junho', r: 'Mais de 150 mil soldados já sabiam para onde iam. Em duas semanas, o segredo podia vazar.' }],
+   a: 0, w: 'Eisenhower arriscou o dia 6. Foi por pouco: por volta de 19 de junho, justamente a outra data possível, uma das piores tempestades em décadas atingiu o canal da Mancha.', f: 'Royal Meteorological Society e National WWII Museum, sobre a previsão de James Stagg' }, nopin: 1,
   beats: [
    { t: 'O comandante das forças aliadas era o general americano Dwight Eisenhower. Nos portos do sul da Inglaterra, quase 7 mil navios e barcos e mais de 150 mil soldados estavam prontos, com milhares de aviões.', cam: [-1.2, 50.6, 60], at: [-1.09, 50.8], s: 'r' },
    { t: 'A invasão estava marcada para 5 de junho, mas uma tempestade obrigou a adiar. O meteorologista britânico James Stagg previu uma pequena melhora para o dia 6. Eisenhower decidiu arriscar: o próximo período de marés certas só viria semanas depois.', at: [-1.11, 50.875], s: 'r' },
@@ -4688,7 +4743,13 @@ window.STORIES = [
   marks: [{ p: [-80.6, 28.57], n: 'Cabo Canaveral', k: 'star', at: 'l' }, { p: [-165.0, 8.1], n: 'Volta da Apollo 8', k: 'star', at: 'r', b: 2 }]
  },
  {
-  tt: [1969, 1969], y: '16 a 21 de julho de 1969', t: 'A Apollo 11', nopin: 1,
+  tt: [1969, 1969], y: '16 a 21 de julho de 1969', t: 'A Apollo 11',
+  dec: { b: 1, t: 'Pousar com o tanque no fim?', quem: 'Neil Armstrong, 20 de julho de 1969, a poucas centenas de metros da Lua',
+   c: 'O computador do módulo disparou alarmes durante a descida, mas o controle em Houston mandou seguir. Agora você olha pela janela: o piloto automático está levando a nave para um campo de pedras do tamanho de carros. O combustível está acabando.',
+   o: [{ t: 'Desistir e voltar para a órbita', r: 'É seguro, mas a nave não consegue tentar de novo: a missão acaba sem pouso.' },
+    { t: 'Confiar no piloto automático', r: 'Ele funcionou até aqui, mas não enxerga pedras. Se uma perna do módulo tombar, vocês não voltam.' },
+    { t: 'Assumir o controle e procurar um lugar plano', r: 'Cada segundo de voo gasta o combustível que falta.' }],
+   a: 2, w: 'Armstrong assumiu o controle, passou por cima das pedras e pousou com menos de um minuto de combustível antes da hora de desistir.', f: 'NASA, Apollo 11 Lunar Surface Journal' }, nopin: 1,
   beats: [
    { t: 'Em 16 de julho de 1969, o Saturno V, um foguete da altura de um prédio de 36 andares, decolou do cabo Canaveral com Neil Armstrong, Buzz Aldrin e Michael Collins. Quatro dias depois, chegaram à Lua.', cam: [-80.6, 28.57, 30], at: [-80.6, 28.57], s: 'r', img: { i: 0 } },
    { t: 'Collins ficou em órbita na nave Columbia. Armstrong e Aldrin desceram no módulo lunar Eagle e pousaram numa planície chamada mar da Tranquilidade, com pouco combustível de sobra.', at: [-80.6, 28.57], s: 'r', img: { i: 1 } },
@@ -4781,7 +4842,13 @@ window.STORIES = [
   marks: [{ p: [30.0997, 51.3894], n: 'Reator 4', k: 'volcano', at: 't' }, { p: [37.62, 55.75], n: 'Moscou, Hospital nº 6', k: 'church', at: 'r', b: 1 }]
  },
  {
-  tt: [1986, 1986], y: '27 de abril de 1986', t: 'Três dias que viraram para sempre', nopin: 1,
+  tt: [1986, 1986], y: '27 de abril de 1986', t: 'Três dias que viraram para sempre',
+  dec: { b: 0, t: 'Quando esvaziar a cidade?', quem: 'Comissão do governo soviético em Pripyat, 26 de abril de 1986',
+   c: 'O reator explodiu de madrugada. A 3 km dali, 50 mil pessoas passam o sábado na rua, sem saber de nada. A radiação sobe, mas ainda está abaixo do limite que obriga a evacuar. Os cientistas da comissão pressionam; outros têm medo do pânico.',
+   o: [{ t: 'Retirar todos nesta noite', r: 'Cada hora a menos ali reduz a dose de radiação. Mas seriam 50 mil pessoas no escuro, sem ônibus suficientes na cidade.' },
+    { t: 'Preparar os ônibus e retirar todos amanhã', r: 'Dá tempo de organizar. Mas as crianças passam mais uma manhã brincando na rua, se ninguém avisar.' },
+    { t: 'Esperar e ver se a radiação baixa', r: 'Evita o pânico e a vergonha. Se a radiação não baixar, o dano já estará feito.' }],
+   a: 1, w: 'Mais de mil ônibus foram reunidos durante a noite, mas a retirada só começou no começo da tarde do dia 27. Até lá, a maioria dos moradores não foi avisada do perigo.', f: 'Documentos do Partido Comunista da Ucrânia (Wilson Center, Digital Archive); relatos de Valery Legasov' }, nopin: 1,
   beats: [
    { t: 'Em Pripyat, no dia 26, a vida seguiu quase normal: crianças foram à escola e houve casamentos. Só na tarde do dia 27, 36 horas depois da explosão, mais de mil ônibus levaram todos os moradores.', cam: [30.08, 51.39, 450], at: [30.054, 51.405], s: 'l', img: { i: 0 } },
    { t: 'O aviso dizia que seria só por três dias. Por isso, as pessoas deixaram quase tudo em casa. Ninguém voltou para morar.', at: [30.054, 51.405], s: 'l' },

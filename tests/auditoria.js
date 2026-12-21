@@ -17,7 +17,7 @@ global.window={};require('../stories.js');const ids=a.length?a:window.STORIES.ma
     const cob=(p,m)=>{const x=Math.max(0,Math.min(p.x+p.w,m.x+m.w)-Math.max(p.x,m.x)),y=Math.max(0,Math.min(p.y+p.h,m.y+m.h)-Math.max(p.y,m.y));return x*y/(m.w*m.h)};
     for(let i=0;i<A.ST.s.steps.length;i++){goStep(i);cinePause();const L=A.cineList(A.storyStep());
      for(let r=1;r<L.length;r++){n++;cineBeat(r);cinePause();for(let j=0;j<=r;j++)A.CIN.bt[j]=-1e9;A.CIN.last=performance.now();A.CIN.htEnd=0;q('#cHead').classList.remove('show');
-      const im=q('#cImg img');if(im&&!q('#cImg').hidden&&!im.complete)await Promise.race([new Promise(k=>{im.onload=im.onerror=k}),z(1500)]);
+      const im=q('#cImg img');if(im&&!q('#cImg').hidden&&!im.complete)await Promise.race([new Promise(k=>{im.onload=im.onerror=k}),z(9000)]);
       await fr();const w=(t,x)=>out.push([id,i,r-1,t,x||'']),S=sr(),T=rel(q('#cTxt')),I=rel(q('#cImg')),B=rel(q('#cBar')),G=rel(q('#legend')),p=A.CIN.ta&&A.xy(A.CIN.ta);
       if(I&&im&&!im.naturalWidth)w('imagem não carregou',im.src.split('/').slice(-2).join('/'));
       if(p){if(p[0]<0||p[1]<0||p[0]>S.width||p[1]>S.height)w('lugar fora da tela',p.map(Math.round)+'');else for(const [nm,X] of [['texto',T],['imagem',I],['player',B],['legenda',G]])if(X&&p[0]>X.x-2&&p[0]<X.x+X.w+2&&p[1]>X.y-2&&p[1]<X.y+X.h+2)w('lugar coberto por '+nm)}

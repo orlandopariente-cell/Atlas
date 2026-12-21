@@ -392,7 +392,16 @@ body.cine #wins,body.cine #show,body.cine #where{display:none!important}
 #cLead line{stroke:#fff;stroke-width:1.8;stroke-dasharray:1 5;stroke-linecap:round}
 #cLead circle{fill:#fff;stroke:#ff5a36;stroke-width:3}
 .cc{position:absolute;left:0;top:0;pointer-events:auto}
-.cc[hidden],#cEnd[hidden]{display:none!important}
+.cc[hidden],#cEnd[hidden],#cDec[hidden]{display:none!important}
+#cDec{position:absolute;left:50%;top:calc(50% - 34px);translate:-50% -50%;width:min(640px,calc(100% - 28px));max-height:calc(100% - 170px);overflow:auto;overscroll-behavior:contain;background:#fffdf9;color:#122033;border-radius:20px;padding:22px 26px 20px;box-shadow:0 20px 70px rgba(0,0,0,.55);border-top:5px solid #e0a400;pointer-events:auto;animation:cIn .5s cubic-bezier(.2,.8,.2,1);--ink:#122033;--muted:#5a6a7a;--line:#e0d8c8;--panel:#fff;--soft:#f4efe4}
+.dcx small.k{display:block;font:700 11.5px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#9a6b00;margin-bottom:4px}@media(prefers-color-scheme:dark){#pc .dcx small.k{color:#f0c14b}}
+.dcx h3{margin:0 0 4px;font:600 23px/1.2 Outfit,Inter,sans-serif}.dcx .who{margin:0 0 10px;font:600 14px/1.35 Inter,sans-serif;color:var(--muted)}.dcx .ctx{margin:0 0 14px;font-size:16px;line-height:1.55}
+.dco{display:flex;gap:11px;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);border-radius:14px;padding:11px 13px;margin:0 0 8px;cursor:pointer;font:600 15.5px/1.35 Inter,sans-serif;transition:border-color .15s}
+.dco:not(:disabled):hover{border-color:#e0a400}.dco:disabled{cursor:default}.dco i{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font:700 12.5px Inter,sans-serif;font-style:normal}
+.dco em{display:block;font:400 14px/1.45 Inter,sans-serif;font-style:normal;color:var(--muted);margin-top:4px}.dco .tg{display:inline-block;font:700 11px Inter,sans-serif;border-radius:999px;padding:2px 8px;margin:5px 5px 0 0;background:#1f3b57;color:#fff}.dco .tg.u{background:#e0a400;color:#2b1f00}
+.dco.me{border-color:#e0a400}.dco.hi{border-color:#1f3b57;box-shadow:inset 0 0 0 1px #1f3b57}@media(prefers-color-scheme:dark){#pc .dco.hi{border-color:#7fb2e0;box-shadow:inset 0 0 0 1px #7fb2e0}}
+.dcw{margin:6px 0 12px;padding:12px 14px;border-radius:14px;background:var(--soft);font-size:15.5px;line-height:1.55}.dcw b{display:block;font:700 12px Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase;margin-bottom:4px}.dcx .src{font-size:12.5px;color:var(--muted);margin:0 0 12px}
+.dcx .row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.dcx .row .btn{margin:0}.st .dcx{border:1.5px solid #e0a400;border-radius:18px;padding:16px 16px 12px;margin:14px 0}
 #cHead{position:absolute;left:50%;top:22px;translate:-50% 0;max-width:min(720px,calc(100% - 32px));text-align:center;color:#fff;pointer-events:none;padding:14px 34px 16px;border-radius:22px;
  background:radial-gradient(120% 140% at 50% 0%,rgba(18,32,51,.82),rgba(18,32,51,.62) 60%,rgba(18,32,51,.0) 100%);backdrop-filter:blur(6px);
  opacity:0;transform:translateY(-10px);transition:opacity 2.2s ease,transform 2.2s ease}
@@ -546,7 +555,7 @@ body.cine.cpaused .track .ln i,body.cine.cpaused .track button.done i,body.cine.
  </aside>
  </div>
  <button class="btn" id="show">Mostrar painel</button>
- <div id="cine" aria-live="polite"><svg id="cLead" aria-hidden="true"></svg><div id="cHead"></div><div id="cImg" class="cc" hidden></div><div id="cTxt" class="cc" hidden></div><div id="cEnd" hidden></div><div id="cSet" class="cc" hidden></div><div id="cBar" role="toolbar" aria-label="Controles do conto"></div></div>
+ <div id="cine" aria-live="polite"><svg id="cLead" aria-hidden="true"></svg><div id="cHead"></div><div id="cImg" class="cc" hidden></div><div id="cTxt" class="cc" hidden></div><div id="cEnd" hidden></div><div id="cDec" hidden></div><div id="cSet" class="cc" hidden></div><div id="cBar" role="toolbar" aria-label="Controles do conto"></div></div>
  <div id="layers" role="dialog" aria-label="Aparência">
   <h3>Estilo do mapa</h3>
   <div class="styles" id="styles"></div>
@@ -657,7 +666,7 @@ let S={view:'globe',proj:'natural',lon:45,tilt:8,k:1,my:0,mode:'explore',pts:[],
 try{Object.assign(S,JSON.parse(localStorage.getItem('atlas-v1')||'{}'))}catch(e){}
 const hot=window.claude?.hot?.data;if(hot&&hot.S)Object.assign(S,hot.S);
 S.sel=null;S.states=false;if(!STYLES[S.style])S.style='atlas'; // os estados do Brasil começam desligados
-const save=()=>{try{localStorage.setItem('atlas-v1',JSON.stringify({view:S.view,proj:S.proj,lon:S.lon,tilt:S.tilt,k:S.k,my:S.my,mode:S.mode,pts:S.pts,labels:S.labels,seas:S.seas,states:S.states,flags:S.flags,story:S.story,lines:S.lines,tissot:S.tissot,rios:S.rios,relevo:S.relevo,clima:S.clima,hy:S.hy,gtab:S.gtab,gind:S.gind,qtop:S.qtop,qdiff:Q.diff,bloc:S.bloc,style:S.style,pf:S.pf,ttsAuto:S.ttsAuto,ttsRate:S.ttsRate,ttsVoice:S.ttsVoice,mus:S.mus,musVol:S.musVol}))}catch(e){}};
+const save=()=>{try{localStorage.setItem('atlas-v1',JSON.stringify({view:S.view,proj:S.proj,lon:S.lon,tilt:S.tilt,k:S.k,my:S.my,mode:S.mode,pts:S.pts,labels:S.labels,seas:S.seas,states:S.states,flags:S.flags,story:S.story,lines:S.lines,tissot:S.tissot,rios:S.rios,relevo:S.relevo,clima:S.clima,hy:S.hy,gtab:S.gtab,gind:S.gind,qtop:S.qtop,qdiff:Q.diff,bloc:S.bloc,style:S.style,pf:S.pf,ttsAuto:S.ttsAuto,ttsRate:S.ttsRate,ttsVoice:S.ttsVoice,mus:S.mus,musVol:S.musVol,dec:S.dec}))}catch(e){}};
 window.claude?.hot?.snapshot?.(()=>({S:{...S,sel:null}}));
 
 let F=[],SF=[],byId={},hover=null,L50=null,spin=!reduce&&S.pts.length===0&&S.mode!=='story';
@@ -1838,7 +1847,7 @@ function openStory(id,i=0){
  try{history.replaceState(null,'','#'+id)}catch(e){}
  if(S.mode!=='story'){S.mode='story';Q.on=false}
  if(ST.tr&&!(trOf(ST.tr)||{s:[]}).s.some(x=>x[0]===id))ST.tr=null;
- ST.s=s;ST.qa={};ST.fresh=true;HS.k=HS.pk=null;ST.prev=null;ST.keep=new Set();ST.e=0;ST.t0=Infinity;shadeC_reset();miniKey='';if(ST.st0==null)ST.st0=S.states;S.states=true;ui();buildTrack();goStep(i);
+ ST.s=s;ST.qa={};ST.dd={};ST.fresh=true;HS.k=HS.pk=null;ST.prev=null;ST.keep=new Set();ST.e=0;ST.t0=Infinity;shadeC_reset();miniKey='';if(ST.st0==null)ST.st0=S.states;S.states=true;ui();buildTrack();goStep(i);
 }
 function goStep(i){
  const s=ST.s;if(!s)return;const was=ST.fresh?null:storyStep();ST.fresh=false;ST.i=clamp(i,0,s.steps.length-1);const st=storyStep();
@@ -2158,7 +2167,7 @@ function ttsSetHTML(force){
  const r=S.ttsRate||1,v=ttsVoices(),hq=v.some(x=>HQ.test(x.name)),ua=navigator.userAgent;
  const tip=hq?'':/iPhone|iPad|Macintosh/.test(ua)&&!/Android/.test(ua)?'Dica: para uma voz bem melhor, baixe a voz “Luciana (Melhorada)” em Ajustes › Acessibilidade › Conteúdo Falado › Vozes › Português (Brasil).':/Windows/.test(ua)&&!/Edg\//.test(ua)?'Dica: no Windows, abra o atlas no navegador Edge. Ele traz vozes naturais (Francisca e Antônio), muito menos robóticas.':/Android/.test(ua)?'Dica: no Android, a voz vem do app “Serviços de Voz do Google”. Em Configurações › Acessibilidade › Saída de conversão de texto em voz dá para baixar uma voz de melhor qualidade.':'';
  return `<div class="ttsset"><b>Velocidade</b><div class="rts">${RATES.map(x=>`<button type="button" class="${x===r?'on':''}" data-tts="r:${x}">${fmtR(x)}</button>`).join('')}</div>
- ${force?`<b>Volume da música</b><div class="mvol"><input type="range" min="0" max="100" step="5" value="${musPct()}" data-musv aria-label="Volume da música"><span>${musPct()}%</span></div>`:''}<b>Voz</b>${v.length?`<select data-ttsv aria-label="Voz da leitura">${v.map(x=>`<option value="${esc(x.voiceURI)}"${ttsVoice&&x.voiceURI===ttsVoice.voiceURI?' selected':''}>${esc(vName(x))}</option>`).join('')}</select>`:'<p>Este aparelho não tem voz em português instalada.</p>'}${tip?`<p>${tip}</p>`:''}</div>`}
+ ${force?`<b>Volume da música</b><div class="mvol"><input type="range" min="0" max="100" step="5" value="${musPct()}" data-musv aria-label="Volume da música"><span>${musPct()}%</span></div><b>Decisões</b><div class="rts"><button type="button" class="${S.dec!==false?'on':''}" data-tts="dec" aria-pressed="${S.dec!==false}" title="O filme para antes de algumas decisões e pergunta o que você faria">${S.dec!==false?'Parar e perguntar':'Não parar'}</button></div>`:''}<b>Voz</b>${v.length?`<select data-ttsv aria-label="Voz da leitura">${v.map(x=>`<option value="${esc(x.voiceURI)}"${ttsVoice&&x.voiceURI===ttsVoice.voiceURI?' selected':''}>${esc(vName(x))}</option>`).join('')}</select>`:'<p>Este aparelho não tem voz em português instalada.</p>'}${tip?`<p>${tip}</p>`:''}</div>`}
 function ttsSetUI(){const ss=pc.querySelector('.ttsset');if(ss)ss.outerHTML=ttsSetHTML()}
 function ttsRestart(){if(TTS.state==='play'){TTS.u=null;speechSynthesis.cancel();ttsSpeak()}}
 function ttsSample(){if(TTS.state==='play')return ttsRestart();speechSynthesis.cancel();const u=new SpeechSynthesisUtterance('Olá! É assim que eu vou ler as histórias.');u.lang='pt-BR';if(ttsVoice)u.voice=ttsVoice;u.rate=S.ttsRate||1;speechSynthesis.speak(u)}
@@ -2329,7 +2338,8 @@ const IC_BK='<svg class="i" viewBox="0 0 24 24"><path d="M6.5 6v12"/><path d="M1
  IC_BOOK='<svg class="i" viewBox="0 0 24 24"><path d="M3 5.5c2.5-1 5.5-1 9 1v13c-3.5-2-6.5-2-9-1zM21 5.5c-2.5-1-5.5-1-9 1v13c3.5-2 6.5-2 9-1z"/></svg>',
  IC_FILM='<svg class="i" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="M10 8.8v6.4l5.4-3.2z" fill="currentColor" stroke="none"/></svg>';
 const IC_MUS='<svg class="i" viewBox="0 0 24 24"><path d="M9 18V5.5l10-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/><path class="sl" d="M3 3l18 18"/></svg>';
-const cine=$('#cine'),cTxt=$('#cTxt'),cImg=$('#cImg'),cHead=$('#cHead'),cBar=$('#cBar'),cEnd=$('#cEnd'),cLead=$('#cLead'),cSet=$('#cSet');
+const cine=$('#cine'),cTxt=$('#cTxt'),cImg=$('#cImg'),cHead=$('#cHead'),cBar=$('#cBar'),cEnd=$('#cEnd'),cLead=$('#cLead'),cSet=$('#cSet'),cDec=$('#cDec');
+cDec.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.dc!==undefined)decPick(b);else if(b.dataset.dcgo){const r=decClose();if(r!=null)cineBeat(r)}});
 const sentences=t=>(speakable(t).match(/[^.!?…]+[.!?…]+["”»)]*\s*|[^.!?…]+$/g)||[]).map(x=>x.trim()).filter(Boolean);
 const replay=el=>{el.classList.remove('in');void el.offsetWidth;el.classList.add('in')};
 function cineTxt(st,b){
@@ -2435,7 +2445,7 @@ function cineLayout(){
 }
 // narração: frase por frase; sem voz no aparelho, o texto avança no tempo de leitura
 function cineSay(){
- clearTimeout(CIN.tm);clearTimeout(CIN.wd);if(!CIN.play||!CIN.on)return;
+ clearTimeout(CIN.tm);clearTimeout(CIN.wd);if(!CIN.play||!CIN.on||CIN.gate)return;
  const st=storyStep(),b=cineList(st)[CIN.k],ch=sentences(cineTxt(st,b).s);
  const hold=()=>{CIN.hold=false;CIN.held=true;cinePause()};
  if(CIN.c>=ch.length){if(CIN.hold)return hold();CIN.tm=setTimeout(()=>CIN.hold?hold():cineNext(),b.title?300:700);return}
@@ -2451,7 +2461,7 @@ function cineSay(){
 }
 function cineBeat(r){
  const st=storyStep();if(!st)return;const L=cineList(st);r=clamp(r,0,L.length-1);
- cineHush();CIN.hold=CIN.held=false;ST.hv=null;const now=performance.now();
+ if(CIN.gate)decClose();cineHush();CIN.hold=CIN.held=false;ST.hv=null;const now=performance.now();
  for(let j=0;j<L.length;j++){if(j>r)CIN.bt[j]=null;else if(j<r&&CIN.bt[j]==null)CIN.bt[j]=-1e9}
  if(r===0&&CIN.k>0)cineHead();
  CIN.bt[r]=now;CIN.last=now;CIN.k=r;CIN.c=0;CIN.done=false;cEnd.hidden=true;
@@ -2464,10 +2474,10 @@ function cineBeat(r){
 }
 function cineEnter(){CIN.bt=[];CIN.cam=null;CIN.img=undefined;cineHead();const r=CIN.toLast?cineList(storyStep()).length-1:0;CIN.toLast=false;cineBeat(r)}
 function cineTitleAgain(){if(CIN.on)cineHead()}
-function cineNext(){const st=storyStep();if(!st)return;if(CIN.k<cineList(st).length-1)cineBeat(CIN.k+1);else if(ST.i<ST.s.steps.length-1)goStep(ST.i+1);else cineFinish()}
+function cineNext(){const st=storyStep();if(!st)return;if(CIN.gate){cineBeat(decClose());return}if(CIN.k<cineList(st).length-1){if(!decGate(CIN.k+1))cineBeat(CIN.k+1)}else if(ST.i<ST.s.steps.length-1)goStep(ST.i+1);else cineFinish()}
 // voltar do primeiro trecho de um capítulo cai no último trecho do capítulo anterior
 function cinePrev(){if(CIN.k>0)cineBeat(CIN.k-1);else if(ST.i>0){CIN.toLast=true;goStep(ST.i-1)}else cineBeat(0)}
-function cinePlay(){if(CIN.done)return cineAgain();CIN.hold=CIN.held=false;CIN.play=true;cineBar();cineSay();const st=storyStep();if(st)musMood(musFor(st,cineList(st)[CIN.k]))}
+function cinePlay(){if(CIN.gate){CIN.play=true;cineBar();return}if(CIN.done)return cineAgain();CIN.hold=CIN.held=false;CIN.play=true;cineBar();cineSay();const st=storyStep();if(st)musMood(musFor(st,cineList(st)[CIN.k]))}
 function cinePause(){CIN.play=false;cineHush();cineBar();musStop(.8)}
 function cineAgain(){CIN.play=true;cEnd.hidden=true;if(ST.i===0)cineEnter();else goStep(0)}
 function cineFinish(){
@@ -2479,7 +2489,7 @@ function cineStart(){
  document.body.classList.add('cine');resize();musOpen();cineEnter();
 }
 function cineExit(quiet){
- if(!CIN.on)return;cinePause();musStop(.5);CIN.on=false;document.body.classList.remove('cpaused');CIN.set=false;cSet.hidden=true;clearTimeout(CIN.ht);CIN.htEnd=0;cHead.classList.remove('show');CIN.done=false;cEnd.hidden=true;document.body.classList.remove('cine');resize();
+ if(!CIN.on)return;if(CIN.gate)decClose();cinePause();musStop(.5);CIN.on=false;document.body.classList.remove('cpaused');CIN.set=false;cSet.hidden=true;clearTimeout(CIN.ht);CIN.htEnd=0;cHead.classList.remove('show');CIN.done=false;cEnd.hidden=true;document.body.classList.remove('cine');resize();
  if(!quiet&&ST.s){showPanel();pc.scrollTop=0;const st=storyStep();if(st&&st.cam)camTo(st.cam[0],st.cam[1],st.cam[2])}
  req();
 }
@@ -2496,6 +2506,7 @@ cine.addEventListener('click',e=>{
  else if(d.c==='set'){CIN.set=!CIN.set;cineSetUI()}
  else if(d.c==='head')cineHead();
  else if(d.c==='mus')musToggle();
+ else if(d.tts==='dec'){S.dec=S.dec===false;save();cineSetUI()}
  else if(d.tts&&d.tts.startsWith('r:')){S.ttsRate=+d.tts.slice(2);save();cineSetUI();if(CIN.play){cineHush();cineSay()}}
  else if(d.c==='read')cineExit();
  else if(d.c==='lb'){const st=storyStep(),x=CIN.img&&st.img&&st.img[CIN.img.i||0];if(x){if(CIN.play){CIN.hold=true;CIN.lbHold=true}openLb(x)}}
@@ -2549,6 +2560,7 @@ function storyBox(){
  
  ${s.ask&&st.kind==='epi'?`<div class="ask back" data-pi="ask"><small>Voltando à pergunta</small>${esc(s.ask)}</div>`:''}
  ${figHTML(st)}
+ ${st.dec&&S.dec!==false?decHTML(s.id+':'+ST.i,st.dec,ST.dd?ST.dd[s.id+':'+ST.i]>=0?ST.dd[s.id+':'+ST.i]:null:null,()=>''):''}
  ${st.p.map((x,j)=>`<p data-pi="${j}">${rich(x)}</p>`).join('')}
  ${(st.beats||[]).filter(b=>b.mw).map(b=>`<aside class="mwbox"><small>Enquanto isso, no mundo…</small>${rich(b.t)}</aside>`).join('')}
  ${st.q?`<blockquote data-pi="q">“${esc(st.q.t)}”<cite>${rich(st.q.a)}</cite></blockquote>`:''}
@@ -2630,7 +2642,33 @@ function intro(){
  ${S.tissot?`<p class="note">Círculos de Tissot: cada um tem raio de 5° (cerca de 556 km) na superfície real. No globo todos parecem iguais; no mapa, a projeção os estica.</p>`:''}
  <div class="mfoot"><span class="ver">versão ${APP_VER}</span>${APP_DATE}<br>Mapas, rios e lagos: Natural Earth · Relevo: Terrain Tiles (ETOPO1, GMTED2010) · Clima: Beck et al. 2023, CC BY 4.0 · Imagens: Wikimedia Commons</div>`;
 }
-const decAll=()=>[];function decBox(){return ''}
+/* ---------- "O que você faria?": decisões reais (campo dec do capítulo). No filme, o conto para antes do trecho dec.b ----------
+   DCH guarda as escolhas (localStorage 'atlas-dec'); ST.dd, as decisões já respondidas nesta sessão do conto. */
+let DCH={};try{DCH=JSON.parse(localStorage.getItem('atlas-dec')||'{}')||{}}catch(e){}
+let DCA=null,DCV=null,DCR=null; // todas as decisões; a aberta no jogo; a resposta dada nela agora
+const decAll=()=>DCA||(DCA=STORIES.flatMap(s=>s.steps.map((st,i)=>st.dec&&{k:s.id+':'+i,s,i,d:st.dec}).filter(Boolean)));
+function decHTML(k,d,r,foot){const done=r!=null;
+ return `<div class="dcx" data-dk="${esc(k)}"><small class="k">O que você faria?</small><h3>${esc(d.t)}</h3><p class="who">Você é ${esc(d.quem)}.</p><p class="ctx">${rich(d.c)}</p>
+ ${d.o.map((o,j)=>`<button class="dco${done&&j===r?' me':''}${done&&j===d.a?' hi':''}" data-dc="${j}" ${done?'disabled':''}><i>${'ABCD'[j]}</i><span>${esc(o.t)}${done?`<em>${rich(o.r)}</em>${j===r?'<span class="tg u">Sua escolha</span>':''}${j===d.a?'<span class="tg">O que foi feito</span>':''}`:''}</span></button>`).join('')}
+ ${done?`<div class="dcw"><b>${r===d.a?'Você escolheu o mesmo':'Na história, foi diferente'}</b>${rich(d.w)}</div><p class="src">Fonte: ${esc(d.f)}</p>`:''}<div class="row">${foot(done)}</div></div>`}
+function decSave(k,j){DCH[k]=j;try{localStorage.setItem('atlas-dec',JSON.stringify(DCH))}catch(e){}}
+function decBox(){const L=decAll();
+ if(DCV){const x=DCV,n=L[(L.indexOf(x)+1)%L.length];return `<button class="lk back" data-dv=""><svg class="i" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>Todas as decisões</button>${decHTML(x.k,x.d,DCR,done=>done?`<button class="btn" data-dv="${n.k}">Próxima decisão</button><button class="btn alt" data-story="${x.s.id}" data-cine="1">${IC_FILM}Assistir o conto</button>`:'')}`}
+ const f=L.filter(x=>DCH[x.k]!=null),eq=f.filter(x=>DCH[x.k]===x.d.a).length;
+ return `${backBtn()}<h2>O que você faria?</h2><p class="sub">Decisões que alguém teve mesmo de tomar, com o que se sabia na hora. Não há resposta certa: escolha, e veja o que foi feito e no que deu.${f.length?` Você decidiu <b>${f.length} de ${L.length}</b>, e em ${eq} fez a mesma escolha da história.`:''}</p>
+ <div class="nxt">${L.map(x=>`<button data-dv="${x.k}">${thumbHTML(x.s)}<span><b>${esc(x.d.t)}</b><em>${esc(x.d.quem)}</em></span>${DCH[x.k]!=null?'<em class="ok">✓</em>':''}</button>`).join('')}</div>`}
+function decGo(k){DCV=decAll().find(x=>x.k===k)||null;DCR=null;panel();pc.scrollTop=0;if(DCV){spin=false;const c=DCV.s.steps[DCV.i].cam;if(c&&resting())camTo(c[0],c[1],clamp(c[2]*.7,1,40))}req()}
+// no filme: abre a decisão antes do trecho r, e só continua depois da escolha (ou de pular)
+function decGate(r){const st=storyStep(),d=st&&st.dec;if(!d||S.dec===false||r!==d.b+1)return false;const k=ST.s.id+':'+ST.i;if(ST.dd&&ST.dd[k]!=null)return false;
+ cineHush();CIN.gate={r,k,d};cTxt.hidden=true;cImg.hidden=true;CIN.img=undefined;cLead.innerHTML='';CIN.lead='';clearTimeout(CIN.ht);cHead.classList.remove('show');cDec.hidden=false;cDec.scrollTop=0;decUI(null);
+ if(CIN.play&&TTS.ok&&!CIN.mute){const u=new SpeechSynthesisUtterance(speakable(`O que você faria? ${d.t} Você é ${d.quem}. ${d.c}`));u.lang='pt-BR';if(ttsVoice)u.voice=ttsVoice;u.rate=S.ttsRate||1;CIN.u=u;speechSynthesis.speak(u)}
+ return true}
+function decUI(r){const g=CIN.gate;cDec.innerHTML=decHTML(g.k,g.d,r,done=>done?`<button class="btn" data-dcgo="1">Continuar o conto</button>`:`<button class="lk" data-dcgo="1">Pular e continuar</button>`)}
+function decClose(){const g=CIN.gate;if(!g)return;CIN.gate=null;cDec.hidden=true;(ST.dd=ST.dd||{})[g.k]=ST.dd[g.k]??-1;return g.r}
+function decPick(b){const k=b.closest('.dcx').dataset.dk,j=+b.dataset.dc;decSave(k,j);
+ if(CIN.gate){(ST.dd=ST.dd||{})[k]=j;cineHush();decUI(j);cDec.scrollTop=cDec.scrollHeight}
+ else if(S.mode==='dec'){DCR=j;panel();const el=pc.querySelector('.dcw');if(el)el.scrollIntoView({block:'nearest',behavior:'smooth'})}
+ else{(ST.dd=ST.dd||{})[k]=j;const y=pc.scrollTop;panel();pc.scrollTop=y}}
 /* ---------- trilhas: contos em sequência que respondem a uma pergunta maior (window.TRILHAS, em extras.js) ---------- */
 // TRV: trilha aberta no painel. ST.tr: trilha que a pessoa está seguindo; vale enquanto os contos abertos forem dela.
 let TRV=null,TRP=[];
@@ -2708,6 +2746,8 @@ pc.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.menu){if(d.menu==='home')goMenu();else if(d.menu==='curio')curioGo((CUV||dayCurio()).id);else setMode(d.menu)}
  else if(d.door)goMenu(d.door);
+ else if(d.dc!==undefined)decPick(b);
+ else if(d.dv!==undefined)decGo(d.dv);
  else if(d.tr!==undefined)trailGo(d.tr);
  else if(d.cu)curioGo(d.cu);
  else if(d.cur){const L=CUR().filter(c=>c!==CUV);curioGo(L[Math.floor(Math.random()*L.length)].id)}
@@ -2812,6 +2852,7 @@ function leaveMode(){
  if(S.mode==='hist'){HIST.sel=HIST.hover=null;setTimeout(hbarUI)}
  if(S.mode==='time')TMK=null;
  if(S.mode==='trail')TRV=null;
+ if(S.mode==='dec'){DCV=null;DCR=null}
  if(S.mode==='curio'){CUT=Infinity;if(S.k>12&&resting()){const c=viewCenter();setTimeout(()=>{if(!ST.s&&S.k>12)camTo(c[0],c[1],3)})}}
  spHov=null;cv.style.cursor='';
  if(S.mode==='geo'){GEO.sel=null;GEO.selC=null}

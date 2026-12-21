@@ -57,6 +57,7 @@ for (const s of window.STORIES) {
   const w0 = `cap ${i} (${st.t || '?'})`;
   if (!st.t) E(w0, 'sem título');
   cam(w0, st.cam); hist(w0, st.hist); lay(w0, st.lay); som(w0, st.som);
+  if (st.dec) { const d = st.dec; for (const k of ['t', 'quem', 'c', 'w', 'f']) if (!d[k]) E(w0, 'dec sem ' + k); if (!(d.b >= 0 && d.b < (st.beats || []).length)) E(w0, 'dec.b fora do roteiro'); if (!Array.isArray(d.o) || d.o.length < 2 || d.o.length > 4 || d.o.some(o => !o.t || !o.r)) E(w0, 'dec: de 2 a 4 opções, cada uma com t e r'); else if (!d.o[d.a]) E(w0, 'dec.a inválido') }
   if (film && !st.beats) E(w0, 'sem beats (o modo filme precisa deles em todos os capítulos)');
   (st.img || []).forEach((im, j) => { file(`${w0} img ${j}`, im.f); if (!im.a) W(`${w0} img ${j}`, 'sem crédito (a)'); if (im.fr && !FRAMES.has(im.fr)) E(`${w0} img ${j}`, `moldura '${im.fr}' não existe`) });
   const nb = (st.beats || []).length, nimg = (st.img || []).length;
