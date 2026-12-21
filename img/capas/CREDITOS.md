@@ -50,3 +50,4 @@ Recortes feitos com `build/capas.py` a partir de imagens do Wikimedia Commons.
 | Do Território do Guaporé ao estado | O Palácio Getúlio Vargas, em Porto Velho, 2009 (foto) | Cleber Rech | CC BY 2.0 |
 | O mar do Sul da China | O recife Subi durante a construção da ilha artificial chinesa, 2015 (foto) | Marinha dos EUA | domínio público |
 | A corrida pelo Ártico | O quebra-gelo nuclear 50 Let Pobedy no polo Norte, 2015 (foto) | Christopher Michel | CC BY 3.0 |
+| Shackleton: presos no gelo | O Endurance entre serras de gelo, 1915 (foto) | Frank Hurley | domínio público |

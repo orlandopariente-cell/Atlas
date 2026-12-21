@@ -98,7 +98,7 @@ A mesma régua, e mais uma: o que falta no atlas. Não havia Antártida, nem o t
 
 | # | Conto | Grupo | Por que está nesta posição |
 |---|---|---|---|
-| 40 | Shackleton: presos no gelo | Viagens e descobertas | O navio afunda, e os 28 homens a bordo sobrevivem. O primeiro conto na Antártida. |
+| 40 ✅ | Shackleton: presos no gelo | Viagens e descobertas | O navio afunda, e os 28 homens a bordo sobrevivem. O primeiro conto na Antártida. |
 | 41 | O mapa que achou a cólera | Ciência | Londres, 1854: um médico marca mortes num mapa e descobre de onde vem a doença. |
 | 42 | A crise dos mísseis de Cuba | Impérios, guerras e revoluções | Treze dias à beira da guerra nuclear, com decisões registradas em gravações. |
 | 43 | O tráfico de africanos escravizados | Brasil | Quase 5 milhões de pessoas trazidas à força ao Brasil. A maior lacuna do atlas. |

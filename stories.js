@@ -69,6 +69,18 @@ const AIDA = [[22.52, 40.76], [23.85, 40.82], [25.5, 40.8], [26.4, 40.2], [27.3,
  [52.89, 29.93], [48.5, 34.8], [52.0, 35.6], [54.3, 36.17], [62.2, 34.35], [62.1, 32.37], [65.7, 31.6], [69.2, 34.5], [66.9, 36.76], [66.97, 39.65], [69.62, 40.28], [66.9, 36.76], [69.2, 34.6], [71.5, 34.0], [72.8, 33.75], [73.73, 32.93], [75.3, 31.5]];
 const AVOL = [[75.3, 31.5], [73.73, 32.93], [72.1, 31.2], [71.0, 29.4], [69.0, 27.5], [68.4, 25.4], [66.5, 25.5], [63.5, 25.3], [60.6, 27.2], [57.0, 29.5], [52.89, 29.93], [48.25, 32.19], [44.42, 32.54]];
 
+// Shackleton: a rota do Endurance (SHV), a deriva no gelo (SHD), os três botes (SHB) e o James Caird (SHJ), pelas posições que ele anotou em _South_
+const SHV = [[-36.4, -54.2], [-31, -55.8], [-27, -57.3], [-22, -58.5], [-18, -60.4], [-18.2, -62.2], [-17.3, -64.5], [-15.9, -66.8], [-15.7, -69.8], [-16.1, -72.0], [-20.7, -73.2], [-27.3, -74.15], [-28.85, -76.45], [-31.5, -76.57]];
+const SHD = [[-31.5, -76.57], [-33.85, -76.82], [-35.1, -76.95], [-37.8, -76.98], [-42.0, -75.4], [-48.0, -72.43], [-49.2, -71.38], [-51.1, -69.23], [-51.5, -69.08]];
+const SHD2 = [[-51.5, -69.08], [-52.44, -68.65], [-52.3, -67.79], [-52.4, -67.0], [-52.9, -65.6], [-53.3, -64.3], [-53.8, -61.95]];
+const SHB = [[-53.8, -61.95], [-54.1, -62.05], [-53.2, -62.25], [-53.6, -61.8], [-54.3, -61.4], [-54.85, -61.05]];
+const SHJ = [[-54.87, -61.05], [-53.8, -60.3], [-52.5, -59.6], [-50, -58.6], [-46.5, -57.3], [-43, -56.0], [-40, -54.9], [-38.3, -54.35], [-37.45, -54.17]];
+const SHX = [[-37.15, -54.135], [-37.08, -54.105], [-36.98, -54.115], [-36.9, -54.145], [-36.86, -54.125], [-36.82, -54.155], [-36.78, -54.165], [-36.715, -54.16]];
+// arredonda um contorno desenhado à mão (corta os cantos n vezes): para gelo, manchas e áreas sem borda exata
+const suave = (P, n = 3) => { for (; n--;) P = P.flatMap((a, i) => { const b = P[(i + 1) % P.length]; return [[a[0] * .75 + b[0] * .25, a[1] * .75 + b[1] * .25], [a[0] * .25 + b[0] * .75, a[1] * .25 + b[1] * .75]] }); return P };
+const SHICE = (b, o = {}) => ({ poly: suave([[-59, -62.7], [-55, -62.3], [-52.5, -61.6], [-47, -62.1], [-43, -61.7], [-37, -62.9], [-31, -62.6], [-24, -64.6], [-19, -64.4], [-12, -68.5], [-13, -71.5], [-20, -73.5], [-28, -76], [-36, -78], [-50, -77.6], [-61.2, -75], [-61.8, -72.5], [-63, -70], [-65.6, -68.4], [-65.4, -66.8], [-62.6, -65.4], [-60.5, -64.4]]), cor: 'rgba(255,255,255,.5)', ol: 0, n: 'Mar congelado', lab: [-30, -69.5], b, ...o });
+const SHEL = { p: [-54.9, -61.1], n: 'Ilha Elefante', k: 'star', at: 'l' };
+
 const PLVE = [[14.083, 40.785], [14.16, 40.775], [14.25, 40.79], [14.31, 40.79], [14.33, 40.775], [14.37, 40.745], [14.42, 40.72], [14.455, 40.706], [14.472, 40.703]];
 // Muro de Berlim: contorno aproximado de Berlim Ocidental (o muro tinha 155 km), no sentido horário a partir de Frohnau
 const MURO = [[13.30, 52.675], [13.35, 52.66], [13.36, 52.63], [13.38, 52.60], [13.39, 52.575], [13.40, 52.556], [13.41, 52.545], [13.40, 52.537], [13.385, 52.532], [13.375, 52.527], [13.377, 52.516], [13.377, 52.509], [13.39, 52.507], [13.41, 52.506], [13.445, 52.502], [13.46, 52.49], [13.48, 52.475], [13.50, 52.455], [13.52, 52.43], [13.53, 52.40], [13.47, 52.39], [13.42, 52.37], [13.37, 52.385], [13.31, 52.40], [13.25, 52.405], [13.20, 52.39], [13.14, 52.39], [13.10, 52.42], [13.13, 52.46], [13.11, 52.50], [13.13, 52.54], [13.15, 52.575], [13.20, 52.59], [13.25, 52.62], [13.28, 52.65], [13.30, 52.675]];
@@ -6973,6 +6985,182 @@ window.STORIES = [
   marks: [{ p: [0, 90], n: 'Polo Norte', k: 'star', at: 'r' }]
  }
  ]
+},
+{
+ id: 'shackleton', cover: 'img/capas/shackleton.jpg', thumb: 'img/capas/shackleton-p.jpg', group: 'Viagens e descobertas', y0: 1914,
+ som: ['misterio', 'viagem', 'mar', 'tenso', 'triste', 'tenso', 'misterio', 'mar', 'epico', 'tenso', 'calmo'],
+ title: 'Shackleton: presos no gelo', period: '1914–1916', place: 'Antártida',
+ lead: 'Um navio parte para a primeira travessia a pé da Antártida e fica preso no mar congelado antes de chegar. O gelo o esmaga. Sobram 28 homens, três botes e nenhum meio de pedir socorro.',
+ ask: 'Como 28 homens sem navio e sem rádio para pedir ajuda conseguiram sair vivos do mar congelado da Antártida?',
+ legend: { r: 'Viagem do navio e dos botes', m: 'Deriva: levados pelo gelo', s: 'Tentativas de resgate' },
+ sources: 'Ernest Shackleton, _South_ (1919), com trechos dos diários da tripulação; Frank Worsley, _Endurance_ (1931); Royal Geographical Society, linha do tempo da expedição; Falklands Maritime Heritage Trust, expedição Endurance22 (2022). As rotas no mapa seguem as posições anotadas no livro de Shackleton; entre uma e outra, o traço é aproximado.',
+ steps: [
+ { kind: 'intro', y: 'março de 2022', t: 'O nome ainda está na popa',
+  cam: [-52.4, -67.2, 9],
+  marks: [{ p: [-52.44, -68.72], n: 'O navio, a 3.008 metros', k: 'star', at: 'r' }],
+  zones: [SHICE(1)],
+  img: [{ f: 'img/shackleton/popa.jpg', fr: 'foto', tl: 'A popa do Endurance, em 2022', c: 'A parte de trás do navio, com o nome ENDURANCE e uma estrela ainda legíveis depois de 106 anos. Naquela água gelada não vivem os animais que comem madeira.', a: 'Endurance22, Falklands Maritime Heritage Trust, 2022 · CC BY-SA 4.0, via Wikimedia Commons' }],
+  beats: [
+   { t: 'Março de 2022. No mar de Weddell, na Antártida, um robô desce a 3.008 metros de profundidade. A câmera mostra um navio de madeira, de pé, quase inteiro. Na popa, a parte de trás, ainda se lê um nome: Endurance.', at: [-52.44, -68.72], s: 'l', img: { i: 0 } },
+   { t: 'Em inglês, a palavra quer dizer “resistência”. Mas quem resistiu não foi o navio. Em 1915, o gelo que cobre este mar o apertou até quebrá-lo e o levou para o fundo.', at: [-50, -66.2], s: 'r' },
+   { np: 1, t: 'Havia 28 homens a bordo. Eles ficaram em pé sobre o mar congelado, com três botes, algumas barracas e quase 50 cachorros. O rádio do navio só recebia, e não captava nada. Ninguém no mundo sabia onde eles estavam.', at: [-52.44, -68.72], s: 'l' },
+   { ask: 1 }
+  ] },
+ { tt: [1914.6, 1914.93], y: 'ago.–dez. 1914', t: 'Um plano no mesmo dia da guerra',
+  cam: [-30, -8, 1.15],
+  lines: [{ k: 'r', v: 'vapor', n: 'Viagem do Endurance', at: .4, b: 1, p: [[-4.14, 50.3], [-10, 45], [-20, 25], [-28, 5], [-33, -8], [-38, -22], [-48, -33], [-56, -35.4], [-58.2, -34.7]] },
+   { k: 'r', v: 'vapor', b: 3, p: [[-58.2, -34.7], [-56, -35.4], [-52, -42], [-44, -50], [-36.4, -54.2]] },
+   { k: 'd', arrow: false, n: 'A travessia planejada', at: .35, b: 0, out: 1, p: [[-35, -77.8], [-35, -84], [-35, -89.5], [168, -89], [168, -84], [167, -77.9]] }],
+  marks: [{ p: [-35, -77.8], n: 'Chegada pelo mar de Weddell', at: 'r', b: 0, out: 1 }, { p: [0, -90], n: 'Polo Sul', k: 'star', at: 'r', b: 0, out: 1 }, { p: [167, -77.9], n: 'Mar de Ross', at: 'l', b: 0, out: 1 },
+   { p: [-4.14, 50.37], n: 'Plymouth', at: 'l', b: 1 }, { p: [-58.4, -34.6], n: 'Buenos Aires', k: 'cap', at: 'l', b: 2 }, { p: [-36.5, -54.28], n: 'Geórgia do Sul', k: 'star', at: 'b', b: 3 }],
+  img: [{ f: 'img/shackleton/retrato.jpg', fr: 'foto', tl: 'Ernest Shackleton', c: 'Shackleton com os arreios de puxar trenó, na época da expedição. Ele tinha 40 anos na partida e já havia chegado a cerca de 180 km do Polo Sul, em 1909.', a: 'Frank Hurley, c. 1915 · domínio público, via Wikimedia Commons' }],
+  beats: [
+   { t: 'O irlandês Ernest Shackleton queria fazer o que ninguém tinha feito: atravessar a Antártida a pé e com cães, de um mar ao outro, passando pelo Polo Sul. Eram uns 2.900 km, mais que a distância de São Paulo a Manaus.', cam: [-30, -79, 3.1], at: [-35, -84], s: 'l', img: { i: 0, s: 'r' } },
+   { np: 1, t: 'O navio estava saindo da Inglaterra quando a Primeira Guerra Mundial começou. Shackleton ofereceu os homens e os navios ao governo. A Marinha respondeu com uma palavra: “Prossigam”.', cam: [-30, 5, 1.15], at: [-4.14, 50.37], s: 'r' },
+   { t: 'Então eles prosseguiram. Muita gente achava que a guerra acabaria em seis meses. Em Buenos Aires, um rapaz chamado Blackborow entrou escondido a bordo. Com ele, eram 28.', at: [-58.4, -34.6], s: 'r' },
+   { np: 1, t: 'A última parada foi a Geórgia do Sul, uma ilha gelada onde noruegueses caçavam baleias. Os baleeiros avisaram: naquele ano, o gelo no mar estava muito pior que o normal. Em 5 de dezembro de 1914, o Endurance seguiu para o sul mesmo assim.', cam: [-46, -45, 2.6], at: [-36.5, -54.28], s: 'r' }
+  ] },
+ { tt: [1914.95, 1915.4], y: 'dez. 1914–set. 1915', t: 'O mar vira chão',
+  cam: [-27, -66, 3.8],
+  zones: [SHICE(0)],
+  lines: [{ k: 'r', v: 'vapor', n: 'Viagem do Endurance', at: .3, b: 0, p: SHV }, { k: 'm', n: 'Deriva: levados pelo gelo', at: .6, b: 3, p: SHD }],
+  marks: [{ p: [-36.5, -54.28], n: 'Geórgia do Sul', at: 'l' }, { p: [-35, -77.85], n: 'Lugar do desembarque', at: 'b', b: 1 }, { p: [-31.5, -76.57], n: 'Preso em 19 jan. 1915', k: 'star', at: 'r', b: 1 }],
+  cnt: [{ n: 'Dias desde que o gelo prendeu o navio', max: 589, v: [[0, 0], [3, 160], [4, 240]] }],
+  img: [{ f: 'img/shackleton/vela.jpg', fr: 'foto', tl: 'O Endurance abre caminho', c: 'O navio com as velas abertas tenta furar o gelo. É uma foto colorida de verdade, feita em chapas especiais: a cor não foi pintada depois.', a: 'Frank Hurley, 1915 · State Library of New South Wales · domínio público, via Wikimedia Commons' },
+   { f: 'img/shackleton/noite.jpg', fr: 'foto', tl: 'O navio na noite polar', c: 'No inverno antártico, o sol some por semanas. O fotógrafo Frank Hurley iluminou o navio com cerca de vinte explosões de pó de magnésio para fazer esta foto.', a: 'Frank Hurley, 1915 · State Library of New South Wales · domínio público, via Wikimedia Commons' },
+   { f: 'img/shackleton/crean.jpg', fr: 'foto', tl: 'Tom Crean e os filhotes', c: 'O marinheiro irlandês Tom Crean com quatro filhotes nascidos a bordo: Roger, Nell, Toby e Nelson.', a: 'Frank Hurley, 1915 · National Library of Australia · domínio público, via Wikimedia Commons' }],
+  box: { t: 'O mar congela?', p: 'Congela. No inverno, a superfície do mar em volta da Antártida vira placas de gelo de um metro ou mais, que se juntam, se quebram e são empurradas pelo vento e pela corrente. Parece terra firme, mas está sempre andando.' },
+  beats: [
+   { t: 'Dois dias depois, o Endurance encontrou as primeiras placas de gelo. O navio era de madeira muito grossa, feito para isso: empurrava, recuava e empurrava de novo. Assim avançou por seis semanas.', at: [-18, -61], s: 'r', img: { i: 0, s: 'l' } },
+   { t: 'Em 19 de janeiro de 1915, a uns 160 km do lugar do desembarque, o gelo fechou em volta do casco. Não havia água à vista em direção nenhuma. Os homens tentaram abrir caminho com serras e picaretas. Não deu.', cam: [-31, -74.5, 8], at: [-31.5, -76.57], s: 'r' },
+   { box: 1 },
+   { np: 1, t: 'O navio agora fazia parte do gelo, e o gelo andava. Ele levava todos para longe do destino. Shackleton mandou apagar as caldeiras e se preparar para o inverno.', cam: [-40, -72, 6], at: [-42, -75.4], s: 'l', img: { i: 1, s: 'r' } },
+   { t: 'Durante o inverno, com semanas inteiras sem sol, eles jogaram futebol sobre o mar, treinaram os cães, fizeram corridas de trenó e tocaram banjo. Era de propósito: Shackleton temia o desânimo tanto quanto o frio. Mas o gelo começava a gemer.', at: [-48, -72.43], s: 'r', img: { i: 2, s: 'l' } }
+  ] },
+ { tt: [1915.78, 1915.89], y: 'out.–nov. 1915', t: 'O gelo aperta',
+  cam: [-49, -69.5, 13],
+  zones: [SHICE(0, { n: '' })],
+  lines: [{ k: 'm', n: 'Deriva: levados pelo gelo', at: .75, b: 0, p: SHD }, { k: 'm', b: 4, arrow: false, p: [[-51.5, -69.08], [-52.44, -68.65]] }],
+  marks: [{ p: [-51.5, -69.08], n: 'Abandonado em 27 out.', k: 'star', at: 'r', b: 1 }, { p: [-52.44, -68.65], n: 'Afunda em 21 nov.', k: 'battle', at: 'l', b: 4 }],
+  cnt: [{ n: 'Dias desde que o gelo prendeu o navio', max: 589, v: [[0, 278], [1, 281], [4, 306]] }],
+  img: [{ f: 'img/shackleton/gelo.jpg', fr: 'foto', tl: 'Preso, na luz da manhã', c: 'O Endurance parado no gelo, com o sol baixo. A cor é da própria chapa fotográfica.', a: 'Frank Hurley, 1915 · State Library of New South Wales · domínio público, via Wikimedia Commons' },
+   { f: 'img/shackleton/fim.jpg', fr: 'foto', tl: 'O fim do navio', c: 'Os cães de trenó diante do Endurance esmagado, com os mastros caídos. Hurley salvou as melhores chapas da água e quebrou centenas de outras, porque não havia como carregar tudo.', a: 'Frank Hurley, nov. 1915 · State Library of New South Wales · domínio público, via Wikimedia Commons' }],
+  beats: [
+   { t: 'Em outubro, com a volta do sol, as placas se soltaram e começaram a se chocar. O navio estava no meio. Em 24 de outubro, o casco entortou e a água entrou. Todos bombearam por três dias.', at: [-49.2, -71.2], s: 'r', img: { i: 0, s: 'l' } },
+   { t: 'No dia 27, o gelo arrancou o leme e as vigas começaram a estalar como tiros. Às cinco da tarde, Shackleton mandou todos descerem para o gelo.', at: [-51.5, -69.08], s: 'r' },
+   { np: 1, t: 'Cada um podia levar cerca de um quilo de objetos seus. As moedas de ouro ficaram na neve. As fotografias da família, não: Shackleton achava que elas ajudariam a aguentar. O banjo também foi salvo, para animar o grupo.', at: [-51.5, -69.08], s: 'l' },
+   { t: 'Mas não havia comida para todos os animais. Os filhotes menores e a gata do carpinteiro, chamada Mrs. Chippy, foram mortos a tiro.', at: [-51.5, -69.08], s: 'l' },
+   { np: 1, t: 'O navio quebrado ainda ficou quase um mês pendurado no gelo. Em 21 de novembro, ouviu-se um grito no acampamento: “Ele está indo, rapazes!”. O Endurance afundou de proa, a parte da frente, e o gelo se fechou por cima.', at: [-52.44, -68.65], s: 'r', img: { i: 1, s: 'l' } }
+  ] },
+ { tt: [1915.95, 1916.26], y: 'dez. 1915–abr. 1916', t: 'Andar é pior que esperar',
+  cam: [-53.5, -66.2, 13],
+  zones: [SHICE(0, { n: '' })],
+  lines: [{ k: 'r', v: 'pe', n: 'Marcha de 7 dias', b: 1, out: 2, np: [-53.6, -68.0], p: [[-52.3, -67.85], [-52.5, -67.83], [-52.65, -67.8]] }, { k: 'm', n: 'Deriva: levados pelo gelo', at: .5, b: 2, p: SHD2 }],
+  marks: [{ p: [-55.79, -63.58], n: 'Ilha Paulet: comida guardada', at: 'l', b: 0 }, { p: [-52.44, -68.65], n: 'Aqui afundou o navio', at: 'r', b: 0 }, { p: [-55.1, -61.15], n: 'Ilha Elefante', at: 'l', b: 5 }],
+  cnt: [{ n: 'Dias desde que o gelo prendeu o navio', max: 589, v: [[0, 338], [2, 344], [3, 400], [5, 446]] }],
+  img: [{ f: 'img/shackleton/serras.jpg', fr: 'foto', tl: 'Serras de gelo', c: 'Shackleton (à direita) e Frank Wild entre blocos empurrados uns contra os outros. Era por este terreno que os botes precisavam ser arrastados.', a: 'Frank Hurley, 1915 · domínio público, via Wikimedia Commons' },
+   { f: 'img/shackleton/acampamento.jpg', fr: 'foto', tl: 'Morar no gelo', c: 'O primeiro acampamento, com barracas, trenós e cães. Embaixo da neve há uma placa de gelo e, embaixo dela, milhares de metros de água.', a: 'Frank Hurley, nov.–dez. 1915 · National Maritime Museum, Greenwich · sem restrições conhecidas, via Wikimedia Commons' }],
+  beats: [
+   { t: 'A esperança era a ilha Paulet, onde uma expedição antiga tinha deixado uma cabana com comida. Ficava a centenas de quilômetros. Em 23 de dezembro, eles começaram a andar, puxando dois botes em cima de trenós.', at: [-55.79, -63.58], s: 'r', img: { i: 0, s: 'r' } },
+   { t: 'Cada bote com a carga pesava perto de uma tonelada, e a neve estava mole. Depois de sete dias de esforço, tinham avançado uns 12 km. Nesse ritmo, a viagem levaria mais de 300 dias. Havia comida para 42.', cam: [-52.8, -67.7, 34], at: [-52.65, -67.8], s: 'l' },
+   { np: 1, t: 'Então Shackleton mudou de plano: parar e deixar o gelo levá-los para o norte, de graça. Eles chamaram o lugar de Acampamento Paciência e ficaram ali mais de três meses.', cam: [-53.5, -65.5, 13], at: [-52.4, -67.0], s: 'r', img: { i: 1, s: 'l' } },
+   { t: 'Comiam focas e pinguins, e queimavam a gordura para cozinhar. Quando a caça rareou, os cães foram mortos. Shackleton escreveu que foi o pior trabalho de toda a expedição. A ilha Paulet passou ao longe, e não havia como chegar.', at: [-53.3, -64.3], s: 'r' },
+   { mw: 1, t: 'Fevereiro de 1916. A guerra que deveria durar seis meses já tinha um ano e meio. Na França, começava a batalha de Verdun, que duraria dez meses. Os 28 homens no gelo não sabiam de nada.', cam: [5, 47, 5], at: [5.38, 49.16], s: 'r', mk: { p: [5.38, 49.16], n: 'Verdun' } },
+   { np: 1, t: 'Em abril, a placa em que moravam tinha encolhido para um triângulo de uns 100 metros de lado, balançando nas ondas. No dia 9, ela rachou bem embaixo da barraca de Shackleton. Era hora dos botes.', cam: [-54, -62.6, 18], at: [-53.8, -61.95], s: 'r' }
+  ] },
+ { tt: 1916.28, y: '9–15 abr. 1916', t: 'Sete dias em três botes',
+  cam: [-54, -61.75, 42],
+  zones: [SHICE(0, { n: '' })],
+  lines: [{ k: 'r', v: 'canoa', n: 'Os três botes', at: .3, b: 0, p: SHB }],
+  marks: [{ p: [-53.8, -61.95], n: 'Saída, 9 de abril', at: 'r', b: 0 }, { ...SHEL, b: 2 }],
+  cnt: [{ n: 'Dias desde que o gelo prendeu o navio', max: 589, v: [[0, 446], [1, 449], [3, 452]] }],
+  img: [{ f: 'img/shackleton/worsley.jpg', fr: 'foto', tl: 'Frank Worsley', c: 'O capitão do Endurance, nascido na Nova Zelândia. Sabia calcular a posição de um barco com uma olhada rápida no sol.', a: 'Frank Hurley, c. 1914–1916 · National Library of Australia · domínio público, via Wikimedia Commons' }],
+  beats: [
+   { t: 'Os três botes abertos remaram entre blocos de gelo que podiam esmagá-los. De noite, os homens puxavam os botes para cima de alguma placa e tentavam dormir. Numa delas, o gelo abriu e um marinheiro caiu no mar dentro do saco de dormir. Shackleton o puxou.', at: [-53.8, -61.95], s: 'r' },
+   { t: 'No terceiro dia, o sol apareceu. O capitão, Frank Worsley, mediu a posição e contou baixinho a Shackleton: depois de tanto remar, a corrente os tinha levado para trás. Shackleton não disse o número aos outros.', at: [-53.2, -62.25], s: 'b', img: { i: 0, s: 'l' } },
+   { np: 1, t: 'O vento mudou, e eles viraram para a ilha Elefante, um rochedo coberto de geleiras. Molhados, sem dormir e com sede, passaram a última noite numa tempestade em que os botes se perderam uns dos outros.', at: [-54.3, -61.4], s: 'r' },
+   { t: 'De manhã, os três chegaram à mesma praia. Era a primeira terra firme em 16 meses. Alguns riam sem parar; outros deixavam as pedrinhas correrem entre os dedos. Só que nenhum navio passava por ali.', at: [-54.9, -61.1], s: 'b' }
+  ] },
+ { tt: 1916.31, y: '24 abr. 1916', t: 'Quem vai buscar ajuda?',
+  cam: [-48, -57.5, 6.2],
+  lines: [{ k: 'd', arrow: false, n: '1.000 km, contra o vento', at: .55, b: 1, out: 2, p: [[-54.9, -61.0], [-57.6, -51.9]] }, { k: 'd', arrow: false, n: '1.300 km, a favor do vento', at: .5, b: 1, out: 4, p: SHJ }, { k: 'r', v: 'canoa', n: 'James Caird', at: .3, b: 4, p: SHJ.slice(0, 4) }],
+  marks: [{ ...SHEL }, { p: [-57.85, -51.7], n: 'Ilhas Malvinas', at: 'l', b: 1 }, { p: [-36.8, -54.35], n: 'Geórgia do Sul', at: 'r', b: 1 }],
+  cnt: [{ n: 'Dias desde que o gelo prendeu o navio', max: 589, v: [[0, 455], [4, 461]] }],
+  dec: { b: 2, t: 'Para onde ir?', quem: 'Ernest Shackleton, abril de 1916', c: 'Vocês são 28 numa praia de pedra onde ninguém vai procurá-los. Há comida para cinco semanas, talvez três meses com porções menores. O inverno está chegando, e o gelo pode fechar o mar em volta da ilha a qualquer dia. O maior bote tem uns 7 metros.',
+   o: [{ t: 'Esperar a primavera na ilha', r: 'Evitava o mar no pior mês do ano. Mas dependia de caçar bastante no inverno, e ninguém sabia que eles estavam ali.' },
+    { t: 'Ir às ilhas Malvinas, a 1.000 km', r: 'Era o porto mais perto. Só que o vento daquela região sopra quase sempre do oeste, e o bote não conseguiria avançar contra ele.' },
+    { t: 'Ir à Geórgia do Sul, a 1.300 km', r: 'Era mais longe, com o mar mais bravo do mundo no caminho e uma ilha pequena como alvo. Mas o vento empurrava para lá, e havia gente morando na ilha.' }],
+   a: 2, w: 'Shackleton escolheu a Geórgia do Sul. Se não chegassem em um mês, escreveu ele, morreriam de qualquer jeito. Se falhassem, Wild deveria tentar levar os outros à ilha Deception na primavera.', f: 'Ernest Shackleton, _South_, capítulo 9' },
+  img: [{ f: 'img/shackleton/adeus.jpg', fr: 'foto', tl: 'A despedida na praia', c: 'Os homens acenam para o bote que parte, um pontinho no mar. Durante anos, a foto foi mostrada como se fosse a chegada do resgate, mas é a partida do James Caird.', a: 'Frank Hurley, 24 abr. 1916 · State Library of New South Wales · domínio público, via Wikimedia Commons' }],
+  beats: [
+   { t: 'Vários homens estavam no limite. Blackborow, o rapaz que tinha embarcado escondido, estava com os pés congelados. Alguém precisava buscar socorro.', at: [-54.9, -61.1], s: 'r' },
+   { t: 'O porto mais perto ficava nas ilhas Malvinas, chamadas de Falkland pelos britânicos. A Geórgia do Sul, com os baleeiros, era mais longe.', at: [-57.85, -51.7], s: 'r' },
+   { np: 1, t: 'Shackleton escolheu a Geórgia do Sul, por causa do vento. Iria no maior bote, o James Caird. O carpinteiro cobriu o casco com lona, tampas de caixote e pedaços de trenó.', at: [-46.5, -57.3], s: 'b' },
+   { t: 'Ele levou cinco homens, entre eles Worsley, para achar o caminho, e Tom Crean, que implorou para ir. Quem ficou no comando dos outros 22 foi Frank Wild, o homem em quem Shackleton mais confiava.', at: [-54.9, -61.1], s: 'r' },
+   { t: 'Em 24 de abril, seis homens partiram. Os que ficaram deram três vivas e acenaram até o bote sumir.', at: [-52.5, -59.6], s: 'r', img: { i: 0, s: 'r' } }
+  ] },
+ { tt: 1916.34, y: '24 abr.–10 maio 1916', t: 'Um alvo minúsculo no oceano',
+  cam: [-46, -57.6, 7],
+  lines: [{ k: 'r', v: 'canoa', n: 'James Caird, 16 dias', at: .45, b: 0, p: SHJ }],
+  marks: [{ ...SHEL }, { p: [-36.8, -54.35], n: 'Geórgia do Sul', at: 'r', b: 0 }, { p: [-37.4, -54.17], n: 'Desembarque', k: 'star', at: 'l', b: 5 }, { p: [-36.71, -54.16], n: 'Baleeiros', at: 'r', b: 5 }],
+  cnt: [{ n: 'Dias desde que o gelo prendeu o navio', max: 589, v: [[0, 461], [2, 468], [3, 472], [4, 475], [5, 477]] }],
+  box: { t: 'Como achar uma ilha sem GPS', p: 'Com um [[sextante|instrumento que mede o ângulo entre o sol e o horizonte]], o navegador mede a altura do sol e, com um relógio e tabelas, calcula onde está. Num bote que sobe e desce ondas, com nuvens quase o tempo todo, um erro pequeno faz passar direto pela ilha.' },
+  img: [{ f: 'img/shackleton/bote.jpg', fr: 'foto', tl: 'O James Caird', c: 'O bote existe até hoje, numa escola de Londres. Tem uns 7 metros, mais ou menos o tamanho de dois carros pequenos em fila.', a: 'Rumping, 2008 · domínio público, via Wikimedia Commons' }],
+  beats: [
+   { t: 'O caminho passava por um dos mares mais violentos do mundo. A distância era um pouco maior que a do Rio de Janeiro a Salvador. Os seis se revezavam: três cuidavam do bote, três tentavam dormir em sacos encharcados.', at: [-50, -58.6], s: 'b', img: { i: 0, s: 'r' } },
+   { box: 1 },
+   { np: 1, t: 'O respingo congelava e cobria o bote de gelo, tão pesado que ele quase afundou. Os homens rastejavam na lona, no meio das ondas, para quebrar o gelo a machadadas.', at: [-46.5, -57.3], s: 't' },
+   { t: 'Na 11ª noite, Shackleton viu uma faixa clara no céu e avisou que o tempo estava abrindo. Então percebeu: era a crista de uma onda gigante. Ele escreveu que, em 26 anos de mar, nunca tinha visto outra igual. O bote ficou cheio de água pela metade, mas não virou.', at: [-41.5, -55.5], s: 't' },
+   { np: 1, t: 'Catorze dias depois da partida, por uma fresta nas nuvens, apareceram os rochedos da Geórgia do Sul. Worsley tinha acertado o alvo. Só que uma tempestade os impediu de encostar por mais dois dias, e a água de beber já tinha acabado.', at: [-38.3, -54.35], s: 'b' },
+   { t: 'Em 10 de maio, desembarcaram. Do lado errado da ilha: os baleeiros moravam na outra costa, e o bote não aguentaria dar a volta.', cam: [-37, -54.35, 60], at: [-37.4, -54.17], s: 'b' }
+  ] },
+ { tt: 1916.38, y: '19–20 maio 1916', t: 'Trinta e seis horas a pé',
+  cam: [-36.95, -54.17, 270],
+  lines: [{ k: 'r', v: 'pe', n: 'A travessia', at: .4, b: 1, p: SHX }],
+  marks: [{ p: [-37.15, -54.135], n: 'Partida', at: 'l', b: 0 }, { p: [-36.715, -54.16], n: 'Stromness', k: 'star', at: 'r', b: 3 }],
+  cnt: [{ n: 'Dias desde que o gelo prendeu o navio', max: 589, v: [[0, 486], [3, 487]] }],
+  q: { t: '“A guerra não acabou. Milhões estão sendo mortos. A Europa está louca. O mundo está louco.”', a: 'O gerente Sørlle, em maio de 1916, segundo Shackleton (_South_, 1919)' },
+  beats: [
+   { t: 'Entre eles e os baleeiros havia montanhas e geleiras que ninguém tinha atravessado. O mapa da ilha só mostrava o litoral; o meio era um branco. Dois homens estavam fracos demais, e um terceiro ficou para cuidar deles.', at: [-37.15, -54.135], s: 'b' },
+   { t: 'Shackleton, Worsley e Crean partiram às três da manhã, com lua cheia, uma corda de 15 metros, uma ferramenta de carpinteiro e parafusos do bote enfiados na sola das botas. Não levaram sacos de dormir: a ideia era não parar.', at: [-36.98, -54.115], s: 't' },
+   { np: 1, t: 'Subiram, erraram o caminho, voltaram, subiram de novo. Num fim de tarde, com a neblina chegando, sentaram na neve e escorregaram uns 270 metros no escuro. De manhã, ouviram um apito: a fábrica dos baleeiros chamando para o trabalho.', at: [-36.86, -54.125], s: 't' },
+   { np: 1, t: 'Depois de 36 horas, três homens de barba e cabelo compridos entraram em Stromness. Dois meninos fugiram ao vê-los. O gerente, Thoralf Sørlle, conhecia Shackleton, mas não o reconheceu. “Quando a guerra acabou?”, perguntou Shackleton.', at: [-36.715, -54.16], s: 'b' },
+   { q: 1 }
+  ] },
+ { tt: 1916.66, y: 'maio–30 ago. 1916', t: 'Quatro tentativas',
+  cam: [-55, -56.8, 5],
+  zones: [{ poly: suave([[-64, -62.6], [-61, -60.9], [-58.5, -60.9], [-56, -59.5], [-53, -59.9], [-50, -59.4], [-47, -60.6], [-43, -60.5], [-42, -63], [-48, -64], [-55, -63.9], [-62, -63.8]]), cor: 'rgba(255,255,255,.55)', ol: 0, n: 'Mar congelado', lab: [-49.5, -61.6], b: 0, out: 3 }],
+  lines: [{ k: 's', v: 'vapor', n: '1ª, maio', at: .4, b: 0, p: [[-36.6, -54.1], [-42, -56], [-50, -59.3], [-53.5, -59.3], [-57.6, -51.9]] }, { k: 's', v: 'vapor', n: '2ª, junho', at: .45, b: 1, p: [[-57.6, -51.9], [-55.8, -56], [-54.8, -59.8]] }, { k: 's', v: 'nau', n: '3ª, julho', at: .5, b: 1, p: [[-70.9, -53.2], [-70.6, -53.7], [-68.2, -52.5], [-64, -55], [-58, -59.7]] },
+   { k: 'r', v: 'vapor', n: '4ª, agosto: o Yelcho', at: .55, b: 3, p: [[-70.9, -53.2], [-71, -53.9], [-70, -54.9], [-66.8, -55.4], [-61, -58.5], [-55.2, -61.0]] }],
+  marks: [{ ...SHEL }, { p: [-36.8, -54.35], n: 'Geórgia do Sul', at: 'r', b: 0 }, { p: [-57.85, -51.7], n: 'Ilhas Malvinas', at: 'r', b: 0 }, { p: [-70.9, -53.16], n: 'Punta Arenas (Chile)', at: 't', b: 1 }],
+  cnt: [{ n: 'Dias desde que o gelo prendeu o navio', max: 589, v: [[0, 490], [1, 540], [2, 570], [3, 589]] }],
+  img: [{ f: 'img/shackleton/praia.jpg', fr: 'foto', tl: 'Os que ficaram', c: 'Parte dos homens da ilha Elefante, duas semanas depois da partida do bote. Eles moraram mais de quatro meses embaixo de dois botes virados.', a: 'Frank Hurley, 10 maio 1916 · domínio público, via Wikimedia Commons' },
+   { f: 'img/shackleton/resgate.jpg', fr: 'foto', tl: 'O resgate, 30 de agosto', c: 'O bote do Yelcho busca os homens; o rebocador aparece ao fundo. A foto era em preto e branco; o azul foi pintado para uma projeção.', a: 'Frank Hurley, 1916 · State Library of New South Wales · domínio público, via Wikimedia Commons' },
+   { f: 'img/shackleton/pardo.jpg', fr: 'foto', tl: 'O piloto Pardo', c: 'Monumento ao chileno Luis Pardo, que comandou o Yelcho. O navio era um rebocador pequeno, que não tinha sido feito para o gelo.', a: 'AndrewDeAngelo, 2023 · CC BY-SA 4.0, via Wikimedia Commons' }],
+  beats: [
+   { t: 'Três dias depois, Shackleton já estava num navio baleeiro a caminho dos companheiros. O gelo em volta da ilha Elefante não deixou passar.', at: [-50, -59.3], s: 't' },
+   { t: 'A Grã-Bretanha, em guerra, só teria um navio em outubro. Então ajudaram os vizinhos do sul: o Uruguai emprestou um barco de pesca, e os britânicos que moravam no sul do Chile pagaram uma escuna. O gelo barrou os dois.', at: [-64, -55], s: 'b' },
+   { np: 1, t: 'Na ilha, os 22 esperavam embaixo de dois botes virados, no escuro, comendo pinguim, foca e algas. Os médicos amputaram os dedos de um pé de Blackborow. A cada manhã, Wild mandava enrolar os sacos de dormir: “O chefe pode chegar hoje”.', cam: [-55, -60.2, 16], at: [-54.9, -61.1], s: 'b', img: { i: 0, s: 'r' } },
+   { np: 1, t: 'Em 30 de agosto, o vento abriu uma passagem. O Yelcho, um pequeno rebocador da Marinha do Chile comandado por Luis Pardo, chegou à praia. “Estão todos bem?”, gritou Shackleton. “Todos bem, chefe”, respondeu Wild. Em uma hora, todos estavam a bordo.', cam: [-60, -58, 6], at: [-55.2, -61.0], s: 'b', img: { i: 1, s: 'r' } }
+  ] },
+ { kind: 'epi', y: '1916–hoje', t: 'O que segurou 28 vidas',
+  cam: [-48, -62, 3],
+  lines: [{ k: 'r', arrow: false, p: SHV }, { k: 'm', arrow: false, n: 'Deriva no gelo', at: .5, p: [...SHD, ...SHD2.slice(1)] }, { k: 'r', arrow: false, p: SHB }, { k: 'r', arrow: false, n: 'James Caird', at: .5, p: SHJ }],
+  marks: [{ ...SHEL }, { p: [-36.8, -54.35], n: 'Geórgia do Sul', at: 'r' }, { p: [-52.44, -68.72], n: 'O navio, achado em 2022', at: 'l' }, { p: [167, -77.9], n: 'Mar de Ross', k: 'star', at: 'r', b: 0, out: 1 }],
+  beats: [
+   { t: 'Dos 28 do Endurance, ninguém morreu na expedição. Mas havia um segundo grupo, do outro lado da Antártida. Ele deixou comida pelo caminho para a travessia que nunca aconteceu, e três dos seus homens morreram.', cam: [175, -78, 3.2], at: [167, -77.9], s: 'l' },
+   { t: 'Quase todos os que voltaram foram para a guerra. Tim McCarthy, que tinha atravessado o oceano no bote, foi morto no mar menos de um ano depois. Shackleton morreu do coração em 1922, na Geórgia do Sul, no começo de outra viagem. Está enterrado lá.', cam: [-48, -62, 3], at: [-36.8, -54.35], s: 'b' },
+   { np: 1, t: 'Em 2022, o Endurance foi achado a menos de 8 km do ponto que Worsley tinha anotado em 1915, medindo o sol em cima do gelo.', at: [-52.44, -68.72], s: 'r' },
+   { ask: 1 },
+   { np: 1, t: 'Eles saíram vivos porque mudaram de objetivo a tempo. Atravessar o continente deixou de importar; o novo plano era não perder ninguém. Quando andar não funcionou, usaram a deriva do gelo. Quando o gelo acabou, usaram o vento.', at: [-50, -65], s: 'r' },
+   { t: 'E porque ninguém fez tudo sozinho: um capitão que achava uma ilha com o sol, um carpinteiro que refez um bote, um segundo homem que segurou 22 na praia e um piloto chileno que foi buscá-los. Também tiveram sorte, e Shackleton sabia disso.', at: [-54.9, -61.1], s: 'l' }
+  ],
+  quiz: [
+   { q: 'Por que eles pararam de andar e acamparam no gelo?', o: ['Porque encontraram uma cabana com comida', 'Porque o avanço era tão lento que a comida acabaria muito antes, e o próprio gelo os levava para o norte', 'Porque os cães se recusaram a puxar os trenós'], a: 1, e: 'Em sete dias, avançaram uns 12 km. Faltavam centenas. A deriva do gelo fazia o trabalho sem gastar força.' },
+   { q: 'Por que Shackleton não foi para as ilhas Malvinas, que ficavam mais perto?', o: ['Porque o vento soprava contra, e o bote não conseguiria avançar', 'Porque as ilhas estavam ocupadas pelos alemães', 'Porque ele não sabia que elas existiam'], a: 0, e: 'Naquela região o vento vem quase sempre do oeste. Ir à Geórgia do Sul era mais longe, mas com o vento ajudando.' },
+   { q: 'Por que o resgate só funcionou na quarta tentativa?', o: ['Porque os três primeiros navios se perderam', 'Porque os homens tinham mudado de ilha', 'Porque o mar em volta da ilha estava congelado, e só em agosto o vento abriu uma passagem'], a: 2, e: 'Os quatro navios sabiam para onde ir. O problema era o gelo, que abriu por pouco tempo no fim de agosto.' }
+  ] }
+ ]
 }
 ];
 
@@ -6988,6 +7176,7 @@ window.STORIES_SOON = [
 /* Contos ligados: no fim de cada conto, "Continue por aqui" sugere outros, com o motivo da ligação.
    Cada motivo é um fato curto e verdadeiro que liga as duas histórias. Ids que não existem são ignorados. */
 window.STORY_LINKS = {
+ shackleton: [['ww1', 'A guerra que começou enquanto o navio partia.'], ['magalhaes', 'Outra viagem rumo a um mar sem mapa, quatro séculos antes.'], ['artico', 'O gelo do outro polo, hoje.']],
  tordesilhas: [['bandeirantes', 'Os bandeirantes levaram o Brasil muito além da linha.'], ['magalhaes', 'Uma frota de Castela foi buscar o outro lado da linha, na Ásia.'], ['forte', 'Um forte para guardar a nova fronteira do oeste.']],
  canudos: [['paraguai', 'A guerra em que o Exército brasileiro cresceu, trinta anos antes.'], ['farroupilha', 'Outra guerra dentro do Brasil, meio século antes.'], ['inconfidencia', 'Outro movimento que o governo esmagou.']],
  bandeirantes: [['tordesilhas', 'A linha que as bandeiras atravessaram.'], ['forte', 'Um forte no oeste que os bandeirantes abriram.'], ['rondon', 'Dois séculos depois, outra expedição pelo sertão.']],
@@ -7037,4 +7226,4 @@ window.STORY_LINKS = {
 };
 
 // miniaturas (gerado por build/miniaturas.py)
-window.THUMBS = {"f": "img/capas/miniaturas.jpg", "c": 8, "r": 6, "i": ["img/capas/africa-p.jpg", "img/capas/alexandre-p.jpg", "img/capas/alexandria-p.jpg", "img/capas/anibal-p.jpg", "img/capas/artico-p.jpg", "img/capas/babilonia-p.jpg", "img/capas/bandeirantes-p.jpg", "img/capas/borracha-p.jpg", "img/capas/br364-p.jpg", "img/capas/brasilia-p.jpg", "img/capas/cantino-p.jpg", "img/capas/canudos-p.jpg", "img/capas/chernobyl-p.jpg", "img/capas/constantinopla-p.jpg", "img/capas/coreias-p.jpg", "img/capas/diad-p.jpg", "img/capas/estado-p.jpg", "img/capas/farroupilha-p.jpg", "img/capas/forte-p.jpg", "img/capas/gilgamesh-p.jpg", "img/capas/haiti-p.jpg", "img/capas/inconfidencia-p.jpg", "img/capas/india-p.jpg", "img/capas/israel-p.jpg", "img/capas/lua-p.jpg", "img/capas/magalhaes-p.jpg", "img/capas/mamore-p.jpg", "img/capas/marsul-p.jpg", "img/capas/marvermelho-p.jpg", "img/capas/mongois-p.jpg", "img/capas/muro-p.jpg", "img/capas/napoleao-p.jpg", "img/capas/ormuz-p.jpg", "img/capas/paraguai-p.jpg", "img/capas/peste-p.jpg", "img/capas/piramides-p.jpg", "img/capas/pompeia-p.jpg", "img/capas/revfrancesa-p.jpg", "img/capas/rondon-p.jpg", "img/capas/seda-p.jpg", "img/capas/taiwan-p.jpg", "img/capas/tenochtitlan-p.jpg", "img/capas/titanic-p.jpg", "img/capas/ucrania-p.jpg", "img/capas/vikings-p.jpg", "img/capas/ww1-p.jpg"]};
+window.THUMBS = {"f": "img/capas/miniaturas.jpg", "c": 8, "r": 6, "i": ["img/capas/africa-p.jpg", "img/capas/alexandre-p.jpg", "img/capas/alexandria-p.jpg", "img/capas/anibal-p.jpg", "img/capas/artico-p.jpg", "img/capas/babilonia-p.jpg", "img/capas/bandeirantes-p.jpg", "img/capas/borracha-p.jpg", "img/capas/br364-p.jpg", "img/capas/brasilia-p.jpg", "img/capas/cantino-p.jpg", "img/capas/canudos-p.jpg", "img/capas/chernobyl-p.jpg", "img/capas/constantinopla-p.jpg", "img/capas/coreias-p.jpg", "img/capas/diad-p.jpg", "img/capas/estado-p.jpg", "img/capas/farroupilha-p.jpg", "img/capas/forte-p.jpg", "img/capas/gilgamesh-p.jpg", "img/capas/haiti-p.jpg", "img/capas/inconfidencia-p.jpg", "img/capas/india-p.jpg", "img/capas/israel-p.jpg", "img/capas/lua-p.jpg", "img/capas/magalhaes-p.jpg", "img/capas/mamore-p.jpg", "img/capas/marsul-p.jpg", "img/capas/marvermelho-p.jpg", "img/capas/mongois-p.jpg", "img/capas/muro-p.jpg", "img/capas/napoleao-p.jpg", "img/capas/ormuz-p.jpg", "img/capas/paraguai-p.jpg", "img/capas/peste-p.jpg", "img/capas/piramides-p.jpg", "img/capas/pompeia-p.jpg", "img/capas/revfrancesa-p.jpg", "img/capas/rondon-p.jpg", "img/capas/seda-p.jpg", "img/capas/shackleton-p.jpg", "img/capas/taiwan-p.jpg", "img/capas/tenochtitlan-p.jpg", "img/capas/titanic-p.jpg", "img/capas/ucrania-p.jpg", "img/capas/vikings-p.jpg", "img/capas/ww1-p.jpg"]};

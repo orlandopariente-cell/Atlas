@@ -586,8 +586,8 @@ body.cine.cpaused .track .ln i,body.cine.cpaused .track button.done i,body.cine.
  <div id="lb" role="dialog" aria-label="Foto ampliada"><img alt=""><p></p></div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
-<script src="extras.js?v=72"></script>
-<script src="stories.js?v=72"></script><!-- mude o v junto com APP_VER, para o navegador baixar os contos novos -->
+<script src="extras.js?v=73"></script>
+<script src="stories.js?v=73"></script><!-- mude o v junto com APP_VER, para o navegador baixar os contos novos -->
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -754,6 +754,15 @@ let VIS=()=>true;
 const G10K=50;let L10=null;
 function load10(){L10=fetch('countries10.json').then(r=>r.json()).then(o=>{for(const id in o)if(byId[id])byId[id].g10={type:'Feature',properties:byId[id].properties,geometry:o[id]};req()}).catch(()=>{})}
 const geo=f=>{if(S.k>G10K){if(!L10)load10();if(f.g10)return f.g10}return (S.k>2.2&&f.g50)||f};
+// Ilhas pequenas que os outros arquivos do mapa deixam de fora (ilhas.json, build/ilhas.py): só terra, sem ficha; o nome aparece ao passar o mouse.
+const ILHZ=2.2;let ILH=null;
+function loadIlhas(){ILH=[];fetch('ilhas.json').then(r=>r.json()).then(o=>{ILH=o.map(x=>({...x,bc:x.c,br:x.r*RAD}));req()}).catch(()=>{})}
+function drawIlhas(st){
+ if(S.k<ILHZ)return;if(!ILH)loadIlhas();const V=ILH.filter(VIS);if(!V.length)return;
+ const col=typeof st.land==='function'?'#86a65a':S.mode==='geo'||S.bloc?st.off:st.land[0],mn=sty()==='minimal';
+ pr.precision(0);ctx.beginPath();for(const o of V)path(o.g);ctx.fillStyle=col;ctx.fill();ctx.strokeStyle=mn?'rgba(109,101,94,.55)':st.border;ctx.lineWidth=mn?.8:.5;ctx.stroke();pr.precision(.5);
+}
+const ilhaAt=(x,y)=>{if(!ILH||S.k<ILHZ)return null;const ll=unproj(x,y);return ll?ILH.find(o=>d3.geoDistance(ll,o.bc)<o.br&&d3.geoContains(o.g,ll)):null};
 // Dois mapas lado a lado: à esquerda a época, à direita hoje, com a mesma câmera. Vale nas Fronteiras na história (S.split) e nos contos com
 // mapa de época (ST.sp, pelo botão da legenda, ou lado: 1 num trecho do roteiro). SPON: ligado agora; HOJE: desenhando a metade direita.
 let SPON=false,HOJE=false,XR=0;
@@ -799,6 +808,7 @@ function drawOne(){
  const dh=S.mode==='demo'?demoHl():null;
  const fillOf=f=>{if(S.mode==='geo')return GEO.tab==='map'?geoCol(f.properties.kind?'BRA':f.properties.id,st):st.off;let c=landOf(f,st);if(dh){const id=f.properties.kind?'BRA':f.properties.id;c=dh[id]||st.off}if(bl)c=bl.has(f.properties.kind?'BRA':f.properties.id)?'#ff5a36':st.off;if(Q.on&&Q.state!=='ask'&&f===Q.target)c='#ff5a36';if(S.mode==='quiz'&&Q.prog&&!Q.started)c=(Q.scope==='BR'?!!f.properties.kind:!f.properties.kind&&(!Q.scope||f.properties.reg===Q.scope))?PROGC[srsSt(srsKey(f))]:st.off;return c};
  const SL=S.mode==='story'&&ST.s&&!HOJE?storyHistFrame():null;SLA=!!SL;
+ if(!hi)drawIlhas(st);
  pr.precision(ZW>0?.5:0);
  if(hi){for(const f of F){if(!VIS(f))continue;ctx.beginPath();path(geo(f));ctx.fillStyle=st.off;ctx.fill()}drawHist(st)}
  else for(const f of F){if(!VIS(f))continue;ctx.beginPath();path(geo(f));ctx.fillStyle=fillOf(f);ctx.fill();ctx.strokeStyle=st.border;ctx.lineWidth=.6;ctx.stroke()}
@@ -844,14 +854,16 @@ function uiBoxes(){const t=performance.now();if(t-UIT<400)return UIB;UIT=t;const
  return UIB=[...document.querySelectorAll('.rail .grp,#where,#mini,#hbar,#legend')].map(e=>e.getBoundingClientRect()).filter(r=>r.width&&r.height).map(r=>[r.left-o.left-3,r.top-o.top-3,r.right-o.left+3,r.bottom-o.top+3])}
 // no globo, um nome só aparece se couber inteiro dentro do disco
 const onDisc=(b,R)=>G<.999||[[b[0],b[1]],[b[2],b[1]],[b[0],b[3]],[b[2],b[3]]].every(q=>Math.hypot(q[0]-CX,q[1]-CY)<R);
+// nomes que o conto já escreve num alfinete: o rótulo do país com o mesmo nome não se repete
+const mkNames=()=>{if(S.mode!=='story'||!ST.s)return null;const m=(storyStep()||{}).marks;return m&&new Set(m.filter(o=>!CIN.on||((o.b||0)+1<=CIN.k&&!(o.out!=null&&CIN.k>o.out))).map(o=>o.n))};
 function drawLabels(R){
- const boxes=LBOX,scale2=R*R,withSt=S.states&&R>700;
+ const boxes=LBOX,scale2=R*R,withSt=S.states&&R>700,MKN=mkNames();
  const list=withSt?F.filter(f=>f.properties.id!=='BRA').concat(SF).sort((a,b)=>b.sr-a.sr):F;
  for(const f of list){
   const p=f.properties;if(f.sr*scale2<(p.kind?500:900))continue;
   if(!VIS(f)||!visible(f.lp))continue;
   const xy=pr(f.lp);if(!xy||!isFinite(xy[0]))continue;
-  const name=p.kind&&f.sr*scale2<5000?p.id:p.pt;
+  const name=p.kind&&f.sr*scale2<5000?p.id:p.pt;if(MKN&&MKN.has(name))continue;
   const size=f.sr*scale2>12000?14:13;
   ctx.font=`500 ${size}px Inter, system-ui, sans-serif`;
   const fw=S.flags&&FLI[p.id]!=null&&(!p.kind||f.sr*scale2>=5000)?22:0;
@@ -1825,6 +1837,7 @@ const zoomBy=f=>{if(!resting())return;const k0=S.k,m0=myB;spin=false;run(260,e=>
 $('#zin').onclick=()=>zoomBy(1.6);$('#zout').onclick=()=>zoomBy(1/1.6);
 const tip=$('#tip');
 function showTip(f,x,y){
+ if(!f&&!Q.on){const o=ilhaAt(x,y);if(o){tip.innerHTML=esc(o.n);tip.style.display='block';tip.style.left=Math.min(x,W-270)+'px';tip.style.top=y+'px';return}}
  if(!f||Q.on){tip.style.display='none';return}
  const p=f.properties;let dz='';if(B.key==='azi'&&resting()){const ll=unproj(x,y);if(ll)dz=`<small>A ${nf.format(km(center(),ll))} km de ${esc(aziName())}</small>`}
  if(S.mode==='geo'&&GEO.tab==='map'){const v=geoVal(p.kind?'BRA':p.id);dz=`<small>${GIND[GEO.ind].n}: ${v?GIND[GEO.ind].f(v[0])+' ('+v[1]+')':'sem dado'}</small>`}
@@ -2650,7 +2663,7 @@ const IC_CHEV='<svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
  IC_FORK='<svg class="i" viewBox="0 0 24 24"><path d="M12 21v-7M12 14 5.5 7.5M12 14l6.5-6.5M5 12V7h5M19 12V7h-5"/></svg>',
  IC_TARGET='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>';
 // a janela inicial é um menu
-const APP_VER='72',APP_DATE='dezembro de 2026';
+const APP_VER='73',APP_DATE='dezembro de 2026';
 const IC_CMP='<svg class="i" viewBox="0 0 24 24"><path d="M4 7.5 9 4l5 2.5V13l-5 3-5-2.5z"/><path d="M11 12.5 16 9l4.5 2.5V18L16 21l-5-2.5z" fill="currentColor" fill-opacity=".35"/></svg>',IC_RULER='<svg class="i" viewBox="0 0 24 24"><path d="M3 16.5 16.5 3 21 7.5 7.5 21z"/><path d="m7 12.5 2 2M9.8 9.7l2.6 2.6M12.6 6.9l2 2"/></svg>',
  IC_BR='<svg class="i" viewBox="0 0 24 24"><path d="M4 9.5 9 4l6 1.5 5 4.5-2 6-6.5 4.5L6 17z"/><path d="M9 4.2 11 11l-5 6M11 11l7.8-1M11 11l1.5 9.4"/></svg>',
  IC_PAL='<svg class="i" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.1" fill="currentColor"/><circle cx="10" cy="7.5" r="1.1" fill="currentColor"/><circle cx="14.6" cy="7.5" r="1.1" fill="currentColor"/></svg>';
