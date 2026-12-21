@@ -24,6 +24,8 @@ const LAYS = new Set(['rios', 'relevo', 'clima']);
 const IDS = new Set([...JSON.parse(rd('countries.json')).map(f => f.properties.id), ...JSON.parse(rd('states.json')).map(f => f.properties.id)]);
 const HIST = new Set(fs.readdirSync(path.join(R, 'hist')).filter(f => f.endsWith('.json')).map(f => f.replace('.json', '')));
 
+{ const v = (html.match(/stories\.js\?v=(\w+)/) || [])[1], av = (html.match(/APP_VER='(\w+)'/) || [])[1];
+ if (v !== av) { console.log(`ERRO  index.html carrega stories.js?v=${v}, mas APP_VER é ${av}: mude os dois juntos.`); process.exitCode = 1 } }
 const only = process.argv.slice(2);
 let nErr = 0, nWarn = 0;
 const ids = new Set();
@@ -91,4 +93,4 @@ for (const s of window.STORIES) {
 }
 for (const s of window.STORIES_SOON || []) if (ids.has(s.id)) console.log(`\n## ${s.id}: também está em "Em breve"`);
 console.log(`\n${ids.size} contos conferidos: ${nErr} erro(s), ${nWarn} aviso(s).`);
-process.exit(nErr ? 1 : 0);
+process.exit(nErr || process.exitCode ? 1 : 0);

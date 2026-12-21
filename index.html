@@ -121,6 +121,11 @@ dt{color:var(--muted)}dd{margin:0}
 .mhelp .tipx ul{margin:0;padding-left:17px}.mhelp .tipx li{margin:3px 0}
 .msec{font:700 11.5px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:18px 2px 8px}
 .menu{margin-top:0}
+.nxt{margin:18px 0 6px;display:grid;gap:8px;text-align:left}.nxt>small{font:600 12px Inter,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.nxt button{display:flex;gap:12px;align-items:center;width:100%;padding:8px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);cursor:pointer;text-align:left;font:inherit}.nxt button:hover{border-color:var(--accent)}
+.nxt img{flex:none;width:64px;height:46px;object-fit:cover;border-radius:9px;background:var(--soft)}.nxt b{display:block;font:600 14px/1.25 Inter,sans-serif}.nxt em{display:block;font:400 12.5px/1.35 Inter,sans-serif;font-style:normal;color:var(--muted);margin-top:2px}
+#cEnd .nxt{margin-top:18px}#cEnd .nxt button{background:#fff;border-color:#e6dfd2;color:#122033}#cEnd .nxt em,#cEnd .nxt>small{color:#5a6a7a}#cEnd div.nxt{display:grid;justify-content:stretch}
+.upd{margin:14px 0 0;padding:8px 12px;border-radius:10px;background:var(--soft);font:12.5px/1.4 Inter,sans-serif;color:var(--muted)}#cEnd .upd{background:#f1ede4;color:#5a6a7a;margin:14px 0 0}
 .mtools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .cmpl{list-style:none;margin:10px 0;padding:0;display:grid;gap:8px}.cmpl li{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}.cmpl li>i{flex:none;width:14px;height:14px;border-radius:4px;margin-top:3px}.cmpl li>div{flex:1;min-width:0}.cmpl small{display:block;margin-top:3px;color:var(--muted);line-height:1.4}.cmpx{flex:none;border:0;background:none;color:var(--muted);cursor:pointer;font-size:14px;padding:2px 4px}.cmpx:hover{color:var(--ink)}
 .mtl{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:16px;padding:14px 6px 12px;cursor:pointer;font:600 13px/1.25 Inter,sans-serif;text-align:center;transition:border-color .15s,background .15s}
@@ -441,7 +446,7 @@ body.cine.cpaused .track .ln i,body.cine.cpaused .track button.done i,body.cine.
 .cdots{display:flex;gap:5px;padding:0 8px;flex-wrap:nowrap;overflow:hidden}
 .cdots button{all:unset;width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.28);cursor:pointer;flex:none}
 .cdots button.d{background:rgba(255,90,54,.75)}.cdots button.on{background:var(--accent);box-shadow:0 0 0 3px rgba(255,90,54,.35)}
-#cEnd{position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(420px,calc(100% - 32px));background:#fffdf9;color:#122033;border-radius:20px;padding:22px 24px;box-shadow:0 20px 60px rgba(0,0,0,.5);pointer-events:auto;text-align:center}
+#cEnd{position:absolute;left:50%;top:calc(50% - 40px);translate:-50% -50%;width:min(440px,calc(100% - 32px));max-height:calc(100% - 210px);overflow:auto;overscroll-behavior:contain;background:#fffdf9;color:#122033;border-radius:20px;padding:22px 24px;box-shadow:0 20px 60px rgba(0,0,0,.5);pointer-events:auto;text-align:center}
 #cEnd .x{all:unset;position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:#5a6a7a}#cEnd .x:hover{background:#f1ede4;color:#122033}#cEnd .x .i{width:20px;height:20px}
 #cEnd h3{font:600 24px Outfit,Inter,sans-serif;margin:0 0 6px}#cEnd p{margin:0 0 16px;color:#5a6a7a}#cEnd div{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .cta{display:flex;align-items:center;gap:14px;width:100%;margin:2px 0 14px;padding:14px 16px;border-radius:16px;border:0;background:linear-gradient(135deg,#ff5a36,#ff7a4a);color:#fff;cursor:pointer;text-align:left;box-shadow:0 8px 22px rgba(255,90,54,.3)}
@@ -539,7 +544,7 @@ body.cine.cpaused .track .ln i,body.cine.cpaused .track button.done i,body.cine.
  <div id="lb" role="dialog" aria-label="Foto ampliada"><img alt=""><p></p></div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
-<script src="stories.js"></script>
+<script src="stories.js?v=67"></script><!-- mude o v junto com APP_VER, para o navegador baixar os contos novos -->
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -1906,7 +1911,7 @@ function storyList(){
  const film=sel.ok&&cineOK(sel);
  const acts=!sel.ok?`<span class="soonb">Em breve</span>`:film?`<button class="btn big" data-story="${esc(sel.id)}" data-cine="1">${IC_FILM}Assistir o conto</button><button class="btn alt" data-story="${esc(sel.id)}">${IC_BOOK}Ler o conto</button>`:`<button class="btn" data-story="${esc(sel.id)}">${IC_BOOK}Ler o conto</button>`;
  return `${backBtn()}<h2>Contos</h2><p class="sub">Histórias reais contadas no mapa, com câmera, setas, fotos e linha do tempo.</p>
- <div class="slw${listWide()?' two':''}"><div class="slp"><div class="prev"><div class="ph"><i class="bg" style="background-image:url('${esc(cov(sel))}')"></i><img class="pim" src="${esc(cov(sel))}" alt=""><span class="pst">${esc(sel.group||'Conto')}</span></div><div class="pv"><p class="meta"><span>${esc(sel.place)}</span><span>${esc(sel.period)}</span>${sel.ok?`<span>${sel.steps.length} capítulos</span>`:''}</p>
+ <div class="slw${listWide()?' two':''}"><div class="slp"><div class="prev"><div class="ph"><i class="bg" style="background-image:url('${esc(cov(sel))}')"></i><img class="pim" src="${esc(cov(sel))}" alt=""><span class="pst">${esc(sel.group||'Conto')}</span></div><div class="pv"><p class="meta"><span>${esc(sel.place)}</span><span>${esc(sel.period)}</span>${sel.upd?`<span>Atualizado em ${esc(sel.upd)}</span>`:''}${sel.ok?`<span>${sel.steps.length} capítulos</span>`:''}</p>
  <h3>${esc(sel.title)}</h3><p>${esc(sel.lead)}</p><div class="pact">${acts}</div></div></div></div>
  <div class="sll">${groups.map(([g,xs])=>`<details class="sgrp" ${ST.closed&&ST.closed[g]?'':'open'} data-g="${esc(g)}"><summary>${esc(g)}<span>${xs.filter(x=>x.ok).length} de ${xs.length} prontos</span></summary>
  ${xs.map(x=>`<button class="sitem${x===sel?' on':''}${x.ok?'':' off'}" data-pick="${esc(x.id)}"><img src="${esc(th(x))}" alt="" loading="lazy"><span class="tx"><b>${esc(x.title)}</b><small>${esc(x.period)}</small></span>${x.ok?'<i class="ok">Pronto</i>':'<em>Em breve</em>'}</button>`).join('')}</details>`).join('')}</div></div>`;
@@ -2278,7 +2283,7 @@ function cinePause(){CIN.play=false;cineHush();cineBar();musStop(.8)}
 function cineAgain(){CIN.play=true;cEnd.hidden=true;if(ST.i===0)cineEnter();else goStep(0)}
 function cineFinish(){
  CIN.play=false;CIN.done=true;cineHush();cineBar();musStop(1.5);musClose();cTxt.hidden=true;cImg.hidden=true;CIN.img=undefined;cLead.innerHTML='';CIN.lead='';cEnd.hidden=false;
- cEnd.innerHTML=`<button class="x" data-c="close" aria-label="Fechar" title="Fechar"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><h3>Fim do conto</h3><p>Agora veja o quanto ficou na memória. Tentar lembrar fixa a história melhor do que rever.</p><div>${storyStep().quiz?'<button class="btn" data-c="quiz">Teste sua memória</button>':''}<button class="btn alt" data-c="again">Assistir de novo</button><button class="btn alt" data-c="others">Ver outros contos</button></div>`;
+ cEnd.innerHTML=`<button class="x" data-c="close" aria-label="Fechar" title="Fechar"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><h3>Fim do conto</h3><p>Agora veja o quanto ficou na memória. Tentar lembrar fixa a história melhor do que rever.</p><div>${storyStep().quiz?'<button class="btn" data-c="quiz">Teste sua memória</button>':''}<button class="btn alt" data-c="again">Assistir de novo</button><button class="btn alt" data-c="others">Ver outros contos</button></div>${nextHTML(ST.s.id,x=>`data-c="go" data-id="${esc(x.id)}"`)}${updHTML(ST.s)}`;
 }
 function cineStart(){
  if(!ST.s||!cineOK(ST.s))return;ttsStop();TTS.set=false;CIN.on=true;CIN.play=true;CIN.mute=false;
@@ -2309,6 +2314,7 @@ cine.addEventListener('click',e=>{
  else if(d.c==='quiz'){cineExit();setTimeout(()=>{const q=pc.querySelector('.squiz');if(q)q.scrollIntoView({behavior:'smooth',block:'start'})},350)}
  else if(d.c==='again')cineAgain();
  else if(d.c==='others'){cineExit(true);closeStory()}
+ else if(d.c==='go'){const id=d.id;cineExit(true);openStory(id);pc.scrollTop=0;if(ST.s&&cineOK(ST.s))setTimeout(cineStart,60)}
  else if(d.c==='close'){cineExit(true);if(S.mode==='story')toggleMode('story')}
 });
 cine.addEventListener('input',e=>{const t=e.target;if(t.matches&&t.matches('[data-musv]')){musSetVol(+t.value);const o=t.nextElementSibling;if(o)o.textContent=t.value+'%';if(S.mus===false&&+t.value>0){S.mus=true;save();if(CIN.play){const st=storyStep();musMood(musFor(st,cineList(st)[CIN.k]))}cineBar()}}});
@@ -2338,6 +2344,11 @@ function lbClose(){lbx.style.display='none';
  if(CIN.lbHold){CIN.lbHold=false;if(!cTxt.querySelector('.gl.open')){CIN.hold=false;if(CIN.held){CIN.held=false;cinePlay()}}}
  if(TTS.lbHold){TTS.lbHold=false;if(!pc.querySelector('.gl.open')){TTS.hold=false;if(TTS.held){TTS.held=false;ttsPlay()}}}}
 lbx.onclick=lbClose;
+// "Continue por aqui": contos ligados a este (STORY_LINKS, em stories.js), com o motivo da ligação
+function linksOf(id){return ((window.STORY_LINKS||{})[id]||[]).map(([j,w])=>({s:STORIES.find(x=>x.id===j),w})).filter(x=>x.s&&x.s.steps&&x.s.steps.length)}
+function nextHTML(id,attr){const L=linksOf(id);if(!L.length)return '';
+ return `<div class="nxt"><small>Continue por aqui</small>${L.map(({s,w})=>`<button ${attr(s)}><img src="${esc(s.thumb||s.cover||mapThumb(s))}" alt="" loading="lazy"><span><b>${esc(s.title)}</b><em>${esc(w)}</em></span></button>`).join('')}</div>`}
+const updHTML=s=>s.upd?`<p class="upd">Conto atualizado em ${esc(s.upd)}. O que aconteceu depois disso ainda não está aqui.</p>`:'';
 function storyBox(){
  if(!ST.s)return storyList();
  const s=ST.s,st=storyStep(),n=s.steps.length,last=ST.i===n-1;
@@ -2355,7 +2366,7 @@ function storyBox(){
  ${st.quiz?quizHTML(st.quiz):''}
  ${kinds.length?`<div class="keys">${kinds.filter(k=>s.legend[k]).map(k=>`<span><i style="background:${k==='t'?`linear-gradient(0deg,transparent 42%,${LCOL.t} 42% 58%,transparent 58%),repeating-linear-gradient(90deg,${LCOL.t} 0 2px,transparent 2px 6px)`:k==='m'||k==='d'?`repeating-linear-gradient(90deg,${k==='d'?LCOL.d:LCOL.r} 0 6px,transparent 6px 10px)`:LCOL[k]}"></i>${esc(s.legend[k]||'')}</span>`).join('')}</div>`:''}
  <div class="mdots">${s.steps.map((x,j)=>`<button data-sj="${j}" class="${j===ST.i?'on':''}" title="${esc(x.y)}: ${esc(x.t)}">${j+1}</button>`).join('')}</div>
- ${last?`<p class="src"><b>Para ir além:</b> ${rich(s.sources)}</p>`:''}
+ ${last?updHTML(s)+nextHTML(s.id,x=>`data-story="${esc(x.id)}"`)+`<p class="src"><b>Para ir além:</b> ${rich(s.sources)}</p>`:''}
  <button class="lk" data-st="exit">Sair do conto</button></div>
  <div class="stnav"><button class="btn alt" data-st="prev" ${ST.i===0?'disabled':''} aria-label="Capítulo anterior"><svg class="i" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg> Anterior</button>
  ${last?`<button class="btn" data-st="exit">Voltar aos contos</button>`:`<button class="btn" data-st="next">Próximo capítulo <svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>`}</div>`;
@@ -2367,7 +2378,7 @@ const IC_CHEV='<svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
  IC_GLOBE='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>',
  IC_TARGET='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>';
 // a janela inicial é um menu
-const APP_VER='66',APP_DATE='dezembro de 2026';
+const APP_VER='67',APP_DATE='dezembro de 2026';
 const IC_CMP='<svg class="i" viewBox="0 0 24 24"><path d="M4 7.5 9 4l5 2.5V13l-5 3-5-2.5z"/><path d="M11 12.5 16 9l4.5 2.5V18L16 21l-5-2.5z" fill="currentColor" fill-opacity=".35"/></svg>',IC_RULER='<svg class="i" viewBox="0 0 24 24"><path d="M3 16.5 16.5 3 21 7.5 7.5 21z"/><path d="m7 12.5 2 2M9.8 9.7l2.6 2.6M12.6 6.9l2 2"/></svg>',
  IC_BR='<svg class="i" viewBox="0 0 24 24"><path d="M4 9.5 9 4l6 1.5 5 4.5-2 6-6.5 4.5L6 17z"/><path d="M9 4.2 11 11l-5 6M11 11l7.8-1M11 11l1.5 9.4"/></svg>',
  IC_PAL='<svg class="i" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.1" fill="currentColor"/><circle cx="10" cy="7.5" r="1.1" fill="currentColor"/><circle cx="14.6" cy="7.5" r="1.1" fill="currentColor"/></svg>';

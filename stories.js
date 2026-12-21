@@ -18,6 +18,7 @@
    lines aceitam v: veículo que acompanha a ponta da seta: 'nau' | 'vapor' | 'trem' | 'tropa' | 'pe' | 'canoa' | 'aviao' | 'foguete' | 'caminhao'.
    Confira os contos com node tests/validar.js antes de testar no navegador.
    cmp (no capítulo): [{id, to:[lon,lat], n, k, b, out}] cópia de um país ou estado (id) que desliza do lugar real até to, no tamanho real; k: 'o' roxo, 's' laranja (padrão azul); n: '' esconde o rótulo.
+   upd (no conto): mês da última atualização, para contos de atualidade ('dezembro de 2026'); aparece na lista e no fim do conto.
    pin (no conto): {p:[lon,lat], n} o lugar principal, com ícone de cidade, visível em todos os capítulos;
      no capítulo: nopin: 1 esconde, pinB = beat em que aparece, pinN = outro nome, pinAt = lado do rótulo.
    lay (no conto ou no capítulo): camadas de geografia física, ['rios', 'relevo', 'clima']; a do capítulo substitui a do conto.
@@ -2723,7 +2724,7 @@ window.STORIES = [
 },
 /* Rússia e Ucrânia: números da ONU (ACNUR e Alto Comissariado para os Direitos Humanos), da Equipe Conjunta de Investigação do MH17 e de jornais; o conto foi escrito em dezembro de 2026 e as áreas no mapa são aproximadas. */
 {
- id: 'ucrania', cover: 'img/capas/ucrania.jpg', thumb: 'img/capas/ucrania-p.jpg', group: 'Geopolítica hoje', y0: 2022,
+ id: 'ucrania', upd: 'dezembro de 2026', cover: 'img/capas/ucrania.jpg', thumb: 'img/capas/ucrania-p.jpg', group: 'Geopolítica hoje', y0: 2022,
  som: ['misterio', 'calmo', 'calmo', 'tenso', 'tenso', 'tenso', 'guerra', 'triste', 'tenso', 'calmo'],
  title: 'Rússia e Ucrânia',
  period: '1991–2026',
@@ -2869,7 +2870,7 @@ window.STORIES = [
 },
 /* O estreito de Ormuz: números da EIA (agência de energia do governo dos EUA); 2026 segundo agências de notícias e a Organização Marítima Internacional, com a ressalva de que a crise continuava. */
 {
- id: 'ormuz', cover: 'img/capas/ormuz.jpg', thumb: 'img/capas/ormuz-p.jpg', group: 'Geopolítica hoje', y0: 2019,
+ id: 'ormuz', upd: 'dezembro de 2026', cover: 'img/capas/ormuz.jpg', thumb: 'img/capas/ormuz-p.jpg', group: 'Geopolítica hoje', y0: 2019,
  som: ['misterio', 'viagem', 'calmo', 'tenso', 'tenso', 'triste', 'tenso', 'mar', 'tenso', 'calmo'],
  title: 'O estreito de Ormuz',
  period: '1507–2026',
@@ -4283,7 +4284,7 @@ window.STORIES = [
 },
 /* Israel e Palestina: conto de geopolítica atual, conferido na web em dezembro de 2026 (cessar-fogo de out. 2025, reféns, governo Eisenkot). Os números de mortos em Gaza são do Ministério da Saúde local, considerados em geral confiáveis pela ONU; não separam civis de combatentes. */
 {
- id: 'israel', cover: 'img/capas/israel.jpg', thumb: 'img/capas/israel-p.jpg', group: 'Geopolítica hoje', y0: 2023,
+ id: 'israel', upd: 'dezembro de 2026', cover: 'img/capas/israel.jpg', thumb: 'img/capas/israel-p.jpg', group: 'Geopolítica hoje', y0: 2023,
  som: ['misterio', 'antigo', 'tenso', 'triste', 'triste', 'tenso', 'calmo', 'tenso', 'triste', 'calmo'],
  title: 'Israel e Palestina',
  period: '1917–hoje',
@@ -4427,7 +4428,7 @@ window.STORIES = [
 },
 /* China e Taiwan: conto de geopolítica atual, conferido na web em dezembro de 2026 (cúpula Trump–Xi de maio de 2026, eleições locais de 28 nov. 2026, manobras chinesas). Números de vítimas do 28 de fevereiro e do Terror Branco são estimativas e vêm marcados como tais. */
 {
- id: 'taiwan', cover: 'img/capas/taiwan.jpg', thumb: 'img/capas/taiwan-p.jpg', group: 'Geopolítica hoje', y0: 2024,
+ id: 'taiwan', upd: 'dezembro de 2026', cover: 'img/capas/taiwan.jpg', thumb: 'img/capas/taiwan-p.jpg', group: 'Geopolítica hoje', y0: 2024,
  som: ['misterio', 'mar', 'oriente', 'tenso', 'triste', 'tenso', 'calmo', 'epico', 'tenso', 'calmo'],
  title: 'China e Taiwan',
  period: '1949–hoje',
@@ -5850,7 +5851,7 @@ window.STORIES = [
 },
 /* As duas Coreias: números de mortos e de refugiados são estimativas e variam muito entre as fontes. Eventos recentes contados até meados de 2025. */
 {
- id: 'coreias', cover: 'img/capas/coreias.jpg', thumb: 'img/capas/coreias-p.jpg', group: 'Geopolítica hoje', y0: 1953,
+ id: 'coreias', upd: 'dezembro de 2026', cover: 'img/capas/coreias.jpg', thumb: 'img/capas/coreias-p.jpg', group: 'Geopolítica hoje', y0: 1953,
  som: ['tenso', 'misterio', 'guerra', 'epico', 'triste', 'calmo', 'misterio', 'tenso'],
  title: 'As duas Coreias',
  period: '1945–hoje',
@@ -5968,7 +5969,7 @@ window.STORIES = [
 },
 /* Mar Vermelho: números de tráfego e de custos variam entre as fontes (Autoridade do Canal de Suez, UNCTAD, FMI). A situação de 2026 é contestada entre as fontes; o texto fica no que elas têm em comum. */
 {
- id: 'marvermelho', cover: 'img/capas/marvermelho.jpg', thumb: 'img/capas/marvermelho-p.jpg', group: 'Geopolítica hoje', y0: 2024,
+ id: 'marvermelho', upd: 'dezembro de 2026', cover: 'img/capas/marvermelho.jpg', thumb: 'img/capas/marvermelho-p.jpg', group: 'Geopolítica hoje', y0: 2024,
  som: ['mar', 'epico', 'tenso', 'mar', 'triste', 'tenso', 'calmo'],
  title: 'Mar Vermelho: o atalho do comércio',
  period: '1869–hoje',
@@ -6628,7 +6629,7 @@ window.STORIES = [
 },
 /* O mar do Sul da China: o traçado da linha de nove traços no mapa é aproximado. Números de mortos em 1974 e 1988 segundo fontes vietnamitas e chinesas, que variam. A área aterrada (cerca de 1.200 hectares) é a estimativa do Departamento de Defesa dos EUA (2015) e da AMTI/CSIS. */
 {
- id: 'marsul', cover: 'img/capas/marsul.jpg', thumb: 'img/capas/marsul-p.jpg', group: 'Geopolítica hoje', y0: 2016,
+ id: 'marsul', upd: 'dezembro de 2026', cover: 'img/capas/marsul.jpg', thumb: 'img/capas/marsul-p.jpg', group: 'Geopolítica hoje', y0: 2016,
  som: ['mar', 'oriente', 'tenso', 'tenso', 'epico', 'triste', 'tenso'],
  title: 'O mar do Sul da China',
  period: '1947–hoje',
@@ -6732,7 +6733,7 @@ window.STORIES = [
 },
 /* A corrida pelo Ártico: as estimativas de petróleo e gás são do USGS (2008). A redução de distância pela Rota do Mar do Norte depende do porto de partida e de chegada. O traçado das rotas e da dorsal de Lomonosov é aproximado. Groenlândia: situação até o começo de 2026. */
 {
- id: 'artico', cover: 'img/capas/artico.jpg', thumb: 'img/capas/artico-p.jpg', group: 'Geopolítica hoje', y0: 2025,
+ id: 'artico', upd: 'dezembro de 2026', cover: 'img/capas/artico.jpg', thumb: 'img/capas/artico-p.jpg', group: 'Geopolítica hoje', y0: 2025,
  som: ['misterio', 'calmo', 'viagem', 'tenso', 'triste', 'tenso', 'calmo'],
  title: 'A corrida pelo Ártico',
  period: '2007–hoje',
@@ -6844,3 +6845,54 @@ window.STORIES_SOON = [
  /* Mundo */
  /* Geopolítica hoje */
 ];
+
+/* Contos ligados: no fim de cada conto, "Continue por aqui" sugere outros, com o motivo da ligação.
+   Cada motivo é um fato curto e verdadeiro que liga as duas histórias. Ids que não existem são ignorados. */
+window.STORY_LINKS = {
+ tordesilhas: [['bandeirantes', 'Os bandeirantes levaram o Brasil muito além da linha.'], ['magalhaes', 'Uma frota de Castela foi buscar o outro lado da linha, na Ásia.'], ['forte', 'Um forte para guardar a nova fronteira do oeste.']],
+ canudos: [['paraguai', 'A guerra em que o Exército brasileiro cresceu, trinta anos antes.'], ['farroupilha', 'Outra guerra dentro do Brasil, meio século antes.'], ['inconfidencia', 'Outro movimento que o governo esmagou.']],
+ bandeirantes: [['tordesilhas', 'A linha que as bandeiras atravessaram.'], ['forte', 'Um forte no oeste que os bandeirantes abriram.'], ['rondon', 'Dois séculos depois, outra expedição pelo sertão.']],
+ paraguai: [['farroupilha', 'Uma guerra no Sul, vinte anos antes.'], ['canudos', 'O Exército brasileiro, trinta anos depois, no sertão.'], ['haiti', 'Outra guerra que mudou um país inteiro.']],
+ mamore: [['rondon', 'Na mesma época, Rondon abria o telégrafo na mesma região.'], ['borracha', 'A borracha volta a chamar gente, na Segunda Guerra.'], ['estado', 'Porto Velho, a cidade da ferrovia, vira capital.']],
+ rondon: [['mamore', 'Na mesma época, a ferrovia na mesma região.'], ['br364', 'A estrada que seguiu, em parte, o caminho do telégrafo.'], ['estado', 'Como a região virou um estado.']],
+ africa: [['india', 'Outra partilha feita por um império europeu.'], ['ww1', 'A disputa entre impérios que acabou em guerra.'], ['haiti', 'Antes da partilha: a colônia que se libertou.']],
+ napoleao: [['revfrancesa', 'Como Napoleão chegou ao poder.'], ['haiti', 'O exército que Napoleão perdeu no Caribe.'], ['ww1', 'Cem anos depois, outra guerra que tomou a Europa.']],
+ magalhaes: [['tordesilhas', 'O tratado que a viagem pôs à prova.'], ['tenochtitlan', 'No mesmo ano de 1519, Cortés chegava ao México.'], ['seda', 'As especiarias e a seda que todos buscavam.']],
+ titanic: [['ww1', 'Dois anos depois, a guerra.'], ['mamore', 'No mesmo ano de 1912, a ferrovia na Amazônia ficava pronta.'], ['artico', 'O gelo do Norte, hoje.']],
+ alexandre: [['alexandria', 'A cidade que Alexandre fundou no Egito.'], ['babilonia', 'A cidade onde Alexandre morreu, séculos antes.'], ['anibal', 'Outro general que levou um exército para longe de casa.']],
+ pompeia: [['anibal', 'Roma, três séculos antes, quase vencida.'], ['alexandria', 'A grande cidade do mesmo mundo romano.'], ['chernobyl', 'Outra cidade que ficou vazia de uma vez.']],
+ mongois: [['peste', 'A doença que viajou pelas rotas do império.'], ['seda', 'A estrada que os mongóis deixaram segura.'], ['constantinopla', 'O outro grande cerco da Idade Média.']],
+ muro: [['ucrania', 'O que veio depois do fim da União Soviética.'], ['coreias', 'Outro país dividido pela Guerra Fria.'], ['lua', 'A Guerra Fria, no espaço.']],
+ ucrania: [['chernobyl', 'A usina que explodiu na Ucrânia soviética.'], ['muro', 'O fim da Guerra Fria.'], ['napoleao', 'Outra invasão nas planícies do Leste europeu.']],
+ ormuz: [['marvermelho', 'O outro estreito do petróleo.'], ['israel', 'A guerra que esquentou a região.'], ['marsul', 'Outro mar disputado por onde passa petróleo.']],
+ peste: [['mongois', 'O império por onde a doença viajou.'], ['seda', 'As rotas que levavam mercadorias, e doenças.'], ['constantinopla', 'A cidade por onde a peste passou em 1347.']],
+ anibal: [['alexandre', 'Outro general que levou um exército para longe de casa.'], ['pompeia', 'Roma, já dona do Mediterrâneo.'], ['napoleao', 'Outro general que atravessou os Alpes.']],
+ constantinopla: [['seda', 'A cidade ficava no fim da rota.'], ['peste', 'A peste passou por ela em 1347.'], ['vikings', 'Vikings também desceram os rios até Constantinopla.']],
+ vikings: [['artico', 'A Groenlândia de hoje, disputada.'], ['constantinopla', 'Vikings também desceram os rios até Constantinopla.'], ['magalhaes', 'Cinco séculos depois, a volta ao mundo.']],
+ tenochtitlan: [['magalhaes', 'No mesmo 1519, a frota de Magalhães partia.'], ['tordesilhas', 'O tratado que deu essas terras a Castela.'], ['peste', 'Outra epidemia que mudou a história.']],
+ piramides: [['gilgamesh', 'As primeiras cidades, na Mesopotâmia.'], ['alexandria', 'O Egito, dois mil anos depois.'], ['alexandre', 'O rei que conquistou o Egito.']],
+ diad: [['ww1', 'A guerra anterior.'], ['muro', 'Como a Europa ficou dividida depois.'], ['borracha', 'A mesma guerra levou brasileiros à Amazônia.']],
+ haiti: [['revfrancesa', 'A revolução em Paris que estourou dois anos antes.'], ['napoleao', 'O general que mandou o exército ao Haiti.'], ['africa', 'De onde vinham os escravizados.']],
+ seda: [['mongois', 'O império que deixou a rota segura.'], ['peste', 'A doença que viajou pela rota.'], ['marvermelho', 'O caminho de hoje entre Ásia e Europa, pelo mar.']],
+ israel: [['babilonia', 'Jerusalém, há 2.600 anos.'], ['marvermelho', 'O mar onde a guerra de Gaza chegou aos navios.'], ['india', 'No mesmo ano de 1947, outra partilha.']],
+ taiwan: [['coreias', 'Outra divisão que veio da Guerra Fria na Ásia.'], ['marsul', 'O mar vizinho, também disputado pela China.'], ['muro', 'Outra cidade e outro país divididos.']],
+ lua: [['muro', 'A Guerra Fria em terra.'], ['diad', 'A guerra em que nasceram os foguetes.'], ['chernobyl', 'A União Soviética, vinte anos depois.']],
+ chernobyl: [['ucrania', 'A Ucrânia independente.'], ['muro', 'Três anos depois, o Muro caiu.'], ['pompeia', 'Outra cidade que ficou vazia de uma vez.']],
+ inconfidencia: [['revfrancesa', 'No mesmo ano de 1789, a revolução na França.'], ['haiti', 'Em 1791, a revolta que venceu.'], ['farroupilha', 'Outra revolta, já no Brasil independente.']],
+ forte: [['bandeirantes', 'Os que abriram o caminho para o oeste.'], ['tordesilhas', 'A linha que deixou de valer.'], ['estado', 'O nome Guaporé virou território.']],
+ borracha: [['mamore', 'O primeiro ciclo da borracha e a ferrovia.'], ['diad', 'A mesma guerra, na Europa.'], ['estado', 'O território criado no mesmo ano de 1943.']],
+ ww1: [['africa', 'A disputa entre impérios que veio antes.'], ['titanic', 'Dois anos antes, o naufrágio.'], ['diad', 'A guerra seguinte.']],
+ revfrancesa: [['napoleao', 'O general que saiu da revolução.'], ['haiti', 'A revolução também chegou às colônias.'], ['inconfidencia', 'No mesmo ano de 1789, no Brasil.']],
+ gilgamesh: [['babilonia', 'A mesma terra, muitos séculos depois.'], ['piramides', 'O Egito, na mesma época.'], ['alexandria', 'Onde se tentou guardar todos os livros.']],
+ babilonia: [['israel', 'Jerusalém, hoje.'], ['gilgamesh', 'As primeiras cidades, na mesma terra.'], ['alexandre', 'O rei que morreu na Babilônia.']],
+ alexandria: [['alexandre', 'O rei que fundou a cidade.'], ['piramides', 'O Egito antigo.'], ['seda', 'As ideias que viajavam com as mercadorias.']],
+ coreias: [['taiwan', 'Outra divisão que veio da Guerra Fria na Ásia.'], ['muro', 'Outro país dividido.'], ['india', 'Outra linha traçada às pressas.']],
+ marvermelho: [['ormuz', 'O outro estreito do petróleo.'], ['israel', 'A guerra que levou os ataques aos navios.'], ['seda', 'O comércio entre Ásia e Europa, antes.']],
+ india: [['africa', 'Outra partilha feita por um império europeu.'], ['coreias', 'Outra linha traçada às pressas.'], ['israel', 'No mesmo ano de 1947, a ONU propôs dividir a Palestina.']],
+ farroupilha: [['paraguai', 'Vinte anos depois, outra guerra no Sul.'], ['canudos', 'Outra guerra dentro do Brasil.'], ['inconfidencia', 'Outra revolta contra o governo.']],
+ brasilia: [['br364', 'A estrada da mesma época que abriu Rondônia.'], ['estado', 'Outro pedaço do interior que mudou.'], ['rondon', 'A ideia de ocupar o interior, meio século antes.']],
+ br364: [['estado', 'O que a estrada fez com o território.'], ['rondon', 'O telégrafo que veio antes.'], ['brasilia', 'A capital nova, da mesma época.']],
+ estado: [['br364', 'A estrada que trouxe os migrantes.'], ['forte', 'O Guaporé, dois séculos antes.'], ['borracha', 'Os soldados da borracha, no mesmo ano de 1943.']],
+ marsul: [['taiwan', 'A ilha no meio da disputa.'], ['ormuz', 'Outro mar por onde passa petróleo.'], ['artico', 'Outro mar disputado.']],
+ artico: [['vikings', 'Os primeiros europeus na Groenlândia.'], ['marsul', 'Outro mar disputado.'], ['titanic', 'Um iceberg, gelo que desce do Norte, afundou o Titanic.']]
+};

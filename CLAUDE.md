@@ -59,7 +59,7 @@ O dono do projeto não programa. O Claude faz o trabalho criativo e técnico; o 
   - **Quiz** com repetição espaçada (o progresso fica em `SRS`, salvo à parte no `localStorage` como `atlas-srs`);
   - a largura da janela vem de `pwFor()`: maior nos contos e, em telas largas (ultrawide), nos modos `hist`, `time` e `geo`;
   - as janelas ficam em `#wins`: a principal (`#panel`) e a do bloco (`#bwin`, embaixo). Sem posição livre (`S.pf`), viram uma coluna à esquerda (`placePanel`); o mapa ocupa o resto (`CX` desloca o centro);
-  - o menu tem capa com logo e título, o "?" de ajuda (no hover), Aprender (Contos, Demonstração, Quiz), Ferramentas (Medir, Estados brasileiros, Aparência) e o rodapé com a versão (`APP_VER`: aumente a cada entrega);
+  - o menu tem capa com logo e título, o "?" de ajuda (no hover), Aprender (Contos, Demonstração, Quiz), Ferramentas (Medir, Estados brasileiros, Aparência) e o rodapé com a versão (`APP_VER`: aumente a cada entrega, junto com o `?v=` de `stories.js` no `<script>`, para o navegador não usar a cópia velha dos contos; o `validar.js` confere);
   - a janela solta (`S.pf`) também fica à esquerda;
   - quiz: primeiro as opções (pergunta, região, dificuldade `QDIFF`: Treino, Fácil 10, Médio 5, Difícil 3, Hardcore 1 erro) e o botão "Iniciar" (`Q.started`); depois o jogo, num cartão destacado (`.qarena`), com o aviso da pergunta sobre o mapa (`#qpill`) e o fim de jogo (`Q.over`; recordes em `S.qtop`). Durante o jogo, passar o mouse não mostra nomes;
   - demonstração da distorção: `DEMO` (passos), `demoGo(i)`, `drawDemo` (rotas aéreas com avião e a reta do mapa).
@@ -68,6 +68,7 @@ O dono do projeto não programa. O Claude faz o trabalho criativo e técnico; o 
   - cada capítulo tem `cam`, `hl`, `zones`, `lines`, `marks`, `img`, `q`, `box` e `quiz`;
   - `lay: ['rios','relevo','clima']` liga camadas no capítulo (ou no conto inteiro);
   - fronteiras de época: `hist: 1492` no conto, no capítulo ou num trecho do roteiro (`hist: 0` volta às de hoje). O mapa de hoje fica por baixo, com as fronteiras atuais tracejadas; a troca é gradual (`storyHistFrame`, `drawStoryHist`). A legenda diz o ano e tem um botão para alternar (`ST.hv`, até o próximo trecho). O padrão é o mapa de hoje: use só onde a fronteira antiga explica algo;
+  - no fim (último capítulo no Ler e tela "Fim do conto" no Assistir): "Continue por aqui" com os contos ligados (`window.STORY_LINKS` no fim de `stories.js`, `linksOf`, `nextHTML`; cada ligação tem um motivo curto e verdadeiro). Contos de atualidade têm `upd` (mês da última atualização), mostrado na lista e no fim (`updHTML`);
   - trechos `mw: 1` do roteiro são o "Enquanto isso, no mundo…": um acontecimento de outro lugar na mesma época, com `mk` (estrela no mapa).
 - **Modo filme ("Assistir"):**
   - só para contos com `beats` em todos os capítulos;
