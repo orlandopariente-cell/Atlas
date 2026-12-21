@@ -258,6 +258,7 @@ blockquote cite{display:block;margin-top:8px;font-style:normal;color:var(--muted
 .ttsset .rts{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.ttsset .rts button{height:30px;min-width:52px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 12.5px Inter,sans-serif;cursor:pointer}
 @media (max-width:760px){.ttsset .rts{flex-wrap:nowrap;gap:4px}.ttsset .rts button{flex:1 1 0;min-width:0;padding:0 2px;font-size:12px}}
 .ttsset .rts button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.ttsset .mvol{display:flex;align-items:center;gap:10px;margin-bottom:12px}.ttsset .mvol input{flex:1;accent-color:var(--accent);cursor:pointer}.ttsset .mvol span{min-width:38px;text-align:right;font:600 12.5px Inter,sans-serif;color:var(--muted);font-variant-numeric:tabular-nums}
 .ttsset select{width:100%;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:500 13px Inter,sans-serif;padding:0 8px}
 .ttsset p{margin:8px 0 0;color:var(--muted);font-size:12.5px}
 .st [data-pi]{transition:background .3s,box-shadow .3s;border-radius:8px}
@@ -608,7 +609,7 @@ let S={view:'globe',proj:'natural',lon:45,tilt:8,k:1,my:0,mode:'explore',pts:[],
 try{Object.assign(S,JSON.parse(localStorage.getItem('atlas-v1')||'{}'))}catch(e){}
 const hot=window.claude?.hot?.data;if(hot&&hot.S)Object.assign(S,hot.S);
 S.sel=null;S.states=false;if(!STYLES[S.style])S.style='atlas'; // os estados do Brasil começam desligados
-const save=()=>{try{localStorage.setItem('atlas-v1',JSON.stringify({view:S.view,proj:S.proj,lon:S.lon,tilt:S.tilt,k:S.k,my:S.my,mode:S.mode,pts:S.pts,labels:S.labels,states:S.states,flags:S.flags,story:S.story,lines:S.lines,tissot:S.tissot,rios:S.rios,relevo:S.relevo,clima:S.clima,hy:S.hy,gtab:S.gtab,gind:S.gind,qtop:S.qtop,qdiff:Q.diff,bloc:S.bloc,style:S.style,pf:S.pf,ttsAuto:S.ttsAuto,ttsRate:S.ttsRate,ttsVoice:S.ttsVoice,mus:S.mus}))}catch(e){}};
+const save=()=>{try{localStorage.setItem('atlas-v1',JSON.stringify({view:S.view,proj:S.proj,lon:S.lon,tilt:S.tilt,k:S.k,my:S.my,mode:S.mode,pts:S.pts,labels:S.labels,states:S.states,flags:S.flags,story:S.story,lines:S.lines,tissot:S.tissot,rios:S.rios,relevo:S.relevo,clima:S.clima,hy:S.hy,gtab:S.gtab,gind:S.gind,qtop:S.qtop,qdiff:Q.diff,bloc:S.bloc,style:S.style,pf:S.pf,ttsAuto:S.ttsAuto,ttsRate:S.ttsRate,ttsVoice:S.ttsVoice,mus:S.mus,musVol:S.musVol}))}catch(e){}};
 window.claude?.hot?.snapshot?.(()=>({S:{...S,sel:null}}));
 
 let F=[],SF=[],byId={},hover=null,L50=null,spin=!reduce&&S.pts.length===0&&S.mode!=='story';
@@ -1898,8 +1899,8 @@ const quoteSay=q=>'Citação de '+String(q.a).replace(/\s*\((.+?)\)/g,', $1').re
 function speakable(t){
  return String(t).replace(/\[\[(.+?)\|.+?\]\]/g,'$1').replace(/_/g,'').replace(/\(\.\.\.\)/g,' ')
   .replace(/(^|[^\wÀ-ú])([IVXL]{1,6})(?![\wÀ-ú])/g,(m,pre,r,o,str)=>{const n=romN(r);if(!n||n>23)return m;const pv=(str.slice(0,o+pre.length).match(/(\S+)\s+$/)||[])[1]||'';
-   return pre+(/^[A-ZÁÉÍÓÚÂÊÔÃÕÇ][a-záéíóúâêôãõç]+$/.test(pv)&&n<=10?ORD[n]:CARD[n])})
-  .replace(/\b1º/g,'primeiro').replace(/(\d)\s*°/g,'$1 graus').replace(/\bkm\b/g,'quilômetros').replace(/\bnº\s*/g,'número ').replace(/\baprox\./g,'aproximadamente').replace(/\bS\. Paulo/g,'São Paulo').replace(/(\d)\.(?=\d{3}(?!\d))/g,'$1')
+   return pre+((/^[A-ZÁÉÍÓÚÂÊÔÃÕÇ][a-záéíóúâêôãõç]+$/.test(pv)||/^s[ée]c/i.test(pv))&&n<=10?ORD[n]:CARD[n])})
+  .replace(/\b([ad])\.\s?C\.(?=\s+[A-ZÀ-Ú"“«]|\s*$)/g,(m,x)=>(x==='a'?'antes':'depois')+' de Cristo.').replace(/\b([ad])\.\s?C\./g,(m,x)=>(x==='a'?'antes':'depois')+' de Cristo').replace(/\bséc\.\s*/g,'século ').replace(/\bc\.\s*(?=\d)/g,'cerca de ').replace(/\bDr\.\s/g,'doutor ').replace(/\bEUA\b/g,'Estados Unidos').replace(/\b1º/g,'primeiro').replace(/(\d)\s*°/g,'$1 graus').replace(/\bkm\b/g,'quilômetros').replace(/\bnº\s*/g,'número ').replace(/\baprox\./g,'aproximadamente').replace(/\bS\. Paulo/g,'São Paulo').replace(/(\d)\.(?=\d{3}(?!\d))/g,'$1')
   .replace(/\s+/g,' ').trim();
 }
 function ttsChunks(st){
@@ -1927,7 +1928,7 @@ function ttsSetHTML(force){
  const r=S.ttsRate||1,v=ttsVoices(),hq=v.some(x=>HQ.test(x.name)),ua=navigator.userAgent;
  const tip=hq?'':/iPhone|iPad|Macintosh/.test(ua)&&!/Android/.test(ua)?'Dica: para uma voz bem melhor, baixe a voz “Luciana (Melhorada)” em Ajustes › Acessibilidade › Conteúdo Falado › Vozes › Português (Brasil).':/Windows/.test(ua)&&!/Edg\//.test(ua)?'Dica: no Windows, abra o atlas no navegador Edge. Ele traz vozes naturais (Francisca e Antônio), muito menos robóticas.':/Android/.test(ua)?'Dica: no Android, a voz vem do app “Serviços de Voz do Google”. Em Configurações › Acessibilidade › Saída de conversão de texto em voz dá para baixar uma voz de melhor qualidade.':'';
  return `<div class="ttsset"><b>Velocidade</b><div class="rts">${RATES.map(x=>`<button type="button" class="${x===r?'on':''}" data-tts="r:${x}">${fmtR(x)}</button>`).join('')}</div>
- <b>Voz</b>${v.length?`<select data-ttsv aria-label="Voz da leitura">${v.map(x=>`<option value="${esc(x.voiceURI)}"${ttsVoice&&x.voiceURI===ttsVoice.voiceURI?' selected':''}>${esc(vName(x))}</option>`).join('')}</select>`:'<p>Este aparelho não tem voz em português instalada.</p>'}${tip?`<p>${tip}</p>`:''}</div>`}
+ ${force?`<b>Volume da música</b><div class="mvol"><input type="range" min="0" max="100" step="5" value="${musPct()}" data-musv aria-label="Volume da música"><span>${musPct()}%</span></div>`:''}<b>Voz</b>${v.length?`<select data-ttsv aria-label="Voz da leitura">${v.map(x=>`<option value="${esc(x.voiceURI)}"${ttsVoice&&x.voiceURI===ttsVoice.voiceURI?' selected':''}>${esc(vName(x))}</option>`).join('')}</select>`:'<p>Este aparelho não tem voz em português instalada.</p>'}${tip?`<p>${tip}</p>`:''}</div>`}
 function ttsSetUI(){const ss=pc.querySelector('.ttsset');if(ss)ss.outerHTML=ttsSetHTML()}
 function ttsRestart(){if(TTS.state==='play'){TTS.u=null;speechSynthesis.cancel();ttsSpeak()}}
 function ttsSample(){if(TTS.state==='play')return ttsRestart();speechSynthesis.cancel();const u=new SpeechSynthesisUtterance('Olá! É assim que eu vou ler as histórias.');u.lang='pt-BR';if(ttsVoice)u.voice=ttsVoice;u.rate=S.ttsRate||1;speechSynthesis.speak(u)}
@@ -1947,61 +1948,136 @@ function ttsStop(){if(TTS.state==='idle')return;TTS.state='idle';TTS.k=0;TTS.u=n
 function ttsToggle(){TTS.state==='play'?ttsPause():ttsPlay()}
 addEventListener('pagehide',()=>{if(TTS.ok)speechSynthesis.cancel()});
 /* ---------- trilha do modo filme: música gerada no próprio navegador (Web Audio), sem arquivos ----------
-   Cada capítulo tem um clima (som no capítulo, ou som: [...] no conto, um por capítulo):
-   calmo, misterio, tenso, triste, epico, mar, viagem. O clima muda devagar entre capítulos.
+   Cada capítulo tem um clima (som no capítulo, ou som: [...] no conto, um por capítulo).
+   Climas: calmo, misterio, tenso, triste, epico, mar, viagem, guerra, antigo, oriente, espaco.
+   Cada clima tem instrumentos, escala e ritmo próprios. O clima muda devagar entre capítulos.
    Também há um som de abertura e outro de fim do conto. S.mus === false desliga. */
-const MUS={c:null,cur:null,mood:null,vol:.55};
+const MUS={c:null,cur:null,mood:null};
+// volume da música: 0 a 100 (padrão 45); o ganho máximo é 0,7
+const musPct=()=>S.musVol==null?45:S.musVol,musGain=()=>musPct()/100*.7;
+function musSetVol(v){S.musVol=v;if(MUS.out)MUS.out.gain.setTargetAtTime(musGain(),MUS.c.currentTime,.05);clearTimeout(MUS.sv);MUS.sv=setTimeout(save,400)}
+/* receita de cada clima
+   bt: segundos por tempo · sub: subdivisões do tempo · d: tempos por acorde · ac: acordes (notas MIDI)
+   pad: timbre do fundo (tone, cut, v) · ln: linha principal
+     arp = arpejo em ordem fixa (pat: índices nas notas do acorde, oitava acima se >= tamanho)
+     mel = melodia que anda por graus na escala (sc), com pausas (p: chance de nota) e tendência (dn: puxa para baixo)
+     ost = ostinato: nota grave repetida com acentos (acc)
+   gn: ganho do clima (equilibra os volumes entre eles)
+   inst: instrumento da linha (pluck, bell, piano, horn, glass)
+   per: percussão (lista de padrões por subdivisão, 'x' forte, 'o' fraco, '.' nada)
+   bass: baixo (walk = caminha pela tônica e quinta; pedal = nota longa) · drone: nota grave contínua
+   air: ruído de fundo (wind, sea, space) */
 const MOODS={
- // ac: acordes (notas MIDI), d: segundos por acorde, ar: notas do arpejo, p: chance de nota por tempo, bt: segundos por tempo
- calmo:{ac:[[50,57,62,66],[47,54,59,62],[43,50,55,59],[45,52,57,61]],d:8,ar:[74,76,78,81,83,86],p:.5,bt:.8,cut:1100,tone:'triangle'},
- misterio:{ac:[[45,52,59,60],[41,48,57,64],[38,45,53,60],[40,47,52,57]],d:10,ar:[69,71,72,76,79],p:.28,bt:1,cut:800,tone:'triangle',wind:1},
- tenso:{ac:[[38,45,50,53],[39,46,51,55],[38,45,50,53],[36,43,48,52]],d:6,ar:[62,65,67,69],p:.18,bt:.86,cut:650,tone:'sawtooth',heart:1,drone:26},
- triste:{ac:[[40,47,52,55],[36,43,48,52,55],[45,52,57,60],[47,54,57,62]],d:10,ar:[64,67,71,72,76],p:.3,bt:1.1,cut:850,tone:'triangle'},
- epico:{ac:[[36,43,48,51],[32,39,48,51],[39,46,51,55],[34,41,46,50]],d:6,ar:[60,63,67,70,72],p:.32,bt:.75,cut:1300,tone:'sawtooth',drum:1,drone:24},
- mar:{ac:[[41,48,53,57],[40,48,52,55],[38,45,50,53],[34,41,50,53]],d:9,ar:[72,74,77,79,81],p:.38,bt:.9,cut:950,tone:'triangle',sea:1},
- viagem:{ac:[[43,50,55,59],[45,52,57,60],[40,47,52,55],[38,45,50,54]],d:5,ar:[67,69,71,74,76,79],p:.55,bt:.5,cut:1200,tone:'triangle',walk:1}
+ calmo:{gn:1.35,bt:.72,sub:2,d:8,ac:[[50,57,62,66],[47,54,59,62],[43,50,55,59],[45,52,57,61]],pad:{tone:'triangle',cut:1000,v:.018},
+  ln:{k:'arp',pat:[0,1,2,3,4,3,2,1,0,2,4,5,4,2,1,2],p:.8,o:12,inst:'piano',v:.03}},
+ misterio:{gn:0.7,bt:1,sub:1,d:12,ac:[[45,52,59,60],[44,51,58,60],[42,49,57,60],[44,51,55,60]],pad:{tone:'sine',cut:700,v:.026,sweep:1},
+  ln:{k:'mel',sc:[69,71,72,75,76,79,81,84],p:.2,inst:'glass',v:.03},drone:33,air:'wind'},
+ tenso:{gn:0.75,bt:.38,sub:2,d:16,ac:[[38,45,50,51],[38,45,50,53],[37,44,49,52],[39,46,51,54]],pad:{tone:'sawtooth',cut:520,v:.014},
+  ln:{k:'ost',acc:[1,0,0,1,0,0,1,0,1,0,0,1,0,0,1,1],o:-12,inst:'stac',v:.05},hit:1,heart:1,drone:26},
+ triste:{gn:1.05,bt:1.15,sub:1,d:4,ac:[[45,52,57,60],[41,48,53,57],[36,43,48,52],[40,47,52,56]],pad:{tone:'sine',cut:900,v:.02},
+  ln:{k:'mel',sc:[64,65,67,69,71,72,74,76],p:.62,dn:.6,inst:'piano',v:.04}},
+ epico:{gn:0.58,bt:.6,sub:2,d:8,ac:[[36,43,48,51,55],[32,39,48,51,56],[39,46,51,55,58],[34,41,46,50,53]],pad:{tone:'sawtooth',cut:1400,v:.016,det:[-9,0,9]},
+  ln:{k:'arp',pat:[0,-1,2,-1,3,-1,4,-1,5,-1,4,-1,3,-1,2,-1],p:1,o:12,inst:'horn',v:.03},
+  per:['x..o..x.x...o...','..........o...o.'],bass:'pedal'},
+ mar:{gn:1.4,bt:.42,sub:1,d:12,ac:[[41,48,53,57],[40,48,52,55],[38,45,50,53],[34,41,50,53]],pad:{tone:'triangle',cut:900,v:.018},
+  ln:{k:'arp',pat:[0,1,2,3,2,1,0,2,3,4,3,2],p:.9,o:12,inst:'pluck',v:.03},air:'sea'},
+ viagem:{gn:1.55,bt:.46,sub:2,d:8,ac:[[43,50,55,59],[48,55,60,64],[45,52,57,60],[50,57,62,66]],pad:{tone:'triangle',cut:1100,v:.012},
+  ln:{k:'arp',pat:[-1,2,-1,3,-1,2,-1,4,-1,2,-1,3,-1,1,-1,2],p:1,o:12,inst:'pluck',v:.035},
+  per:['','o.o.o.o.o.o.o.o.'],perk:['','shk'],bass:'walk'},
+ guerra:{gn:1.05,bt:.5,sub:2,d:8,ac:[[38,45,50,57],[41,48,53,60],[36,43,48,55],[38,45,50,57]],pad:{tone:'sawtooth',cut:800,v:.016},
+  ln:{k:'arp',pat:[0,-1,-1,-1,1,-1,2,-1,-1,-1,2,-1,1,-1,-1,-1],p:.55,o:12,inst:'horn',v:.028},
+  per:['x.......x.......','..x.x.x...x.xxx.'],perk:['kick','snare'],drone:26},
+ antigo:{gn:0.97,bt:.55,sub:2,d:16,ac:[[38,45,50],[38,45,50],[39,46,50],[38,45,50]],pad:{tone:'sawtooth',cut:600,v:.014},
+  ln:{k:'mel',sc:[62,63,66,67,69,70,72,74,75],p:.58,inst:'oud',v:.04,orn:1},
+  per:['x.....x.x.......','...o.o.....o.o.o'],perk:['dum','tek'],drone:26},
+ oriente:{gn:1.0,bt:.62,sub:2,d:8,ac:[[38,45,52,57],[43,50,57,62],[40,47,54,59],[38,45,50,57]],pad:{tone:'sine',cut:900,v:.02},
+  ln:{k:'mel',sc:[62,64,66,69,71,74,76,78,81],p:.42,inst:'koto',v:.04},gong:1},
+ espaco:{gn:0.58,bt:.25,sub:1,d:56,ac:[[40,47,54,59,66],[36,43,50,55,62],[43,50,57,62,69],[38,45,52,57,64]],pad:{tone:'sine',cut:1500,v:.022,sweep:1,det:[-12,0,12]},
+  ln:{k:'arp',pat:[4,5,6,7,8,7,6,5],p:.32,o:12,inst:'glass',v:.016},drone:28,air:'space'}
 };
 const mHz=m=>440*Math.pow(2,(m-69)/12);
+// monta o caminho do som num contexto (o do navegador ou um de teste, sem som)
+function musWire(c,vol){const o=c.createGain(),cp=c.createDynamicsCompressor();o.gain.value=vol;o.connect(cp);cp.connect(c.destination);
+ // eco suave (reverberação gerada): dá espaço às notas
+ const n=c.sampleRate*3.2,b=c.createBuffer(2,n,c.sampleRate);for(let ch=0;ch<2;ch++){const d=b.getChannelData(ch);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.6)}
+ const cv=c.createConvolver();cv.buffer=b;const rv=c.createGain();rv.gain.value=.55;rv.connect(cv);cv.connect(o);
+ const nb=c.createBuffer(1,c.sampleRate*2,c.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
+ MUS.c=c;MUS.out=o;MUS.rv=rv;MUS.nb=nb}
 function musCtx(){
  if(S.mus===false)return null;
- if(!MUS.c){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;
-  try{const c=new C(),o=c.createGain(),cp=c.createDynamicsCompressor();o.gain.value=MUS.vol;o.connect(cp);cp.connect(c.destination);
-   // eco suave (reverberação gerada): dá espaço às notas
-   const n=c.sampleRate*3.2,b=c.createBuffer(2,n,c.sampleRate);for(let ch=0;ch<2;ch++){const d=b.getChannelData(ch);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.6)}
-   const cv=c.createConvolver();cv.buffer=b;const rv=c.createGain();rv.gain.value=.55;rv.connect(cv);cv.connect(o);
-   const nb=c.createBuffer(1,c.sampleRate*2,c.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
-   MUS.c=c;MUS.out=o;MUS.rv=rv;MUS.nb=nb}catch(e){return null}}
+ if(!MUS.c){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;try{musWire(new C(),musGain())}catch(e){return null}}
  if(MUS.c.state==='suspended')MUS.c.resume();return MUS.c;
 }
-// uma nota: osciladores levemente desafinados, filtro e envelope; vai para a saída e para o eco
+// nota sustentada: osciladores levemente desafinados, filtro e envelope; vai para a saída e para o eco
 function musNote(dst,f,t,dur,o){const c=MUS.c,g=c.createGain(),fl=c.createBiquadFilter();fl.type='lowpass';fl.frequency.value=o.cut||1200;fl.Q.value=.4;
  const a=o.a||.02,v=o.v||.1;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.setTargetAtTime(0,t+Math.max(a,dur-(o.r||.4)),(o.r||.4)/3);
+ if(o.sweep){fl.frequency.setValueAtTime((o.cut||1200)*.45,t);fl.frequency.linearRampToValueAtTime(o.cut||1200,t+dur*.5);fl.frequency.linearRampToValueAtTime((o.cut||1200)*.45,t+dur)}
  fl.connect(g);g.connect(dst);if(o.wet)g.connect(MUS.rv);
  (o.det||[0]).forEach(dt=>{const x=c.createOscillator();x.type=o.tone||'sine';x.frequency.value=f;x.detune.value=dt;x.connect(fl);x.start(t);x.stop(t+dur+1.5)})}
-function musThump(dst,t,f0,v){const c=MUS.c,x=c.createOscillator(),g=c.createGain();x.frequency.setValueAtTime(f0,t);x.frequency.exponentialRampToValueAtTime(f0*.45,t+.35);
- g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.001,t+.6);x.connect(g);g.connect(dst);x.start(t);x.stop(t+.7)}
+// nota tocada (corda, sino, tecla): ataque rápido e queda natural; cada instrumento mistura parciais diferentes
+const INST={
+ piano:{p:[[1,'triangle',1],[2,'sine',.35],[3,'sine',.12]],dec:1.6,cut:2400,wet:.8},
+ pluck:{p:[[1,'triangle',1],[2,'triangle',.3]],dec:.7,cut:2600,wet:.6},
+ koto:{p:[[1,'sawtooth',.55],[1,'triangle',.6],[3,'sine',.15]],dec:1.1,cut:1900,wet:.8,bend:1},
+ oud:{p:[[1,'sawtooth',.6],[2,'triangle',.3]],dec:.55,cut:1500,wet:.5},
+ bell:{p:[[1,'sine',1],[2.76,'sine',.35],[5.4,'sine',.12]],dec:2.6,cut:5000,wet:1},
+ glass:{p:[[1,'sine',1],[2,'sine',.25],[3.01,'sine',.1]],dec:3.2,cut:5000,wet:1.2,a:.04},
+ horn:{p:[[1,'sawtooth',.7],[1.003,'sawtooth',.5]],dec:1.5,cut:1300,wet:.7,a:.07,hold:1},
+ stac:{p:[[1,'sawtooth',.8],[.5,'square',.25]],dec:.16,cut:700,wet:.25}
+};
+function musPluck(dst,m,t,v,kind){const c=MUS.c,I=INST[kind]||INST.pluck,f=mHz(m),g=c.createGain(),fl=c.createBiquadFilter(),a=I.a||.005;
+ fl.type='lowpass';fl.frequency.setValueAtTime(I.cut,t);fl.frequency.exponentialRampToValueAtTime(Math.max(300,I.cut*.35),t+I.dec);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+a);
+ if(I.hold){g.gain.setTargetAtTime(v*.7,t+a,.3);g.gain.setTargetAtTime(0,t+I.dec,.25)}else g.gain.exponentialRampToValueAtTime(.0004,t+a+I.dec);
+ fl.connect(g);g.connect(dst);if(I.wet){const w=c.createGain();w.gain.value=I.wet;g.connect(w);w.connect(MUS.rv)}
+ I.p.forEach(([r,tp,amp])=>{const x=c.createOscillator(),xg=c.createGain();x.type=tp;x.frequency.setValueAtTime(f*r*(I.bend?1.012:1),t);if(I.bend)x.frequency.exponentialRampToValueAtTime(f*r,t+.09);xg.gain.value=amp;x.connect(xg);xg.connect(fl);x.start(t);x.stop(t+a+I.dec+.4)})}
+function musThump(dst,t,f0,v,dec){const c=MUS.c,x=c.createOscillator(),g=c.createGain();x.frequency.setValueAtTime(f0,t);x.frequency.exponentialRampToValueAtTime(f0*.45,t+.35);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.001,t+(dec||.6));x.connect(g);g.connect(dst);x.start(t);x.stop(t+(dec||.6)+.1)}
+// batida de ruído curto: caixa, chocalho, palma de tambor
+function musHit(dst,t,v,type,fr,dec,q){const c=MUS.c,s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=MUS.nb;s.playbackRate.value=.8+Math.random()*.4;
+ f.type=type;f.frequency.value=fr;f.Q.value=q||.8;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0005,t+dec);s.connect(f);f.connect(g);g.connect(dst);s.start(t,Math.random());s.stop(t+dec+.05)}
+const PERC={
+ taiko:(g,t,s)=>{musThump(g,t,s?78:96,s?.3:.13,s?1:.45);if(s)musHit(g,t,.05,'lowpass',400,.2)},
+ kick:(g,t,s)=>musThump(g,t,62,s?.2:.1,.4),
+ snare:(g,t,s)=>{musHit(g,t,s?.1:.055,'bandpass',1900,.13,.7);musThump(g,t,190,s?.05:.03,.08)},
+ shk:(g,t,s)=>musHit(g,t,s?.03:.018,'highpass',6500,.05),
+ dum:(g,t,s)=>{musThump(g,t,85,s?.22:.12,.5)},
+ tek:(g,t,s)=>musHit(g,t,s?.07:.045,'bandpass',3200,.07,1.4)
+};
 function musNoise(dst,kind){const c=MUS.c,s=c.createBufferSource();s.buffer=MUS.nb;s.loop=true;const f=c.createBiquadFilter(),g=c.createGain(),l=c.createOscillator(),lg=c.createGain();
  if(kind==='sea'){f.type='lowpass';f.frequency.value=520;g.gain.value=.05;l.frequency.value=1/7;lg.gain.value=.045}
+ else if(kind==='space'){f.type='bandpass';f.frequency.value=2400;f.Q.value=3;g.gain.value=.008;l.frequency.value=1/17;lg.gain.value=.007}
  else{f.type='bandpass';f.frequency.value=700;f.Q.value=.7;g.gain.value=.025;l.frequency.value=1/11;lg.gain.value=.02}
  l.connect(lg);lg.connect(g.gain);s.connect(f);f.connect(g);g.connect(dst);s.start();l.start();return [s,l]}
 // um clima tocando: agenda as notas um pouco à frente, num relógio próprio
-function musLayer(name){
- const c=MUS.c,M=MOODS[name]||MOODS.calmo,g=c.createGain();g.gain.value=0;g.connect(MUS.out);g.gain.setTargetAtTime(1,c.currentTime,1.2);
- const L={name,g,src:[],t:c.currentTime+.1,ci:0,beat:0,stop:false};
- if(M.wind)L.src.push(...musNoise(g,'wind'));if(M.sea)L.src.push(...musNoise(g,'sea'));
- if(M.drone){const x=c.createOscillator(),dg=c.createGain(),fl=c.createBiquadFilter();x.type='sawtooth';x.frequency.value=mHz(M.drone+12);fl.type='lowpass';fl.frequency.value=180;dg.gain.value=.05;x.connect(fl);fl.connect(dg);dg.connect(g);x.start();L.src.push(x)}
- const nb=Math.round(M.d/M.bt);
- L.tick=()=>{if(L.stop)return;const now=c.currentTime;
-  while(L.t<now+1.5){
-   if(L.beat%nb===0){const ch=M.ac[L.ci%M.ac.length];L.ci++;ch.forEach(m=>musNote(g,mHz(m),L.t,M.d+.6,{tone:M.tone,cut:M.cut,a:M.d*.3,r:M.d*.35,v:.022,det:[-7,6],wet:1}))}
-   if(Math.random()<M.p){const m=M.ar[Math.floor(Math.random()*M.ar.length)];musNote(g,mHz(m),L.t,1.6,{tone:'sine',a:.01,r:1.2,v:.035,wet:1})}
-   if(M.heart&&L.beat%2===0){musThump(g,L.t,70,.16);musThump(g,L.t+.22,62,.1)}
-   if(M.drum&&L.beat%4===0)musThump(g,L.t,90,.22);
-   if(M.drum&&L.beat%4===3&&Math.random()<.5)musThump(g,L.t,110,.1);
-   if(M.walk&&L.beat%2===0)musNote(g,mHz(M.ac[(L.ci-1+M.ac.length)%M.ac.length][0]+12),L.t,.35,{tone:'triangle',cut:600,a:.01,r:.2,v:.045});
-   L.t+=M.bt;L.beat++}
-  L.tm=setTimeout(L.tick,400)};
- L.tick();return L;
+function musLayer(name,t0){
+ const c=MUS.c,M=MOODS[name]||MOODS.calmo,g=c.createGain();g.gain.value=0;g.connect(MUS.out);g.gain.setTargetAtTime(M.gn||1,t0==null?c.currentTime:t0,1.2);
+ const L={name,M,g,src:[],t:(t0==null?c.currentTime:t0)+.1,step:0,ci:-1,mi:-1,stop:false};
+ if(M.air)L.src.push(...musNoise(g,M.air));
+ if(M.drone){const x=c.createOscillator(),dg=c.createGain(),fl=c.createBiquadFilter();x.type='sawtooth';x.frequency.value=mHz(M.drone+12);fl.type='lowpass';fl.frequency.value=180;dg.gain.value=.045;x.connect(fl);fl.connect(dg);dg.connect(g);x.start(L.t);L.src.push(x)}
+ L.tick=()=>{if(L.stop)return;musSched(L,c.currentTime+1.5);L.tm=setTimeout(L.tick,400)};
+ if(t0==null)L.tick();return L;
+}
+function musSched(L,until){
+ const M=L.M,g=L.g,sub=M.sub||1,dt=M.bt/sub,per=M.d*sub,ln=M.ln;
+ while(L.t<until){
+  const s=L.step,t=L.t,inCh=s%per;
+  if(inCh===0){L.ci++;const ch=M.ac[L.ci%M.ac.length],P=M.pad;
+   ch.forEach(m=>musNote(g,mHz(m),t,M.d*M.bt+.8,{tone:P.tone,cut:P.cut,sweep:P.sweep,a:Math.min(2.5,M.d*M.bt*.3),r:Math.min(3,M.d*M.bt*.35),v:P.v,det:P.det||[-7,6],wet:1}));
+   if(M.bass==='pedal')musNote(g,mHz(ch[0]-12),t,M.d*M.bt,{tone:'triangle',cut:300,a:.3,r:1,v:.05});
+   if(M.hit)musThump(g,t,55,.24,1.4);
+   if(M.gong&&L.ci%2===0){musPluck(g,ch[0]-12,t,.05,'bell')}}
+  const ch=M.ac[L.ci%M.ac.length];
+  if(ln.k==='arp'){const i=ln.pat[s%ln.pat.length];if(i>=0&&Math.random()<ln.p){const m=ch[i%ch.length]+12*Math.floor(i/ch.length)+(ln.o||0);musPluck(g,m,t+(Math.random()-.5)*.012,ln.v*(s%sub===0?1:.75),ln.inst)}}
+  else if(ln.k==='ost'){const a=ln.acc[s%ln.acc.length];musPluck(g,ch[0]+(ln.o||0)+12,t,ln.v*(a?1:.45),ln.inst);if(a&&s%8===0)musPluck(g,ch[0]+(ln.o||0)+24,t,ln.v*.35,ln.inst)}
+  else if(ln.k==='mel'&&s%sub===0&&Math.random()<ln.p){const n=ln.sc.length;if(L.mi<0)L.mi=Math.floor(n/2);
+   const r=Math.random(),dn=ln.dn==null?.5:ln.dn;L.mi+=r<dn*.7?-1:r<.7?1:r<.85?(Math.random()<.5?-2:2):0;L.mi=Math.max(0,Math.min(n-1,L.mi));
+   musPluck(g,ln.sc[L.mi],t,ln.v,ln.inst);
+   if(ln.orn&&Math.random()<.3&&L.mi<n-1)musPluck(g,ln.sc[L.mi+1],t+dt*.45,ln.v*.6,ln.inst)}
+  if(M.per)M.per.forEach((pt,j)=>{const ch2=pt&&pt[s%pt.length];if(ch2&&ch2!=='.'){const fn=PERC[(M.perk||['taiko','taiko'])[j]]||PERC.taiko;fn(g,t,ch2==='x')}});
+  if(M.heart&&s%(sub*2)===0){musThump(g,t,70,.14);musThump(g,t+.22,62,.09)}
+  if(M.bass==='walk'&&s%sub===0){const b=[0,7,12,7][(s/sub)%4];musPluck(g,ch[0]-12+b,t,.06,'pluck')}
+  L.t+=dt;L.step++}
 }
 function musEnd(L,fade){if(!L)return;L.stop=true;clearTimeout(L.tm);const c=MUS.c,t=c.currentTime;L.g.gain.cancelScheduledValues(t);L.g.gain.setTargetAtTime(0,t,fade||1);setTimeout(()=>{L.src.forEach(x=>{try{x.stop()}catch(e){}});L.g.disconnect()},(fade||1)*6000)}
 function musMood(name){if(!musCtx())return;if(MUS.cur&&MUS.cur.name===name&&!MUS.cur.stop)return;musEnd(MUS.cur,1.4);MUS.cur=musLayer(name)}
@@ -2199,8 +2275,9 @@ cine.addEventListener('click',e=>{
  else if(d.c==='others'){cineExit(true);closeStory()}
  else if(d.c==='close'){cineExit(true);if(S.mode==='story')toggleMode('story')}
 });
+cine.addEventListener('input',e=>{const t=e.target;if(t.matches&&t.matches('[data-musv]')){musSetVol(+t.value);const o=t.nextElementSibling;if(o)o.textContent=t.value+'%';if(S.mus===false&&+t.value>0){S.mus=true;save();if(CIN.play){const st=storyStep();musMood(musFor(st,cineList(st)[CIN.k]))}cineBar()}}});
 cine.addEventListener('change',e=>{const t=e.target;if(t.matches&&t.matches('[data-ttsv]')){S.ttsVoice=t.value;save();pickVoice();if(CIN.play){cineHush();cineSay()}else ttsSample()}});
-window.__atlas={ST,CIN,cineList,storyStep,Q,DG,MUS,MOODS,musMood,musStop,musClose,get byId(){return byId},xy:p=>pr(p),get key(){return B.key},cam:(a,b,k)=>camTo(a,b,k),S,qclick:id=>quizClick(byId[id])}; // para testes automáticos
+window.__atlas={ST,CIN,cineList,storyStep,Q,DG,MUS,MOODS,musMood,musStop,musClose,musWire,musLayer,musSched,get byId(){return byId},xy:p=>pr(p),get key(){return B.key},cam:(a,b,k)=>camTo(a,b,k),S,qclick:id=>quizClick(byId[id])}; // para testes automáticos
 const plain=t=>esc(t).replace(/_(.+?)_/g,'<i>$1</i>').replace(/\[\[(.+?)\|(.+?)\]\]/g,'$1');
 const IC_QZ='<svg class="i" viewBox="0 0 24 24"><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.6-3 4.5"/><circle cx="12" cy="18" r=".6" fill="currentColor"/><circle cx="12" cy="12" r="9.5"/></svg>';
 function quizHTML(qz){
@@ -2254,7 +2331,7 @@ const IC_CHEV='<svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
  IC_GLOBE='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>',
  IC_TARGET='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>';
 // a janela inicial é um menu
-const APP_VER='63',APP_DATE='dezembro de 2026';
+const APP_VER='64',APP_DATE='dezembro de 2026';
 const IC_RULER='<svg class="i" viewBox="0 0 24 24"><path d="M3 16.5 16.5 3 21 7.5 7.5 21z"/><path d="m7 12.5 2 2M9.8 9.7l2.6 2.6M12.6 6.9l2 2"/></svg>',
  IC_BR='<svg class="i" viewBox="0 0 24 24"><path d="M4 9.5 9 4l6 1.5 5 4.5-2 6-6.5 4.5L6 17z"/><path d="M9 4.2 11 11l-5 6M11 11l7.8-1M11 11l1.5 9.4"/></svg>',
  IC_PAL='<svg class="i" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.1" fill="currentColor"/><circle cx="10" cy="7.5" r="1.1" fill="currentColor"/><circle cx="14.6" cy="7.5" r="1.1" fill="currentColor"/></svg>';

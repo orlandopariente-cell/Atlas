@@ -177,6 +177,7 @@ Exemplo, antes: "Com a República, os municípios da Bahia passaram a cobrar nov
 | `v` | linhas | Veículo na ponta da seta: `nau`, `vapor`, `trem`, `tropa`, `pe`, `canoa`, `aviao`, `foguete`, `caminhao`. Use em todo deslocamento |
 | `hist` | conto, capítulo ou beat | Fronteiras de época (um ano da pasta `hist/`). No beat, vale dali em diante; `hist: 0` volta às de hoje; num beat `mw`, só durante ele. A legenda ganha um botão para alternar |
 | `lay` | conto ou capítulo | Camadas: `rios`, `relevo`, `clima` |
+| `som` | conto (lista, um por capítulo) ou capítulo | Clima da música: `calmo`, `misterio`, `tenso`, `triste`, `epico`, `mar`, `viagem`, `guerra` (marcha com caixa), `antigo` (Antiguidade, Oriente Médio, Índia: alaúde e tambor), `oriente` (China, Japão, Coreia, Mongólia: escala pentatônica), `espaco` (espaço sideral) |
 | `pin: {p, n}` | conto | Lugar principal, sempre visível com ícone de cidade. No capítulo: `nopin: 1`, `pinB`, `pinN`, `pinAt` |
 
 Os campos de mapa (`cam`, `hl`, `zones`, `lines`, `marks`) estão descritos no começo de `stories.js`.

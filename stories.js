@@ -336,7 +336,7 @@ window.STORIES = [
 },
 {
  id: 'canudos', cover: 'img/capas/canudos.jpg', thumb: 'img/capas/canudos-p.jpg', group: 'Brasil', y0: 1893,
- som: ['triste', 'viagem', 'calmo', 'tenso', 'calmo', 'tenso', 'tenso', 'epico', 'tenso', 'triste', 'triste'],
+ som: ['triste', 'viagem', 'calmo', 'tenso', 'calmo', 'tenso', 'tenso', 'epico', 'guerra', 'triste', 'triste'],
  title: 'Canudos: a cidade de Belo Monte',
  period: '1893–1897',
  place: 'Sertão da Bahia',
@@ -803,7 +803,7 @@ window.STORIES = [
 /* Guerra do Paraguai: Assunção é o lugar principal (pin). Os rios (RPY, RPN, RUY) e Humaitá (HUM) aparecem em vários capítulos com a mesma definição. */
 {
  id: 'paraguai', cover: 'img/capas/paraguai.jpg', thumb: 'img/capas/paraguai-p.jpg', group: 'Brasil', y0: 1864, scale: 'lin',
- som: ['misterio', 'calmo', 'tenso', 'tenso', 'epico', 'triste', 'epico', 'tenso', 'tenso', 'triste', 'epico', 'tenso', 'triste'],
+ som: ['misterio', 'calmo', 'tenso', 'tenso', 'guerra', 'triste', 'epico', 'guerra', 'tenso', 'triste', 'epico', 'tenso', 'triste'],
  title: 'Guerra do Paraguai',
  period: '1864–1870',
  place: 'Bacia do Prata',
@@ -1618,7 +1618,7 @@ window.STORIES = [
 /* Napoleão na Rússia: a ida (r) e a volta (s) seguem as cidades do gráfico de Minard; a volta corre um pouco ao sul da ida, como no gráfico. */
 {
  id: 'napoleao', cover: 'img/capas/napoleao.jpg', thumb: 'img/capas/napoleao-p.jpg', group: 'Mundo', y0: 1812,
- som: ['misterio', 'calmo', 'viagem', 'tenso', 'epico', 'triste', 'tenso', 'tenso', 'triste', 'calmo'],
+ som: ['misterio', 'calmo', 'guerra', 'tenso', 'epico', 'triste', 'tenso', 'tenso', 'triste', 'calmo'],
  title: 'Napoleão na Rússia',
  period: '1806–1815',
  place: 'Do rio Neman a Moscou',
@@ -2097,7 +2097,7 @@ window.STORIES = [
 /* Alexandre, o Grande: rota pelas cidades e batalhas citadas por Arriano (Anábase); a volta passa pelo Indo e pelo deserto da Gedrósia. */
 {
  id: 'alexandre', cover: 'img/capas/alexandre.jpg', thumb: 'img/capas/alexandre-p.jpg', group: 'Mundo', y0: -334,
- som: ['misterio', 'calmo', 'epico', 'epico', 'tenso', 'epico', 'triste', 'tenso', 'triste', 'triste', 'calmo'],
+ som: ['misterio', 'antigo', 'epico', 'epico', 'guerra', 'epico', 'triste', 'tenso', 'triste', 'triste', 'calmo'],
  title: 'Alexandre, o Grande',
  period: '334–323 a.C.',
  place: 'Da Grécia à Índia',
@@ -2262,7 +2262,7 @@ window.STORIES = [
 /* Pompeia: erupção do Vesúvio em 79 d.C., segundo as duas cartas de Plínio, o Jovem, a Tácito e a arqueologia de Pompeia e Herculano. */
 {
  id: 'pompeia', cover: 'img/capas/pompeia.jpg', thumb: 'img/capas/pompeia-p.jpg', group: 'Mundo', y0: 79,
- som: ['misterio', 'calmo', 'misterio', 'tenso', 'tenso', 'mar', 'triste', 'triste', 'misterio', 'calmo'],
+ som: ['misterio', 'antigo', 'misterio', 'tenso', 'tenso', 'mar', 'triste', 'triste', 'misterio', 'calmo'],
  title: 'Pompeia: a cidade que o vulcão guardou',
  period: '62–79 d.C.',
  place: 'Baía de Nápoles, Itália',
@@ -2411,7 +2411,7 @@ window.STORIES = [
 /* Mongóis: campanhas de Gêngis Khan e dos netos, segundo a História Secreta dos Mongóis, Juvaini e Rashid al-Din; datas e números das fontes medievais marcados como incertos quando é o caso. */
 {
  id: 'mongois', cover: 'img/capas/mongois.jpg', thumb: 'img/capas/mongois-p.jpg', group: 'Mundo', y0: 1206,
- som: ['misterio', 'calmo', 'epico', 'epico', 'tenso', 'triste', 'calmo', 'epico', 'tenso', 'mar', 'calmo'],
+ som: ['misterio', 'oriente', 'epico', 'epico', 'tenso', 'triste', 'oriente', 'epico', 'tenso', 'oriente', 'calmo'],
  title: 'Gêngis Khan e o império mongol',
  period: '1206–1294',
  place: 'Da Mongólia à Europa',
@@ -2722,7 +2722,7 @@ window.STORIES = [
 /* Rússia e Ucrânia: números da ONU (ACNUR e Alto Comissariado para os Direitos Humanos), da Equipe Conjunta de Investigação do MH17 e de jornais; o conto foi escrito em dezembro de 2026 e as áreas no mapa são aproximadas. */
 {
  id: 'ucrania', cover: 'img/capas/ucrania.jpg', thumb: 'img/capas/ucrania-p.jpg', group: 'Geopolítica hoje', y0: 2022,
- som: ['misterio', 'calmo', 'calmo', 'tenso', 'tenso', 'tenso', 'tenso', 'triste', 'tenso', 'calmo'],
+ som: ['misterio', 'calmo', 'calmo', 'tenso', 'tenso', 'tenso', 'guerra', 'triste', 'tenso', 'calmo'],
  title: 'Rússia e Ucrânia',
  period: '1991–2026',
  place: 'Ucrânia',
@@ -3142,7 +3142,7 @@ window.STORIES = [
 /* Aníbal: as fontes antigas são Políbio (que conversou com quem viveu a guerra) e Tito Lívio (romano, escreveu dois séculos depois); números e o caminho nos Alpes são incertos. */
 {
  id: 'anibal', cover: 'img/capas/anibal.jpg', thumb: 'img/capas/anibal-p.jpg', group: 'Mundo', y0: -218,
- som: ['epico', 'mar', 'tenso', 'viagem', 'epico', 'tenso', 'triste', 'tenso', 'epico', 'calmo'],
+ som: ['epico', 'mar', 'antigo', 'viagem', 'epico', 'guerra', 'triste', 'tenso', 'epico', 'calmo'],
  title: 'Aníbal e os elefantes nos Alpes',
  period: '218–202 a.C.',
  place: 'Da Espanha à Itália',
@@ -3283,7 +3283,7 @@ window.STORIES = [
 /* Constantinopla: as fontes principais são cronistas que viveram o cerco ou escreveram logo depois (Nicolò Barbaro, Jorge Esfrantzes, Ducas, Critobulo, Leonardo de Quios); os números variam muito entre eles. */
 {
  id: 'constantinopla', cover: 'img/capas/constantinopla.jpg', thumb: 'img/capas/constantinopla-p.jpg', group: 'Mundo', y0: 1453,
- som: ['misterio', 'calmo', 'tenso', 'tenso', 'epico', 'tenso', 'mar', 'epico', 'triste', 'calmo'],
+ som: ['misterio', 'antigo', 'tenso', 'tenso', 'epico', 'guerra', 'mar', 'epico', 'triste', 'calmo'],
  title: 'A queda de Constantinopla',
  period: '1451–1453',
  place: 'Istambul',
@@ -3424,7 +3424,7 @@ window.STORIES = [
 /* Vikings na América: as fontes escritas são duas sagas islandesas do século XIII (a dos Groenlandeses e a de Érico, o Vermelho), que divergem; a arqueologia de L'Anse aux Meadows confirma a viagem e a data de 1021 (Kuitems et al., Nature, 2021). */
 {
  id: 'vikings', cover: 'img/capas/vikings.jpg', thumb: 'img/capas/vikings-p.jpg', group: 'Mundo', y0: 1000,
- som: ['misterio', 'tenso', 'mar', 'viagem', 'mar', 'calmo', 'tenso', 'misterio', 'triste', 'calmo'],
+ som: ['misterio', 'guerra', 'mar', 'viagem', 'mar', 'calmo', 'tenso', 'misterio', 'triste', 'calmo'],
  title: 'Vikings na América',
  period: 'c. 985–1021',
  place: 'Da Noruega à Terra Nova',
@@ -3570,7 +3570,7 @@ window.STORIES = [
 /* Tenochtitlan: as fontes são as cartas de Cortés, a crônica de Bernal Díaz del Castillo (soldado da expedição), o Códice Florentino (relatos mexicas reunidos por Bernardino de Sahagún) e o Lienzo de Tlaxcala; números de população e de mortos são estimativas muito incertas. */
 {
  id: 'tenochtitlan', cover: 'img/capas/tenochtitlan.jpg', thumb: 'img/capas/tenochtitlan-p.jpg', group: 'Mundo', y0: 1519,
- som: ['misterio', 'calmo', 'mar', 'tenso', 'misterio', 'tenso', 'triste', 'tenso', 'triste', 'calmo'],
+ som: ['misterio', 'calmo', 'mar', 'tenso', 'misterio', 'tenso', 'triste', 'guerra', 'triste', 'calmo'],
  title: 'Tenochtitlan: astecas e espanhóis',
  period: '1519–1521',
  place: 'Vale do México',
@@ -3719,7 +3719,7 @@ window.STORIES = [
 /* Pirâmides: datas do Reino Antigo são aproximadas (variam umas décadas entre os egiptólogos). Fontes: escavações de Mark Lehner e Zahi Hawass em Gizé (vila e cemitério dos trabalhadores) e os papiros de Wadi al-Jarf, publicados por Pierre Tallet. */
 {
  id: 'piramides', cover: 'img/capas/piramides.jpg', thumb: 'img/capas/piramides-p.jpg', group: 'Mundo', y0: -2560, lay: ['rios'],
- som: ['misterio', 'calmo', 'viagem', 'epico', 'misterio', 'calmo', 'mar', 'tenso', 'misterio', 'calmo'],
+ som: ['misterio', 'antigo', 'viagem', 'epico', 'misterio', 'antigo', 'mar', 'tenso', 'misterio', 'calmo'],
  title: 'Quem construiu as pirâmides',
  period: 'c. 2600–2500 a.C.',
  place: 'Gizé, Egito',
@@ -3856,7 +3856,7 @@ window.STORIES = [
 /* Dia D: números de soldados, navios e baixas são os mais citados (Beevor, Wieviorka, Exército dos EUA); as baixas alemãs e as civis são só estimativas. */
 {
  id: 'diad', cover: 'img/capas/diad.jpg', thumb: 'img/capas/diad-p.jpg', group: 'Mundo', y0: 1944,
- som: ['tenso', 'tenso', 'misterio', 'misterio', 'tenso', 'tenso', 'epico', 'triste', 'triste', 'calmo'],
+ som: ['tenso', 'tenso', 'misterio', 'misterio', 'tenso', 'guerra', 'epico', 'triste', 'triste', 'calmo'],
  title: 'O Dia D',
  period: '6 jun. 1944',
  place: 'Normandia, França',
@@ -3998,7 +3998,7 @@ window.STORIES = [
 /* Haiti: números da população de 1789, do tráfico e das mortes são estimativas dos historiadores (Geggus, Dubois). A cerimônia de Bois Caïman é contada por fontes tardias: detalhes incertos. */
 {
  id: 'haiti', cover: 'img/capas/haiti.jpg', thumb: 'img/capas/haiti-p.jpg', group: 'Mundo', y0: 1791,
- som: ['misterio', 'calmo', 'triste', 'tenso', 'epico', 'calmo', 'tenso', 'triste', 'epico', 'calmo'],
+ som: ['misterio', 'calmo', 'triste', 'tenso', 'epico', 'calmo', 'guerra', 'triste', 'epico', 'calmo'],
  title: 'Haiti: a revolta que venceu',
  period: '1791–1804',
  place: 'Saint-Domingue (Haiti)',
@@ -4142,7 +4142,7 @@ window.STORIES = [
 /* Rota da Seda: o nome é do século XIX (Richthofen, 1877). Datas da viagem de Zhang Qian e da origem da peste são aproximadas. */
 {
  id: 'seda', cover: 'img/capas/seda.jpg', thumb: 'img/capas/seda-p.jpg', group: 'Mundo', y0: -130,
- som: ['viagem', 'calmo', 'viagem', 'misterio', 'viagem', 'calmo', 'misterio', 'epico', 'triste', 'calmo'],
+ som: ['viagem', 'oriente', 'viagem', 'misterio', 'viagem', 'antigo', 'misterio', 'epico', 'triste', 'calmo'],
  title: 'A Rota da Seda',
  period: 'séc. II a.C. a séc. XV',
  place: 'Da China ao Mediterrâneo',
@@ -4282,7 +4282,7 @@ window.STORIES = [
 /* Israel e Palestina: conto de geopolítica atual, conferido na web em dezembro de 2026 (cessar-fogo de out. 2025, reféns, governo Eisenkot). Os números de mortos em Gaza são do Ministério da Saúde local, considerados em geral confiáveis pela ONU; não separam civis de combatentes. */
 {
  id: 'israel', cover: 'img/capas/israel.jpg', thumb: 'img/capas/israel-p.jpg', group: 'Geopolítica hoje', y0: 2023,
- som: ['misterio', 'calmo', 'tenso', 'triste', 'triste', 'tenso', 'calmo', 'tenso', 'triste', 'calmo'],
+ som: ['misterio', 'antigo', 'tenso', 'triste', 'triste', 'tenso', 'calmo', 'tenso', 'triste', 'calmo'],
  title: 'Israel e Palestina',
  period: '1917–hoje',
  place: 'Terra Santa',
@@ -4426,7 +4426,7 @@ window.STORIES = [
 /* China e Taiwan: conto de geopolítica atual, conferido na web em dezembro de 2026 (cúpula Trump–Xi de maio de 2026, eleições locais de 28 nov. 2026, manobras chinesas). Números de vítimas do 28 de fevereiro e do Terror Branco são estimativas e vêm marcados como tais. */
 {
  id: 'taiwan', cover: 'img/capas/taiwan.jpg', thumb: 'img/capas/taiwan-p.jpg', group: 'Geopolítica hoje', y0: 2024,
- som: ['misterio', 'mar', 'calmo', 'tenso', 'triste', 'tenso', 'calmo', 'epico', 'tenso', 'calmo'],
+ som: ['misterio', 'mar', 'oriente', 'tenso', 'triste', 'tenso', 'calmo', 'epico', 'tenso', 'calmo'],
  title: 'China e Taiwan',
  period: '1949–hoje',
  place: 'Estreito de Taiwan',
@@ -4573,7 +4573,7 @@ window.STORIES = [
 /* A corrida para a Lua: o globo é a Terra, então o mapa mostra de onde os foguetes partiram, onde caíram e quem acompanhou; a Lua aparece nas imagens. Artemis II (abril de 2026) conferida na web em dezembro de 2026. */
 {
  id: 'lua', cover: 'img/capas/lua.jpg', thumb: 'img/capas/lua-p.jpg', group: 'Mundo', y0: 1969,
- som: ['misterio', 'triste', 'tenso', 'epico', 'epico', 'misterio', 'triste', 'calmo', 'epico', 'calmo'],
+ som: ['espaco', 'triste', 'tenso', 'epico', 'epico', 'espaco', 'triste', 'espaco', 'epico', 'calmo'],
  title: 'A corrida para a Lua',
  period: '1942–1969',
  place: 'Baikonur e Cabo Canaveral',
@@ -5242,7 +5242,7 @@ window.STORIES = [
 /* A Primeira Guerra Mundial: números de mortos são estimativas e variam entre os autores; usamos valores arredondados e marcamos como aproximados. */
 {
  id: 'ww1', cover: 'img/capas/ww1.jpg', thumb: 'img/capas/ww1-p.jpg', group: 'Mundo', y0: 1914,
- som: ['triste', 'tenso', 'tenso', 'epico', 'triste', 'triste', 'viagem', 'tenso', 'calmo', 'calmo'],
+ som: ['triste', 'tenso', 'tenso', 'guerra', 'triste', 'triste', 'viagem', 'guerra', 'calmo', 'calmo'],
  title: 'A Primeira Guerra Mundial',
  period: '1914–1918',
  place: 'Europa',
@@ -5384,7 +5384,7 @@ window.STORIES = [
 /* A Revolução Francesa: os números de vítimas do Terror e da guerra da Vendeia são estimativas e variam muito entre os historiadores. */
 {
  id: 'revfrancesa', cover: 'img/capas/revfrancesa.jpg', thumb: 'img/capas/revfrancesa-p.jpg', group: 'Mundo', y0: 1789,
- som: ['epico', 'calmo', 'tenso', 'epico', 'viagem', 'tenso', 'triste', 'misterio', 'calmo'],
+ som: ['epico', 'calmo', 'tenso', 'epico', 'viagem', 'guerra', 'triste', 'misterio', 'calmo'],
  title: 'A Revolução Francesa',
  period: '1789–1799',
  place: 'Paris',
@@ -5514,7 +5514,7 @@ window.STORIES = [
 /* Gilgamesh: se o rei existiu é incerto (só aparece em listas e poemas posteriores). A epopeia é contada aqui como história, e não como fato; os lugares das aventuras são os que os próprios textos indicam, alguns só aproximados. */
 {
  id: 'gilgamesh', cover: 'img/capas/gilgamesh.jpg', thumb: 'img/capas/gilgamesh-p.jpg', group: 'Mundo', y0: -2700, lay: ['rios'],
- som: ['misterio', 'calmo', 'calmo', 'epico', 'triste', 'mar', 'misterio', 'calmo'],
+ som: ['misterio', 'antigo', 'calmo', 'epico', 'triste', 'mar', 'misterio', 'calmo'],
  title: 'Gilgamesh e as primeiras cidades',
  period: 'c. 3200–1200 a.C.',
  place: 'Mesopotâmia (Iraque)',
@@ -5631,7 +5631,7 @@ window.STORIES = [
 /* Jerusalém e o exílio na Babilônia: fontes bíblicas (Reis, Jeremias, Ezequiel, Esdras, Salmos) e babilônicas (Crônica de Nabucodonosor, tabuinhas de ração, tabuinhas de Al-Yahudu). Datas como a da destruição do Templo (587 ou 586 a.C.) são discutidas; números de deportados, incertos. */
 {
  id: 'babilonia', cover: 'img/capas/babilonia.jpg', thumb: 'img/capas/babilonia-p.jpg', group: 'Mundo', y0: -587, lay: ['rios'],
- som: ['misterio', 'tenso', 'tenso', 'triste', 'calmo', 'epico', 'calmo'],
+ som: ['misterio', 'antigo', 'tenso', 'triste', 'calmo', 'epico', 'calmo'],
  title: 'Jerusalém e o exílio na Babilônia',
  period: '597–538 a.C.',
  place: 'De Jerusalém à Babilônia',
@@ -5735,7 +5735,7 @@ window.STORIES = [
 /* A Biblioteca de Alexandria: quase tudo o que se sabe vem de autores antigos posteriores (Estrabão, Sêneca, Plutarco, Galeno, Ateneu, Amiano Marcelino) e muitos números são incertos. A história do califa Omar mandando queimar os livros só aparece por escrito no século 13 e é considerada lenda. */
 {
  id: 'alexandria', cover: 'img/capas/alexandria.jpg', thumb: 'img/capas/alexandria-p.jpg', group: 'Mundo', y0: -290,
- som: ['misterio', 'epico', 'calmo', 'calmo', 'triste', 'tenso', 'triste', 'calmo'],
+ som: ['misterio', 'epico', 'antigo', 'calmo', 'triste', 'tenso', 'triste', 'calmo'],
  title: 'A Biblioteca de Alexandria',
  period: 'séc. III a.C. – séc. IV',
  place: 'Alexandria, Egito',
@@ -5849,7 +5849,7 @@ window.STORIES = [
 /* As duas Coreias: números de mortos e de refugiados são estimativas e variam muito entre as fontes. Eventos recentes contados até meados de 2025. */
 {
  id: 'coreias', cover: 'img/capas/coreias.jpg', thumb: 'img/capas/coreias-p.jpg', group: 'Geopolítica hoje', y0: 1953,
- som: ['tenso', 'misterio', 'tenso', 'epico', 'triste', 'calmo', 'misterio', 'tenso'],
+ som: ['tenso', 'misterio', 'guerra', 'epico', 'triste', 'calmo', 'misterio', 'tenso'],
  title: 'As duas Coreias',
  period: '1945–hoje',
  place: 'Península da Coreia',
@@ -6069,7 +6069,7 @@ window.STORIES = [
 /* A partilha da Índia: os números de mortos (de 200 mil a 2 milhões) e de deslocados (de 10 a 20 milhões) são estimativas muito discutidas. A Linha Radcliffe no mapa é aproximada. Eventos recentes até meados de 2025. */
 {
  id: 'india', cover: 'img/capas/india.jpg', thumb: 'img/capas/india-p.jpg', group: 'Mundo', y0: 1947,
- som: ['misterio', 'calmo', 'tenso', 'tenso', 'epico', 'triste', 'triste', 'tenso'],
+ som: ['misterio', 'antigo', 'tenso', 'tenso', 'epico', 'triste', 'triste', 'tenso'],
  title: 'A partilha da Índia',
  period: '1947',
  place: 'Índia e Paquistão',
@@ -6188,7 +6188,7 @@ window.STORIES = [
 /* Revolução Farroupilha: o que aconteceu em Porongos (1844) e o destino dos lanceiros negros depois da paz são debatidos pelos historiadores; a autenticidade da carta atribuída a Caxias é contestada. */
 {
  id: 'farroupilha', cover: 'img/capas/farroupilha.jpg', thumb: 'img/capas/farroupilha-p.jpg', group: 'Brasil', y0: 1835, lay: ['rios'],
- som: ['epico', 'calmo', 'tenso', 'epico', 'mar', 'triste', 'calmo', 'calmo'],
+ som: ['epico', 'calmo', 'guerra', 'epico', 'mar', 'triste', 'calmo', 'calmo'],
  title: 'Revolução Farroupilha',
  period: '1835–1845',
  place: 'Rio Grande do Sul',
@@ -6627,7 +6627,7 @@ window.STORIES = [
 /* O mar do Sul da China: o traçado da linha de nove traços no mapa é aproximado. Números de mortos em 1974 e 1988 segundo fontes vietnamitas e chinesas, que variam. A área aterrada (cerca de 1.200 hectares) é a estimativa do Departamento de Defesa dos EUA (2015) e da AMTI/CSIS. */
 {
  id: 'marsul', cover: 'img/capas/marsul.jpg', thumb: 'img/capas/marsul-p.jpg', group: 'Geopolítica hoje', y0: 2016,
- som: ['mar', 'misterio', 'tenso', 'tenso', 'epico', 'triste', 'tenso'],
+ som: ['mar', 'oriente', 'tenso', 'tenso', 'epico', 'triste', 'tenso'],
  title: 'O mar do Sul da China',
  period: '1947–hoje',
  place: 'Mar do Sul da China',
