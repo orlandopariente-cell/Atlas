@@ -2428,11 +2428,11 @@ window.STORIES = [
   beats: [
    { t: 'Na Mongólia, um país de uns 3,5 milhões de habitantes entre a Rússia e a China, o rosto de um homem está nas notas de dinheiro, no aeroporto da capital e em estátuas enormes: Gêngis Khan.', cam: [104, 46.5, 5], at: [106.9, 47.9], s: 'r' },
    { t: 'Ele morreu em 1227. Onde foi enterrado, ninguém sabe: o lugar foi mantido em segredo, e até hoje não foi achado.', at: [108.5, 48.5], s: 'r', img: { i: 0 } },
-   { np: 1, t: 'Em menos de 70 anos, ele e seus descendentes formaram um império de uns 24 milhões de km², quase três vezes o Brasil, da Coreia à Hungria. Foi o maior império de terras contínuas da história.', cam: [80, 45, 1.6], at: [90, 47], s: 'b', img: { off: 1 } },
+   { np: 1, t: 'Em menos de 70 anos, ele e seus descendentes formaram um império de uns 24 milhões de km², quase três vezes o Brasil, da Coreia à Hungria. Foi o maior império de terras contínuas da história.', cam: [80, 45, 1.6], hist: 1279, at: [90, 47], s: 'b', img: { off: 1 } },
    { ask: 1 }
   ],
   img: [{ f: 'img/mongois/genghis.jpg', fr: 'quadro', tl: 'Gêngis Khan', c: 'Retrato de Gêngis Khan feito na China no século XIV, décadas depois da morte dele. Ninguém sabe se ele era parecido.', a: 'Álbum de retratos dos imperadores Yuan, século XIV · Museu do Palácio Nacional, Taipé · domínio público, via Wikimedia Commons' }],
-  cam: [104, 46.5, 5], hl: ['MNG'],
+  cam: [104, 46.5, 5], hl: ['MNG'], cmp: [{ id: 'BRA', to: [56, 51], n: 'Brasil (para comparar)', b: 2 }],
   marks: [{ p: [106.9, 47.9], n: 'Ulan Bator (capital de hoje)', k: 'cap', at: 'b' }]
  },
  {
