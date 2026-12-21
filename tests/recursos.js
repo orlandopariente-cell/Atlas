@@ -71,6 +71,14 @@ const URL0=process.env.ATLAS_URL||'http://localhost:8766/index.html';
  check(l1!==l0&&Math.abs(l2-l1)>.05,'mapa desliza ao soltar ('+(l1-l0).toFixed(1)+'° arrastando, '+(l2-l1).toFixed(1)+'° depois)');
  await w(1500);const l3=await lon();await w(400);check(await lon()===l3,'e para');
 
+ // a barra de cima não se sobrepõe em janelas estreitas, com as projeções à vista
+ for(const [vw,vh] of [[1024,768],[820,700],[1280,860]]){
+  await pg.setViewportSize({width:vw,height:vh});await w(300);
+  const [a,c]=await ev(()=>['#q','#layersBtn'].map(s=>{const r=document.querySelector(s).getBoundingClientRect();return [r.left,r.right]}));
+  check(a[1]<=c[0]&&a[1]-a[0]>90&&c[1]<=vw,'barra de cima em '+vw+' px: busca '+a.map(Math.round)+', aparência '+c.map(Math.round));await snap('barra_'+vw);
+ }
+ await pg.setViewportSize({width:2560,height:1080});await w(300);
+
  // imagens
  await ev(()=>openStory('muro',2));await w(3000);
  const im=await pg.$$eval('#pc figure img',L=>L.map(x=>[x.complete&&x.naturalWidth>5,x.src.slice(0,5)]));
