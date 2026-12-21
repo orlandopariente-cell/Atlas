@@ -113,6 +113,7 @@ Depois de mudar um roteiro (`beats`), **inspecione as capturas** de todos os tre
 - **Artifact no claude.ai:**
   - também existe uma versão como artifact: slug `e591ad65-5296-42d3-b6bd-5a4c307251bc`;
   - para atualizar, use `publish_files` com `index.html`, `stories.js` e as imagens novas;
+  - o artifact aceita no máximo 512 arquivos: as miniaturas dos contos vão juntas em `img/capas/miniaturas.jpg` (`python -I build/miniaturas.py`, depois de `build/capas.py`; a posição de cada uma fica em `window.THUMBS`, no fim de `stories.js`) e os mapas de época em `hist/pacote-N.json` (`node build/hist_pacotes.js`, depois de qualquer mudança em `hist/`; a tabela fica em `HPK`). Não mande para o artifact os `img/capas/*-p.jpg` nem os `hist/<ano>.json`: ficam no repositório como fonte. O `validar.js` acusa pacote ou miniatura desatualizados;
   - antes, chame `get_artifact` para obter o `base_version`.
 
 ## Pendências
