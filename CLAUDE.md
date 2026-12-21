@@ -33,6 +33,7 @@ O dono do projeto não programa. O Claude faz o trabalho criativo e técnico; o 
 | `index.html` | O app inteiro: CSS, HTML e JS num arquivo só, com D3 v7 pelo CDN. |
 | `stories.js` | Os contos (`window.STORIES`) e os próximos contos, "Em breve" (`window.STORIES_SOON`). O comentário do topo documenta cada campo. |
 | `extras.js` | Trilhas (`window.TRILHAS`: contos em sequência, com pergunta `ask` e resposta `fim`), curiosidades do mapa (`window.CURIO`, com fonte em `src`) e personagens dos contos (`window.PESSOAS`: rosto, nome e papel). Um conto novo entra nas trilhas em que couber. |
+| `plantas.js` | Plantas de cidade para zoom de rua (`window.PLANTAS`), usadas pelos campos `pl` e `pts` (`drawPlanta`, `drawPts`; `KMAX` libera o zoom). Hoje: o Soho de 1854, com as 578 mortes do mapa de John Snow, e a linha do Tâmisa (OpenStreetMap, ODbL). Gerado por `python -I build/planta_soho.py <tamisa.xml>`, com os dados de `build/planta/`. Carrega antes de `stories.js`. |
 | `GUIA-DOS-CONTOS.md` | Método de escrita, lista de verificação e resumo técnico dos campos. |
 | `countries*.json`, `states.json`, `flags*` | Dados do mapa e das bandeiras, gerados pelos scripts em `build/`. As bandeiras grandes (40 px ou mais) saem de `flagsg.png` (`python build/flags_atlas.py`, a partir de `flags/`): o artifact aceita no máximo 512 arquivos, por isso a pasta `flags/` não vai para ele. A geometria dos estados vem do Natural Earth 50m (`node build/states_ne.js <ne_50m_admin_1_states_provinces.geojson>`), com o mesmo litoral de `countries50.json` (foz do Amazonas, Marajó). |
 | `countries10.json` | Contorno mais detalhado (Natural Earth 10m) de alguns países, usado só com zoom alto (`G10K`), para closes como a baía de Nápoles. Gerado por `python build/countries10.py <ne_10m_admin_0_countries.geojson> countries10.json`; a lista de países fica em `PAISES`. |
@@ -68,7 +69,7 @@ O dono do projeto não programa. O Claude faz o trabalho criativo e técnico; o 
   - **Quiz** com repetição espaçada (o progresso fica em `SRS`, salvo à parte no `localStorage` como `atlas-srs`);
   - a largura da janela vem de `pwFor()`: maior nos contos e, em telas largas (ultrawide), nos modos `hist`, `time` e `geo`;
   - as janelas ficam em `#wins`: a principal (`#panel`) e a do bloco (`#bwin`, embaixo). Sem posição livre (`S.pf`), viram uma coluna à esquerda (`placePanel`); o mapa ocupa o resto (`CX` desloca o centro);
-  - o menu tem capa com logo e título, o "?" de ajuda (no hover), Aprender (Contos, Demonstração, Quiz), Ferramentas (Medir, Estados brasileiros, Aparência) e o rodapé com a versão (`APP_VER`: aumente a cada entrega, junto com o `?v=` de `stories.js` no `<script>`, para o navegador não usar a cópia velha dos contos; o `validar.js` confere);
+  - o menu tem capa com logo e título, o "?" de ajuda (no hover), Aprender (Contos, Demonstração, Quiz), Ferramentas (Medir, Estados brasileiros, Aparência) e o rodapé com a versão (`APP_VER`: aumente a cada entrega, junto com o `?v=` de `stories.js`, `extras.js` e `plantas.js` nos `<script>`, para o navegador não usar a cópia velha dos contos; o `validar.js` confere);
   - a janela solta (`S.pf`) também fica à esquerda;
   - quiz: primeiro as opções (pergunta, região, dificuldade `QDIFF`: Treino, Fácil 10, Médio 5, Difícil 3, Hardcore 1 erro) e o botão "Iniciar" (`Q.started`); depois o jogo, num cartão destacado (`.qarena`), com o aviso da pergunta sobre o mapa (`#qpill`) e o fim de jogo (`Q.over`; recordes em `S.qtop`). Durante o jogo, passar o mouse não mostra nomes;
   - demonstração da distorção: `DEMO` (passos), `demoGo(i)`, `drawDemo` (rotas aéreas com avião e a reta do mapa).
@@ -82,6 +83,7 @@ O dono do projeto não programa. O Claude faz o trabalho criativo e técnico; o 
   - trechos `mw: 1` do roteiro são o "Enquanto isso, no mundo…": um acontecimento de outro lugar na mesma época, com `mk` (estrela no mapa).
 - **Recursos visuais dos contos:**
   - batalhas em movimento (`bat`, `drawBat`): tropas em pontos, cada ponto uns mil homens, em posições por trecho (Canas, Zama e Gaugamela são os exemplos);
+  - planta de cidade (`pl`) e um ponto por caso (`pts`): o mapa de John Snow, no conto da cólera, é o exemplo;
   - contadores (`cnt`, `cntUI`): navios, homens, dias; o número corre até o valor do trecho;
   - personagens (`PESSOAS`, `pesBeat`, `pesHTML`): o rosto aparece na janela do texto na primeira vez que o nome é citado e quando volta depois de um capítulo ausente. Os rostos saem de `python build/rostos.py -v` (tabela `R`; a folha para conferir fica em `tests/out/rostos.png`).
 - **Modo filme ("Assistir"):**
@@ -139,7 +141,7 @@ Depois de mudar um roteiro (`beats`), rode a `auditoria.js` do conto em U, D e M
 - **GitHub:** https://github.com/orlandopariente-cell/Atlas. Todos os caminhos são relativos, então o site funciona no GitHub Pages. Para ligar, vá em Settings › Pages › Branch `main`, pasta `/ (root)`; o endereço fica https://orlandopariente-cell.github.io/Atlas/.
 - **Artifact no claude.ai:**
   - também existe uma versão como artifact: slug `e591ad65-5296-42d3-b6bd-5a4c307251bc`;
-  - o artifact aceita no máximo 512 arquivos. Por isso ele sai de `node build/artifact.js`, que monta a pasta `dist/` (fora do git) com as imagens de cada pasta juntas em `img/<pasta>.json` (base64) e avisa o app por `window.IMG_PACOTES`; no GitHub as imagens continuam soltas. Hoje são 121 arquivos (o pacote `img/rostos.json` junta os personagens), e um conto novo soma 2 (capa e pacote);
+  - o artifact aceita no máximo 512 arquivos. Por isso ele sai de `node build/artifact.js`, que monta a pasta `dist/` (fora do git) com as imagens de cada pasta juntas em `img/<pasta>.json` (base64) e avisa o app por `window.IMG_PACOTES`; no GitHub as imagens continuam soltas. Hoje são 124 arquivos (o pacote `img/rostos.json` junta os personagens), e um conto novo soma 2 (capa e pacote);
   - no app, todo `<img>` de conto passa por `imA(arquivo)`, que usa o arquivo solto ou o pacote (`imLoad`, URLs `blob:`). Não escreva `src` direto;
   - para atualizar: gere as miniaturas se mudou capa (`python -I build/miniaturas.py`, depois de `build/capas.py`; posições em `window.THUMBS`) e os pacotes se mudou `hist/` (`node build/hist_pacotes.js`; tabela `HPK`); rode `node build/artifact.js`; teste com `ATLAS_URL=http://localhost:8765/dist/index.html node tests/recursos.js`; chame `get_artifact` (para o `base_version`) e `list_files`; mande de `dist/` com `publish_files` só o que mudou (o `sha256` da lista ajuda; no máximo 64 MB por chamada).
 

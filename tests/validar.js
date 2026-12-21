@@ -5,7 +5,7 @@
 // Sai com código 1 se houver erro; avisos não contam como erro.
 const fs = require('fs'), path = require('path');
 const R = path.join(__dirname, '..'), rd = f => fs.readFileSync(path.join(R, f), 'utf8');
-global.window = {}; eval(rd('stories.js'));
+global.window = {}; eval(rd('plantas.js')); eval(rd('stories.js'));
 const html = rd('index.html');
 
 // o que o app aceita, lido do próprio index.html para não ficar desatualizado
@@ -28,6 +28,7 @@ const HIST = new Set(fs.readdirSync(path.join(R, 'hist')).filter(f => f.endsWith
   for (const y of HYl) { const i = HPK[y]; if (i == null || !fs.existsSync(path.join(R, 'hist', `pacote-${i}.json`))) { console.log(`ERRO  o ano ${y} não está nos pacotes de hist/: rode node build/hist_pacotes.js`); process.exitCode = 1; break }
    else if (fs.statSync(path.join(R, 'hist', y + '.json')).mtimeMs > fs.statSync(path.join(R, 'hist', `pacote-${i}.json`)).mtimeMs + 1000) { console.log(`ERRO  hist/${y}.json mudou depois do pacote: rode node build/hist_pacotes.js`); process.exitCode = 1; break } }
   const T = (rd('stories.js').match(/window\.THUMBS = (\{.*\});/) || [])[1]; if (T) for (const f of JSON.parse(T).i) if (!fs.existsSync(path.join(R, f))) { console.log(`ERRO  miniatura ${f} sumiu: rode python -I build/miniaturas.py`); process.exitCode = 1 } }
+for (const f of ['plantas', 'extras']) if (!html.includes(`${f}.js?v=${(html.match(/APP_VER='(\w+)'/) || [])[1]}"`)) { console.log(`ERRO  ${f}.js?v= diferente de APP_VER`); process.exitCode = 1 }
 { const v = (html.match(/stories\.js\?v=(\w+)/) || [])[1], av = (html.match(/APP_VER='(\w+)'/) || [])[1];
  if (v !== av) { console.log(`ERRO  index.html carrega stories.js?v=${v}, mas APP_VER é ${av}: mude os dois juntos.`); process.exitCode = 1 } }
 for (const m of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) try { new Function(m[1]) } catch (e) { console.log('ERRO  sintaxe no index.html: ' + e.message + ' (node --check mostra a linha)'); process.exitCode = 1 }

@@ -5,7 +5,7 @@
 // Uso: node tests/auditoria.js [U|D|M] [conto...]   (sem conto: todos, em 4 abas ao mesmo tempo)
 const {chromium,open,OUT}=require('./_base');const fs=require('fs');
 const a=process.argv.slice(2),dev=/^[UDM]$/.test(a[0])?a.shift():'U';
-global.window={};require('../stories.js');const ids=a.length?a:window.STORIES.map(s=>s.id);
+global.window={};require('../plantas.js');require('../stories.js');const ids=a.length?a:window.STORIES.map(s=>s.id);
 (async()=>{const b=await chromium.launch(),R=[],fila=ids.slice();let beats=0;const errs=[];
  const trab=async()=>{const pg=await open(b,{wide:dev==='U',mobile:dev==='M'});await pg.emulateMedia({reducedMotion:'reduce'});// só as posições importam: sem pintar o mapa, a auditoria fica várias vezes mais rápida
   await pg.addInitScript(()=>{const P=CanvasRenderingContext2D.prototype;for(const k of ['fill','stroke','fillRect','strokeRect','fillText','strokeText','drawImage'])P[k]=()=>{}});

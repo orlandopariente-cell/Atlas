@@ -15,9 +15,11 @@
    Nos elementos (hl, zones, lines, marks): b = beat em que aparece, out = beat em que sai, c: 1 = só no modo filme.
    hl aceita {id, k: 's'|'r'|'o'} (cor de Portugal, Castela ou outros); zones aceitam k (cor) e ol: 0 (sem contorno); img aceita fr (moldura: quadro para pinturas | foto para fotos, objetos e esculturas | doc para papel: gravura, desenho, jornal, cartaz | mapa | figurinha para bandeiras e selos) e tl (título curto).
    zones com k: 'w' são água (cor do mar do estilo, sem contorno): para lagos que não existem mais, como o de Texcoco.
-   lines aceitam v: veículo que acompanha a ponta da seta: 'nau' | 'vapor' | 'trem' | 'tropa' | 'pe' | 'canoa' | 'aviao' | 'foguete' | 'caminhao'.
+   lines aceitam v: veículo que acompanha a ponta da seta: 'nau' | 'vapor' | 'trem' | 'tropa' | 'pe' | 'canoa' | 'aviao' | 'foguete' | 'caminhao' | 'carroca'; e lw: largura em pixels (rio largo visto de perto, na cor do mar).
    dec (no capítulo): "O que você faria?", {b: trecho antes do qual o filme para, t: título, quem: quem decide e quando, c: a situação, o: [{t: opção, r: o que estava em jogo}], a: índice do que foi feito, w: o que aconteceu, f: fonte}.
      Só para decisões de verdade, com opções que as fontes registram. A situação (c) não pode contar o que veio depois.
+   pl (no capítulo): {d: 'soho', w: largura da rua em metros, b, out} desenha a planta de uma cidade (dados em plantas.js) e libera o zoom de rua (cam de 25000 a 60000).
+   pts (no capítulo): [{d: 'soho', k: cor, b, out}] um ponto para cada caso da planta (no Soho, cada morte do mapa de John Snow); surgem do centro para fora, e a ordem não é a das datas.
    bat (no capítulo): batalha em movimento, tropas em pontos sobre o terreno, em escala real; os campos estão em drawBat, no index.html. Use cam com zoom de 1000 a 1900.
    cnt (no capítulo): contadores no alto do filme, [{n: nome, max: o total do conto, v: [[trecho, valor], ...]}]; só números que o texto ou a fonte dão.
    lado: 1 (num trecho com mapa de época): em telas largas, mostra a época e hoje lado a lado.
@@ -80,6 +82,14 @@ const SHX = [[-37.15, -54.135], [-37.08, -54.105], [-36.98, -54.115], [-36.9, -5
 const suave = (P, n = 3) => { for (; n--;) P = P.flatMap((a, i) => { const b = P[(i + 1) % P.length]; return [[a[0] * .75 + b[0] * .25, a[1] * .75 + b[1] * .25], [a[0] * .25 + b[0] * .75, a[1] * .25 + b[1] * .75]] }); return P };
 const SHICE = (b, o = {}) => ({ poly: suave([[-59, -62.7], [-55, -62.3], [-52.5, -61.6], [-47, -62.1], [-43, -61.7], [-37, -62.9], [-31, -62.6], [-24, -64.6], [-19, -64.4], [-12, -68.5], [-13, -71.5], [-20, -73.5], [-28, -76], [-36, -78], [-50, -77.6], [-61.2, -75], [-61.8, -72.5], [-63, -70], [-65.6, -68.4], [-65.4, -66.8], [-62.6, -65.4], [-60.5, -64.4]]), cor: 'rgba(255,255,255,.5)', ol: 0, n: 'Mar congelado', lab: [-30, -69.5], b, ...o });
 const SHEL = { p: [-54.9, -61.1], n: 'Ilha Elefante', k: 'star', at: 'l' };
+
+// A cólera em Londres: o Tâmisa (OpenStreetMap, em plantas.js) e lugares do Soho medidos no mapa de John Snow
+const TAM = (window.PLANTAS || {}).tamisa || [], BOMBA = [-.13667, 51.51334];
+const CTAM = { k: 'w', lw: 9, n: 'Rio Tâmisa', at: .57, arrow: false, p: TAM };
+const CBOM = (o = {}) => ({ p: BOMBA, n: 'Bomba de Broad Street', k: 'star', at: 'r', ...o });
+const CSOHO = { d: 'soho', w: 10 };
+// as outras bombas do bairro, no mapa de Snow
+const CBOMS = b => [[-.13959, 51.51388], [-.13967, 51.51491], [-.13163, 51.51235], [-.13359, 51.51214], [-.13592, 51.51154], [-.13396, 51.51002], [-.1382, 51.5113]].map((p, i) => ({ p, n: i === 4 ? 'Outra bomba' : '', k: 'town', at: 'b', b }));
 
 const PLVE = [[14.083, 40.785], [14.16, 40.775], [14.25, 40.79], [14.31, 40.79], [14.33, 40.775], [14.37, 40.745], [14.42, 40.72], [14.455, 40.706], [14.472, 40.703]];
 // Muro de Berlim: contorno aproximado de Berlim Ocidental (o muro tinha 155 km), no sentido horário a partir de Frohnau
@@ -7161,6 +7171,150 @@ window.STORIES = [
    { q: 'Por que o resgate só funcionou na quarta tentativa?', o: ['Porque os três primeiros navios se perderam', 'Porque os homens tinham mudado de ilha', 'Porque o mar em volta da ilha estava congelado, e só em agosto o vento abriu uma passagem'], a: 2, e: 'Os quatro navios sabiam para onde ir. O problema era o gelo, que abriu por pouco tempo no fim de agosto.' }
   ] }
  ]
+},
+{
+ id: 'colera', cover: 'img/capas/colera.jpg', thumb: 'img/capas/colera-p.jpg', group: 'Ciência', y0: 1854,
+ som: ['misterio', 'tenso', 'triste', 'misterio', 'misterio', 'misterio', 'tenso', 'epico', 'misterio', 'triste', 'calmo'],
+ title: 'O mapa que achou a cólera', period: '1854', place: 'Londres, Inglaterra',
+ lead: 'Em dez dias, mais de 500 pessoas morrem em volta de uma mesma rua de Londres. Os especialistas culpam o ar. Um médico conta os mortos, casa por casa, e passa a desconfiar da água.',
+ ask: 'Como um médico descobriu de onde vinha a cólera quase trinta anos antes de a ciência reconhecer o micróbio?',
+ legend: { r: 'Caminho da água ou da doença', s: 'Canos de esgoto novos' },
+ sources: 'John Snow, _On the Mode of Communication of Cholera_, 2ª edição (1855); Henry Whitehead, relatório ao Comitê de Investigação da Cólera (1855), no arquivo John Snow da Universidade Estadual de Michigan; Museu de Londres; Organização Mundial da Saúde, _Weekly Epidemiological Record_ (2026). As ruas e as mortes no mapa vêm do mapa de Snow, digitalizado por Rusty Dodson e Waldo Tobler (1992) e encaixado no mapa de hoje com os pontos de Robin Wilson (2011). Rio Tâmisa: OpenStreetMap.',
+ steps: [
+ { kind: 'intro', y: '3 de setembro de 1854', t: 'A água parecia limpa',
+  cam: [-.1364, 51.5131, 36000], pl: CSOHO, nopin: 1,
+  marks: [CBOM()],
+  img: [{ f: 'img/colera/bomba.jpg', fr: 'foto', tl: 'A bomba, hoje', c: 'Uma cópia da bomba, sem a alavanca, fica na mesma rua, que agora se chama Broadwick Street. O bar ao lado se chama John Snow.', a: 'Whispyhistory, 2023 · CC BY-SA 4.0, via Wikimedia Commons' }],
+  beats: [
+   { t: 'Londres, noite de 3 de setembro de 1854. Numa rua do bairro do Soho, um médico recolhe água de uma bomba pública e examina. Ele procura alguma sujeira. Quase não acha.', at: BOMBA, s: 'l', img: { i: 0, s: 'r' } },
+   { t: 'Em volta dele, o bairro está se esvaziando. A cólera chegou três noites antes. Em dez dias, vai matar mais de 500 pessoas, quase todas a menos de 230 metros daquela bomba.', at: BOMBA, s: 'r' },
+   { np: 1, t: 'Os especialistas dizem que a doença vem do ar. O médico, John Snow, desconfia da água. Mas a água parece limpa, e ele não tem como mostrar o que há nela.', at: BOMBA, s: 'l' },
+   { ask: 1 }
+  ] },
+ { tt: [1831.8, 1849.9], y: '1831–1849', t: 'Beber o próprio esgoto',
+  cam: [40, 38, 1.7],
+  lines: [{ k: 'r', n: 'A cólera chega à Europa', at: .5, b: 0, out: 1, p: [[88.4, 22.6], [77.2, 28.6], [69, 34], [60, 37], [51.4, 36], [48, 46.3], [37.6, 55.75], [30.3, 59.9], [21, 52.2], [10, 53.55], [-1.38, 54.9], [-.13, 51.5]] }, { ...CTAM, b: 2 }],
+  marks: [{ p: [88.4, 22.6], n: 'Bengala', at: 'b', b: 0, out: 1 }, { p: [-.13, 51.51], n: 'Londres', k: 'cap', at: 't', b: 0 }],
+  img: [{ f: 'img/colera/monstro2.jpg', fr: 'doc', tl: '“Sopa de monstros”', c: 'Nesta gravura cômica, uma mulher vê num microscópio o que havia na água do Tâmisa e deixa cair a xícara. É de 1828, antes de a cólera chegar.', a: 'William Heath, 1828 · domínio público, via Wikimedia Commons' }, { f: 'img/colera/rei.jpg', fr: 'doc', tl: 'A corte do Rei Cólera', c: 'Um beco lotado de Londres, com lixo na rua, numa charge da revista _Punch_. O título trata a cólera como um rei, e o beco como o seu palácio.', a: 'John Leech, _Punch_, 1852 · Wellcome Collection · CC BY 4.0, via Wikimedia Commons' }],
+  box: { t: 'O que a cólera faz', p: 'A cólera ataca o intestino. A pessoa perde tanta água, por diarreia e vômito, que o sangue engrossa. Sem tratamento, pode morrer em poucas horas. Com água, sal e açúcar na medida certa, quase todos se salvam, mas em 1854 os médicos não sabiam disso.' },
+  beats: [
+   { t: 'A cólera era antiga na região de Bengala, entre a Índia e Bangladesh de hoje. No século XIX, ela viajou com comerciantes, soldados e navios. Chegou à Inglaterra em 1831.', cam: [40, 38, 1.7], at: [51.4, 36], s: 'r' },
+   { box: 1, at: [77, 20], s: 'b' },
+   { np: 1, t: 'Londres era a maior cidade do mundo, com cerca de 2,4 milhões de pessoas. O esgoto ia para fossas embaixo das casas ou direto para o rio Tâmisa. E várias empresas tiravam do Tâmisa a água que vendiam para beber.', cam: [-.13, 51.49, 620], at: [-.02, 51.49], s: 'b', img: { i: 0, s: 'r' } },
+   { t: 'Só na epidemia de 1848 e 1849, mais de 14 mil londrinos morreram. Os médicos culpavam o [[miasma|ar ruim, com cheiro de coisa podre, que se acreditava causar doenças]]. Fazia sentido: a doença era pior nos bairros que cheiravam pior.', at: [-.13, 51.51], s: 'l', img: { i: 1, s: 'r' } },
+   { np: 1, t: 'Snow achou um furo nessa ideia. Se o veneno entrasse pelo ar, por que a doença começava no intestino, e não nos pulmões? Em 1849, ele escreveu que a cólera era engolida. Quase ninguém se convenceu.', at: [-.13, 51.51], s: 'r' }
+  ] },
+ { tt: 1854.665, y: '31 ago.–2 set. 1854', t: 'Três noites no Soho',
+  cam: [-.1364, 51.5131, 34000], pl: CSOHO,
+  marks: [CBOM({ b: 1 })],
+  cnt: [{ n: 'Mortes na região da bomba', max: 616, v: [[0, 9], [1, 12], [2, 209]] }],
+  beats: [
+   { t: 'No fim de agosto de 1854, havia alguns casos de cólera no Soho, um bairro apertado de oficinas, bares e quartos alugados. Nada fora do comum naquele verão.', at: [-.1385, 51.5122], s: 'l' },
+   { t: 'Então, na noite de 31 de agosto, tudo mudou. Snow contou 56 pessoas que adoeceram naquele dia, quase todas tarde da noite. No dia seguinte, foram mais 143.', at: BOMBA, s: 'r' },
+   { np: 1, t: 'Muitos morriam em poucas horas. No fim do segundo dia de setembro, já eram mais de 200 mortos em poucos quarteirões. Snow escreveu que nem a peste devia ter matado tanta gente, tão depressa, num lugar tão pequeno.', at: BOMBA, s: 'l' },
+   { t: 'Quem podia, fugiu. Em menos de seis dias, três de cada quatro moradores das ruas mais atingidas tinham ido embora. Ficaram lojas fechadas e carros fúnebres na rua. Snow morava ali perto. Ele foi na direção contrária: para dentro do bairro.', at: BOMBA, s: 'r' }
+  ] },
+ { tt: 1854.68, y: '3–7 set. 1854', t: '83 nomes numa lista',
+  cam: [-.1364, 51.5129, 29000], pl: CSOHO,
+  marks: [CBOM(), ...CBOMS(2)],
+  cnt: [{ n: 'Mortes na região da bomba', max: 616, v: [[0, 285], [4, 470]] }],
+  img: [{ f: 'img/colera/snow.jpg', fr: 'foto', tl: 'John Snow', c: 'Snow era filho de um trabalhador de York. Ficou famoso por outro motivo: foi ele quem deu clorofórmio à rainha Vitória, para aliviar a dor de um parto, em 1853.', a: 'Autotipia de 1856, publicada em 1887 · domínio público, via Wikimedia Commons' }],
+  beats: [
+   { t: 'O exame da água não provava nada. Então Snow mudou de método: em vez de olhar para a água, foi olhar para os mortos. Pediu ao cartório a lista de quem tinha morrido de cólera ali. Eram 83 nomes em três dias.', at: BOMBA, s: 'l', img: { i: 0, s: 'r' } },
+   { t: 'Ele foi de porta em porta com uma pergunta: de onde vinha a água que essa pessoa bebia? Quase todas as casas da lista ficavam perto da bomba de Broad Street.', at: BOMBA, s: 'r' },
+   { np: 1, t: 'Dez não ficavam. Essas famílias moravam mais perto de outras bombas. Uma teoria errada costuma quebrar em casos assim. Snow foi perguntar.', at: [-.13592, 51.51154], s: 'r' },
+   { t: 'Cinco famílias mandavam buscar água em Broad Street, porque gostavam mais dela. Em outras três, quem morreu foi uma criança que ia à escola perto da bomba.', at: [-.13592, 51.51154], s: 'r' },
+   { np: 1, t: 'No total, 61 dos mortos bebiam daquela água, às vezes ou sempre. Só seis, com certeza, não bebiam. Os casos estranhos não derrubaram a ideia. Eles a deixaram mais forte.', at: BOMBA, s: 'l' }
+  ] },
+ { tt: 1854.69, y: 'set. 1854', t: 'Quem não morreu também conta',
+  cam: [-.1353, 51.5130, 34000], pl: CSOHO, pts: [{ d: 'soho', b: 0 }],
+  marks: [CBOM({ at: 'b' }), { p: [-.13764, 51.51418], n: 'Asilo de pobres', k: 'town', at: 't', b: 1 }, { p: [-.13557, 51.51333], n: 'Cervejaria', k: 'town', at: 'r', b: 2 }, { p: [-.13677, 51.51308], n: 'Fábrica: 18 mortos', k: 'town', at: 'l', b: 3 }],
+  img: [{ f: 'img/colera/mapa.jpg', fr: 'mapa', tl: 'O mapa de John Snow', c: 'Cada barra preta é uma morte, desenhada em frente à casa da pessoa. As barras se empilham em volta da bomba de Broad Street, no centro.', a: 'John Snow, 1854, impresso por C. F. Cheffins · domínio público, via Wikimedia Commons' }],
+  beats: [
+   { t: 'Meses depois, Snow pôs as mortes num mapa, uma barra para cada uma. É o mapa que você vê aqui, com um ponto no lugar de cada barra. Elas se amontoam em volta da bomba e rareiam onde outra bomba fica mais perto.', at: [-.1322, 51.5124], s: 'r', img: { i: 0, s: 'l' } },
+   { np: 1, t: 'O mapa também mostra buracos. No asilo de pobres, cercado de mortes por três lados, viviam 535 pessoas. Morreram cinco. Se o problema fosse o ar, dizia Snow, teriam sido mais de cem. O asilo tinha um poço próprio.', at: [-.13764, 51.51418], s: 'l' },
+   { t: 'Na cervejaria, quase ao lado da bomba, trabalhavam mais de 70 homens. Nenhum morreu. Eles tinham outro poço e recebiam cerveja todo dia. O dono achava que nunca bebiam água.', at: [-.13557, 51.51333], s: 'r' },
+   { t: 'Já numa fábrica da mesma rua, havia dois tonéis com água da bomba para quem tivesse sede. Dos cerca de 200 empregados, 18 morreram. O ar era o mesmo. A água, não.', at: [-.13677, 51.51308], s: 'b' }
+  ] },
+ { tt: 1854.695, y: '31 ago.–2 set. 1854', t: 'Uma garrafa em Hampstead',
+  cam: [-.15, 51.5275, 1750], pl: CSOHO,
+  lines: [{ k: 'r', v: 'carroca', n: 'A carroça diária', at: .5, b: 1, p: [[-.13667, 51.5135], [-.1435, 51.518], [-.153, 51.523], [-.168, 51.5325], [-.179, 51.5415], [-.191, 51.5495]] }, { k: 'd', arrow: false, n: 'Volta para casa', at: .5, b: 3, p: [[-.191, 51.5495], [-.15, 51.549], [-.103, 51.541]] }],
+  marks: [CBOM({ at: 'b' }), { p: [-.191, 51.55], n: 'Casa da viúva', k: 'star', at: 'l', b: 0 }, { p: [-.103, 51.541], n: 'Islington', at: 'r', b: 3 }],
+  beats: [
+   { t: 'O caso que mais convenceu Snow estava longe dali. No registro de mortes havia uma viúva de 59 anos, moradora de Hampstead, a uns 5 km da bomba. Ali não havia cólera, e ela não ia ao Soho fazia meses.', at: [-.191, 51.55], s: 'r' },
+   { t: 'O filho dela explicou. A família tinha uma fábrica em Broad Street, a mesma dos tonéis. A viúva sentia falta do gosto daquela água. Por isso uma carroça, que fazia o trajeto todo dia, levava uma garrafa grande para ela.', at: [-.168, 51.5325], s: 'l' },
+   { np: 1, t: 'A água de 31 de agosto chegou na garrafa. Ela bebeu na quinta à noite e na sexta. No sábado, morreu.', at: [-.191, 51.55], s: 'r' },
+   { t: 'Uma sobrinha, que estava de visita, bebeu também. Voltou para casa, em Islington, um lugar alto e saudável, onde não havia nenhum caso. Morreu de cólera. O ar do Soho não tinha viajado até lá. A água, sim.', at: [-.103, 51.541], s: 'b' }
+  ] },
+ { tt: 1854.7, y: '7–8 set. 1854', t: 'A alavanca',
+  cam: [-.1364, 51.5131, 36000], pl: CSOHO, pts: [{ d: 'soho' }],
+  marks: [CBOM()],
+  cnt: [{ n: 'Mortes na região da bomba', max: 616, v: [[0, 470], [1, 500], [3, 616]] }, { n: 'Pessoas que adoeceram no dia', max: 143, v: [[0, 28], [1, 12], [2, 143], [3, 12]] }],
+  dec: { b: 1, t: 'O que fazer com a bomba?', quem: 'O conselho da paróquia de St. James, noite de 7 de setembro de 1854', c: 'Quase 500 pessoas do bairro morreram em uma semana, e a doença continua. Os especialistas do governo culpam o ar ruim. Um médico chega com uma lista de nomes e diz que a culpa é da bomba de Broad Street. No vidro, a água parece limpa, e muita gente a considera a melhor da região.',
+   o: [{ t: 'Tirar a alavanca da bomba', r: 'Ninguém mais beberia dali. A rua perdia a sua água preferida por uma teoria que quase nenhum médico aceitava. Mas, se ele estivesse errado, o prejuízo era pequeno: havia outras bombas por perto.' },
+    { t: 'Esperar uma prova', r: 'Parecia prudente: ninguém tinha visto nada na água. Mas a prova podia demorar anos, e as pessoas continuariam bebendo.' },
+    { t: 'Cuidar só do ar e da sujeira', r: 'Era o que a teoria mais aceita pedia. Limpar as ruas não fazia mal, só que não mexia na água.' }],
+   a: 0, w: 'O conselho mandou tirar a alavanca, e isso foi feito no dia seguinte, 8 de setembro. Aceitar a ordem não era o mesmo que aceitar a teoria: a maioria dos médicos continuou culpando o ar.', f: 'John Snow, _On the Mode of Communication of Cholera_ (1855)' },
+  beats: [
+   { t: 'Na noite de 7 de setembro, Snow pediu para falar com o conselho que cuidava do bairro. Ele levou a lista e contou o que tinha achado nas casas.', at: BOMBA, s: 'l' },
+   { t: 'No dia seguinte, a alavanca da bomba foi retirada. Sem ela, ninguém conseguia puxar água.', at: BOMBA, s: 'r' },
+   { np: 1, t: 'Muita gente conta que a epidemia acabou ali. Não foi assim, e quem avisou foi o próprio Snow. Olhe os números: 143 pessoas adoeceram em 1º de setembro.', at: BOMBA, s: 'l' },
+   { t: 'No dia da alavanca, foram só 12. A doença já estava indo embora, em parte porque o bairro tinha fugido. Snow escreveu que era impossível saber se a água ainda fazia mal naquele dia. No fim, o bairro contou 616 mortos.', at: BOMBA, s: 'r' },
+   { mw: 1, t: 'Em 14 de setembro, soldados britânicos e franceses desembarcaram na Crimeia para lutar contra a Rússia. A cólera foi com eles. Ela já tinha matado milhares de homens nos acampamentos, antes da primeira grande batalha.', cam: [31, 44, 9], at: [33.4, 45.1], s: 'l', mk: { p: [33.4, 45.1], n: 'Desembarque na Crimeia' } }
+  ] },
+ { tt: 1854.8, y: 'jul.–dez. 1854', t: 'Uma rua, duas águas',
+  cam: [-.2, 51.448, 830],
+  zones: [{ poly: suave([[-.128, 51.498], [-.105, 51.505], [-.075, 51.503], [-.058, 51.493], [-.066, 51.473], [-.088, 51.462], [-.118, 51.460], [-.142, 51.470], [-.138, 51.484]]), cor: 'rgba(138,79,176,.28)', ol: 0, n: 'As duas empresas', lab: [-.098, 51.481], b: 0 }],
+  lines: [{ ...CTAM, at: .3 }, { k: 's', n: 'Água suja', at: .45, b: 1, p: [[-.150, 51.4835], [-.135, 51.478], [-.112, 51.478]] }, { k: 'r', n: 'Água de antes da cidade', at: .45, b: 2, p: [[-.317, 51.389], [-.26, 51.41], [-.19, 51.435], [-.112, 51.470]] }],
+  marks: [{ p: [-.150, 51.4845], n: 'Battersea', at: 'l', b: 1 }, { p: [-.318, 51.3885], n: 'Thames Ditton', k: 'star', at: 'b', b: 2 }, { p: [-.13667, 51.5133], n: 'Soho', at: 't' }],
+  cnt: [{ n: 'Mortes a cada 10 mil casas: água suja', max: 71, v: [[0, 0], [3, 71]] }, { n: 'Mortes a cada 10 mil casas: água limpa', max: 71, v: [[0, 0], [3, 5]] }],
+  beats: [
+   { t: 'Uma bomba só convencia pouca gente. Snow queria uma prova muito maior, e ela já existia, no sul de Londres. Ali, duas empresas vendiam água nas mesmas ruas. Uma casa era de uma, a casa do lado era da outra.', at: [-.098, 51.481], s: 'r' },
+   { t: 'A primeira tirava água do Tâmisa em Battersea, no meio da cidade, onde o rio já vinha com esgoto.', at: [-.150, 51.4845], s: 'b' },
+   { np: 1, t: 'A outra tinha mudado o ponto de coleta em 1852. Agora buscava água em Thames Ditton, rio acima, antes de o Tâmisa chegar a Londres.', at: [-.318, 51.3885], s: 'r' },
+   { t: 'Eram 300 mil pessoas, ricas e pobres, no mesmo ar. Quase nenhuma sabia de que água bebia. Snow e um ajudante foram às casas onde alguém tinha morrido. Nas quatro primeiras semanas, a água suja matou 71 a cada 10 mil casas. A limpa, 5.', at: [-.098, 51.481], s: 'r' },
+   { np: 1, t: 'Snow chamou aquilo de um experimento em grande escala, que ninguém tinha planejado. Comparar dois grupos iguais em tudo, menos numa coisa, é até hoje um jeito de descobrir o que causa uma doença.', at: [-.098, 51.481], s: 'r' }
+  ] },
+ { tt: 1855.26, y: '1854–1855', t: 'O padre que não acreditava',
+  cam: [-.1366, 51.5132, 60000], pl: CSOHO, pts: [{ d: 'soho' }],
+  marks: [CBOM({ at: 't' }), { p: [-.13655, 51.51324], n: 'Casa nº 40', k: 'town', at: 'r', b: 2 }],
+  beats: [
+   { t: 'Henry Whitehead, um jovem padre do bairro, conhecia muitas daquelas famílias. Quando ouviu falar da bomba, disse a um amigo que uma investigação cuidadosa ia derrubar a teoria de Snow. E foi investigar.', at: BOMBA, s: 'l' },
+   { t: 'Ele voltou às casas, algumas delas várias vezes, e anotou quem bebia e quem não bebia. De 137 pessoas que bebiam a água da bomba, 80 adoeceram. De 299 que não bebiam, adoeceram 20.', at: BOMBA, s: 'r' },
+   { np: 1, t: 'O padre mudou de ideia. Meses depois, procurando outra coisa nos registros, viu uma linha que tinha deixado passar: um bebê de cinco meses, uma menina, na casa número 40, bem ao lado da bomba. Ela tinha adoecido em 28 de agosto, três dias antes da noite em que tudo explodiu.', at: [-.13655, 51.51324], s: 'b' },
+   { t: 'A mãe contou que tinha lavado os panos em baldes e jogado parte da água numa fossa na frente da casa. Abriram o chão. O tijolo da fossa estava estragado, e o líquido passava pela terra até o poço da bomba.', at: [-.13655, 51.51324], s: 'b' },
+   { np: 1, t: 'Era o caminho que faltava. E havia um detalhe assustador: o pai da menina adoeceu em 8 de setembro, no dia em que a alavanca foi retirada. Ninguém sabe se a água teria ficado perigosa de novo.', at: [-.13655, 51.51324], s: 'b' }
+  ] },
+ { tt: [1855.5, 1866.6], y: '1855–1866', t: 'O fedor que convenceu o Parlamento',
+  cam: [-.03, 51.502, 960],
+  lines: [{ ...CTAM, at: .6 }, { k: 's', n: 'Esgoto do norte', at: .6, b: 2, p: [[-.21, 51.53], [-.13, 51.535], [-.07, 51.54], [-.02, 51.535], [.03, 51.527], [.08, 51.517]] }, { k: 's', n: 'Esgoto do sul', at: .55, b: 2, p: [[-.21, 51.462], [-.13, 51.468], [-.06, 51.476], [-.01, 51.479], [.06, 51.487], [.138, 51.508]] }],
+  marks: [{ p: [-.1246, 51.4995], n: 'Parlamento', k: 'cap', at: 'l', b: 1 }, { p: [.138, 51.509], n: 'Crossness', at: 'b', b: 2 }],
+  zones: [{ poly: suave([[-.07, 51.519], [-.055, 51.533], [-.02, 51.533], [.004, 51.52], [.0, 51.509], [-.03, 51.507], [-.06, 51.507]]), k: 's', n: 'Cólera de 1866', lab: [-.033, 51.521], b: 3 }],
+  img: [{ f: 'img/colera/esgoto.jpg', fr: 'doc', tl: 'Túneis de tijolo', c: 'Operários constroem dois grandes canos de esgoto lado a lado, no leste de Londres.', a: '_Illustrated London News_, 27 ago. 1859 · domínio público, via Wikimedia Commons' }, { f: 'img/colera/cartaz.jpg', fr: 'doc', tl: '“Cólera e água”', c: 'Aviso aos moradores do leste de Londres: não bebam nenhuma água que não tenha sido fervida. É de 1º de agosto de 1866, doze anos depois da bomba.', a: 'Wellcome Collection, 1866 · CC BY 4.0, via Wikimedia Commons' }, { f: 'img/colera/bazalgette.jpg', fr: 'doc', tl: 'Joseph Bazalgette', c: 'O engenheiro que planejou a rede de esgoto de Londres. Boa parte dela ainda funciona.', a: 'George B. Black, 1863 · domínio público, via Wikimedia Commons' }],
+  beats: [
+   { t: 'Um relatório oficial de 1855 descartou a ideia de Snow. Ele morreu em junho de 1858, aos 45 anos, sem ver a maioria dos médicos aceitar a sua teoria.', at: [-.13, 51.51], s: 't' },
+   { np: 1, t: 'Naquele mesmo verão, o calor fez o Tâmisa feder tanto que o Parlamento, na beira do rio, quase não conseguia trabalhar. Em poucas semanas, os políticos aprovaram o dinheiro para um esgoto novo.', at: [-.1246, 51.4995], s: 'b', img: { i: 2, s: 'r' } },
+   { t: 'O engenheiro Joseph Bazalgette construiu canos enormes que levavam o esgoto para longe, rio abaixo. A ideia era acabar com o cheiro, que muitos ainda achavam ser a causa da doença. Pela razão errada, fizeram a coisa certa.', at: [.03, 51.527], s: 't', img: { i: 0, s: 'r' } },
+   { np: 1, t: 'Em 1866, a cólera voltou, mas quase só numa parte do leste da cidade, onde a rede nova ainda não estava pronta. Dessa vez, o aviso nas ruas mandava ferver a água. Foi a última epidemia de cólera em Londres.', at: [-.033, 51.521], s: 'b', img: { i: 1, s: 'r' } }
+  ] },
+ { kind: 'epi', y: '1854–hoje', t: 'Contar para enxergar',
+  cam: [-.1364, 51.5131, 34000], pl: CSOHO, pts: [{ d: 'soho' }],
+  marks: [CBOM(), { p: [11.255, 43.77], n: 'Florença', b: 0 }, { p: [88.36, 22.57], n: 'Calcutá', b: 1 }],
+  img: [{ f: 'img/colera/vibrio.jpg', fr: 'foto', tl: 'A bactéria da cólera', c: 'O _Vibrio cholerae_ visto num microscópio eletrônico. Cada bastãozinho mede menos de três milésimos de milímetro.', a: 'Dartmouth Electron Microscope Facility · uso livre, via Wikimedia Commons' }],
+  beats: [
+   { t: 'No mesmo ano de 1854, em Florença, na Itália, o médico Filippo Pacini viu no microscópio o micróbio da cólera e publicou o que tinha achado. Quase ninguém deu atenção.', cam: [30, 38, 2.2], at: [11.255, 43.77], s: 'b', img: { i: 0, s: 'r' } },
+   { t: 'Só em 1884 o alemão Robert Koch, trabalhando em Calcutá, na Índia, convenceu o mundo de que uma bactéria causava a doença. Snow tinha morrido havia 26 anos.', cam: [50, 34, 2], at: [88.36, 22.57], s: 'l' },
+   { np: 1, t: 'A cólera ainda existe. Em 2025, 47 países avisaram a Organização Mundial da Saúde de casos, com 7.870 mortes. O remédio é barato, e a prevenção é conhecida desde Snow: água limpa e esgoto tratado.', cam: [30, 12, 1.2], at: [30, 5], s: 'r' },
+   { ask: 1 },
+   { np: 1, t: 'Snow nunca viu a causa. Ele viu o padrão. Contou os mortos, perguntou o que eles tinham em comum e foi atrás justamente dos casos que pareciam desmentir a sua ideia: a viúva distante, a cervejaria, o asilo.', cam: [-.1364, 51.5131, 34000], at: BOMBA, s: 'l' },
+   { t: 'E ele não acertou sozinho. Foi um padre que duvidava dele quem achou a peça que faltava. Até hoje, quando surge uma doença nova, alguém começa do mesmo jeito: com uma lista, um mapa e uma pergunta de porta em porta.', at: BOMBA, s: 'r' }
+  ],
+  quiz: [
+   { q: 'Por que a cervejaria e o asilo ajudaram a teoria de Snow?', o: ['Porque ficavam perto da bomba, respiravam o mesmo ar, mas usavam outra água e quase não tiveram mortes', 'Porque ficavam longe do Soho', 'Porque os moradores tinham fugido antes da epidemia'], a: 0, e: 'Se a causa fosse o ar, eles deviam ter adoecido como os vizinhos. A diferença era a água.' },
+   { q: 'Retirar a alavanca acabou com a epidemia?', o: ['Sim, os casos pararam no mesmo dia', 'Não, porque a bomba não tinha nada a ver com a doença', 'Não dá para saber: os casos já vinham caindo muito, em parte porque os moradores tinham fugido'], a: 2, e: 'De 143 pessoas adoecendo num dia, já eram só 12 quando a alavanca saiu. O próprio Snow escreveu que não dava para saber.' },
+   { q: 'Por que as duas empresas de água formavam uma prova tão boa?', o: ['Porque uma delas só vendia para os ricos', 'Porque as casas eram vizinhas e parecidas em tudo, menos na água', 'Porque as duas tiravam água do mesmo lugar'], a: 1, e: 'Quando só uma coisa muda entre dois grupos, a diferença no resultado aponta para ela. Foi o que aconteceu com 300 mil pessoas.' }
+  ] }
+ ]
 }
 ];
 
@@ -7176,6 +7330,7 @@ window.STORIES_SOON = [
 /* Contos ligados: no fim de cada conto, "Continue por aqui" sugere outros, com o motivo da ligação.
    Cada motivo é um fato curto e verdadeiro que liga as duas histórias. Ids que não existem são ignorados. */
 window.STORY_LINKS = {
+ colera: [['peste', 'Cinco séculos antes, uma doença que ninguém sabia explicar.'], ['alexandria', 'Outra descoberta feita só com perguntas e contas: o tamanho da Terra.'], ['gilgamesh', 'Outro enigma resolvido por alguém que olhou de novo.']],
  shackleton: [['ww1', 'A guerra que começou enquanto o navio partia.'], ['magalhaes', 'Outra viagem rumo a um mar sem mapa, quatro séculos antes.'], ['artico', 'O gelo do outro polo, hoje.']],
  tordesilhas: [['bandeirantes', 'Os bandeirantes levaram o Brasil muito além da linha.'], ['magalhaes', 'Uma frota de Castela foi buscar o outro lado da linha, na Ásia.'], ['forte', 'Um forte para guardar a nova fronteira do oeste.']],
  canudos: [['paraguai', 'A guerra em que o Exército brasileiro cresceu, trinta anos antes.'], ['farroupilha', 'Outra guerra dentro do Brasil, meio século antes.'], ['inconfidencia', 'Outro movimento que o governo esmagou.']],
@@ -7226,4 +7381,4 @@ window.STORY_LINKS = {
 };
 
 // miniaturas (gerado por build/miniaturas.py)
-window.THUMBS = {"f": "img/capas/miniaturas.jpg", "c": 8, "r": 6, "i": ["img/capas/africa-p.jpg", "img/capas/alexandre-p.jpg", "img/capas/alexandria-p.jpg", "img/capas/anibal-p.jpg", "img/capas/artico-p.jpg", "img/capas/babilonia-p.jpg", "img/capas/bandeirantes-p.jpg", "img/capas/borracha-p.jpg", "img/capas/br364-p.jpg", "img/capas/brasilia-p.jpg", "img/capas/cantino-p.jpg", "img/capas/canudos-p.jpg", "img/capas/chernobyl-p.jpg", "img/capas/constantinopla-p.jpg", "img/capas/coreias-p.jpg", "img/capas/diad-p.jpg", "img/capas/estado-p.jpg", "img/capas/farroupilha-p.jpg", "img/capas/forte-p.jpg", "img/capas/gilgamesh-p.jpg", "img/capas/haiti-p.jpg", "img/capas/inconfidencia-p.jpg", "img/capas/india-p.jpg", "img/capas/israel-p.jpg", "img/capas/lua-p.jpg", "img/capas/magalhaes-p.jpg", "img/capas/mamore-p.jpg", "img/capas/marsul-p.jpg", "img/capas/marvermelho-p.jpg", "img/capas/mongois-p.jpg", "img/capas/muro-p.jpg", "img/capas/napoleao-p.jpg", "img/capas/ormuz-p.jpg", "img/capas/paraguai-p.jpg", "img/capas/peste-p.jpg", "img/capas/piramides-p.jpg", "img/capas/pompeia-p.jpg", "img/capas/revfrancesa-p.jpg", "img/capas/rondon-p.jpg", "img/capas/seda-p.jpg", "img/capas/shackleton-p.jpg", "img/capas/taiwan-p.jpg", "img/capas/tenochtitlan-p.jpg", "img/capas/titanic-p.jpg", "img/capas/ucrania-p.jpg", "img/capas/vikings-p.jpg", "img/capas/ww1-p.jpg"]};
+window.THUMBS = {"f": "img/capas/miniaturas.jpg", "c": 8, "r": 6, "i": ["img/capas/africa-p.jpg", "img/capas/alexandre-p.jpg", "img/capas/alexandria-p.jpg", "img/capas/anibal-p.jpg", "img/capas/artico-p.jpg", "img/capas/babilonia-p.jpg", "img/capas/bandeirantes-p.jpg", "img/capas/borracha-p.jpg", "img/capas/br364-p.jpg", "img/capas/brasilia-p.jpg", "img/capas/cantino-p.jpg", "img/capas/canudos-p.jpg", "img/capas/chernobyl-p.jpg", "img/capas/colera-p.jpg", "img/capas/constantinopla-p.jpg", "img/capas/coreias-p.jpg", "img/capas/diad-p.jpg", "img/capas/estado-p.jpg", "img/capas/farroupilha-p.jpg", "img/capas/forte-p.jpg", "img/capas/gilgamesh-p.jpg", "img/capas/haiti-p.jpg", "img/capas/inconfidencia-p.jpg", "img/capas/india-p.jpg", "img/capas/israel-p.jpg", "img/capas/lua-p.jpg", "img/capas/magalhaes-p.jpg", "img/capas/mamore-p.jpg", "img/capas/marsul-p.jpg", "img/capas/marvermelho-p.jpg", "img/capas/mongois-p.jpg", "img/capas/muro-p.jpg", "img/capas/napoleao-p.jpg", "img/capas/ormuz-p.jpg", "img/capas/paraguai-p.jpg", "img/capas/peste-p.jpg", "img/capas/piramides-p.jpg", "img/capas/pompeia-p.jpg", "img/capas/revfrancesa-p.jpg", "img/capas/rondon-p.jpg", "img/capas/seda-p.jpg", "img/capas/shackleton-p.jpg", "img/capas/taiwan-p.jpg", "img/capas/tenochtitlan-p.jpg", "img/capas/titanic-p.jpg", "img/capas/ucrania-p.jpg", "img/capas/vikings-p.jpg", "img/capas/ww1-p.jpg"]};

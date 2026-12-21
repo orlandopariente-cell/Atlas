@@ -20,7 +20,8 @@ R = {
  'chico': ('borracha/chico', .5, .34, .74), 'luis16': ('revfrancesa/luis16', .52, .32, .24), 'robespierre': ('revfrancesa/robespierre', .45, .41, .52),
  'jinnah': ('india/jinnah', .35, .22, .26), 'nehru': ('india/gandhinehru', .39, .31, .26), 'gandhi': ('india/gandhinehru', .65, .32, .28),
  'bento': ('farroupilha/bento', .52, .27, .38), 'anita': ('farroupilha/anita', .46, .4, .6), 'caxias': ('farroupilha/caxias', .52, .12, .34),
- 'shackleton': ('shackleton/retrato', .5, .2, .42), 'worsley': ('shackleton/worsley', .59, .25, .6), 'crean': ('shackleton/crean', .52, .14, .4), 'wild': ('shackleton/wild', .5, .33, .85),
+ 'shackleton': ('shackleton/retrato', .5, .21, .56), 'worsley': ('shackleton/worsley', .59, .25, .6), 'crean': ('shackleton/crean', .52, .14, .4), 'wild': ('shackleton/wild', .5, .33, .85),
+ 'snow': ('colera/snow', .62, .17, .38), 'bazalgette': ('colera/bazalgette', .44, .27, .6),
  'teixeira': ('estado/teixeira', .58, .3, .72), 'gsmith': ('gilgamesh/smith', .47, .33, .6), 'ptolomeu': ('alexandria/ptolomeu', .5, .32, .82),
 }
 raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

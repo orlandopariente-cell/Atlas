@@ -586,8 +586,9 @@ body.cine.cpaused .track .ln i,body.cine.cpaused .track button.done i,body.cine.
  <div id="lb" role="dialog" aria-label="Foto ampliada"><img alt=""><p></p></div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
-<script src="extras.js?v=73"></script>
-<script src="stories.js?v=73"></script><!-- mude o v junto com APP_VER, para o navegador baixar os contos novos -->
+<script src="extras.js?v=74"></script>
+<script src="plantas.js?v=74"></script>
+<script src="stories.js?v=74"></script><!-- mude o v junto com APP_VER, para o navegador baixar os contos novos -->
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -1438,6 +1439,7 @@ function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t
 function dens(l){if(l._d)return l._d;const out=[];for(let i=1;i<l.p.length;i++){const f=d3.geoInterpolate(l.p[i-1],l.p[i]);for(let j=i>1?1:0;j<=16;j++)out.push(f(j/16))}return l._d=out}
 // veículos que andam logo atrás da ponta da seta: nau, vapor, trem, tropa, pe (a pé), canoa, aviao
 const VEH={
+ carroca:g=>{g.beginPath();g.moveTo(-8,-3);g.lineTo(4,-3);g.lineTo(3,2);g.lineTo(-7,2);g.closePath();g.fill();g.beginPath();g.moveTo(3,0);g.lineTo(9,-2);g.stroke();for(const x of [-5,1]){g.beginPath();g.arc(x,4.5,2.8,0,7);g.stroke()}},
  nau:g=>{g.beginPath();g.moveTo(-8,3);g.lineTo(8,3);g.lineTo(5.5,7);g.lineTo(-5.5,7);g.closePath();g.fill();g.beginPath();g.moveTo(0,-8);g.lineTo(0,3);g.stroke();
   g.beginPath();g.moveTo(.8,-7.5);g.quadraticCurveTo(7,-3,.8,1.5);g.closePath();g.fill();g.beginPath();g.moveTo(-.8,-5.5);g.quadraticCurveTo(-5.5,-2,-.8,1.5);g.closePath();g.fill()},
  vapor:g=>{g.beginPath();g.moveTo(-9,2.5);g.lineTo(9,2.5);g.lineTo(6,7);g.lineTo(-6,7);g.closePath();g.fill();g.fillRect(-5,-1.5,9,4);g.fillRect(-1,-6.5,3.2,5);
@@ -1567,6 +1569,7 @@ function stepEls(st){
  const ok=o=>!(o.c&&!CIN.on);
  return [...(st.hl||[]).map(h=>typeof h==='string'?{id:h}:h).filter(ok).map(h=>({t:'hl',o:h.id,col:h.k,b:h.b,out:h.out,k:'hl:'+h.id+(h.k||'')})),...(st.zones||[]).filter(ok).map(o=>({t:'z',o,b:o.b,out:o.out,k:'z:'+elKey(o)})),
   ...(st.hh||[]).filter(ok).map(o=>({t:'h',o,b:o.b,out:o.out,k:'h:'+elKey(o)})),...(st.cmp||[]).filter(ok).map(o=>({t:'c',o,b:o.b,out:o.out,k:'c:'+elKey(o)})),...(st.lines||[]).filter(ok).map(o=>({t:'l',o,b:o.b,out:o.out,k:'l:'+elKey(o)})),...(st.marks||[]).filter(ok).map(o=>({t:'m',o,b:o.b,out:o.out,k:'m:'+elKey(o)})),
+  ...(st.pl?[{t:'p',o:st.pl,b:st.pl.b,out:st.pl.out,k:'p:'+elKey(st.pl)}]:[]),...(st.pts||[]).filter(ok).map(o=>({t:'d',o,b:o.b,out:o.out,k:'d:'+elKey(o)})),
   ...(ST.s&&ST.s.pin&&!st.nopin?[{t:'m',o:{p:ST.s.pin.p,n:st.pinN||ST.s.pin.n,k:'town',at:st.pinAt||'r'},b:st.pinB,k:'pin'}]:[])];
 }
 // Batalhas em movimento (campo bat do capítulo): tropas em pontos (cada ponto, uns mil homens), num esquema ampliado z vezes (padrão 1.8) sobre o terreno.
@@ -1610,10 +1613,24 @@ function cntUI(){const st=storyStep(),L=CIN.on&&st&&st.cnt;if(!L){if(!cCnt.hidde
  cCnt.hidden=CIN.k<1||(W<=760&&cHead.classList.contains('show'))||!!CIN.gate;let mv=false;L.forEach((c,i)=>{const v=cntVal(c,CIN.k);if(CNT.to[c.n]!==v){CNT.from[c.n]=CNT.now[c.n];CNT.to[c.n]=v;CNT.t[c.n]=now}
   const e=reduce?1:clamp((now-CNT.t[c.n])/2400,0,1),k=e*e*(3-2*e),x=CNT.from[c.n]+(v-CNT.from[c.n])*k;if(e<1)mv=true;CNT.now[c.n]=e<1?x:v;const sh=x>=1000&&e<1?Math.round(x/500)*500:Math.round(x);
   const el=cCnt.querySelector(`[data-n="${i}"]`),tx=nf0.format(sh)+(c.u||'');if(el&&el.textContent!==tx)el.textContent=tx;const u=cCnt.querySelector(`[data-u="${i}"]`);if(u)u.style.width=clamp(x/c.max*100,1.5,100)+'%'});if(mv)req()}
+// Planta de uma cidade (campo pl do capítulo: {d: chave de window.PLANTAS, w: largura das ruas em metros}) e pontos marcados nela (pts: [{d, k, r}]).
+// Os pontos aparecem do centro para fora; a ordem não é a dos acontecimentos.
+const plU=()=>sB*S.k/6371000,plLL=(D,x,y)=>[D.o[0]+x*1e-5,D.o[1]+y*1e-5];
+function drawPlanta(o,a){const D=(window.PLANTAS||{})[o.d],u=plU();if(!D||u<.12)return;const al=a*clamp((u-.12)/.2,0,1),w=Math.max(1.6,(o.w||9)*u);ctx.save();ctx.globalAlpha=al;
+ ctx.beginPath();for(const r of D.r)for(let i=0;i<r.length;i+=2){const q=pr(plLL(D,r[i],r[i+1]));if(q)ctx[i?'lineTo':'moveTo'](q[0],q[1])}
+ ctx.strokeStyle='rgba(94,82,64,.42)';ctx.lineWidth=w+2.4;ctx.stroke();ctx.strokeStyle='#fffdf8';ctx.lineWidth=w;ctx.stroke();
+ const fs=clamp(w*.62,10.5,15);ctx.font=`600 ${fs}px Inter, system-ui, sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#6b6152';
+ for(const [n,x0,y0,x1,y1] of D.n||[]){const p=pr(plLL(D,x0,y0)),q=pr(plLL(D,x1,y1));if(!p||!q||Math.hypot(q[0]-p[0],q[1]-p[1])<ctx.measureText(n).width*1.05)continue;
+  let g=Math.atan2(q[1]-p[1],q[0]-p[0]);if(g>Math.PI/2)g-=Math.PI;if(g<=-Math.PI/2)g+=Math.PI;ctx.save();ctx.translate((p[0]+q[0])/2,(p[1]+q[1])/2);ctx.rotate(g);if(w<fs+2){ctx.strokeStyle='rgba(255,253,248,.9)';ctx.lineWidth=4;ctx.strokeText(n,0,0)}ctx.fillText(n,0,.5);ctx.restore()}
+ ctx.restore()}
+function drawPts(o,e,a){const D=(window.PLANTAS||{})[o.d],u=plU();if(!D||u<.12)return;const L=D._m||(D._m=Array.from({length:D.m.length/2},(_,i)=>[D.m[2*i],D.m[2*i+1]]).sort((p,q)=>Math.hypot(p[0]*.69,p[1]*1.11)-Math.hypot(q[0]*.69,q[1]*1.11)));
+ const n=Math.ceil(L.length*clamp(e,0,1)),r=clamp(u*1.75,1.5,5.5);ctx.save();ctx.globalAlpha=a*clamp((u-.12)/.2,0,1);ctx.beginPath();for(let i=0;i<n;i++){const q=pr(plLL(D,L[i][0],L[i][1]));if(q){ctx.moveTo(q[0]+r,q[1]);ctx.arc(q[0],q[1],r,0,7)}}
+ ctx.fillStyle=o.k||'#a3170c';ctx.fill();ctx.restore()}
 function drawEl(el,e,a){
  const o=el.o;ctx.globalAlpha=a;
  if(el.t==='hl'){const f=byId[o];if(!f)return;const col=HLC[el.col]||HLC.s,fa=clamp((180-S.k)/120,0,1)*(el.col&&el.col!=='s'?.24:.2)*(SLA?1-.6*HS.a:1);
   ctx.beginPath();path(geo(f));if(fa>0){const c=d3.color(col);c.opacity=fa;ctx.fillStyle=c+'';ctx.fill()}ctx.strokeStyle=col;ctx.lineWidth=2.2;ctx.stroke();return}
+ if(el.t==='p')return drawPlanta(o,a);if(el.t==='d')return drawPts(o,e,a);
  if(el.t==='z'){const z=o;
   ctx.beginPath();path(z.poly?polyOf(z):d3.geoCircle().center(z.c).radius(z.r).precision(3)());ctx.fillStyle=z.cor?z.cor:z.k==='w'?STYLES[sty()].sea[0]:z.k?ZC[z.k][0]:z.poly?'rgba(214,47,31,.14)':z.town?'rgba(214,190,150,.45)':'rgba(255,90,54,.2)';ctx.fill();
   if(z.cor&&z.ol!==0){ctx.strokeStyle='#4a5a6a';ctx.lineWidth=1.3;ctx.stroke()}
@@ -1636,7 +1653,7 @@ function drawEl(el,e,a){
   const d=dens(l),n=Math.max(2,Math.ceil(lp*(d.length-1))+1),pts=d.slice(0,n),col=LCOL[l.k]||'#fff';
   if(CIN.rec)for(let j=0;j<pts.length;j+=2)if(visible(pts[j])){const q=pr(pts[j]);CIN.obs.push({x:q[0]-8,y:q[1]-8,w:16,h:16,wt:4})}
   ctx.beginPath();path({type:'LineString',coordinates:pts});
-  if(l.k==='w'){ctx.strokeStyle='rgba(255,255,255,.7)';ctx.lineWidth=6;ctx.stroke();ctx.strokeStyle=col;ctx.lineWidth=3;ctx.stroke()}
+  if(l.k==='w'){const lw=l.lw||3;ctx.strokeStyle='rgba(255,255,255,.7)';ctx.lineWidth=lw+3;ctx.stroke();ctx.strokeStyle=l.lw?STYLES[sty()].sea[0]:col;ctx.lineWidth=lw;ctx.stroke()}
   else if(l.k==='t'){ctx.strokeStyle='rgba(255,255,255,.85)';ctx.lineWidth=7;ctx.stroke();ctx.strokeStyle=col;ctx.lineWidth=2.6;ctx.stroke();telePoles(pts,col)}
   else if(l.k==='d'){ctx.strokeStyle='rgba(255,255,255,.85)';ctx.lineWidth=7;ctx.stroke();ctx.strokeStyle=col;ctx.lineWidth=3.5;ctx.setLineDash([12,7]);ctx.stroke();ctx.setLineDash([])}
   else{ctx.strokeStyle=l.k==='m'?LCOL.r:'#fff';ctx.lineWidth=7.5;ctx.stroke();ctx.strokeStyle=col;ctx.lineWidth=4.5;if(l.k==='m')ctx.setLineDash([9,8]);ctx.stroke();ctx.setLineDash([])}
@@ -1646,7 +1663,7 @@ function drawEl(el,e,a){
   return}
  if(el.t==='m'&&visible(o.p)){const xy=pr(o.p);if(xy)drawMark(o,xy,e)}
 }
-const ORDER={hl:0,h:.5,z:1,c:1.5,l:2,m:3};
+const ORDER={hl:0,p:.3,h:.5,z:1,d:1.2,c:1.5,l:2,m:3};
 function drawStory(){
  const st=storyStep();if(!st)return;const e=ST.e,now=performance.now();
  const cur=stepEls(st),ck=new Set(cur.map(x=>x.k));
@@ -1658,7 +1675,7 @@ function drawStory(){
   if(CIN.on){const r=x.b==null?0:x.b+1;if(r>CIN.k)return null;
    // out: o elemento sai de cena quando começa aquele beat
    let fo2=1;if(x.out!=null&&CIN.k>=x.out+1){const t1=CIN.bt[x.out+1];fo2=t1==null||t1<0?0:1-clamp((now-t1)/450,0,1);if(fo2<=0)return null}
-   if(kept&&r===0)return [x,1,fo2];const t0=CIN.bt[r],ee=t0==null?1:clamp((now-t0)/1900,0,1);
+   if(kept&&r===0)return [x,1,fo2];const t0=CIN.bt[r],ee=t0==null?1:clamp((now-t0)/(x.t==='d'?5200:1900),0,1);if(x.t==='d'&&ee<1)req();
    return [x,ee,fo2*(x.t==='m'?Math.min(1,ee*2.5):x.t==='l'?1:Math.min(1,ee*3))]}
   const a=kept?1:x.t==='m'?Math.min(1,e*2.5):x.t==='l'?1:Math.min(1,e*3);return [x,kept?1:e,a]})].filter(Boolean);
  all.sort((a,b)=>ORDER[a[0].t]-ORDER[b[0].t]);
@@ -1764,7 +1781,7 @@ function camTo(lon,lat,k1,done){
  const w0=WU/(S.k*s),w1=WU/(k1*s);
  const I=d3.interpolateZoom([c0[0]*RAD*cm,c0[1]*RAD,w0],[(c0[0]+dl)*RAD*cm,lat*RAD,w1]);
  const dur=clamp(I.duration*.85,700,2600);
- run(dur,e=>{const [x,y,w]=I(e);setView(x/cm*DEG,y*DEG,clamp(WU/(w*s),.45,2000))},()=>{save();done&&done()});
+ run(dur,e=>{const [x,y,w]=I(e);setView(x/cm*DEG,y*DEG,clamp(WU/(w*s),.45,1.2e5))},()=>{save();done&&done()});
 }
 function flyTo(f,maxK=9){
  if(!resting())return;
@@ -1829,11 +1846,13 @@ cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
 cv.addEventListener('pointerleave',()=>{if(hover){hover=null;req()}tip.style.display='none'});
 cv.addEventListener('wheel',e=>{e.preventDefault();spin=false;fling=null;zoomTo(S.k*Math.exp(-e.deltaY*(e.deltaMode===1?.04:.0015)),e.offsetX,e.offsetY);clearTimeout(cv._t);cv._t=setTimeout(save,300)},{passive:false});
 // com px, py: o lugar que está debaixo do cursor continua debaixo dele
-function zoomTo(k,px,py){if(!resting()||anim)return;k=clamp(k,.6,2000);const p0=px!=null&&S.k>=.9?unproj(px,py):null;
+// zoom máximo: 2000 no mapa comum; nos capítulos com planta de cidade, até ver a rua
+const KMAX=()=>S.mode==='story'&&ST.s&&(storyStep()||{}).pl?1.2e5:2000;
+function zoomTo(k,px,py){if(!resting()||anim)return;k=clamp(k,.6,KMAX());const p0=px!=null&&S.k>=.9?unproj(px,py):null;
  if(p0&&!ROT(B.key))myB=clampMy((py-CY)-(py-CY-myB)*k/S.k,k);else myB=clampMy(myB*k/S.k,k);S.my=myB;S.k=k;
  if(p0)for(let i=0;i<3;i++){const p1=unproj(px,py);if(!p1)break;let dl=p1[0]-p0[0];while(dl>180)dl-=360;while(dl<-180)dl+=360;if(Math.abs(dl)>60)break;S.lon+=dl;if(ROT(B.key))S.tilt=clamp(S.tilt+(p1[1]-p0[1]),-89,89)}
  req()}
-const zoomBy=f=>{if(!resting())return;const k0=S.k,m0=myB;spin=false;run(260,e=>{const k=clamp(k0*Math.pow(f,e),.6,2000);myB=clampMy(m0*k/k0,k);S.my=myB;S.k=k},save)};
+const zoomBy=f=>{if(!resting())return;const k0=S.k,m0=myB;spin=false;run(260,e=>{const k=clamp(k0*Math.pow(f,e),.6,KMAX());myB=clampMy(m0*k/k0,k);S.my=myB;S.k=k},save)};
 $('#zin').onclick=()=>zoomBy(1.6);$('#zout').onclick=()=>zoomBy(1/1.6);
 const tip=$('#tip');
 function showTip(f,x,y){
@@ -2663,7 +2682,7 @@ const IC_CHEV='<svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
  IC_FORK='<svg class="i" viewBox="0 0 24 24"><path d="M12 21v-7M12 14 5.5 7.5M12 14l6.5-6.5M5 12V7h5M19 12V7h-5"/></svg>',
  IC_TARGET='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>';
 // a janela inicial é um menu
-const APP_VER='73',APP_DATE='dezembro de 2026';
+const APP_VER='74',APP_DATE='dezembro de 2026';
 const IC_CMP='<svg class="i" viewBox="0 0 24 24"><path d="M4 7.5 9 4l5 2.5V13l-5 3-5-2.5z"/><path d="M11 12.5 16 9l4.5 2.5V18L16 21l-5-2.5z" fill="currentColor" fill-opacity=".35"/></svg>',IC_RULER='<svg class="i" viewBox="0 0 24 24"><path d="M3 16.5 16.5 3 21 7.5 7.5 21z"/><path d="m7 12.5 2 2M9.8 9.7l2.6 2.6M12.6 6.9l2 2"/></svg>',
  IC_BR='<svg class="i" viewBox="0 0 24 24"><path d="M4 9.5 9 4l6 1.5 5 4.5-2 6-6.5 4.5L6 17z"/><path d="M9 4.2 11 11l-5 6M11 11l7.8-1M11 11l1.5 9.4"/></svg>',
  IC_PAL='<svg class="i" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.1" fill="currentColor"/><circle cx="10" cy="7.5" r="1.1" fill="currentColor"/><circle cx="14.6" cy="7.5" r="1.1" fill="currentColor"/></svg>';

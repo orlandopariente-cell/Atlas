@@ -185,6 +185,7 @@ Exemplo, antes: "Com a República, os municípios da Bahia passaram a cobrar nov
 | `cnt` | capítulo | Contadores: `[{n, max, v: [[trecho, valor], ...]}]`. Use quando o conto é uma perda ou uma distância (navios, homens, dias). Só números do texto ou da fonte. |
 | `bat` | capítulo | Batalha em movimento (veja `drawBat`). Uma frase do texto por trecho, e um movimento por frase. Câmera com zoom de uns 1500, um pouco ao sul do centro, para o texto caber embaixo. Diga na nota (`nota`) o que é estimativa. |
 | `lado: 1` | trecho com `hist` | Em telas largas, mostra a época e hoje lado a lado. |
+| `pl`, `pts` | capítulo | Planta de uma cidade, com ruas, e um ponto para cada caso (`plantas.js`). Para histórias que se decidem numa rua. |
 | `PESSOAS` | `extras.js` | Rosto, nome e papel de cada personagem com retrato livre. O papel não conta o que vem depois. |
 | `cmp` | capítulo | Comparar tamanhos: `[{id, to:[lon,lat], n, b, out}]`. A cópia de um país ou estado desliza do lugar real até `to`, no tamanho real. Use quando o texto compara áreas ("do tamanho de Alagoas"); ponha a cópia ao lado, não por cima, e afaste a câmera para os dois caberem. |
 | `som` | conto (lista, um por capítulo) ou capítulo | Clima da música: `calmo`, `misterio`, `tenso`, `triste`, `epico`, `mar`, `viagem`, `guerra` (marcha com caixa), `antigo` (Antiguidade, Oriente Médio, Índia: alaúde e tambor), `oriente` (China, Japão, Coreia, Mongólia: escala pentatônica), `espaco` (espaço sideral) |
