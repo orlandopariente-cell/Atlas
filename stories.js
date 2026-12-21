@@ -17,6 +17,8 @@
    zones com k: 'w' são água (cor do mar do estilo, sem contorno): para lagos que não existem mais, como o de Texcoco.
    lines aceitam v: veículo que acompanha a ponta da seta: 'nau' | 'vapor' | 'trem' | 'tropa' | 'pe' | 'canoa' | 'aviao' | 'foguete' | 'caminhao'.
    Confira os contos com node tests/validar.js antes de testar no navegador.
+   hh (no capítulo): [{n: nome no mapa de época (ou lista), y: ano de hist/ (-200 = 200 a.C.), k, lab, at, fill, b, out}] pinta um território de um mapa de época.
+     Vários hh com b em sequência mostram um império crescendo (ex.: Roma em 200 a.C., 100 a.C. e 1 a.C., no fim do conto de Aníbal).
    cmp (no capítulo): [{id, to:[lon,lat], n, k, b, out}] cópia de um país ou estado (id) que desliza do lugar real até to, no tamanho real; k: 'o' roxo, 's' laranja (padrão azul); n: '' esconde o rótulo.
    upd (no conto): mês da última atualização, para contos de atualidade ('dezembro de 2026'); aparece na lista e no fim do conto.
    pin (no conto): {p:[lon,lat], n} o lugar principal, com ícone de cidade, visível em todos os capítulos;
@@ -3176,6 +3178,7 @@ window.STORIES = [
   ],
   img: [{ f: 'img/anibal/cartago.jpg', fr: 'foto', tl: 'Os portos de Cartago', c: 'O que restou do porto militar de Cartago, que era redondo e guardava os navios de guerra, perto de Túnis, em 2024.', a: 'Sharon Hahn Darlin, 2024 · CC BY 2.0, via Wikimedia Commons' }],
   cam: [9, 39, 5.5],
+  hh: [{ n: 'Império Cartaginês', y: -323, k: 's', lab: 'Cartago', at: [3, 33.5] }, { n: 'Roma', y: -323, k: 'r', lab: 'Roma em 323 a.C.', at: [13.2, 43.2], b: 1 }],
   marks: [{ p: [10.32, 36.85], n: 'Cartago', k: 'cap', at: 'r' }, { p: [12.48, 41.89], n: 'Roma', k: 'cap', at: 'r', b: 1 }, { p: [14.2, 37.5], n: 'Sicília', k: 'battle', at: 'r', b: 2 }]
  },
  {
@@ -3265,9 +3268,10 @@ window.STORIES = [
  {
   kind: 'epi', y: 'depois', t: 'O fim de Cartago',
   beats: [
-   { t: 'A paz de 201 a.C. foi dura: Cartago perdeu a Espanha e quase toda a frota, pagou uma enorme indenização por 50 anos e ficou proibida de fazer guerra sem a permissão de Roma.', cam: [12, 39, 4], at: [10.32, 36.85], s: 'r' },
+   { t: 'A paz de 201 a.C. foi dura: Cartago perdeu a Espanha e quase toda a frota, pagou uma enorme indenização por 50 anos e ficou proibida de fazer guerra sem a permissão de Roma. O mapa mostra 200 a.C.', cam: [12, 39, 4], hist: -200, at: [10.32, 36.85], s: 'r' },
    { t: 'Aníbal ainda governou Cartago por um tempo, mas teve de fugir dos romanos e morreu no exílio, na atual Turquia, por volta de 183 a.C. Segundo os autores antigos, tomou veneno para não ser entregue.', at: [10.32, 36.85], s: 'r' },
-   { np: 1, t: 'Em 146 a.C., depois de uma terceira guerra, Roma destruiu Cartago e vendeu os sobreviventes como escravos. Roma passou a dominar o Mediterrâneo inteiro. O mapa mostra o ano 1 a.C.', hist: -1, at: [12.48, 41.89], s: 'r' },
+   { np: 1, t: 'Em 146 a.C., depois de uma terceira guerra, Roma destruiu Cartago e vendeu os sobreviventes como escravos. A terra de Cartago virou uma província romana. O mapa mostra 100 a.C.', hist: -100, at: [12.48, 41.89], s: 'r' },
+   { t: 'Roma continuou crescendo. Por volta do ano 1 a.C., já cercava o Mediterrâneo inteiro, que os romanos chamavam de _mare nostrum_, “nosso mar”.', hist: -1, at: [12.48, 41.89], s: 'r' },
    { ask: 1 },
    { np: 1, t: 'Aníbal chegou à Itália porque fez o que ninguém esperava: foi por terra, pelos Alpes. Venceu porque usava o terreno, as emboscadas e a cavalaria melhor do que os romanos.', hist: 0, at: [7, 45.15], s: 'r' },
    { t: 'Mas perdeu porque Roma não se rendeu nem depois de Canas: tinha mais gente para recrutar, a maioria dos aliados italianos ficou do lado dela, e Cipião atacou as bases de Cartago em vez de perseguir Aníbal.', at: [12.48, 41.89], s: 'b' }
@@ -3279,6 +3283,8 @@ window.STORIES = [
   ],
   cam: [12, 39, 4],
   lines: [{ k: 's', arrow: false, p: [[-0.98, 37.6], [0.6, 40.7], [2.9, 42.45], [4.7, 43.95], [6.3, 45.1], [7.68, 45.07], [9.6, 45.0], [12.1, 43.15], [16.13, 41.3]] }],
+  hh: [{ n: 'Roma', y: -200, k: 'r', lab: 'Roma em 200 a.C.', at: [13.5, 44.6], b: 0, out: 5 }, { n: 'Cartago', y: -200, k: 's', lab: 'Cartago em 200 a.C.', at: [9.6, 33.6], b: 0, out: 2 },
+   { n: 'República Romana', y: -100, k: 'r', fill: .18, lab: 'Roma em 100 a.C.', at: [24, 41.4], b: 2, out: 5 }, { n: 'Império Romano', y: -1, k: 'r', fill: .1, lab: 'Roma em 1 a.C.', at: [27, 31.5], b: 3, out: 5 }],
   marks: [{ p: [12.48, 41.89], n: 'Roma', k: 'cap', at: 'r' }]
  }
  ]

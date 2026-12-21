@@ -26,6 +26,7 @@ const HIST = new Set(fs.readdirSync(path.join(R, 'hist')).filter(f => f.endsWith
 
 { const v = (html.match(/stories\.js\?v=(\w+)/) || [])[1], av = (html.match(/APP_VER='(\w+)'/) || [])[1];
  if (v !== av) { console.log(`ERRO  index.html carrega stories.js?v=${v}, mas APP_VER é ${av}: mude os dois juntos.`); process.exitCode = 1 } }
+const HJ = {};
 const only = process.argv.slice(2);
 let nErr = 0, nWarn = 0;
 const ids = new Set();
@@ -69,6 +70,9 @@ for (const s of window.STORIES) {
    if (l.k && !LCOL.has(l.k)) E(w, `tipo '${l.k}' não existe (${[...LCOL].join(', ')})`);
    if (l.v && !VEH.has(l.v)) E(w, `veículo '${l.v}' não existe (${[...VEH].join(', ')})`);
    if (l.np && !isLL(l.np)) E(w, 'np inválido') });
+  (st.hh || []).forEach((h, j) => { const w = `${w0} território de época ${[].concat(h.n).join('+')}`; when(w, h); const k = String(h.y).replace(/^-/, 'bc');
+   if (!HIST.has(k)) return E(w, `ano ${h.y} não existe em hist/`); const D = HJ[k] || (HJ[k] = JSON.parse(rd('hist/' + k + '.json')));
+   for (const n of [].concat(h.n)) if (!D.some(f => f.n === n || f.o === n)) E(w, `'${n}' não existe no mapa de ${h.y}`); if (h.k && !['s', 'r', 'o'].includes(h.k)) E(w, `cor '${h.k}' não existe`) });
   (st.cmp || []).forEach((c, j) => { const w = `${w0} comparação ${c.id}`; when(w, c); if (!IDS.has(c.id)) E(w, 'país ou estado não existe'); if (!isLL(c.to)) E(w, 'to inválido'); if (c.from && !isLL(c.from)) E(w, 'from inválido') });
   (st.marks || []).forEach((m, j) => { const w = `${w0} marca ${m.n || j}`; when(w, m);
    if (!isLL(m.p)) E(w, 'p inválido'); if (m.k && !MARKS.has(m.k)) W(w, `ícone '${m.k}' desconhecido (vira cidade)`); if (m.at && !SIDES.has(m.at)) E(w, `lado do rótulo '${m.at}' não existe`) });

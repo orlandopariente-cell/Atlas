@@ -2,7 +2,59 @@
 // Primeiro o dicionário exato; depois regras para padrões ("Kingdom of X", "X (France)"...); o resto fica como está
 // (muitos são nomes próprios de povos, que não se traduzem).
 const fs=require('fs'),path=require('path');
-const D=`Russian Empire|Império Russo
+const D=`Maya chiefdoms and states|Chefaturas e Estados maias
+minor states|Pequenos Estados
+Mauryan Empire|Império Máuria
+Seleucid Kingdom|Reino Selêucida
+Seleucid Empire|Império Selêucida
+Zhangzhung Kingdom|Reino de Zhangzhung
+Kingdom of Syphax|Reino de Sífax
+Turcik tribes|Tribos túrquicas
+Rome|Roma
+Roman Republic|República Romana
+Carthage|Cartago
+Macedon and Hellenic League|Macedônia e Liga Helênica
+Mauretania|Mauritânia
+Numidia|Numídia
+Parthia|Pártia
+Bactria|Báctria
+Dardania|Dardânia
+Pergamon|Pérgamo
+Sarmates|Sármatas
+Dacians|Dácios
+Norsemen|Nórdicos
+Colchis|Cólquida
+Sabines|Sabinos
+Judea|Judeia
+Ptolemaic Kingdom|Reino Ptolomaico
+Ptolemaic|Reino Ptolomaico
+Bosporan Kingdom|Reino do Bósforo
+Bosporian Kingdom|Reino do Bósforo
+Odrysian Kingdom|Reino Odrísio
+Sardinia|Sardenha
+Navarre|Navarra
+Corsica|Córsega
+Trebizond|Trebizonda
+Ryazan|Riazan
+Raška|Rascia
+Britany|Bretanha
+Hanover|Hanôver
+Tuscany|Toscana
+Saxony|Saxônia
+Venetia|Vêneto
+Lombardy|Lombardia
+Helvetic Republic|República Helvética
+Thuringia|Turíngia
+Hamburg|Hamburgo
+Modena|Módena
+Mecklenburg-Schwerin|Mecklemburgo-Schwerin
+Mecklenburg-Strelitz|Mecklemburgo-Strelitz
+Brunswick|Brunsvique
+Bremen|Brema
+Lübeck|Lubeque
+Baden|Bade
+Holstein|Holsácia
+Russian Empire|Império Russo
 USSR|União Soviética
 Tsardom of Muscovy|Czarado da Moscóvia
 Grand Duchy of Moscow|Grão-Ducado de Moscou

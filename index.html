@@ -544,7 +544,7 @@ body.cine.cpaused .track .ln i,body.cine.cpaused .track button.done i,body.cine.
  <div id="lb" role="dialog" aria-label="Foto ampliada"><img alt=""><p></p></div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
-<script src="stories.js?v=67"></script><!-- mude o v junto com APP_VER, para o navegador baixar os contos novos -->
+<script src="stories.js?v=68"></script><!-- mude o v junto com APP_VER, para o navegador baixar os contos novos -->
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -797,11 +797,13 @@ function aziUI(){
  if(!box.innerHTML)box.innerHTML=`<b>Azimutal equidistante</b><p>A partir do ponto central, as distâncias e as direções são verdadeiras: uma reta que sai do centro é o caminho mais curto, e cada anel marca 5.000 km. Longe do centro as formas se deformam, e a borda inteira é um único lugar, o lado oposto da Terra.</p><p class="hint">Escolha o centro, ou arraste o mapa:</p><div class="tags">${AZC.map((c,i)=>`<button data-az="${i}">${esc(c[0])}</button>`).join('')}</div>`;
 }
 /* ---------- fronteiras na história (mapas de historical-basemaps, A. Ourednik, GPL-3.0; nomes em build/hist_nomes.js) ---------- */
-const HY=['bc500','bc323','bc1','100','400','800','1000','1200','1279','1400','1492','1500','1530','1600','1650','1700','1783','1815','1880','1900','1914','1920','1938','1945','1960','1994'];
+const HY=['bc500','bc323','bc200','bc100','bc1','100','400','800','1000','1200','1279','1300','1400','1492','1500','1530','1600','1650','1700','1783','1800','1815','1880','1900','1914','1920','1938','1945','1960','1994'];
 const hyLabel=y=>y.startsWith('bc')?y.slice(2)+' a.C.':y;
 const HNOTE={
  bc500:'O Império Aquemênida, dos persas, é o maior Estado do mundo: vai do Egito até o rio Indo. Na Grécia, é a época das cidades-Estado, como Atenas e Esparta; na China, vários Estados disputam o poder sob a dinastia Zhou.',
  bc323:'Ano da morte de Alexandre, o Grande. Em cerca de dez anos de campanhas, ele conquistou o Império Persa e chegou ao rio Indo. Depois da morte dele, os generais dividiram o império entre si.',
+ bc200:'Roma acaba de vencer Cartago na Segunda Guerra Púnica (218–201 a.C.), a guerra de Aníbal, e passa a dominar o Mediterrâneo ocidental. A leste ficam os reinos dos sucessores de Alexandre, como o Ptolomaico, no Egito, e o Selêucida. Na China, a dinastia Han acaba de começar (202 a.C.).',
+ bc100:'A República Romana já domina a Itália, a Grécia, o sul da Gália, boa parte da Península Ibérica e o norte da África, onde ficava Cartago, destruída em 146 a.C. A leste cresce o Império Parta; na China, os Han abrem caminhos para o oeste, a futura Rota da Seda.',
  bc1:'Por volta da virada da era. Roma domina todo o mar Mediterrâneo, e a China é governada pela dinastia Han. Entre os dois fica o Império Parta, no atual Irã.',
  100:'O Império Romano está perto do maior tamanho, que alcançou em 117, sob o imperador Trajano. Na China governa a dinastia Han; no norte da Índia e na Ásia Central, o Império Kushan.',
  400:'O Império Romano já está dividido em duas partes, a do Ocidente e a do Oriente (desde 395). Povos germânicos e os hunos pressionam as fronteiras. Na Índia, é a época do Império Gupta.',
@@ -809,6 +811,7 @@ const HNOTE={
  1000:'A Europa está dividida em reinos cristãos, e o Império Bizantino controla os Bálcãs e a Anatólia. No mundo islâmico há três califados rivais: o Abássida, o Fatímida e o de Córdoba. Na China, governa a dinastia Song.',
  1200:'Pouco antes das conquistas mongóis. Na China há dois impérios, o Jin ao norte e o Song ao sul. No centro da Europa fica o Sacro Império Romano-Germânico.',
  1279:'O Império Mongol, já dividido em canatos, é o maior império terrestre contínuo da história: vai da Coreia à Europa oriental. Neste ano, os mongóis completam a conquista da China.',
+ 1300:'O Império Mongol já se dividiu em quatro canatos: a Horda Dourada, o de Chagatai, o Ilcanato e o Grande Canato, que governa a China como dinastia Yuan. No noroeste da Anatólia nasce o pequeno Estado de Osman, origem do Império Otomano; na África, o Império do Mali está crescendo.',
  1400:'A dinastia Ming governa a China desde 1368. Timur, também chamado Tamerlão, faz campanhas da Ásia Central até a Anatólia, e os otomanos avançam nos Bálcãs.',
  1492:'Colombo chega à América; no mesmo ano, os reis católicos tomam Granada, o último reino muçulmano da Península Ibérica. Este mapa mostra muitos povos indígenas das Américas, que ocupavam o continente inteiro.',
  1500:'Cabral chega ao litoral do atual Brasil. Na América, os impérios Inca e Asteca são os maiores Estados do continente. Portugal e Castela já tinham dividido entre si as terras a descobrir, pelo Tratado de Tordesilhas (1494).',
@@ -817,6 +820,7 @@ const HNOTE={
  1650:'A Guerra dos Trinta Anos acabou com a Paz de Vestfália (1648), que reorganizou a Europa. A dinastia Qing, dos manchus, conquistou Pequim em 1644. Os holandeses ainda ocupam parte do Nordeste do Brasil (até 1654).',
  1700:'A França de Luís XIV é a maior potência da Europa. O Império Mogol está perto do maior tamanho, quase toda a Índia, e o Império Otomano ainda domina os Bálcãs e o Oriente Médio.',
  1783:'A Grã-Bretanha reconhece a independência dos Estados Unidos (Tratado de Paris). Espanha e Portugal ainda dominam quase toda a América do Sul, e os britânicos avançam na Índia.',
+ 1800:'Napoleão Bonaparte governa a França desde o fim de 1799. A França revolucionária criou repúblicas aliadas nos vizinhos, como a Holanda e a Suíça. O Sacro Império Romano-Germânico ainda é um mosaico de centenas de Estados, e Espanha e Portugal ainda têm quase toda a América do Sul.',
  1815:'Napoleão é derrotado em Waterloo, e o Congresso de Viena redesenha a Europa. Neste ano, o Brasil é elevado a Reino Unido a Portugal e Algarves; as colônias espanholas lutam pela independência.',
  1880:'Itália e Alemanha já estão unificadas (1861 e 1871). Grande parte do interior da África ainda não está sob domínio europeu, mas a disputa está para começar: a Conferência de Berlim é de 1884–1885.',
  1900:'Quase toda a África foi dividida entre potências europeias; só a Etiópia e a Libéria continuam independentes. O Brasil é uma república desde 1889.',
@@ -826,7 +830,7 @@ const HNOTE={
  1945:'Fim da Segunda Guerra Mundial e fundação da ONU. A Alemanha e a Coreia estão divididas em zonas de ocupação. Os impérios coloniais europeus ainda existem, mas vão se desfazer nas décadas seguintes.',
  1960:'O “Ano da África”: 17 colônias africanas se tornam independentes. A Guerra Fria divide o mundo entre os blocos liderados pelos Estados Unidos e pela União Soviética.',
  1994:'A União Soviética deixou de existir em 1991, a Iugoslávia se desfaz em guerras desde então, e a Alemanha está reunificada desde 1990. Na África do Sul, as primeiras eleições livres encerram o apartheid.'};
-const HIST={i:S.hy!=null?S.hy:20,data:{},cur:null,prev:null,t0:0,e:1,sel:null,hover:null};
+const HIST={i:S.hy!=null&&S.hy<HY.length?S.hy:HY.indexOf('1914'),data:{},cur:null,prev:null,t0:0,e:1,sel:null,hover:null};
 const HPL=['#f0c978','#a8d08b','#f0a587','#bea7de','#85c8bd','#e9b2c9','#c9d68a','#9fc1e6','#f2d29b','#b7b0e0','#d7a98c','#8fd0b0'],HPN=['#2c4058','#3a3f66','#2f5450','#4c3b5e','#3d4f2f','#5a4433','#2e4a66','#4b3550'];
 const hcolC={};
 function histCol(k){const key=sty()+k;if(hcolC[key])return hcolC[key];let h=0;for(const c of k)h=(h*31+c.charCodeAt(0))|0;const P=sty()==='noite'?HPN:HPL;return hcolC[key]=P[Math.abs(h)%P.length]}
@@ -1407,7 +1411,7 @@ function stepEls(st){
  if(!st)return [];
  const ok=o=>!(o.c&&!CIN.on);
  return [...(st.hl||[]).map(h=>typeof h==='string'?{id:h}:h).filter(ok).map(h=>({t:'hl',o:h.id,col:h.k,b:h.b,out:h.out,k:'hl:'+h.id+(h.k||'')})),...(st.zones||[]).filter(ok).map(o=>({t:'z',o,b:o.b,out:o.out,k:'z:'+elKey(o)})),
-  ...(st.cmp||[]).filter(ok).map(o=>({t:'c',o,b:o.b,out:o.out,k:'c:'+elKey(o)})),...(st.lines||[]).filter(ok).map(o=>({t:'l',o,b:o.b,out:o.out,k:'l:'+elKey(o)})),...(st.marks||[]).filter(ok).map(o=>({t:'m',o,b:o.b,out:o.out,k:'m:'+elKey(o)})),
+  ...(st.hh||[]).filter(ok).map(o=>({t:'h',o,b:o.b,out:o.out,k:'h:'+elKey(o)})),...(st.cmp||[]).filter(ok).map(o=>({t:'c',o,b:o.b,out:o.out,k:'c:'+elKey(o)})),...(st.lines||[]).filter(ok).map(o=>({t:'l',o,b:o.b,out:o.out,k:'l:'+elKey(o)})),...(st.marks||[]).filter(ok).map(o=>({t:'m',o,b:o.b,out:o.out,k:'m:'+elKey(o)})),
   ...(ST.s&&ST.s.pin&&!st.nopin?[{t:'m',o:{p:ST.s.pin.p,n:st.pinN||ST.s.pin.n,k:'town',at:st.pinAt||'r'},b:st.pinB,k:'pin'}]:[])];
 }
 function drawEl(el,e,a){
@@ -1419,6 +1423,12 @@ function drawEl(el,e,a){
   if(z.ol!==0&&z.k!=='w'){ctx.setLineDash([7,6]);ctx.strokeStyle=z.k?ZC[z.k][1]:'#ff5a36';ctx.lineWidth=2.2;ctx.stroke();ctx.setLineDash([])}
   if(z.town)drawTown(z,e);
   const top=z.poly?(z.lab||d3.geoCentroid(polyOf(z))):[z.c[0],z.c[1]+z.r];if(z.n&&visible(top)){const xy=pr(top);text(z.n,xy[0],xy[1]-14,14,600)}return}
+ // hh: um território de um mapa de época (hist/<y>.json), pelo nome; vários, com b em sequência, mostram um império crescendo
+ if(el.t==='h'){const y=hkey(o.y),D=HIST.data[y];if(!D){histLoad(y);return}
+  if(!o._f){const ns=[].concat(o.n);o._f=D.filter(f=>ns.includes(f.n)||ns.includes(f.o))}if(!o._f.length)return;
+  const col=HLC[o.k]||HLC.s,c=d3.color(col);c.opacity=o.fill??.3;ctx.beginPath();for(const f of o._f)path(f.g);ctx.fillStyle=c+'';ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,.85)';ctx.lineWidth=5;ctx.stroke();ctx.strokeStyle=col;ctx.lineWidth=2.4;ctx.stroke();
+  const lp=o.at||o._f[0].lp;if(o.lab!==''&&lp&&visible(lp)){const q=pr(lp);if(q){text(o.lab||o._f[0].n,q[0],q[1],13.5,700);if(CIN.rec)CIN.obs.push({x:q[0]-70,y:q[1]-12,w:140,h:24,wt:4})}}return}
  if(el.t==='c'){const f=byId[o.id];if(!f||!o.to)return;const from=o.from||f.lp,k=d3.easeCubicInOut(clamp(e,0,1)),at=k>=1?o.to:d3.geoInterpolate(from,o.to)(k);
   // a cópia desliza do lugar de verdade até o destino, sem mudar de tamanho
   const g=k>=1?(o._g||(o._g=moveGeo(f,o.to,from))):moveGeo(f,at,from);
@@ -1439,7 +1449,7 @@ function drawEl(el,e,a){
   return}
  if(el.t==='m'&&visible(o.p)){const xy=pr(o.p);if(xy)drawMark(o,xy,e)}
 }
-const ORDER={hl:0,z:1,c:1.5,l:2,m:3};
+const ORDER={hl:0,h:.5,z:1,c:1.5,l:2,m:3};
 function drawStory(){
  const st=storyStep();if(!st)return;const e=ST.e,now=performance.now();
  const cur=stepEls(st),ck=new Set(cur.map(x=>x.k));
@@ -2378,7 +2388,7 @@ const IC_CHEV='<svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
  IC_GLOBE='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>',
  IC_TARGET='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>';
 // a janela inicial é um menu
-const APP_VER='67',APP_DATE='dezembro de 2026';
+const APP_VER='68',APP_DATE='dezembro de 2026';
 const IC_CMP='<svg class="i" viewBox="0 0 24 24"><path d="M4 7.5 9 4l5 2.5V13l-5 3-5-2.5z"/><path d="M11 12.5 16 9l4.5 2.5V18L16 21l-5-2.5z" fill="currentColor" fill-opacity=".35"/></svg>',IC_RULER='<svg class="i" viewBox="0 0 24 24"><path d="M3 16.5 16.5 3 21 7.5 7.5 21z"/><path d="m7 12.5 2 2M9.8 9.7l2.6 2.6M12.6 6.9l2 2"/></svg>',
  IC_BR='<svg class="i" viewBox="0 0 24 24"><path d="M4 9.5 9 4l6 1.5 5 4.5-2 6-6.5 4.5L6 17z"/><path d="M9 4.2 11 11l-5 6M11 11l7.8-1M11 11l1.5 9.4"/></svg>',
  IC_PAL='<svg class="i" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.1" fill="currentColor"/><circle cx="10" cy="7.5" r="1.1" fill="currentColor"/><circle cx="14.6" cy="7.5" r="1.1" fill="currentColor"/></svg>';
