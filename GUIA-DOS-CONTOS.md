@@ -160,6 +160,7 @@ Exemplo, antes: "Com a República, os municípios da Bahia passaram a cobrar nov
 - [ ] `quiz` com 3 perguntas sobre ideias e causas, cada uma com explicação.
 - [ ] Incertezas marcadas como incertezas; nenhuma cena ou fala inventada.
 - [ ] Fontes listadas; imagens com crédito e licença livre.
+- [ ] Pensado: há uma decisão real para `dec`? Um número que cai para `cnt`? Retratos para `PESSOAS`? Em que trilha entra?
 
 ---
 
@@ -180,6 +181,11 @@ Exemplo, antes: "Com a República, os municípios da Bahia passaram a cobrar nov
 | `hist` | conto, capítulo ou beat | Fronteiras de época (um ano da pasta `hist/`). No beat, vale dali em diante; `hist: 0` volta às de hoje; num beat `mw`, só durante ele. A legenda ganha um botão para alternar |
 | `lay` | conto ou capítulo | Camadas: `rios`, `relevo`, `clima` |
 | `hh` | capítulo | Território de um mapa de época, pelo nome: `[{n, y, k, lab, at, fill, b, out}]`. Vários, com `b` em sequência e `out` no mesmo trecho, mostram um império crescendo em camadas. Confira o nome e o desenho no mapa do ano (o `validar.js` acusa nome inexistente); os mapas de origem têm erros, por exemplo na Ásia Central de 1200. |
+| `dec` | capítulo | "O que você faria?": `{b, t, quem, c, o: [{t, r}], a, w, f}`. O filme para antes do trecho `b`. Só para decisões que alguém tomou mesmo, com 2 a 4 opções que as fontes registram. A situação (`c`) usa só o que se sabia na hora; `r` diz o que estava em jogo; `w`, o que foi feito e no que deu, sem dizer que havia resposta certa. |
+| `cnt` | capítulo | Contadores: `[{n, max, v: [[trecho, valor], ...]}]`. Use quando o conto é uma perda ou uma distância (navios, homens, dias). Só números do texto ou da fonte. |
+| `bat` | capítulo | Batalha em movimento (veja `drawBat`). Uma frase do texto por trecho, e um movimento por frase. Câmera com zoom de uns 1500, um pouco ao sul do centro, para o texto caber embaixo. Diga na nota (`nota`) o que é estimativa. |
+| `lado: 1` | trecho com `hist` | Em telas largas, mostra a época e hoje lado a lado. |
+| `PESSOAS` | `extras.js` | Rosto, nome e papel de cada personagem com retrato livre. O papel não conta o que vem depois. |
 | `cmp` | capítulo | Comparar tamanhos: `[{id, to:[lon,lat], n, b, out}]`. A cópia de um país ou estado desliza do lugar real até `to`, no tamanho real. Use quando o texto compara áreas ("do tamanho de Alagoas"); ponha a cópia ao lado, não por cima, e afaste a câmera para os dois caberem. |
 | `som` | conto (lista, um por capítulo) ou capítulo | Clima da música: `calmo`, `misterio`, `tenso`, `triste`, `epico`, `mar`, `viagem`, `guerra` (marcha com caixa), `antigo` (Antiguidade, Oriente Médio, Índia: alaúde e tambor), `oriente` (China, Japão, Coreia, Mongólia: escala pentatônica), `espaco` (espaço sideral) |
 | `pin: {p, n}` | conto | Lugar principal, sempre visível com ícone de cidade. No capítulo: `nopin: 1`, `pinB`, `pinN`, `pinAt` |

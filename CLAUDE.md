@@ -32,6 +32,7 @@ O dono do projeto não programa. O Claude faz o trabalho criativo e técnico; o 
 |---|---|
 | `index.html` | O app inteiro: CSS, HTML e JS num arquivo só, com D3 v7 pelo CDN. |
 | `stories.js` | Os contos (`window.STORIES`) e os próximos contos, "Em breve" (`window.STORIES_SOON`). O comentário do topo documenta cada campo. |
+| `extras.js` | Trilhas (`window.TRILHAS`: contos em sequência, com pergunta `ask` e resposta `fim`), curiosidades do mapa (`window.CURIO`, com fonte em `src`) e personagens dos contos (`window.PESSOAS`: rosto, nome e papel). Um conto novo entra nas trilhas em que couber. |
 | `GUIA-DOS-CONTOS.md` | Método de escrita, lista de verificação e resumo técnico dos campos. |
 | `countries*.json`, `states.json`, `flags*` | Dados do mapa e das bandeiras, gerados pelos scripts em `build/`. As bandeiras grandes (40 px ou mais) saem de `flagsg.png` (`python build/flags_atlas.py`, a partir de `flags/`): o artifact aceita no máximo 512 arquivos, por isso a pasta `flags/` não vai para ele. A geometria dos estados vem do Natural Earth 50m (`node build/states_ne.js <ne_50m_admin_1_states_provinces.geojson>`), com o mesmo litoral de `countries50.json` (foz do Amazonas, Marajó). |
 | `countries10.json` | Contorno mais detalhado (Natural Earth 10m) de alguns países, usado só com zoom alto (`G10K`), para closes como a baía de Nápoles. Gerado por `python build/countries10.py <ne_10m_admin_0_countries.geojson> countries10.json`; a lista de países fica em `PAISES`. |
@@ -51,7 +52,12 @@ O dono do projeto não programa. O Claude faz o trabalho criativo e técnico; o 
   - `camTo(lon, lat, k)` move a câmera com animação; `switchTo(chave, depois)` troca entre globo e projeções;
   - os estados do Brasil começam desligados (a ficha do Brasil tem o botão "Mostrar os estados").
 - **Menu e janelas:**
-  - a janela inicial é um menu (`intro()`): Contos, Demonstração e Quiz; o botão ☰ da barra abre e fecha o menu (`goMenu`);
+  - a janela inicial é um menu (`intro()`) com três portas (`HM`, `doorBox`): **Histórias** (contos, trilhas, linha do tempo), **Explorar** (fronteiras, geopolítica, curiosidades, ferramentas) e **Jogar** (quiz, "O que você faria?"); na entrada há "Continue de onde parou", o conto do dia e a curiosidade do dia (`dayStory`, `dayCurio`). O botão ☰ abre e fecha o menu (`goMenu`); `DOOR` diz a que porta cada modo volta;
+  - **Trilhas** (`trail`): `TRV`, `trailBox`, `drawTrail`; `ST.tr` é a trilha em curso, e o fim do conto mostra o próximo (`nextHTML`);
+  - **Curiosidades** (`curio`): `CUV`, `curioGo`, `curioBox`, `drawCurio` (usa os mesmos elementos dos contos, sempre no estilo Minimal);
+  - **"O que você faria?"** (`dec`): decisões reais, no campo `dec` do capítulo. No filme, o conto para antes do trecho `dec.b` (`decGate`, `decPick`, `decClose`; `CIN.gate`); no Ler, vira um bloco; no menu Jogar, `decBox` lista todas. As escolhas ficam em `atlas-dec`. Dá para desligar no botão "voz" (`S.dec`);
+  - **Dois mapas lado a lado** (`SPON`, `splitOn`, `HOJE`): a época à esquerda e hoje à direita, com a mesma câmera. Botão nas Fronteiras na história e na legenda dos contos com mapa de época; `lado: 1` num trecho liga sozinho no filme em telas largas;
+  - **nomes dos mares** (`SEAS`, `drawSeas`, `S.seas`) e **fronteiras reforçadas** no estilo Minimal (`drawBorders`);
   - modos (`S.mode`): `explore`, `measure`, `cmp`, `quiz`, `story`, `demo`, `hist`, `time`, `geo`; `setMode`, `toggleMode` e `leaveMode`;
   - **Comparar tamanhos** (`cmp`, botão na barra e no menu): clicar num país cria uma cópia (`CMP.list`, até 3) que se arrasta sem mudar de tamanho (`moveGeo` gira a esfera); o painel diz em cima de quem ela está e quantas vezes cabe (`cmpUnder`, `sizeRel`). Nos contos, o mesmo vem do campo `cmp` do capítulo (a cópia desliza do lugar real até `to`);
   - **Fronteiras na história** (`hist`): `HY` (os anos), `HNOTE` (o texto de cada ano), `HIST`, `histGo(i)`, `drawHist`; régua de anos embaixo (`#hbar`), setas ← → mudam o ano;
@@ -73,6 +79,10 @@ O dono do projeto não programa. O Claude faz o trabalho criativo e técnico; o 
   - no fim (último capítulo no Ler e tela "Fim do conto" no Assistir): "Continue por aqui" com os contos ligados (`window.STORY_LINKS` no fim de `stories.js`, `linksOf`, `nextHTML`; cada ligação tem um motivo curto e verdadeiro). Contos de atualidade têm `upd` (mês da última atualização), mostrado na lista e no fim (`updHTML`);
   - `hh` no capítulo pinta territórios de um mapa de época pelo nome (`drawEl`, tipo `h`), em camadas: é assim que um império cresce no conto (Aníbal, capítulo 10);
   - trechos `mw: 1` do roteiro são o "Enquanto isso, no mundo…": um acontecimento de outro lugar na mesma época, com `mk` (estrela no mapa).
+- **Recursos visuais dos contos:**
+  - batalhas em movimento (`bat`, `drawBat`): tropas em pontos, cada ponto uns mil homens, em posições por trecho (Canas, Zama e Gaugamela são os exemplos);
+  - contadores (`cnt`, `cntUI`): navios, homens, dias; o número corre até o valor do trecho;
+  - personagens (`PESSOAS`, `pesBeat`, `pesHTML`): o rosto aparece na janela do texto na primeira vez que o nome é citado e quando volta depois de um capítulo ausente. Os rostos saem de `python build/rostos.py -v` (tabela `R`; a folha para conferir fica em `tests/out/rostos.png`).
 - **Modo filme ("Assistir"):**
   - só para contos com `beats` em todos os capítulos;
   - o estado fica em `CIN`;
@@ -112,6 +122,9 @@ node tests/proj.js; node tests/srs.js   # projeção azimutal e arrastar país; 
 node tests/fronteiras.js            # botão das fronteiras de época num conto
 node tests/recursos.js              # busca, progresso, alfinetes, zoom no cursor, deslize, fichas, pacotes de imagens
 node tests/auditoria.js U [conto]   # todos os trechos do filme (U, D ou M): janela sobre lugar, nome, legenda ou fora da tela
+node tests/menu.js U                # menu, trilhas e curiosidades (as 25, em 5 abas)
+node tests/decisoes.js D            # "O que você faria?" no filme, no Ler e no menu
+node tests/visuais.js U             # batalhas, contadores, personagens e dois mapas
 node tests/velocidade.js            # abertura, arquivos baixados e tempo de quadro (rode sozinho, sem outros testes)
 python tests/servidor.py 8765       # servidor para rodar vários testes ao mesmo tempo (o http.server recusa conexões)
 node tests/voltar.js                # voltar de capítulo cai no último trecho; foto ampliada pausa no fim do trecho
@@ -124,7 +137,7 @@ Depois de mudar um roteiro (`beats`), rode a `auditoria.js` do conto em U, D e M
 - **GitHub:** https://github.com/orlandopariente-cell/Atlas. Todos os caminhos são relativos, então o site funciona no GitHub Pages. Para ligar, vá em Settings › Pages › Branch `main`, pasta `/ (root)`; o endereço fica https://orlandopariente-cell.github.io/Atlas/.
 - **Artifact no claude.ai:**
   - também existe uma versão como artifact: slug `e591ad65-5296-42d3-b6bd-5a4c307251bc`;
-  - o artifact aceita no máximo 512 arquivos. Por isso ele sai de `node build/artifact.js`, que monta a pasta `dist/` (fora do git) com as imagens de cada pasta juntas em `img/<pasta>.json` (base64) e avisa o app por `window.IMG_PACOTES`; no GitHub as imagens continuam soltas. Hoje são 116 arquivos, e um conto novo soma 2 (capa e pacote);
+  - o artifact aceita no máximo 512 arquivos. Por isso ele sai de `node build/artifact.js`, que monta a pasta `dist/` (fora do git) com as imagens de cada pasta juntas em `img/<pasta>.json` (base64) e avisa o app por `window.IMG_PACOTES`; no GitHub as imagens continuam soltas. Hoje são 118 arquivos, e um conto novo soma 2 (capa e pacote);
   - no app, todo `<img>` de conto passa por `imA(arquivo)`, que usa o arquivo solto ou o pacote (`imLoad`, URLs `blob:`). Não escreva `src` direto;
   - para atualizar: gere as miniaturas se mudou capa (`python -I build/miniaturas.py`, depois de `build/capas.py`; posições em `window.THUMBS`) e os pacotes se mudou `hist/` (`node build/hist_pacotes.js`; tabela `HPK`); rode `node build/artifact.js`; teste com `ATLAS_URL=http://localhost:8765/dist/index.html node tests/recursos.js`; chame `get_artifact` (para o `base_version`) e `list_files`; mande de `dist/` com `publish_files` só o que mudou (o `sha256` da lista ajuda; no máximo 64 MB por chamada).
 

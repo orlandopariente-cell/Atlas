@@ -91,3 +91,21 @@ Os contos são feitos nesta ordem. Ao terminar um, ele sai do "Em breve" (`STORI
 - Do Território do Guaporé ao estado (`estado`)
 - O mar do Sul da China (`marsul`)
 - A corrida pelo Ártico (`artico`)
+
+## Segunda leva
+
+A mesma régua, e mais uma: o que falta no atlas. Não havia Antártida, nem o tráfico de africanos escravizados, nem a crise dos mísseis.
+
+| # | Conto | Grupo | Por que está nesta posição |
+|---|---|---|---|
+| 40 | Shackleton: presos no gelo | Viagens e descobertas | O navio afunda, e os 28 homens a bordo sobrevivem. O primeiro conto na Antártida. |
+| 41 | O mapa que achou a cólera | Ciência | Londres, 1854: um médico marca mortes num mapa e descobre de onde vem a doença. |
+| 42 | A crise dos mísseis de Cuba | Impérios, guerras e revoluções | Treze dias à beira da guerra nuclear, com decisões registradas em gravações. |
+| 43 | O tráfico de africanos escravizados | Brasil | Quase 5 milhões de pessoas trazidas à força ao Brasil. A maior lacuna do atlas. |
+| 44 | A Questão do Acre | Rondônia | Seringueiros, Bolívia e o tratado que obrigou a construir a Madeira-Mamoré. |
+| 45 | Tambora: o ano sem verão | Desastres | Um vulcão na Indonésia derruba colheitas na Europa. |
+| 46 | A corte portuguesa foge para o Brasil | Brasil | Uma cidade inteira de navios cruza o Atlântico. |
+| 47 | Stalingrado | Impérios, guerras e revoluções | A batalha que virou a guerra na Europa, casa por casa. |
+| 48 | Hiroshima | Impérios, guerras e revoluções | Uma cidade, uma bomba e a decisão que ainda se discute. |
+| 49 | Os navegadores da Polinésia | Viagens e descobertas | Milhares de ilhas achadas sem bússola nem mapa. |
+| 50 | Mansa Musa | Impérios, guerras e revoluções | O rei do Mali que atravessou o Saara com toneladas de ouro. |
