@@ -140,3 +140,79 @@ window.CURIO = [
   p: ['É o Sudão. Só em Meroé, junto ao Nilo, há mais de 200 pirâmides, erguidas pelos reis e rainhas de Kush, um reino vizinho e às vezes rival do Egito.', 'Elas são menores e mais pontudas que as egípcias, e bem mais novas: a maioria foi feita mais de dois mil anos depois da Grande Pirâmide de Gizé. No século VIII a.C., os reis de Kush chegaram a governar o próprio Egito.'],
   marks: [{ p: [33.75, 16.94], n: 'Meroé', k: 'star', at: 'r' }, { p: [31.13, 29.98], n: 'Gizé', at: 'l' }], src: ['National Geographic, Sudan’s pyramids', 'https://www.nationalgeographic.com/history/history-magazine/article/ancient-egypt-nubian-kingdom-pyramids-sudan'] }
 ];
+
+/* Personagens dos contos: o cartão com rosto, nome e papel (veja pesHTML, no index.html).
+   x: como o nome aparece no texto (expressão regular); f: img/rostos/<f>.jpg (python build/rostos.py); n: nome; r: quem é, sem contar o que vem depois;
+   src: imagem de onde saiu o rosto (o crédito é o dela, no conto); o: aviso quando o retrato não foi feito em vida. */
+window.PESSOAS = {
+  tordesilhas: [{ x: 'Alexandre VI', f: 'alexandre6', n: 'Papa Alexandre VI', r: 'Chefe da Igreja, nascido na Espanha', src: 'img/tordesilhas/alexandre.jpg' }],
+  canudos: [
+    { x: 'Moreira César', f: 'moreira', n: 'Moreira César', r: 'Coronel do Exército', src: 'img/canudos/moreira.jpg' },
+    { x: 'Euclides da Cunha', f: 'euclides', n: 'Euclides da Cunha', r: 'Jornalista e engenheiro', src: 'img/canudos/euclides.jpg' }],
+  paraguai: [
+    { x: 'Solano López|López', f: 'lopez', n: 'Francisco Solano López', r: 'Presidente do Paraguai', src: 'img/paraguai/lopez.jpg' },
+    { x: 'Mitre', f: 'mitre', n: 'Bartolomé Mitre', r: 'Presidente da Argentina', src: 'img/paraguai/mitre.jpg' },
+    { x: 'Taunay', f: 'taunay', n: 'Alfredo Taunay', r: 'Jovem oficial brasileiro e escritor', src: 'img/paraguai/taunay.jpg' }],
+  rondon: [
+    { x: 'Cândido Rondon|Rondon', f: 'rondon', n: 'Cândido Rondon', r: 'Militar que abriu a linha do telégrafo', src: 'img/rondon/retrato.jpg' },
+    { x: 'Theodore Roosevelt', f: 'roosevelt', n: 'Theodore Roosevelt', r: 'Ex-presidente dos Estados Unidos', src: 'img/rondon/roosevelt.jpg' }],
+  africa: [{ x: 'Leopoldo II', f: 'leopoldo', n: 'Leopoldo II', r: 'Rei da Bélgica', src: 'img/africa/leopoldo.jpg' }],
+  napoleao: [
+    { x: 'Napoleão Bonaparte|Napoleão', f: 'napoleao', n: 'Napoleão Bonaparte', r: 'Imperador da França', src: 'img/napoleao/napoleao.jpg' },
+    { x: 'Alexandre I', f: 'czar', n: 'Alexandre I', r: 'Czar, o imperador da Rússia', src: 'img/napoleao/alexandre.jpg' },
+    { x: 'Kutuzov', f: 'kutuzov', n: 'Mikhail Kutuzov', r: 'General que comandava os russos', src: 'img/napoleao/kutuzov.jpg' }],
+  magalhaes: [
+    { x: 'Fernão de Magalhães|Magalhães', f: 'magalhaes', n: 'Fernão de Magalhães', r: 'Navegador português a serviço da Espanha', src: 'img/magalhaes/magalhaes.jpg', o: 'Retrato feito depois da morte dele.' },
+    { x: 'Elcano', f: 'elcano', n: 'Juan Sebastián Elcano', r: 'Marinheiro do País Basco', src: 'img/magalhaes/elcano.jpg', o: 'Retrato feito depois da morte dele.' }],
+  titanic: [{ x: 'Edward Smith|Smith', f: 'smith', n: 'Edward Smith', r: 'Comandante do Titanic', src: 'img/titanic/smith.jpg' }],
+  alexandre: [{ x: 'Alexandre', f: 'alexandre', n: 'Alexandre, o Grande', r: 'Rei da Macedônia', src: 'img/alexandre/busto.jpg' }],
+  pompeia: [{ x: 'Fiorelli', f: 'fiorelli', n: 'Giuseppe Fiorelli', r: 'Arqueólogo que dirigiu as escavações', src: 'img/pompeia/fiorelli.jpg' }],
+  mongois: [
+    { x: 'Gêngis Khan|Gêngis', f: 'genghis', n: 'Gêngis Khan', r: 'Fundador do Império Mongol', src: 'img/mongois/genghis.jpg', o: 'Retrato feito depois da morte dele.' },
+    { x: 'Kublai Khan|Kublai', f: 'kublai', n: 'Kublai Khan', r: 'Neto de Gêngis, imperador na China', src: 'img/mongois/kublai.jpg' }],
+  muro: [{ x: 'Ulbricht', f: 'ulbricht', n: 'Walter Ulbricht', r: 'Chefe da Alemanha Oriental', src: 'img/muro/ulbricht.jpg' }, { x: 'Kennedy', f: 'kennedy', n: 'John Kennedy', r: 'Presidente dos Estados Unidos', src: 'img/lua/kennedy.jpg' }],
+  ucrania: [{ x: 'Vladimir Putin|Putin', f: 'putin', n: 'Vladimir Putin', r: 'Presidente da Rússia', src: 'img/ucrania/putin.jpg' }],
+  ormuz: [{ x: 'Mossadegh', f: 'mossadegh', n: 'Mohammad Mossadegh', r: 'Primeiro-ministro do Irã', src: 'img/ormuz/mossadegh.jpg' }],
+  peste: [{ x: 'Clemente VI', f: 'clemente', n: 'Papa Clemente VI', r: 'Chefe da Igreja, em Avignon', src: 'img/peste/clemente.jpg' }],
+  anibal: [{ x: 'Aníbal', f: 'anibal', n: 'Aníbal Barca', r: 'General de Cartago', src: 'img/anibal/busto.jpg', o: 'Não há certeza de que o busto seja dele.' }],
+  constantinopla: [
+    { x: 'Maomé II|Maomé', f: 'mehmed', n: 'Maomé II', r: 'Sultão dos turcos otomanos', src: 'img/constantinopla/mehmed.jpg' },
+    { x: 'Constantino XI', f: 'constantino', n: 'Constantino XI', r: 'Último imperador bizantino', src: 'img/constantinopla/constantino.jpg' }],
+  tenochtitlan: [{ x: 'Hernán Cortés|Cortés', f: 'cortes', n: 'Hernán Cortés', r: 'Chefe da expedição espanhola', src: 'img/tenochtitlan/cortes.jpg' }],
+  diad: [{ x: 'Dwight Eisenhower|Eisenhower', f: 'eisenhower', n: 'Dwight Eisenhower', r: 'Comandante das forças aliadas', src: 'img/diad/eisenhower.jpg' }],
+  haiti: [
+    { x: 'Toussaint Louverture|Toussaint', f: 'toussaint', n: 'Toussaint Louverture', r: 'Ex-escravizado que virou general', src: 'img/haiti/toussaint.jpg' },
+    { x: 'Napoleão', f: 'napoleao', n: 'Napoleão Bonaparte', r: 'Governante da França', src: 'img/napoleao/napoleao.jpg' }],
+  taiwan: [
+    { x: 'Chiang Kai-shek|Chiang', f: 'chiang', n: 'Chiang Kai-shek', r: 'Chefe do governo nacionalista chinês', src: 'img/taiwan/chiang.jpg' },
+    { x: 'Mao Tsé-tung|Mao', f: 'mao', n: 'Mao Tsé-tung', r: 'Chefe dos comunistas chineses', src: 'img/taiwan/mao.jpg' }],
+  lua: [
+    { x: 'von Braun|Von Braun', f: 'braun', n: 'Wernher von Braun', r: 'Engenheiro alemão de foguetes', src: 'img/lua/braun.jpg' },
+    { x: 'Yuri Gagarin|Gagarin', f: 'gagarin', n: 'Yuri Gagarin', r: 'Piloto soviético', src: 'img/lua/gagarin.jpg' },
+    { x: 'John Kennedy|Kennedy', f: 'kennedy', n: 'John Kennedy', r: 'Presidente dos Estados Unidos', src: 'img/lua/kennedy.jpg' },
+    { x: 'Leonov', f: 'leonov', n: 'Alexei Leonov', r: 'Cosmonauta soviético', src: 'img/lua/leonov.jpg' },
+    { x: 'Neil Armstrong|Armstrong', f: 'armstrong', n: 'Neil Armstrong', r: 'Comandante da Apollo 11', src: 'img/lua/tripulacao.jpg' },
+    { x: 'Buzz Aldrin|Aldrin', f: 'aldrin', n: 'Buzz Aldrin', r: 'Piloto do módulo lunar', src: 'img/lua/tripulacao.jpg' }],
+  inconfidencia: [
+    { x: 'Maria I', f: 'maria1', n: 'Maria I', r: 'Rainha de Portugal', src: 'img/inconfidencia/maria1.jpg' },
+    { x: 'Gonzaga', f: 'gonzaga', n: 'Tomás Antônio Gonzaga', r: 'Poeta e juiz em Vila Rica', src: 'img/inconfidencia/gonzaga.jpg', o: 'Retrato imaginado.' }],
+  forte: [{ x: 'Cáceres', f: 'caceres', n: 'Luís de Albuquerque de Cáceres', r: 'Governador do Mato Grosso', src: 'img/forte/caceres.jpg' }],
+  borracha: [{ x: 'Chico Mendes', f: 'chico', n: 'Chico Mendes', r: 'Seringueiro e sindicalista do Acre', src: 'img/borracha/chico.jpg' }],
+  revfrancesa: [
+    { x: 'Luís XVI', f: 'luis16', n: 'Luís XVI', r: 'Rei da França', src: 'img/revfrancesa/luis16.jpg' },
+    { x: 'Robespierre', f: 'robespierre', n: 'Maximilien Robespierre', r: 'Advogado e deputado', src: 'img/revfrancesa/robespierre.jpg' },
+    { x: 'Napoleão Bonaparte|Napoleão', f: 'napoleao', n: 'Napoleão Bonaparte', r: 'General do exército francês', src: 'img/napoleao/napoleao.jpg' }],
+  india: [
+    { x: 'Mahatma Gandhi|Gandhi', f: 'gandhi', n: 'Mahatma Gandhi', r: 'Líder da luta sem violência', src: 'img/india/gandhinehru.jpg' },
+    { x: 'Jawaharlal Nehru|Nehru', f: 'nehru', n: 'Jawaharlal Nehru', r: 'Líder do Partido do Congresso', src: 'img/india/gandhinehru.jpg' },
+    { x: 'Jinnah', f: 'jinnah', n: 'Muhammad Ali Jinnah', r: 'Líder da Liga Muçulmana', src: 'img/india/jinnah.jpg' }],
+  farroupilha: [
+    { x: 'Bento Gonçalves', f: 'bento', n: 'Bento Gonçalves', r: 'Estancieiro e coronel rebelde', src: 'img/farroupilha/bento.jpg' },
+    { x: 'Anita', f: 'anita', n: 'Anita Garibaldi', r: 'Catarinense que lutou com os rebeldes', src: 'img/farroupilha/anita.jpg' },
+    { x: 'Caxias', f: 'caxias', n: 'Barão de Caxias', r: 'General do Império', src: 'img/farroupilha/caxias.jpg' }],
+  estado: [
+    { x: 'Rondon', f: 'rondon', n: 'Cândido Rondon', r: 'Militar que abriu a linha do telégrafo', src: 'img/rondon/retrato.jpg' },
+    { x: 'Jorge Teixeira', f: 'teixeira', n: 'Jorge Teixeira', r: 'Coronel e governador', src: 'img/estado/teixeira.jpg' }],
+  gilgamesh: [{ x: 'George Smith|Smith', f: 'gsmith', n: 'George Smith', r: 'Estudioso do Museu Britânico', src: 'img/gilgamesh/smith.jpg' }],
+  alexandria: [{ x: 'Ptolomeu I|Ptolomeu', f: 'ptolomeu', n: 'Ptolomeu I', r: 'General de Alexandre, rei do Egito', src: 'img/alexandria/ptolomeu.jpg' }]
+};

@@ -18,6 +18,10 @@
    lines aceitam v: veículo que acompanha a ponta da seta: 'nau' | 'vapor' | 'trem' | 'tropa' | 'pe' | 'canoa' | 'aviao' | 'foguete' | 'caminhao'.
    dec (no capítulo): "O que você faria?", {b: trecho antes do qual o filme para, t: título, quem: quem decide e quando, c: a situação, o: [{t: opção, r: o que estava em jogo}], a: índice do que foi feito, w: o que aconteceu, f: fonte}.
      Só para decisões de verdade, com opções que as fontes registram. A situação (c) não pode contar o que veio depois.
+   bat (no capítulo): batalha em movimento, tropas em pontos sobre o terreno, em escala real; os campos estão em drawBat, no index.html. Use cam com zoom de 1000 a 1900.
+   cnt (no capítulo): contadores no alto do filme, [{n: nome, max: o total do conto, v: [[trecho, valor], ...]}]; só números que o texto ou a fonte dão.
+   lado: 1 (num trecho com mapa de época): em telas largas, mostra a época e hoje lado a lado.
+   Os cartões de personagem (rosto e papel) ficam em window.PESSOAS, no extras.js.
    Confira os contos com node tests/validar.js antes de testar no navegador.
    hh (no capítulo): [{n: nome no mapa de época (ou lista), y: ano de hist/ (-200 = 200 a.C.), k, lab, at, fill, b, out}] pinta um território de um mapa de época.
      Vários hh com b em sequência mostram um império crescendo (ex.: Roma em 200 a.C., 100 a.C. e 1 a.C., no fim do conto de Aníbal).
@@ -1683,6 +1687,7 @@ window.STORIES = [
  },
  {
   tt: 1812.48, y: '24 jun. 1812', t: 'Um exército de muitos povos',
+  cnt: [{ n: 'Homens (contas de Minard)', max: 422000, v: [[0, 422000]] }],
   beats: [
    { t: '24 de junho de 1812. Perto da cidade de Kovno, na atual Lituânia, soldados começaram a cruzar o rio Neman, a fronteira da Rússia, por pontes montadas para a ocasião.', cam: [26.4, 55, 19], at: [23.9, 54.9], s: 'b', img: { i: 0, at: [23.9, 54.9], s: 'tl' } },
    { t: 'Era a [[Grande Armée|o “Grande Exército”, nome do exército de Napoleão]]. Os números variam: Minard contou 422 mil homens; outros historiadores falam em uns 450 mil só nessa primeira leva.', at: [25, 54.2], s: 'b' },
@@ -1697,6 +1702,7 @@ window.STORIES = [
  },
  {
   tt: [1812.5, 1812.63], y: 'jul.–ago. 1812', t: 'Um inimigo que recua',
+  cnt: [{ n: 'Homens (contas de Minard)', max: 422000, v: [[0, 422000], [4, 145000]] }],
   beats: [
    { t: 'Os russos recuaram para o leste, sem aceitar a grande batalha que Napoleão queria. A Grande Armée foi atrás deles.', cam: [28.8, 55, 30], at: [27.69, 55.14], s: 't' },
    { t: 'Pelo caminho, os russos queimavam plantações, armazéns e aldeias, para que os invasores não achassem o que comer. É a [[terra arrasada|tática de destruir tudo o que possa servir ao inimigo antes de recuar]].', at: [29.2, 54.6], s: 'b' },
@@ -1712,6 +1718,7 @@ window.STORIES = [
  },
  {
   tt: 1812.69, y: '7 set. 1812', t: 'Borodino, o dia mais sangrento',
+  cnt: [{ n: 'Homens (contas de Minard)', max: 422000, v: [[0, 145000], [3, 100000]] }],
   beats: [
    { t: 'Os russos tinham um novo comandante, o velho general Mikhail Kutuzov, de 66 anos. Perto da aldeia de Borodino, a pouco mais de 100 km de Moscou, ele enfim aceitou a batalha.', cam: [35.3, 55.3, 40], at: [35.82, 55.52], s: 'b', img: { i: 0 } },
    { np: 1, t: '7 de setembro de 1812. Cerca de 250 mil soldados lutaram durante um dia inteiro. Ao anoitecer, havia mais de 70 mil mortos e feridos, somando os dois lados: o dia mais sangrento das guerras de Napoleão.', at: [35.4, 55.1], s: 'b', img: { i: 1, at: [35.82, 55.52], s: 'tl' } },
@@ -1726,6 +1733,7 @@ window.STORIES = [
  },
  {
   tt: [1812.71, 1812.8], y: 'set.–out. 1812', t: 'Moscou vazia, Moscou em chamas',
+  cnt: [{ n: 'Homens (contas de Minard)', max: 422000, v: [[0, 100000]] }],
   dec: { b: 2, t: 'Esperar, voltar ou avançar?', quem: 'Napoleão, setembro de 1812',
    c: 'Você tomou a maior cidade da Rússia, mas ela está vazia e boa parte queimou. O czar não responde às suas cartas. Você tem uns 100 mil homens, está muito longe de casa e o inverno chega em poucas semanas.',
    o: [{ t: 'Esperar em Moscou a resposta do czar', r: 'Se a paz viesse, a campanha teria valido a pena. Se não viesse, cada semana perdida deixava o inverno mais perto.' },
@@ -1746,6 +1754,7 @@ window.STORIES = [
  },
  {
   tt: [1812.81, 1812.88], y: 'out.–nov. 1812', t: 'A volta pelo caminho destruído',
+  cnt: [{ n: 'Homens (contas de Minard)', max: 422000, v: [[0, 96000], [1, 87000], [2, 55000], [3, 37000]] }],
   beats: [
    { t: 'Napoleão queria voltar pelo sul, por terras que a guerra ainda não tinha devastado. Mas, em 24 de outubro, os russos o barraram em Maloyaroslavets.', cam: [36.6, 55.3, 50], at: [36.47, 55.01], s: 'b' },
    { t: 'Com isso, o exército teve de voltar pela mesma estrada da ida, onde já não havia quase nada para comer.', cam: [34.2, 55, 34], at: [34.3, 55.05], s: 'b' },
@@ -1758,7 +1767,8 @@ window.STORIES = [
   marks: [{ p: [36.47, 55.01], n: 'Maloyaroslavets, 24 out.', k: 'battle', at: 'b' }, { p: [34.3, 55.21], n: 'Viazma', k: 'city', at: 't', b: 1 }, { p: [32.05, 54.78], n: 'Smolensk', k: 'city', at: 't', b: 1 }, { p: [31.43, 54.56], n: 'Krasnói', k: 'city', at: 'b', b: 2 }]
  },
  {
-  tt: 1812.9, y: '26–29 nov. 1812', t: 'As pontes do Berezina', nopin: 1,
+  tt: 1812.9, y: '26–29 nov. 1812', t: 'As pontes do Berezina',
+  cnt: [{ n: 'Homens (contas de Minard)', max: 422000, v: [[0, 50000], [3, 28000]] }], nopin: 1,
   beats: [
    { t: 'No fim de novembro, a coluna chegou ao rio Berezina. Os russos tinham queimado a ponte da cidade de Borisov, e dois exércitos russos se aproximavam, um de cada lado.', cam: [28.6, 54.3, 50], at: [28.5, 54.23], s: 'b' },
    { t: 'Perto da aldeia de Studianka, uns 400 [[pontoneiros|soldados especializados em construir pontes]], muitos deles holandeses, entraram na água gelada para montar duas pontes de madeira. Muitos morreram depois, de frio e exaustão.', at: [28.36, 54.32], s: 'l' },
@@ -1771,7 +1781,8 @@ window.STORIES = [
   marks: [{ p: [28.5, 54.23], n: 'Borisov', k: 'city', at: 'b' }, { p: [28.36, 54.32], n: 'Studianka: as pontes', k: 'battle', at: 'l', b: 1 }]
  },
  {
-  tt: 1812.95, y: 'dez. 1812', t: 'O que voltou', nopin: 1,
+  tt: 1812.95, y: 'dez. 1812', t: 'O que voltou',
+  cnt: [{ n: 'Homens (contas de Minard)', max: 422000, v: [[0, 28000], [1, 12000], [2, 10000]] }], nopin: 1,
   beats: [
    { t: 'Em 5 de dezembro, em Smorgon, Napoleão deixou o exército e partiu de trenó para Paris. Queria chegar antes da notícia da derrota e reunir um exército novo.', cam: [14, 52, 9], at: [26.4, 54.48], s: 'b' },
    { t: 'No dia seguinte, o frio chegou ao pior ponto da retirada: Minard anotou 30 graus abaixo de zero na escala Réaumur, quase 38 graus negativos em Celsius.', cam: [25.6, 54.6, 52], at: [26.85, 54.31], s: 'b' },
@@ -1787,7 +1798,7 @@ window.STORIES = [
   kind: 'epi', y: '1813–hoje', t: 'O frio chegou por último',
   beats: [
    { t: 'A derrota na Rússia animou os inimigos de Napoleão. A Prússia e a Áustria mudaram de lado, e em 1814 os exércitos aliados entraram em Paris. Napoleão perdeu o trono, voltou em 1815 e foi vencido de vez em Waterloo, na atual Bélgica.', cam: [12, 50, 2.9], at: [4.4, 50.68], s: 'l' },
-   { t: 'Depois, os vencedores redesenharam o mapa da Europa. O mapa mostra agora as fronteiras de 1815.', hist: 1815, at: [16, 50], s: 'r' },
+   { t: 'Depois, os vencedores redesenharam o mapa da Europa. O mapa mostra agora as fronteiras de 1815.', hist: 1815, lado: 1, at: [16, 50], s: 'r' },
    { np: 1, t: 'E a família real portuguesa? Ficou no Brasil até 1821. Por treze anos, o Rio de Janeiro foi a sede da monarquia portuguesa.', hist: 0, cam: [-22, 14, 1.25], at: [-43.17, -22.9], s: 'r' },
    { ask: 1, cam: [31, 55.2, 18] },
    { np: 1, t: 'O inverno ajudou a destruir o exército, mas chegou no fim. A Grande Armée encolhia desde o verão: era grande demais para ser alimentada tão longe de casa, e a fome, as doenças e o calor mataram mais do que as balas.', at: [29, 56.2], s: 't' },
@@ -1849,6 +1860,7 @@ window.STORIES = [
  },
  {
   tt: [1519.6, 1519.99], y: 'ago.–dez. 1519', t: 'Cinco navios para o oeste',
+  cnt: [{ n: 'Navios', max: 5, v: [[0, 5]] }, { n: 'Homens (cerca de)', max: 240, v: [[0, 240]] }],
   beats: [
    { t: 'Em 1519, Magalhães saiu de Sevilha com cinco navios: Trinidad, San Antonio, Concepción, Victoria e Santiago. Em 20 de setembro, deixaram o porto de Sanlúcar e entraram no mar.', cam: [-20, 15, 2.2], at: [-6.35, 36.78], s: 'r' },
    { t: 'Os homens eram uns 240 (as listas da época variam), de muitos lugares: espanhóis, portugueses, italianos, gregos, franceses, africanos e outros. Quase nenhum sabia direito para onde ia.', at: [-16.5, 28.3], s: 'r' },
@@ -1861,6 +1873,7 @@ window.STORIES = [
  },
  {
   tt: [1520, 1520.65], y: 'jan.–ago. 1520', t: 'O inverno da Patagônia',
+  cnt: [{ n: 'Navios', max: 5, v: [[0, 5], [3, 4]] }],
   beats: [
    { t: 'A frota entrou no rio da Prata achando que era a passagem. Era só a boca de um rio enorme.', cam: [-62, -42, 4.2], at: [-56.5, -35], s: 'r' },
    { t: 'Mais para o sul, o frio apertou. No fim de março de 1520, Magalhães mandou parar na baía de San Julián, na [[Patagônia|a região fria e ventosa do extremo sul da América do Sul]], para esperar o fim do inverno.', at: [-67.72, -49.3], s: 'r' },
@@ -1873,6 +1886,7 @@ window.STORIES = [
  },
  {
   tt: [1520.8, 1520.91], y: 'out.–nov. 1520', t: 'O estreito',
+  cnt: [{ n: 'Navios', max: 5, v: [[0, 4], [2, 3]] }, { n: 'Dias no estreito', max: 38, v: [[0, 1], [1, 38]] }],
   dec: { b: 3, t: 'Seguir para um mar desconhecido?', quem: 'Fernão de Magalhães, novembro de 1520',
    c: 'Você achou a passagem que procurava. Mas um navio naufragou e outro, o que levava mais comida, desapareceu. Restam três. Ninguém sabe o tamanho do mar que vem depois. Você manda perguntar por escrito a opinião dos seus oficiais.',
    o: [{ t: 'Voltar à Espanha com a notícia da passagem', r: 'Era o que defendia Estêvão Gomes, piloto do navio que sumiu. Ele fez exatamente isso: voltou com o San Antonio.' },
@@ -1893,6 +1907,7 @@ window.STORIES = [
  },
  {
   tt: [1520.91, 1521.17], y: 'nov. 1520–mar. 1521', t: 'O mar que não acabava',
+  cnt: [{ n: 'Navios', max: 5, v: [[0, 3]] }, { n: 'Dias sem terra habitada', max: 98, v: [[0, 1], [1, 98]] }],
   beats: [
    { t: 'Magalhães achava que as Molucas estavam perto. Mas o Pacífico é o maior oceano da Terra: cobre quase um terço do planeta.', cam: [-160, -5, 1.05], at: [-150, -10], s: 'r', img: { i: 0 } },
    { t: 'Foram 98 dias sem tocar terra habitada. Viram só duas ilhas pequenas e desertas, sem água nem comida.', at: [-138.8, -14.8], s: 'b', img: { off: 1 } },
@@ -1931,7 +1946,8 @@ window.STORIES = [
   marks: [{ p: [123.9, 10.3], n: 'Cebu', k: 'city', at: 'l' }, { p: [124.03, 10.27], n: 'Mactan, 27 abr. 1521', k: 'battle', at: 'r', b: 1 }]
  },
  {
-  tt: [1521.35, 1521.97], y: 'mai.–dez. 1521', t: 'O cravo de Tidore', nopin: 1,
+  tt: [1521.35, 1521.97], y: 'mai.–dez. 1521', t: 'O cravo de Tidore',
+  cnt: [{ n: 'Navios', max: 5, v: [[0, 2], [3, 1]] }, { n: 'Homens (cerca de)', max: 240, v: [[0, 115], [3, 60]] }], nopin: 1,
   beats: [
    { t: 'Sobravam uns 115 homens, poucos para três navios. Queimaram o Concepción e seguiram com o Trinidad e a Victoria, perdidos por meses entre as ilhas, até a ilha de Bornéu.', cam: [121, 5, 6], at: [114.94, 4.89], s: 'l' },
    { np: 1, t: 'Enfim, em 8 de novembro de 1521, chegaram a Tidore, uma das ilhas Molucas. O sultão, que governava a ilha, recebeu bem os europeus. Encheram os porões de cravo.', at: [127.4, 0.68], s: 'r' },
@@ -1945,6 +1961,7 @@ window.STORIES = [
  },
  {
   tt: [1521.97, 1522.68], y: 'dez. 1521–set. 1522', t: 'A volta pelo caminho proibido',
+  cnt: [{ n: 'Navios', max: 5, v: [[0, 1]] }, { n: 'Homens a bordo', max: 240, v: [[0, 60], [5, 18]] }],
   beats: [
    { t: 'Em 21 de dezembro de 1521, a Victoria deixou Tidore. Para voltar, Elcano escolheu o caminho dos portugueses: atravessar o oceano Índico e contornar a África.', cam: [60, -15, 1.25], at: [127.4, 0.68], s: 'l' },
    { t: 'Era um caminho perigoso para eles. Aqueles mares eram da metade portuguesa, e os portugueses prendiam os navios espanhóis. Por isso, a Victoria evitou todos os portos.', at: [80, -30], s: 'l' },
@@ -2210,12 +2227,24 @@ window.STORIES = [
   tt: -331.25, y: '1º out. 331 a.C.', t: 'Gaugamela',
   beats: [
    { t: 'Dario reuniu um novo exército e esperou numa planície perto de Gaugamela, no norte do atual Iraque. Tinha carros de guerra com lâminas nas rodas e até elefantes.', cam: [42, 34.5, 9], at: [43.45, 36.36], s: 'r' },
-   { t: 'Em 1º de outubro de 331 a.C., Alexandre repetiu a tática de Isso: abriu caminho com a cavalaria na direção do rei. E Dario fugiu de novo.', at: [43.45, 36.36], s: 'r' },
-   { np: 1, t: 'Era o fim do poder de Dario. Babilônia, uma das maiores cidades do mundo, abriu as portas sem lutar. Em Susa, a capital persa, Alexandre achou tesouros enormes de ouro e prata.', at: [44.42, 32.54], s: 'l' }
+   { t: 'Em 1º de outubro de 331 a.C., Alexandre repetiu a tática de Isso: abriu caminho com a cavalaria na direção do rei.', cam: [43.4500, 36.3527, 1450], at: [43.4610, 36.3364], s: 'b' },
+   { t: 'E Dario fugiu de novo.', at: [43.4681, 36.3340], s: 'r' },
+   { np: 1, cam: [42, 34.5, 9], t: 'Era o fim do poder de Dario. Babilônia, uma das maiores cidades do mundo, abriu as portas sem lutar. Em Susa, a capital persa, Alexandre achou tesouros enormes de ouro e prata.', at: [44.42, 32.54], s: 'l' }
   ],
   cam: [42, 34.5, 9],
-  lines: [{ k: 'r', n: 'Ida', arrow: false, p: AIDA.slice(12, 19) }, { k: 'r', n: 'Ida', v: 'tropa', at: .5, p: AIDA.slice(18, 29) }],
-  marks: [{ p: [43.45, 36.36], n: 'Gaugamela, 331 a.C.', k: 'battle', at: 'r' }, { p: [48.25, 32.19], n: 'Susa', k: 'cap', at: 'r', b: 2 }]
+  bat: { p: [43.45, 36.36], nota: 'Cada ponto: uns mil homens. O número de persas é só uma estimativa. Esquema ampliado; a posição é aproximada.', np: [0, 1.62],
+   u: [
+    { n: 'Falange macedônia', k: 'r', s: 'p', q: 30, c: 15, l: 'b', f: { 1: [.1, .5, 1.6, .12, 180], 1.8: [.1, .1, 1.6, .12, 180], 2: [.1, -.1, 1.6, .12, 180] } },
+    { n: 'Segunda linha', k: 'r', s: 'p', q: 10, c: 10, l: 't', f: { 1: [.1, 1.2, 1.3, .1, 180], 1.8: [.1, .9, 1.3, .1, 180] } },
+    { n: 'Cavalaria de Parmênio', k: 'r', s: 'c', q: 4, c: 4, l: 't', f: { 1: [1.3, .5, .5, .1, 180] } },
+    { n: 'Alexandre e a cavalaria', k: 'r', s: 'c', q: 3, c: 3, l: 't', f: { 1: [-1.05, .5, .3, .1, 180], 1.4: [-1.7, .2, .3, .1, -170], 1.8: [-.55, -.62, .3, .1, 135], 2: [-.2, -1.15, .3, .1, 150] } },
+    { n: 'Infantaria persa', k: 's', s: 'p', q: 40, c: 20, l: 'b', f: { 1: [.85, -.55, 1.9, .14, 0], 2: [1, -.8, 1.9, .3, 0] }, d: { 2: .3 } },
+    { n: '', k: 's', s: 'p', q: 20, c: 10, f: { 1: [-.8, -.55, .95, .14, 0], 1.4: [-1.35, -.55, .95, .14, 0], 2: [-1.5, -.9, 1, .3, 0] }, d: { 2: .3 } },
+    { n: 'Dario', k: 's', s: 'c', q: 4, c: 4, l: 'b', f: { 1: [-.1, -.95, .3, .1, 0], 2: [-.3, -1.75, .3, .1, 180] } },
+    { n: 'Cavalaria persa', k: 's', s: 'c', q: 8, c: 8, l: 'b', f: { 1: [2.2, -.55, .7, .1, 0], 1.8: [1.9, -0, .6, .1, 0] } },
+    { n: 'Cavalaria persa', k: 's', s: 'c', q: 8, c: 8, l: 'b', f: { 1: [-1.8, -.55, .7, .1, 0], 1.4: [-2.2, -.3, .7, .1, 30] } }] },
+  lines: [{ k: 'r', n: 'Ida', arrow: false, p: AIDA.slice(12, 19) }, { k: 'r', n: 'Ida', v: 'tropa', at: .5, p: AIDA.slice(18, 29), b: 3 }],
+  marks: [{ p: [43.45, 36.36], n: 'Gaugamela, 331 a.C.', k: 'battle', at: 'r', out: 1 }, { p: [48.25, 32.19], n: 'Susa', k: 'cap', at: 'r', b: 3 }]
  },
  {
   tt: -330.3, y: '330 a.C.', t: 'Persépolis em chamas', nopin: 1,
@@ -3239,7 +3268,8 @@ window.STORIES = [
   marks: [{ p: [-0.98, 37.6], n: 'Cartago Nova', k: 'city', at: 'r' }, { p: [2.9, 42.45], n: 'Pireneus', k: 'city', at: 'r', b: 1 }, { p: [4.7, 43.95], n: 'Travessia do Ródano', k: 'star', at: 'r', b: 2 }]
  },
  {
-  tt: -218, y: 'outono de 218 a.C.', t: 'A travessia dos Alpes', nopin: 1,
+  tt: -218, y: 'outono de 218 a.C.', t: 'A travessia dos Alpes',
+  cnt: [{ n: 'Soldados (Políbio)', max: 46000, v: [[0, 46000], [2, 26000]] }], nopin: 1,
   beats: [
    { t: 'Depois do Ródano vieram os Alpes. Não se sabe por qual passagem Aníbal subiu: os historiadores discutem isso há séculos, e o traçado no mapa é só uma hipótese.', cam: [7.5, 45.3, 15], at: [6.8, 45.1], s: 'r' },
    { t: 'Era outono, e já nevava no alto. Povos da montanha atacavam a coluna nos desfiladeiros; homens, cavalos e animais de carga caíam nos precipícios. Lívio conta que uma rocha bloqueou o caminho e foi quebrada com fogo e vinagre; muitos historiadores duvidam.', at: [7.0, 45.15], s: 'r', img: { i: 0 } },
@@ -3266,13 +3296,26 @@ window.STORIES = [
   tt: -216, y: '2 de agosto de 216 a.C.', t: 'Canas', nopin: 1,
   beats: [
    { t: 'Em 216 a.C., Roma juntou o maior exército da sua história, talvez 80 mil homens, e foi enfrentar Aníbal em Canas, no sul da Itália. Os cartagineses eram uns 50 mil.', cam: [15, 41.5, 12], at: [16.13, 41.3], s: 'r' },
-   { t: 'Aníbal pôs no centro as tropas mais fracas, que recuaram de propósito. Os romanos avançaram e entraram fundo na linha inimiga. Então os soldados africanos atacaram pelos lados, e a cavalaria fechou a saída por trás. Os romanos ficaram cercados, apertados demais para lutar.', at: [16.13, 41.3], s: 'r' },
+   { t: 'Aníbal pôs no centro as tropas mais fracas, que recuaram de propósito.', cam: [16.1400, 41.3043, 1500], at: [16.1400, 41.2918], s: 'b' },
+   { t: 'Os romanos avançaram e entraram fundo na linha inimiga.', at: [16.1400, 41.2918], s: 'b' },
+   { t: 'Então os soldados africanos atacaram pelos lados, e a cavalaria fechou a saída por trás.', at: [16.1400, 41.2918], s: 'b' },
+   { t: 'Os romanos ficaram cercados, apertados demais para lutar.', at: [16.1400, 41.2918], s: 'b' },
    { np: 1, t: 'Morreram dezenas de milhares de romanos num único dia: Políbio fala em 70 mil, Lívio em quase 50 mil. Quase toda família de Roma perdeu alguém. Até hoje, Canas é estudada nas escolas militares.', at: [16.13, 41.3], s: 'r', img: { i: 0 } }
   ],
   img: [{ f: 'img/anibal/canas.jpg', fr: 'foto', tl: 'O campo de Canas', c: 'A planície de Canas, na Apúlia, vista do morro onde ficava a cidade, com uma coluna que lembra a batalha, em 2010.', a: 'Jörg Schulz, 2010 · CC BY-SA 3.0, via Wikimedia Commons' }],
   cam: [15, 41.5, 12],
-  lines: [{ k: 's', v: 'tropa', p: [[12.1, 43.15], [13.5, 42.4], [15, 41.8], [16.13, 41.3]] }],
-  marks: [{ p: [16.13, 41.3], n: 'Canas', k: 'battle', at: 'r' }, { p: [12.48, 41.89], n: 'Roma', k: 'cap', at: 'l' }]
+  bat: { p: [16.14, 41.31], nota: 'Cada ponto: uns mil homens. Esquema ampliado; o lugar exato é discutido.', np: [0, 1.62], rio: [[-4.6, -2.4], [-3.7, -1.5], [-3.2, -.5], [-2.95, .4], [-2.4, 1.3], [-1.3, 2.1], [.4, 2.9], [1.6, 3.6]], rn: ['Rio Ofanto', [-3.6, .5]],
+   u: [
+    { n: 'Infantaria romana', k: 'r', s: 'p', q: 72, c: 12, l: 't', f: { 1: [0, .75, 1.7, .55, 180], 2: [0, .32, 1.35, .62, 180], 3: [0, .1, 1.1, .6, 180], 4: [0, .08, .86, .46, 180] }, d: { 4.6: .3, 5: .75 } },
+    { n: 'Centro: gauleses e iberos', k: 's', s: 'p', q: 24, c: 12, l: 'b', f: { 1: [0, -.12, 1.7, .14, 0, .34], 1.5: [0, -.32, 1.7, .14, 0, 0], 2: [0, -.42, 1.7, .14, 0, -.36], 3: [0, -.5, 1.4, .14, 0, -.3], 4: [0, -.42, 1.1, .14, 0, -.2] }, d: { 5: .2 } },
+    { n: 'Africanos', k: 's', s: 'p', q: 6, c: 2, l: 'b', f: { 1: [-1.12, -.4, .16, .3, 0], 3: [-.8, .06, .14, .46, 0], 4: [-.62, .06, .13, .42, 0] } },
+    { n: 'Africanos', k: 's', s: 'p', q: 6, c: 2, l: 'b', f: { 1: [1.12, -.4, .16, .3, 0], 3: [.8, .06, .14, .46, 0], 4: [.62, .06, .13, .42, 0] } },
+    { n: 'Cavalaria romana', k: 'r', s: 'c', q: 3, c: 3, l: 't', out: 2, f: { 1: [-1.95, .75, .3, .1, 180], 2: [-2, 1.3, .3, .1, 0] } },
+    { n: 'Cavalaria de Aníbal', k: 's', s: 'c', q: 6, c: 3, l: 't', f: { 1: [-1.95, -.35, .3, .14, 0], 2: [-1.95, .6, .3, .14, 0], 3: [0, .78, 1, .1, 180], 4: [0, .6, .8, .1, 180] } },
+    { n: 'Cavalaria aliada de Roma', k: 'r', s: 'c', q: 4, c: 4, l: 't', out: 3, f: { 1: [1.95, .75, .36, .1, 180], 3: [2.7, 1.4, .36, .1, 40] } },
+    { n: 'Cavaleiros da Numídia', k: 's', s: 'c', q: 4, c: 4, l: 'b', f: { 1: [1.95, -.35, .36, .1, 0], 2: [1.95, .2, .36, .1, 0], 3: [2.3, .85, .36, .1, 40] } }] },
+  lines: [{ k: 's', v: 'tropa', out: 1, p: [[12.1, 43.15], [13.5, 42.4], [15, 41.8], [16.13, 41.3]] }],
+  marks: [{ p: [16.13, 41.3], n: 'Canas', k: 'battle', at: 'r', out: 1 }, { p: [12.48, 41.89], n: 'Roma', k: 'cap', at: 'l' }]
  },
  {
   tt: [-216, -203], y: '216–203 a.C.', t: 'Quinze anos na Itália',
@@ -3298,12 +3341,33 @@ window.STORIES = [
   beats: [
    { t: 'Roma encontrou um general à altura: Públio Cornélio Cipião, que tinha uns 25 anos. Em vez de perseguir Aníbal, ele atacou as bases de Cartago. Em 209 a.C., tomou Cartago Nova; em 206, expulsou os cartagineses da Espanha.', cam: [6, 39.5, 4.6], at: [-0.98, 37.6], s: 'r' },
    { t: 'Em 204, Cipião desembarcou na África, perto de Cartago. Desesperada, Cartago chamou Aníbal de volta. Depois de 15 anos na Itália, ele embarcou com o seu exército em 203.', at: [10.06, 37.06], s: 'r' },
-   { np: 1, t: 'Em 202 a.C., os dois se enfrentaram em Zama, ao sul de Cartago. Aníbal tinha 80 elefantes, mas os romanos abriram corredores nas suas fileiras e deixaram os animais passar. A cavalaria de Masinissa, um rei da Numídia aliado de Roma, decidiu a batalha. Aníbal perdeu.', cam: [10, 36.7, 14], at: [9.45, 36.3], s: 'l', img: { i: 0 } }
+   { np: 1, t: 'Em 202 a.C., os dois se enfrentaram em Zama, ao sul de Cartago.', cam: [10, 36.7, 14], at: [9.45, 36.3], s: 'l', img: { i: 0 } },
+   { t: 'Aníbal tinha 80 elefantes, mas os romanos abriram corredores nas suas fileiras e deixaram os animais passar.', cam: [9.45, 36.2899, 1500], at: [9.4500, 36.2764], s: 'b', img: { off: 1 } },
+   { t: 'A cavalaria de Masinissa, um rei da Numídia aliado de Roma, decidiu a batalha. Aníbal perdeu.', at: [9.4500, 36.2764], s: 'b' }
   ],
   img: [{ f: 'img/anibal/zama.jpg', fr: 'doc', tl: 'A batalha de Zama', c: 'A batalha de Zama, numa gravura de 1567 de Cornelis Cort, feita a partir de um desenho do pintor Giulio Romano. Os elefantes aparecem com torres nas costas.', a: 'Cornelis Cort, 1567 · Art Institute of Chicago · domínio público, via Wikimedia Commons' }],
   cam: [6, 39.5, 4.6],
+  bat: { p: [9.45, 36.3], nota: 'Cada ponto: uns mil homens; cada elefante: uns dez. Esquema ampliado; o lugar exato é discutido.', np: [0, 1.62],
+   u: [
+    { n: '', k: 'r', s: 'p', q: 6, c: 2, l: 't', f: { 3: [-0.8, .75, .14, .62, 180], 4: [-0.68, .05, .17, .3, 180] } },
+    { n: '', k: 'r', s: 'p', q: 6, c: 2, l: 't', f: { 3: [-0.4, .75, .14, .62, 180], 4: [-0.34, .05, .17, .3, 180] } },
+    { n: 'Infantaria romana', k: 'r', s: 'p', q: 6, c: 2, l: 't', f: { 3: [0, .75, .14, .62, 180], 4: [0.0, .05, .17, .3, 180] } },
+    { n: '', k: 'r', s: 'p', q: 6, c: 2, l: 't', f: { 3: [0.4, .75, .14, .62, 180], 4: [0.34, .05, .17, .3, 180] } },
+    { n: '', k: 'r', s: 'p', q: 6, c: 2, l: 't', f: { 3: [0.8, .75, .14, .62, 180], 4: [0.68, .05, .17, .3, 180] } },
+    { n: '', k: '#5d6b78', s: 'e', q: 2, c: 1, l: 'b', out: 4, f: { 3: [-0.6, .02, .2, .2, 0], 3.4: [-0.6, 1.3, .2, .2, 0] } },
+    { n: '', k: '#5d6b78', s: 'e', q: 2, c: 1, l: 'b', out: 4, f: { 3: [-0.2, .02, .2, .2, 0], 3.4: [-0.2, 1.3, .2, .2, 0] } },
+    { n: '', k: '#5d6b78', s: 'e', q: 2, c: 1, l: 'b', out: 4, f: { 3: [0.2, .02, .2, .2, 0], 3.4: [0.2, 1.3, .2, .2, 0] } },
+    { n: '', k: '#5d6b78', s: 'e', q: 2, c: 1, l: 'b', out: 4, f: { 3: [0.6, .02, .2, .2, 0], 3.4: [0.6, 1.3, .2, .2, 0] } },
+    { n: '80 elefantes', k: '#5d6b78', s: 'e', q: 1, c: 1, l: 'l', out: 4, f: { 3: [-1, .02, .2, .1, 0], 3.4: [-1.02, 1.3, .2, .1, 0] } },
+    { n: '', k: 's', s: 'p', q: 12, c: 12, f: { 3: [0, -.45, 1.9, .1, 0], 4: [0, -.3, 1.6, .1, 0] }, d: { 4.5: .7 } },
+    { n: 'Infantaria de Cartago', k: 's', s: 'p', q: 12, c: 12, l: 'r', f: { 3: [0, -.7, 1.9, .1, 0], 4: [0, -.48, 1.7, .1, 0] }, d: { 4.5: .6 } },
+    { n: 'Veteranos de Aníbal', k: 's', s: 'p', q: 14, c: 14, l: 'r', f: { 3: [0, -1.15, 1.9, .1, 0], 4: [0, -.7, 1.8, .1, 0] }, d: { 4.5: .5 } },
+    { n: 'Cavalaria de Masinissa', k: 'r', s: 'c', q: 4, c: 4, l: 'l', f: { 3: [-1.8, .7, .4, .1, 180], 3.5: [-2.1, -1, .4, .1, 180], 4: [-.5, -1.02, .5, .1, 0] } },
+    { n: 'Cavalaria romana', k: 'r', s: 'c', q: 2, c: 2, l: 'r', f: { 3: [1.8, .7, .2, .1, 180], 3.5: [2.1, -1, .2, .1, 180], 4: [.5, -1.02, .25, .1, 0] } },
+    { n: '', k: 's', s: 'c', q: 2, c: 2, out: 4, f: { 3: [-1.8, -.5, .2, .1, 0], 3.5: [-2.6, -1.6, .2, .1, 180] } },
+    { n: '', k: 's', s: 'c', q: 2, c: 2, out: 4, f: { 3: [1.8, -.5, .2, .1, 0], 3.5: [2.6, -1.6, .2, .1, 180] } }] },
   lines: [{ k: 'r', n: 'Cipião na Espanha, 209 a.C.', v: 'nau', at: .5, out: 1, p: [[12.48, 41.89], [9, 41], [4, 40], [0.5, 38.5], [-0.98, 37.6]] }, { k: 'r', n: 'Cipião na África, 204', v: 'nau', at: .5, b: 1, p: [[12.44, 37.8], [11.4, 37.5], [10.06, 37.06]] }, { k: 's', n: 'Aníbal volta, 203', v: 'nau', at: .5, b: 1, p: [[17.13, 39.08], [15, 37], [12.5, 36], [10.64, 35.83]] }],
-  marks: [{ p: [-0.98, 37.6], n: 'Cartago Nova, 209', k: 'battle', at: 'r', out: 1 }, { p: [10.32, 36.85], n: 'Cartago', k: 'cap', at: 'r', b: 1 }, { p: [10.06, 37.06], n: 'Útica', k: 'city', at: 'l', b: 1 }, { p: [9.45, 36.3], n: 'Zama, 202 a.C.', k: 'battle', at: 'r', b: 2 }]
+  marks: [{ p: [-0.98, 37.6], n: 'Cartago Nova, 209', k: 'battle', at: 'r', out: 1 }, { p: [10.32, 36.85], n: 'Cartago', k: 'cap', at: 'r', b: 1 }, { p: [10.06, 37.06], n: 'Útica', k: 'city', at: 'l', b: 1 }, { p: [9.45, 36.3], n: 'Zama, 202 a.C.', k: 'battle', at: 'r', b: 2, out: 3 }]
  },
  {
   kind: 'epi', y: 'depois', t: 'O fim de Cartago',
@@ -5433,7 +5497,7 @@ window.STORIES = [
   tt: [1918, 1923], y: '1918–1923', t: 'Um mapa novo', nopin: 1, hist: 1914,
   beats: [
    { t: 'Em 11 de novembro de 1918, num vagão de trem na floresta de Compiègne, a Alemanha assinou o armistício. O imperador alemão já tinha fugido para a Holanda, e a Alemanha virou república.', cam: [2.9, 49.42, 60], at: [2.9, 49.42], s: 'r', img: { i: 0 } },
-   { hist: 1920, t: 'Em 28 de junho de 1919, cinco anos depois de Sarajevo, foi assinado o Tratado de Versalhes. A Alemanha perdeu territórios, teve de reduzir o exército e foi obrigada a aceitar a culpa pela guerra e a pagar enormes indenizações.', cam: [14, 50, 3.2], at: [2.12, 48.8], s: 'l', img: { i: 1 } },
+   { hist: 1920, lado: 1, t: 'Em 28 de junho de 1919, cinco anos depois de Sarajevo, foi assinado o Tratado de Versalhes. A Alemanha perdeu territórios, teve de reduzir o exército e foi obrigada a aceitar a culpa pela guerra e a pagar enormes indenizações.', cam: [14, 50, 3.2], at: [2.12, 48.8], s: 'l', img: { i: 1 } },
    { np: 1, t: 'Os impérios Austro-Húngaro, Russo e Otomano se desfizeram. Surgiram ou renasceram países como a Polônia, a Tchecoslováquia, a Iugoslávia, a Finlândia e os países bálticos. Ao mesmo tempo, a gripe espanhola de 1918 matou mais gente do que a própria guerra.', cam: [20, 50, 2.8], at: [21, 52.2], s: 'r', img: { off: 1 } }
   ],
   img: [{ f: 'img/ww1/vagao.jpg', fr: 'foto', tl: 'O vagão do armistício', c: 'O marechal francês Ferdinand Foch (ao centro) e outros oficiais aliados diante do vagão onde o armistício foi assinado, em Compiègne, em 11 de novembro de 1918.', a: 'autor desconhecido, 1918 · domínio público, via Wikimedia Commons' }, { f: 'img/ww1/versalhes.jpg', fr: 'quadro', tl: 'A paz de Versalhes', c: 'A assinatura do tratado de paz no Salão dos Espelhos do palácio de Versalhes, em 28 de junho de 1919, pintada por William Orpen.', a: 'William Orpen, 1919 · Imperial War Museums, domínio público, via Wikimedia Commons' }],

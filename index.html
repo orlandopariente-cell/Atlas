@@ -392,6 +392,11 @@ body.cine #wins,body.cine #show,body.cine #where{display:none!important}
 #cLead line{stroke:#fff;stroke-width:1.8;stroke-dasharray:1 5;stroke-linecap:round}
 #cLead circle{fill:#fff;stroke:#ff5a36;stroke-width:3}
 .cc{position:absolute;left:0;top:0;pointer-events:auto}
+.pes{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 9px}.pe{display:flex;align-items:center;gap:10px;min-width:0}.pe img{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none;border:2.5px solid #e0a400;background:#ddd}.pe>span{min-width:0}.pe b{display:block;font:600 15.5px/1.2 Outfit,Inter,sans-serif}.pe em{display:block;font:400 13px/1.3 Inter,sans-serif;font-style:normal;opacity:.78}
+.pes.ler{padding:10px 12px;border-radius:14px;background:var(--soft);margin:0 0 14px}
+#cCnt{position:absolute;left:14px;top:14px;display:flex;gap:8px;pointer-events:none;max-width:calc(100% - 28px)}#cCnt[hidden]{display:none}#cCnt div{background:rgba(10,20,34,.82);color:#fff;border-radius:14px;padding:8px 14px 9px;min-width:104px}#cCnt small{display:block;font:500 12px/1.3 Inter,sans-serif;color:#c9d6e4}#cCnt b{font:700 25px/1.15 Outfit,Inter,sans-serif;font-variant-numeric:tabular-nums}#cCnt i{display:block;height:4px;border-radius:3px;background:rgba(255,255,255,.18);margin-top:5px;overflow:hidden}#cCnt u{display:block;height:100%;background:#ff7a55;border-radius:3px}
+@media(max-width:760px){#cCnt{left:8px;top:8px;gap:6px}#cCnt div{padding:5px 10px 6px;min-width:0}#cCnt b{font-size:18px}#cCnt small{font-size:10.5px}.pe img{width:42px;height:42px}}
+.cnl{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.cnl span{background:var(--soft);border-radius:12px;padding:7px 12px}.cnl small{display:block;font:500 12px Inter,sans-serif;color:var(--muted)}.cnl b{font:700 18px Outfit,Inter,sans-serif}
 .cc[hidden],#cEnd[hidden],#cDec[hidden]{display:none!important}
 #cDec{position:absolute;left:50%;top:calc(50% - 34px);translate:-50% -50%;width:min(640px,calc(100% - 28px));max-height:calc(100% - 170px);overflow:auto;overscroll-behavior:contain;background:#fffdf9;color:#122033;border-radius:20px;padding:22px 26px 20px;box-shadow:0 20px 70px rgba(0,0,0,.55);border-top:5px solid #e0a400;pointer-events:auto;animation:cIn .5s cubic-bezier(.2,.8,.2,1);--ink:#122033;--muted:#5a6a7a;--line:#e0d8c8;--panel:#fff;--soft:#f4efe4}
 .dcx small.k{display:block;font:700 11.5px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#9a6b00;margin-bottom:4px}@media(prefers-color-scheme:dark){#pc .dcx small.k{color:#f0c14b}}
@@ -555,7 +560,7 @@ body.cine.cpaused .track .ln i,body.cine.cpaused .track button.done i,body.cine.
  </aside>
  </div>
  <button class="btn" id="show">Mostrar painel</button>
- <div id="cine" aria-live="polite"><svg id="cLead" aria-hidden="true"></svg><div id="cHead"></div><div id="cImg" class="cc" hidden></div><div id="cTxt" class="cc" hidden></div><div id="cEnd" hidden></div><div id="cDec" hidden></div><div id="cSet" class="cc" hidden></div><div id="cBar" role="toolbar" aria-label="Controles do conto"></div></div>
+ <div id="cine" aria-live="polite"><svg id="cLead" aria-hidden="true"></svg><div id="cHead"></div><div id="cImg" class="cc" hidden></div><div id="cTxt" class="cc" hidden></div><div id="cEnd" hidden></div><div id="cDec" hidden></div><div id="cCnt" hidden></div><div id="cSet" class="cc" hidden></div><div id="cBar" role="toolbar" aria-label="Controles do conto"></div></div>
  <div id="layers" role="dialog" aria-label="Aparência">
   <h3>Estilo do mapa</h3>
   <div class="styles" id="styles"></div>
@@ -666,7 +671,7 @@ let S={view:'globe',proj:'natural',lon:45,tilt:8,k:1,my:0,mode:'explore',pts:[],
 try{Object.assign(S,JSON.parse(localStorage.getItem('atlas-v1')||'{}'))}catch(e){}
 const hot=window.claude?.hot?.data;if(hot&&hot.S)Object.assign(S,hot.S);
 S.sel=null;S.states=false;if(!STYLES[S.style])S.style='atlas'; // os estados do Brasil começam desligados
-const save=()=>{try{localStorage.setItem('atlas-v1',JSON.stringify({view:S.view,proj:S.proj,lon:S.lon,tilt:S.tilt,k:S.k,my:S.my,mode:S.mode,pts:S.pts,labels:S.labels,seas:S.seas,states:S.states,flags:S.flags,story:S.story,lines:S.lines,tissot:S.tissot,rios:S.rios,relevo:S.relevo,clima:S.clima,hy:S.hy,gtab:S.gtab,gind:S.gind,qtop:S.qtop,qdiff:Q.diff,bloc:S.bloc,style:S.style,pf:S.pf,ttsAuto:S.ttsAuto,ttsRate:S.ttsRate,ttsVoice:S.ttsVoice,mus:S.mus,musVol:S.musVol,dec:S.dec}))}catch(e){}};
+const save=()=>{try{localStorage.setItem('atlas-v1',JSON.stringify({view:S.view,proj:S.proj,lon:S.lon,tilt:S.tilt,k:S.k,my:S.my,mode:S.mode,pts:S.pts,labels:S.labels,seas:S.seas,states:S.states,flags:S.flags,story:S.story,lines:S.lines,tissot:S.tissot,rios:S.rios,relevo:S.relevo,clima:S.clima,hy:S.hy,gtab:S.gtab,gind:S.gind,qtop:S.qtop,qdiff:Q.diff,bloc:S.bloc,style:S.style,pf:S.pf,ttsAuto:S.ttsAuto,ttsRate:S.ttsRate,ttsVoice:S.ttsVoice,mus:S.mus,musVol:S.musVol,dec:S.dec,split:S.split}))}catch(e){}};
 window.claude?.hot?.snapshot?.(()=>({S:{...S,sel:null}}));
 
 let F=[],SF=[],byId={},hover=null,L50=null,spin=!reduce&&S.pts.length===0&&S.mode!=='story';
@@ -727,7 +732,7 @@ function setup(){
 }
 const resting=()=>T===1&&A===B;
 function unproj(px,py){
- if(!resting())return null;
+ if(!resting())return null;if(SPON&&!HOJE&&px>CX+WU/2)px-=WU;
  const s=sB,x=(px-CX)/S.k,y=-(py-(CY+(ROT(B.key)?0:myB)))/S.k;
  let ll;
  if(B.key==='globe'){const a=x/s,b=y/s;if(a*a+b*b>1)return null;ll=ortho.invert(a,b)}
@@ -749,8 +754,25 @@ let VIS=()=>true;
 const G10K=50;let L10=null;
 function load10(){L10=fetch('countries10.json').then(r=>r.json()).then(o=>{for(const id in o)if(byId[id])byId[id].g10={type:'Feature',properties:byId[id].properties,geometry:o[id]};req()}).catch(()=>{})}
 const geo=f=>{if(S.k>G10K){if(!L10)load10();if(f.g10)return f.g10}return (S.k>2.2&&f.g50)||f};
+// Dois mapas lado a lado: à esquerda a época, à direita hoje, com a mesma câmera. Vale nas Fronteiras na história (S.split) e nos contos com
+// mapa de época (ST.sp, pelo botão da legenda, ou lado: 1 num trecho do roteiro). SPON: ligado agora; HOJE: desenhando a metade direita.
+let SPON=false,HOJE=false,XR=0;
+function splitOn(){if(W<1100||!resting())return SPON&&W>=1100;
+ if(S.mode==='hist')return !!S.split;
+ if(S.mode!=='story'||!ST.s||!storyHistY()||(CIN.on&&W<1700))return false;if(ST.sp!=null)return ST.sp;
+ if(!CIN.on)return false;const b=cineList(storyStep())[CIN.k];return !!(b&&b.lado)}
 function draw(){
- setup();
+ const on=splitOn();if(on!==SPON){SPON=on;resize()}
+ if(!SPON){XR=W;return drawOne()}
+ const half=(x0,x1)=>{ctx.setTransform(DPR,0,0,DPR,0,0);ctx.save();ctx.beginPath();ctx.rect(x0,0,x1-x0,H);ctx.clip()},m=CX+WU/2;
+ const cx=CX;HOJE=true;CX+=WU;XR=W;half(m,W);drawOne();ctx.restore();
+ HOJE=false;CX=cx;XR=m;half(0,m);drawOne();ctx.restore();
+ ctx.setTransform(DPR,0,0,DPR,0,0);ctx.fillStyle='#fff';ctx.fillRect(m-1.5,0,3,H);
+ const y=S.mode==='hist'?HY[HIST.i]:hkey(storyHistY());
+ for(const [t,x] of [[hyLabel(y),cx],['Hoje',cx+WU]]){ctx.font='700 17px Outfit, Inter, sans-serif';const w=ctx.measureText(t).width+34;ctx.fillStyle='rgba(10,20,34,.82)';ctx.beginPath();ctx.roundRect(x-w/2,14,w,36,18);ctx.fill();ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(t,x,33)}
+}
+function drawOne(){
+ setup();const hi=S.mode==='hist'&&!HOJE;
  const st=STYLES[sty()];
  ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,W,H);
  const s=(1-T)*sA+T*sB,R=s*S.k;
@@ -776,15 +798,15 @@ function draw(){
  VIS=f=>!cull||d3.geoDistance(cull.c,f.bc)<cull.vr+f.br;
  const dh=S.mode==='demo'?demoHl():null;
  const fillOf=f=>{if(S.mode==='geo')return GEO.tab==='map'?geoCol(f.properties.kind?'BRA':f.properties.id,st):st.off;let c=landOf(f,st);if(dh){const id=f.properties.kind?'BRA':f.properties.id;c=dh[id]||st.off}if(bl)c=bl.has(f.properties.kind?'BRA':f.properties.id)?'#ff5a36':st.off;if(Q.on&&Q.state!=='ask'&&f===Q.target)c='#ff5a36';if(S.mode==='quiz'&&Q.prog&&!Q.started)c=(Q.scope==='BR'?!!f.properties.kind:!f.properties.kind&&(!Q.scope||f.properties.reg===Q.scope))?PROGC[srsSt(srsKey(f))]:st.off;return c};
- const SL=S.mode==='story'&&ST.s?storyHistFrame():null;SLA=!!SL;
+ const SL=S.mode==='story'&&ST.s&&!HOJE?storyHistFrame():null;SLA=!!SL;
  pr.precision(ZW>0?.5:0);
- if(S.mode==='hist'){for(const f of F){if(!VIS(f))continue;ctx.beginPath();path(geo(f));ctx.fillStyle=st.off;ctx.fill()}drawHist(st)}
+ if(hi){for(const f of F){if(!VIS(f))continue;ctx.beginPath();path(geo(f));ctx.fillStyle=st.off;ctx.fill()}drawHist(st)}
  else for(const f of F){if(!VIS(f))continue;ctx.beginPath();path(geo(f));ctx.fillStyle=fillOf(f);ctx.fill();ctx.strokeStyle=st.border;ctx.lineWidth=.6;ctx.stroke()}
- if(S.states&&S.mode!=='hist')for(const f of SF){if(!VIS(f))continue;ctx.beginPath();path(f);ctx.fillStyle=fillOf(f);ctx.fill();ctx.strokeStyle=st.sborder;ctx.lineWidth=.8;ctx.stroke()}
+ if(S.states&&!hi)for(const f of SF){if(!VIS(f))continue;ctx.beginPath();path(f);ctx.fillStyle=fillOf(f);ctx.fill();ctx.strokeStyle=st.sborder;ctx.lineWidth=.8;ctx.stroke()}
  if(S.mode==='geo'&&GEO.tab==='map'&&GEO.selC&&byId[GEO.selC]){ctx.beginPath();path(geo(byId[GEO.selC]));ctx.strokeStyle='#fff';ctx.lineWidth=4;ctx.stroke();ctx.strokeStyle='#1d2b3a';ctx.lineWidth=1.8;ctx.stroke()}
  pr.precision(.5);
  if(SL)drawStoryHist(st,SL);
- if(S.mode!=='hist'&&S.mode!=='geo'&&!SL)drawBorders();
+ if(!hi&&S.mode!=='geo'&&!SL)drawBorders();
  if(layOn('clima'))drawClimate();
  if(layOn('relevo'))drawRelief();
  if(layOn('rios')){pr.precision(ZW>0?.5:0);drawRivers();if(S.states&&S.mode!=='hist')drawStateMesh();pr.precision(.5)}
@@ -795,9 +817,9 @@ function draw(){
  if(S.tissot){ctx.fillStyle='rgba(255,90,54,.45)';ctx.strokeStyle='#fff';ctx.lineWidth=1;for(const c of tissot){ctx.beginPath();path(c);ctx.fill();ctx.stroke()}}
  if(S.lines)drawLines();
  if(B.key==='azi'&&resting()&&S.mode!=='story')drawAzi();
- LBOX=[...uiBoxes()];spGroups();trailPos();if(S.mode==='hist')histLabels(R);else if(SL&&SL.cur&&SL.e>.5)histLabels(R,SL.cur);else if(S.labels&&!Q.on&&!(S.mode==='geo'&&GEO.tab!=='map'))drawLabels(R);
+ LBOX=[...uiBoxes()];spGroups();trailPos();if(hi)histLabels(R);else if(SL&&SL.cur&&SL.e>.5)histLabels(R,SL.cur);else if(S.labels&&!Q.on&&!(S.mode==='geo'&&GEO.tab!=='map'))drawLabels(R);
  drawSeas(R);if(layOn('rios')&&!Q.on)drawRivLabels();
- legendUI();
+ if(!HOJE)legendUI();
  if(S.mode==='story')drawStory();
  if(S.mode==='geo')drawGeo(st);
  drawSP();drawTrail();drawCurio();
@@ -809,7 +831,7 @@ function draw(){
  ctx.beginPath();path({type:'Sphere'});ctx.strokeStyle='rgba(160,210,255,.35)';ctx.lineWidth=1;ctx.stroke();
  if(S.mode!=='story'&&S.mode!=='demo')drawMeasure();
  if(S.mode==='story'&&ST.s){const v=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*.35,W/2,H/2,Math.hypot(W,H)*.62);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.38)');ctx.fillStyle=v;ctx.fillRect(0,0,W,H)}
- drawMini();
+ if(!HOJE)drawMini();
 }
 function text(t,x,y,size=13,weight=500,col,align='center'){
  const st=STYLES[sty()];
@@ -834,7 +856,7 @@ function drawLabels(R){
   ctx.font=`500 ${size}px Inter, system-ui, sans-serif`;
   const fw=S.flags&&FLI[p.id]!=null&&(!p.kind||f.sr*scale2>=5000)?22:0;
   const w=ctx.measureText(name).width+6,h=size+4+(fw?20:0),b=[xy[0]-Math.max(w,fw)/2,xy[1]-h/2,xy[0]+Math.max(w,fw)/2,xy[1]+h/2];
-  if(b[0]<CX-WU/2||b[2]>W||!onDisc(b,R)||boxes.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]))continue;
+  if(b[0]<CX-WU/2||b[2]>XR||!onDisc(b,R)||boxes.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]))continue;
   boxes.push(b);
   if(fw){flagDraw(p.id,xy[0]-11,b[1],22);text(name,xy[0],b[3]-size/2-2,size)}else text(name,xy[0],xy[1],size);
  }
@@ -947,7 +969,7 @@ function histLabels(R,SL){
  // nos contos, só os nomes dos territórios maiores: o texto e os alfinetes têm a prioridade
  for(const f of L){const a=f.sr*r2;if(a<amin)continue;if(!visible(f.lp))continue;const xy=pr(f.lp);if(!xy||!isFinite(xy[0]))continue;
   const size=a>20000?14:a>6000?13:12;ctx.font=`500 ${size}px Inter, system-ui, sans-serif`;const w=ctx.measureText(f.n).width+6,h=size+4,b=[xy[0]-w/2,xy[1]-h/2,xy[0]+w/2,xy[1]+h/2];
-  if(b[0]<CX-WU/2||b[2]>W||!onDisc(b,R)||LBOX.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]))continue;LBOX.push(b);text(f.n,xy[0],xy[1],size)}
+  if(b[0]<CX-WU/2||b[2]>XR||!onDisc(b,R)||LBOX.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]))continue;LBOX.push(b);text(f.n,xy[0],xy[1],size)}
 }
 function histTip(f,x,y){if(!f){tip.style.display='none';return}tip.innerHTML=`${esc(f.n)}${f.s?`<small>Sob o domínio de ${esc(f.s)}</small>`:''}`;tip.style.display='block';tip.style.left=Math.min(x,W-270)+'px';tip.style.top=y+'px'}
 function histBox(){
@@ -956,7 +978,7 @@ function histBox(){
  ${f?`<div class="note"><b>${esc(f.n)}</b>${f.s?`<br>Sob o domínio de ${esc(f.s)}`:''}${f.n!==f.o?`<br><small>Nome no mapa original: ${esc(f.o)}</small>`:''}${f.pr===1?`<br><small>Fronteira muito aproximada.</small>`:''}</div>`:`<p class="hint">Clique num território para ver o nome. Colônias têm a cor de quem as dominava.</p>`}
  <p class="hint">As fronteiras são aproximadas. Antes do século XIX, muitas não eram linhas fixas: o poder de um Estado diminuía aos poucos com a distância, e povos inteiros viviam fora de qualquer Estado. As linhas tracejadas são as mais incertas. As setas ← → do teclado mudam o ano.</p>
  <p class="hint">Mapas: <i>historical-basemaps</i>, de André Ourednik (licença GPL-3.0), simplificados e com nomes traduzidos para este atlas.</p>
- <div class="stnav"><button class="btn alt" data-hy="-1" ${HIST.i?'':'disabled'} aria-label="Mapa anterior"><svg class="i" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg> ${HIST.i?esc(hyLabel(HY[HIST.i-1])):''}</button><button class="btn" data-hy="1" ${HIST.i<HY.length-1?'':'disabled'} aria-label="Próximo mapa">${HIST.i<HY.length-1?esc(hyLabel(HY[HIST.i+1])):''} <svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div>`;
+ ${W>=1100?`<button class="btn alt" data-split="1" aria-pressed="${!!S.split}" style="width:100%">${S.split?'Voltar a um mapa só':'Comparar lado a lado com hoje'}</button>`:''}<div class="stnav"><button class="btn alt" data-hy="-1" ${HIST.i?'':'disabled'} aria-label="Mapa anterior"><svg class="i" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg> ${HIST.i?esc(hyLabel(HY[HIST.i-1])):''}</button><button class="btn" data-hy="1" ${HIST.i<HY.length-1?'':'disabled'} aria-label="Próximo mapa">${HIST.i<HY.length-1?esc(hyLabel(HY[HIST.i+1])):''} <svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div>`;
 }
 function hbarUI(){
  const el=$('#hbar'),on=S.mode==='hist';el.style.display=on?'flex':'none';where.style.visibility=on?'hidden':'';if(!on)return;
@@ -1198,7 +1220,7 @@ function drawSeas(R){
    if(two){let c=1,bd=1e9;for(let i=1;i<wd.length;i++){const d=Math.abs(wd.slice(0,i).join(' ').length-wd.slice(i).join(' ').length);if(d<bd){bd=d;c=i}}L=[wd.slice(0,c).join(' '),wd.slice(c).join(' ')]}
    const w=Math.max(...L.map(t=>ctx.measureText(t).width))+6,lh=size*1.22,h=lh*L.length+4,ang=s.a,bw=Math.abs(w*Math.cos(ang))+Math.abs(h*Math.sin(ang)),bh=Math.abs(w*Math.sin(ang))+Math.abs(h*Math.cos(ang));
    const b=[q[0]-bw/2,q[1]-bh/2,q[0]+bw/2,q[1]+bh/2];
-   show=w<rp*2.05&&b[0]>CX-WU/2&&b[2]<W&&b[1]>0&&b[3]<H&&onDisc(b,R)&&!LBOX.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1])&&!obs.some(o=>b[0]<o.x+o.w&&b[2]>o.x&&b[1]<o.y+o.h&&b[3]>o.y);
+   show=w<rp*2.05&&b[0]>CX-WU/2&&b[2]<XR&&b[1]>0&&b[3]<H&&onDisc(b,R)&&!LBOX.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1])&&!obs.some(o=>b[0]<o.x+o.w&&b[2]>o.x&&b[1]<o.y+o.h&&b[3]>o.y);
    s.v=clamp(s.v+(show?dt:-dt)/320,0,1);if(s.v>0&&s.v<1)req();
    if(show)LBOX.push(b);
    if(s.v>.02){if(CIN.on&&show)s.o=1;ctx.save();ctx.globalAlpha=s.v*(big?.95:.92);ctx.translate(q[0],q[1]);if(ang)ctx.rotate(ang);ctx.strokeStyle=halo;ctx.lineWidth=dk?2.6:2;ctx.fillStyle=col;L.forEach((t,i)=>{const y=(i-(L.length-1)/2)*lh;ctx.strokeText(t,sp/2,y);ctx.fillText(t,sp/2,y)});ctx.restore()}
@@ -1248,13 +1270,13 @@ function climLegend(){return `<div class="lgb"><b>Clima (Köppen, 1991–2020)</
 let legKey='';
 function legendUI(){
  const hy=S.mode==='story'&&ST.s?storyHistY():0,ho=S.mode==='story'&&ST.s?storyHistOffer():0;
- const k=(S.mode==='story'&&W<760?'':['relevo','clima'].filter(layOn).join(','))+'|'+sty()+'|'+hy+'|'+ho;if(k===legKey)return;legKey=k;const el=$('#legend');
+ const k=(S.mode==='story'&&W<760?'':['relevo','clima'].filter(layOn).join(','))+'|'+sty()+'|'+hy+'|'+ho+'|'+SPON+CIN.on;if(k===legKey)return;legKey=k;const el=$('#legend');
  const base=d3.color(sty()==='natural'?'#86a65a':sty()==='noite'?'#2e425a':'#ebe7de');
  const stack=n=>{const c=d3.rgb(base),t=sty()==='noite'?[170,205,240,.06]:[105,70,35,.1];let a=0;for(let i=0;i<n;i++)a=1-(1-a)*(1-t[3]);return d3.rgb(c.r*(1-a)+t[0]*a,c.g*(1-a)+t[1]*a,c.b*(1-a)+t[2]*a).formatHex()};
  let h='';
  if(k.split('|')[0].includes('relevo'))h+=`<div class="lgb"><b>Altitude</b><div class="lgr">${['0','200','500','1.000','2.000','3.000','4.500 m'].map((v,i)=>`<span><i style="background:${stack(i)}"></i>${v}</span>`).join('')}</div><p>Mar mais claro: a plataforma continental, com menos de 200 m de profundidade.</p></div>`;
  if(k.split('|')[0].includes('clima')&&PHY.clim)h+=climLegend();
- if(ho){const yl=hyLabel(hkey(hy||ho));h+=`<div class="lgb lgh">${W<760?'':`<b>Fronteiras</b><p>${hy?`As cores mostram as fronteiras de ${esc(yl)}, aproximadas. O tracejado fino são as fronteiras de hoje.`:'O mapa mostra as fronteiras de hoje.'}</p>`}<button class="lgt" data-hv="${hy?0:1}">${hy?'Ver as fronteiras de hoje':'Ver as fronteiras de '+esc(yl)}</button></div>`}
+ if(ho){const yl=hyLabel(hkey(hy||ho));h+=`<div class="lgb lgh">${W<760?'':`<b>Fronteiras</b><p>${hy?`As cores mostram as fronteiras de ${esc(yl)}, aproximadas. O tracejado fino são as fronteiras de hoje.`:'O mapa mostra as fronteiras de hoje.'}</p>`}<button class="lgt" data-hv="${hy?0:1}">${hy?'Ver as fronteiras de hoje':'Ver as fronteiras de '+esc(yl)}</button>${hy&&W>=(CIN.on?1700:1100)?`<button class="lgt" data-sp="1">${SPON?'Um mapa só':'Lado a lado com hoje'}</button>`:''}</div>`}
  el.innerHTML=h;el.hidden=!h;const az=$('#aziBox');el.style.top=(az.hidden?16:az.offsetHeight+28)+'px';
  chLeg();
 }
@@ -1535,6 +1557,47 @@ function stepEls(st){
   ...(st.hh||[]).filter(ok).map(o=>({t:'h',o,b:o.b,out:o.out,k:'h:'+elKey(o)})),...(st.cmp||[]).filter(ok).map(o=>({t:'c',o,b:o.b,out:o.out,k:'c:'+elKey(o)})),...(st.lines||[]).filter(ok).map(o=>({t:'l',o,b:o.b,out:o.out,k:'l:'+elKey(o)})),...(st.marks||[]).filter(ok).map(o=>({t:'m',o,b:o.b,out:o.out,k:'m:'+elKey(o)})),
   ...(ST.s&&ST.s.pin&&!st.nopin?[{t:'m',o:{p:ST.s.pin.p,n:st.pinN||ST.s.pin.n,k:'town',at:st.pinAt||'r'},b:st.pinB,k:'pin'}]:[])];
 }
+// Batalhas em movimento (campo bat do capítulo): tropas em pontos (cada ponto, uns mil homens), num esquema ampliado z vezes (padrão 1.8) sobre o terreno.
+// bat: {p: centro, nota, rio: [[km leste, km norte],...], u: [{n, k: cor, s: 'p' pé | 'c' cavalo | 'e' elefante, q: pontos, c: colunas,
+//   f: {trecho: [x, y, frente, fundo, rumo, curva]}, d: {trecho: parte que cai}, out: trecho em que some}]}. Trecho 1.5 = no meio do trecho 1 (4 s depois).
+const BATC={r:'#1f3b57',s:'#d8432b',o:'#8a4fb0'};let BATT=0;
+function batPhase(F,now){const K=Object.keys(F).map(Number).sort((a,b)=>a-b);let i=-1,t0=0;
+ for(let j=0;j<K.length;j++){const b=Math.floor(K[j]),fr=(K[j]-b)*8000;let t;if(CIN.on){if(CIN.k<b+1)break;const q=CIN.bt[b+1];t=(q==null||q<0?-1e9:q)+fr;if(q<0||CIN.k>b+1)t=Math.min(t,(CIN.bt[CIN.k]??now)-1e6)}else t=(ST.t0===Infinity?now:ST.t0)+800+(K[j]-K[0])*3000;if(t>now){BATT=1;break}i=j;t0=t}
+ if(i<0)return null;const e=reduce?1:clamp((now-t0)/2600,0,1);if(e<1)BATT=1;const k=d3.easeCubicInOut(e),A=F[K[Math.max(0,i-1)]],B=F[K[i]];return {A,B,k,e}}
+function drawBat(b,a=1){const now=performance.now(),Z=(b.z||1.8)*(W>760?1:1.2),px=(x,y)=>pr([b.p[0]+x*Z/(111.32*Math.cos(b.p[1]*RAD)),b.p[1]+y*Z/110.57]);if(!visible(b.p))return;
+ const o=px(0,0),o1=px(1,0),u1=Math.hypot(o1[0]-o[0],o1[1]-o[1]);if(u1<14)return;const al=a*clamp((u1-14)/22,0,1);BATT=0;ctx.save();ctx.globalAlpha=al;ctx.lineCap='round';ctx.lineJoin='round';
+ if(b.rio){ctx.beginPath();b.rio.forEach((q,i)=>{const z=px(q[0],q[1]);i?ctx.lineTo(z[0],z[1]):ctx.moveTo(z[0],z[1])});ctx.strokeStyle='#8fbfe0';ctx.lineWidth=clamp(u1*.09,4,16);ctx.stroke();if(b.rn){const z=px(...b.rn[1]);text(b.rn[0],z[0],z[1],13,500,'#2f6fa3')}}
+ const LB=[];
+ for(const u of b.u){const P=batPhase(u.f,now);if(!P)continue;const D=u.d?batPhase(Object.fromEntries(Object.entries(u.d).map(([k,v])=>[k,[v]])),now):null,dead=D?(D.B===D.A?D.B[0]*D.k:D.A[0]+(D.B[0]-D.A[0])*D.k):0;
+  let fade=1;if(u.out!=null&&CIN.on&&CIN.k>=u.out+1){const q=CIN.bt[u.out+1];fade=q<0?0:1-clamp((now-q-1200)/1400,0,1);if(fade<=0)continue;if(fade<1)BATT=1}
+  const v=[0,1,2,3,4,5].map(i=>(P.A[i]||0)+((P.B[i]||0)-(P.A[i]||0))*P.k),[x,y,w,h,an,cu]=v,c=u.c||Math.ceil(Math.sqrt(u.q)),rows=Math.ceil(u.q/c),ca=Math.cos(an*RAD),sa=Math.sin(an*RAD);
+  const at=(lx,ly)=>px(x+lx*ca+ly*sa,y-lx*sa+ly*ca),col=BATC[u.k]||u.k;
+  // rastro: de onde a tropa veio
+  if(P.A!==P.B&&Math.hypot(P.B[0]-P.A[0],P.B[1]-P.A[1])>.12){const q0=px(P.A[0],P.A[1]),q1=px(x,y);ctx.globalAlpha=al*fade*.45;ctx.setLineDash([5,7]);ctx.strokeStyle=col;ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(q0[0],q0[1]);ctx.lineTo(q1[0],q1[1]);ctx.stroke();ctx.setLineDash([])}
+  const r=clamp(Math.min(w/Math.max(2,c),.13)*u1*.42,2.6,12),big=u.s==='e'?1.7:1;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+  for(let i=0;i<u.q;i++){const cI=i%c,rI=Math.floor(i/c),nr=Math.min(c,u.q-rI*c),fx=nr>1?cI/(nr-1)-.5:0,fy=rows>1?.5-rI/(rows-1):0,lx=fx*w,q=at(lx,fy*h+cu*(1-4*fx*fx)),jit=Math.sin(i*12.9898)*43758.5453,rn=jit-Math.floor(jit),off=rn<dead;
+   x0=Math.min(x0,q[0]);y0=Math.min(y0,q[1]);x1=Math.max(x1,q[0]);y1=Math.max(y1,q[1]);ctx.globalAlpha=al*fade*(off?.28:1);ctx.fillStyle=off?'#6b6b6b':col;ctx.strokeStyle='#fff';ctx.lineWidth=1.3;const R1=r*big;ctx.beginPath();
+   if(u.s==='c'){const A0=-Math.PI/2+an*RAD;for(let j=0;j<3;j++){const t=A0+j*2*Math.PI/3;ctx[j?'lineTo':'moveTo'](q[0]+Math.cos(t)*R1*1.35,q[1]+Math.sin(t)*R1*1.35)}ctx.closePath()}
+   else if(u.s==='e')ctx.roundRect(q[0]-R1,q[1]-R1*.75,R1*2,R1*1.5,R1*.5);else ctx.arc(q[0],q[1],R1,0,7);ctx.fill();ctx.stroke()}
+  if(CIN.rec)CIN.obs.push({x:x0-6,y:y0-6,w:x1-x0+12,h:y1-y0+12,wt:20});
+  if(u.n&&fade>.6)LB.push([u,x0,y0,x1,y1,col])}
+ ctx.globalAlpha=al;const fs=W>1700?16:W>760?14:10.5;for(const [u,x0,y0,x1,y1,col] of LB){const l=u.l||'t',c=(x0+x1)/2,m=(y0+y1)/2;if(W<=760){ctx.font='700 '+fs+'px Inter';const w=ctx.measureText(u.n).width/2+4;text(u.n,clamp(c,w,W-w),l==='t'?y0-11:y1+11,fs,700,col);continue}if(l==='r'||l==='l')text(u.n,l==='r'?x1+16:x0-16,m,fs,700,col,l==='r'?'left':'right');else text(u.n,c,l==='t'?y0-18:y1+19,fs,700,col)}
+ if(b.nota&&al>.9){ctx.font='500 12.5px Inter, system-ui, sans-serif';const z=px(b.np?b.np[0]:0,b.np?b.np[1]:0);if(b.np){const T=W>760?[b.nota]:b.nota.replace(/; /g,'. ').split('. ');T.forEach((t,i)=>text(t,z[0],z[1]-(T.length-1-i)*14,W>760?13.5:10.5,500))}}
+ ctx.restore();if(BATT)req()}
+// Personagens (window.PESSOAS, em extras.js): o rosto e o papel de quem é citado. No filme, na primeira vez que o nome aparece
+// e quando volta depois de um capítulo ausente; não aparece se a imagem de cena já é o retrato da pessoa.
+const pesOf=()=>((window.PESSOAS||{})[ST.s.id]||[]);
+const pesRe=x=>x._re||(x._re=new RegExp('(^|[^A-Za-zÀ-ú])('+x.x+')(?![A-Za-zÀ-ú])')),pesIn=(x,st)=>(st.beats||[]).findIndex(b=>b.t&&!b.mw&&pesRe(x).test(b.t));
+const pesHTML=x=>`<span class="pe" title="${esc((x.o||'')+(x.cr?' '+x.cr:''))}"><img ${imA('img/rostos/'+x.f+'.jpg')} alt=""><span><b>${esc(x.n)}</b><em>${esc(x.r)}</em></span></span>`;
+function pesBeat(st,k){if(!ST.s)return [];const i=ST.s.steps.indexOf(st);return pesOf().filter(x=>pesIn(x,st)===k&&!(i>0&&pesIn(x,ST.s.steps[i-1])>=0)&&!(st.img||[]).some((m,j)=>m.f===x.src&&(()=>{let im=null;for(let q=k;q>=0;q--)if(st.beats[q].img){im=st.beats[q].img;break}return im&&!im.off&&(im.i||0)===j})())).slice(0,2)}
+// Contadores (campo cnt do capítulo): [{n: nome, max, v: [[trecho, valor],...], u: unidade}]; o número corre até o valor do trecho.
+const cCnt=$('#cCnt');let CNT={};
+function cntVal(c,k){let v=c.v[0][1];for(const [b,x] of c.v)if(k>=b+1)v=x;return v}
+function cntUI(){const st=storyStep(),L=CIN.on&&st&&st.cnt;if(!L){if(!cCnt.hidden){cCnt.hidden=true;CNT={}}return}
+ const now=performance.now(),key=ST.s.id+':'+ST.i;if(CNT.key!==key){const old=CNT.now||{};CNT={key,now:{},from:{},to:{},t:{}};cCnt.innerHTML=L.map((c,i)=>`<div><small>${esc(c.n)}</small><b data-n="${i}"></b>${c.max?`<i><u data-u="${i}"></u></i>`:''}</div>`).join('');L.forEach((c,i)=>{const v=old[c.n]??c.v[0][1];CNT.now[c.n]=CNT.from[c.n]=CNT.to[c.n]=v;CNT.t[c.n]=-1e9});CNT.sh=null}
+ cCnt.hidden=CIN.k<1||(W<=760&&cHead.classList.contains('show'))||!!CIN.gate;let mv=false;L.forEach((c,i)=>{const v=cntVal(c,CIN.k);if(CNT.to[c.n]!==v){CNT.from[c.n]=CNT.now[c.n];CNT.to[c.n]=v;CNT.t[c.n]=now}
+  const e=reduce?1:clamp((now-CNT.t[c.n])/2400,0,1),k=e*e*(3-2*e),x=CNT.from[c.n]+(v-CNT.from[c.n])*k;if(e<1)mv=true;CNT.now[c.n]=e<1?x:v;const sh=x>=1000&&e<1?Math.round(x/500)*500:Math.round(x);
+  const el=cCnt.querySelector(`[data-n="${i}"]`),tx=nf0.format(sh)+(c.u||'');if(el&&el.textContent!==tx)el.textContent=tx;const u=cCnt.querySelector(`[data-u="${i}"]`);if(u)u.style.width=clamp(x/c.max*100,1.5,100)+'%'});if(mv)req()}
 function drawEl(el,e,a){
  const o=el.o;ctx.globalAlpha=a;
  if(el.t==='hl'){const f=byId[o];if(!f)return;const col=HLC[el.col]||HLC.s,fa=clamp((180-S.k)/120,0,1)*(el.col&&el.col!=='s'?.24:.2)*(SLA?1-.6*HS.a:1);
@@ -1590,7 +1653,8 @@ function drawStory(){
  CIN.obs=[];CIN.rec=!!ST.s;
  for(const [x,ee,a] of all)if(a>0.15)drawEl(x,ee,a);else if(a>0){CIN.rec=false;drawEl(x,ee,a);CIN.rec=!!ST.s}
  if(CIN.on){const b=cineList(st)[CIN.k];if(b&&b.mw&&b.mk&&visible(b.mk.p)){const q=pr(b.mk.p);if(q)drawMark({k:'star',n:b.mk.n,at:b.mk.at||'r'},q,1)}}
- CIN.rec=false;ctx.restore();
+ if(st.bat&&!HOJE)drawBat(st.bat,CIN.on?1:clamp(ST.e*3,0,1));
+ CIN.rec=false;ctx.restore();if(!HOJE)cntUI();
 }
 
 /* ---------- mini globe & location ---------- */
@@ -1847,7 +1911,7 @@ function openStory(id,i=0){
  try{history.replaceState(null,'','#'+id)}catch(e){}
  if(S.mode!=='story'){S.mode='story';Q.on=false}
  if(ST.tr&&!(trOf(ST.tr)||{s:[]}).s.some(x=>x[0]===id))ST.tr=null;
- ST.s=s;ST.qa={};ST.dd={};ST.fresh=true;HS.k=HS.pk=null;ST.prev=null;ST.keep=new Set();ST.e=0;ST.t0=Infinity;shadeC_reset();miniKey='';if(ST.st0==null)ST.st0=S.states;S.states=true;ui();buildTrack();goStep(i);
+ ST.s=s;ST.qa={};ST.dd={};ST.sp=null;ST.fresh=true;HS.k=HS.pk=null;ST.prev=null;ST.keep=new Set();ST.e=0;ST.t0=Infinity;shadeC_reset();miniKey='';if(ST.st0==null)ST.st0=S.states;S.states=true;ui();buildTrack();goStep(i);
 }
 function goStep(i){
  const s=ST.s;if(!s)return;const was=ST.fresh?null:storyStep();ST.fresh=false;ST.i=clamp(i,0,s.steps.length-1);const st=storyStep();
@@ -2374,7 +2438,7 @@ function cineCards(st,L,r){
  const b=L[r];CIN.side={};
  if(b.title){cTxt.hidden=true;CIN.ta=null}
  else{
-  const x=cineTxt(st,b);cTxt.className='cc'+(x.cls?' '+x.cls:'');cTxt.innerHTML=x.h;cTxt.hidden=false;replay(cTxt);cTxt.scrollTop=0;
+  const x=cineTxt(st,b),pe=b.t&&!b.mw?pesBeat(st,r-1):[];cTxt.className='cc'+(x.cls?' '+x.cls:'');cTxt.innerHTML=(pe.length?`<div class="pes">${pe.map(pesHTML).join('')}</div>`:'')+x.h;cTxt.hidden=false;replay(cTxt);cTxt.scrollTop=0;
   let at=null,s=null;if(!b.ask)for(let j=r;j>0;j--)if(L[j].at&&(!L[j].mw||j===r)){at=L[j].at;s=L[j].s;break}
   CIN.ta=at;CIN.ts=b.s||s;CIN.center=!!b.ask;
  }
@@ -2423,14 +2487,14 @@ function cineLayout(){
  else{cBar.style.left='';cBar.style.bottom='';cine.style.setProperty('--cbh',(cBar.offsetHeight+18)+'px')}
  cImg.style.setProperty('--ih',Math.round(wide?clamp(H*.27,150,W>1700?320:250):clamp(H*.16,90,124))+'px');
  const bb=cBar.getBoundingClientRect(),hd=performance.now()<(CIN.htEnd||0)?relR(cHead,sr):null;
- const A0={x0:12,y0:12,x1:W-12,y1:bb.top-sr.top-10};
+ const A0={x0:12,y0:12,x1:(SPON?CX+WU/2:W)-12,y1:bb.top-sr.top-10};
  if(hd)hd.wt=6;
  if(!wide&&!cTxt.hidden)A0.y1=cTxt.getBoundingClientRect().top-sr.top-10;
  const f=n=>n.toFixed(1),dot=p=>`<circle cx="${f(p[0])}" cy="${f(p[1])}" r="5"/>`;
  const line=(p,R)=>{const q=[clamp(p[0],R.x,R.x+R.w),clamp(p[1],R.y,R.y+R.h)];return Math.hypot(q[0]-p[0],q[1]-p[1])>12?`<line x1="${f(p[0])}" y1="${f(p[1])}" x2="${f(q[0])}" y2="${f(q[1])}"/>`:''};
  const tap=CIN.ta&&!cTxt.hidden&&visible(CIN.ta)?pr(CIN.ta):null;
- const lg=relR($('#legend'),sr);if(lg)lg.wt=150;
- const avoid=[relR($('.rail'),sr),relR(mini,sr),hd,lg,...(CIN.obs||[]),tap&&{x:tap[0]-16,y:tap[1]-16,w:32,h:32,wt:150}];
+ const lg=relR($('#legend'),sr);if(lg)lg.wt=150;const cn=relR(cCnt,sr);if(cn)cn.wt=150;
+ const avoid=[relR($('.rail'),sr),relR(mini,sr),hd,lg,cn,...(CIN.obs||[]),tap&&{x:tap[0]-16,y:tap[1]-16,w:32,h:32,wt:150}];
  let lead='',IR=null;
  if(!cImg.hidden&&CIN.img){const w=cImg.offsetWidth,h=cImg.offsetHeight,pl=cinePlace(w,h,CIN.img.at,CIN.img.s,avoid,A0,'img');
   IR={x:pl.x-10,y:pl.y-10,w:w+20,h:h+20,wt:60};cImg.style.transform=`translate(${f(pl.x)}px,${f(pl.y)}px)`;if(pl.p)lead+=line(pl.p,{x:pl.x,y:pl.y,w,h})+dot(pl.p)}
@@ -2560,6 +2624,8 @@ function storyBox(){
  
  ${s.ask&&st.kind==='epi'?`<div class="ask back" data-pi="ask"><small>Voltando à pergunta</small>${esc(s.ask)}</div>`:''}
  ${figHTML(st)}
+ ${(P=>P.length?`<div class="pes ler">${P.map(pesHTML).join('')}</div>`:'')(pesOf().filter(x=>pesIn(x,st)>=0))}
+ ${st.cnt?`<div class="cnl">${st.cnt.map(c=>{const a=c.v[0][1],z=c.v[c.v.length-1][1];return `<span><small>${esc(c.n)}</small><b>${nf0.format(a)}${a!==z?' → '+nf0.format(z):''}</b></span>`}).join('')}</div>`:''}
  ${st.dec&&S.dec!==false?decHTML(s.id+':'+ST.i,st.dec,ST.dd?ST.dd[s.id+':'+ST.i]>=0?ST.dd[s.id+':'+ST.i]:null:null,()=>''):''}
  ${st.p.map((x,j)=>`<p data-pi="${j}">${rich(x)}</p>`).join('')}
  ${(st.beats||[]).filter(b=>b.mw).map(b=>`<aside class="mwbox"><small>Enquanto isso, no mundo…</small>${rich(b.t)}</aside>`).join('')}
@@ -2746,6 +2812,7 @@ pc.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.menu){if(d.menu==='home')goMenu();else if(d.menu==='curio')curioGo((CUV||dayCurio()).id);else setMode(d.menu)}
  else if(d.door)goMenu(d.door);
+ else if(d.split){S.split=!S.split;save();panel();req()}
  else if(d.dc!==undefined)decPick(b);
  else if(d.dv!==undefined)decGo(d.dv);
  else if(d.tr!==undefined)trailGo(d.tr);
@@ -2829,7 +2896,7 @@ ph.addEventListener('dblclick',()=>{S.pf=null;save();placePanel();resize()});
 $('#dock').onclick=()=>{S.pf=S.pf?null:[12,12];save();placePanel();resize()};
 
 $('#hbar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.hy)histGo(HIST.i+(+b.dataset.hy));else if(b.dataset.hj!=null)histGo(+b.dataset.hj)});
-$('#legend').addEventListener('click',e=>{const hv=e.target.closest('[data-hv]');if(hv){ST.hv=hv.dataset.hv==='1';legKey='';req();return}const b=e.target.closest('[data-cl]');if(!b)return;climHl=climHl===b.dataset.cl?'':b.dataset.cl;legKey='';req()});
+$('#legend').addEventListener('click',e=>{if(e.target.closest('[data-sp]')){ST.sp=!SPON;legKey='';req();return}const hv=e.target.closest('[data-hv]');if(hv){ST.hv=hv.dataset.hv==='1';legKey='';req();return}const b=e.target.closest('[data-cl]');if(!b)return;climHl=climHl===b.dataset.cl?'':b.dataset.cl;legKey='';req()});
 $('#aziBox').addEventListener('click',e=>{const b=e.target.closest('[data-az]');if(!b||!resting())return;const c=AZC[+b.dataset.az];camTo(c[1],c[2],1)});
 /* ---------- layers ---------- */
 const lay=$('#layers'),lb=$('#layersBtn');
@@ -2943,12 +3010,12 @@ function resize(){
  cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
  const wide=W>760,side=wide&&S.panel&&!S.pf&&!CIN.on?Math.min(pwFor(),W-200):0;
  if(wide)wins.style.setProperty('--pw',pwFor()+'px');
- WU=W-side;HU=!wide&&CIN.on?H*.6:!wide&&S.panel?H*.52:H;
+ WU=(W-side)/(SPON?2:1);HU=!wide&&CIN.on?H*.6:!wide&&S.panel?H*.52:H;
  // a coluna fica à esquerda: o mapa ocupa o resto, à direita
  CX=side+WU/2;CY=HU/2+(wide?0:6);
  $('#tl').style.right='16px';$('#tl').style.left=(wide?side+190:16)+'px';$('#hbar').style.left=(wide?side+190:10)+'px';$('#hbar').style.right=(wide?16:10)+'px';
  $('.rail').style.left=wide?(side+16)+'px':'';mini.style.left=wide?(side+78)+'px':'';
- where.style.left=wide?(side+WU/2)+'px':'';$('#qpill').style.left=wide?(side+WU/2)+'px':'';where.style.maxWidth=wide?(WU-32)+'px':'';
+ where.style.left=wide?((side+W)/2)+'px':'';$('#qpill').style.left=wide?(side+WU/2)+'px':'';where.style.maxWidth=wide?(WU-32)+'px':'';
  if(!ROT(B.key)&&old>1){myB=clampMy(myB*sc(B.key)/old);S.my=myB}
  placePanel();if(ST.s)updTrack();
  req();

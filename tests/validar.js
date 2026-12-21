@@ -30,8 +30,11 @@ const HIST = new Set(fs.readdirSync(path.join(R, 'hist')).filter(f => f.endsWith
   const T = (rd('stories.js').match(/window\.THUMBS = (\{.*\});/) || [])[1]; if (T) for (const f of JSON.parse(T).i) if (!fs.existsSync(path.join(R, f))) { console.log(`ERRO  miniatura ${f} sumiu: rode python -I build/miniaturas.py`); process.exitCode = 1 } }
 { const v = (html.match(/stories\.js\?v=(\w+)/) || [])[1], av = (html.match(/APP_VER='(\w+)'/) || [])[1];
  if (v !== av) { console.log(`ERRO  index.html carrega stories.js?v=${v}, mas APP_VER é ${av}: mude os dois juntos.`); process.exitCode = 1 } }
+for (const m of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) try { new Function(m[1]) } catch (e) { console.log('ERRO  sintaxe no index.html: ' + e.message + ' (node --check mostra a linha)'); process.exitCode = 1 }
 const HJ = {};
 const only = process.argv.slice(2);
+require('../extras.js');
+for (const [id, L] of Object.entries(window.PESSOAS || {})) { const s = window.STORIES.find(x => x.id === id); for (const x of L) { const re = new RegExp('(^|[^A-Za-zÀ-ú])(' + x.x + ')(?![A-Za-zÀ-ú])'); if (!s) console.log('ERRO  PESSOAS: conto ' + id), process.exitCode = 1; else if (!s.steps.some(st => (st.beats || []).some(b => b.t && re.test(b.t)))) console.log(`ERRO  PESSOAS ${id}: "${x.x}" não aparece no texto`), process.exitCode = 1; for (const f of ['img/rostos/' + x.f + '.jpg', x.src]) if (!fs.existsSync(path.join(R, f))) console.log('ERRO  PESSOAS: falta ' + f), process.exitCode = 1 } }
 let nErr = 0, nWarn = 0;
 const ids = new Set();
 for (const s of window.STORIES) {
@@ -57,6 +60,8 @@ for (const s of window.STORIES) {
   const w0 = `cap ${i} (${st.t || '?'})`;
   if (!st.t) E(w0, 'sem título');
   cam(w0, st.cam); hist(w0, st.hist); lay(w0, st.lay); som(w0, st.som);
+  if (st.cnt) for (const c of st.cnt) if (!c.n || !Array.isArray(c.v) || !c.v.length || c.v.some(q => q.length !== 2 || !q.every(Number.isFinite) || q[0] >= (st.beats || []).length)) E(w0, 'cnt inválido');
+  if (st.bat) { const n = (st.beats || []).length; if (!isLL(st.bat.p)) E(w0, 'bat sem p'); for (const u of st.bat.u || []) { if (!(u.q > 0) || !u.f || !Object.keys(u.f).length) E(w0, 'bat: tropa sem q ou f'); for (const k of [...Object.keys(u.f || {}), ...Object.keys(u.d || {})]) if (Math.floor(+k) >= n) E(w0, `bat: trecho ${k} não existe`) } }
   if (st.dec) { const d = st.dec; for (const k of ['t', 'quem', 'c', 'w', 'f']) if (!d[k]) E(w0, 'dec sem ' + k); if (!(d.b >= 0 && d.b < (st.beats || []).length)) E(w0, 'dec.b fora do roteiro'); if (!Array.isArray(d.o) || d.o.length < 2 || d.o.length > 4 || d.o.some(o => !o.t || !o.r)) E(w0, 'dec: de 2 a 4 opções, cada uma com t e r'); else if (!d.o[d.a]) E(w0, 'dec.a inválido') }
   if (film && !st.beats) E(w0, 'sem beats (o modo filme precisa deles em todos os capítulos)');
   (st.img || []).forEach((im, j) => { file(`${w0} img ${j}`, im.f); if (!im.a) W(`${w0} img ${j}`, 'sem crédito (a)'); if (im.fr && !FRAMES.has(im.fr)) E(`${w0} img ${j}`, `moldura '${im.fr}' não existe`) });
