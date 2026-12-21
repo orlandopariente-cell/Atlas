@@ -123,7 +123,7 @@ dt{color:var(--muted)}dd{margin:0}
 .menu{margin-top:0}
 .nxt{margin:18px 0 6px;display:grid;gap:8px;text-align:left}.nxt>small{font:600 12px Inter,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
 .nxt button{display:flex;gap:12px;align-items:center;width:100%;padding:8px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);cursor:pointer;text-align:left;font:inherit}.nxt button:hover{border-color:var(--accent)}
-.nxt img{flex:none;width:64px;height:46px;object-fit:cover;border-radius:9px;background:var(--soft)}.nxt b{display:block;font:600 14px/1.25 Inter,sans-serif}.nxt em{display:block;font:400 12.5px/1.35 Inter,sans-serif;font-style:normal;color:var(--muted);margin-top:2px}
+.nxt img,.nxt .thsp{flex:none;width:64px;height:46px;object-fit:cover;border-radius:9px;background:var(--soft)}.nxt b{display:block;font:600 14px/1.25 Inter,sans-serif}.nxt em{display:block;font:400 12.5px/1.35 Inter,sans-serif;font-style:normal;color:var(--muted);margin-top:2px}
 #cEnd .nxt{margin-top:18px}#cEnd .nxt button{background:#fff;border-color:#e6dfd2;color:#122033}#cEnd .nxt em,#cEnd .nxt>small{color:#5a6a7a}#cEnd div.nxt{display:grid;justify-content:stretch}
 .upd{margin:14px 0 0;padding:8px 12px;border-radius:10px;background:var(--soft);font:12.5px/1.4 Inter,sans-serif;color:var(--muted)}#cEnd .upd{background:#f1ede4;color:#5a6a7a;margin:14px 0 0}
 .mtools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -292,7 +292,7 @@ blockquote cite{display:block;margin-top:8px;font-style:normal;color:var(--muted
 .sgrp summary span{font:500 12px Inter,sans-serif;color:var(--muted);margin-left:auto}
 .sitem{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid transparent;background:none;color:var(--ink);border-radius:10px;padding:5px 8px 5px 5px;margin:0 0 2px;cursor:pointer;font:inherit}
 .sitem:hover{background:var(--soft)}.sitem.on{border-color:var(--accent);box-shadow:0 0 0 2px rgba(255,90,54,.25)}
-.sitem img{width:46px;height:34px;border-radius:7px;object-fit:cover;flex:none;background:#cfd9e2}
+.thsp{display:block;background-repeat:no-repeat}.sitem img,.sitem .thsp{width:46px;height:34px;border-radius:7px;object-fit:cover;flex:none;background:#cfd9e2}
 .sitem b{display:block;font:600 14.5px/1.2 Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sitem small{display:block;font-size:12px;color:var(--muted);margin-top:1px}
 .sitem .ok{font-style:normal;font-size:11px;font-weight:600;color:#fff;background:var(--accent);border-radius:999px;padding:3px 8px;flex:none}
 .sitem .tx{flex:1;min-width:0}.sitem em{font-style:normal;font-size:11.5px;font-weight:600;color:var(--muted);background:var(--soft);border-radius:999px;padding:3px 8px;flex:none}
@@ -544,7 +544,7 @@ body.cine.cpaused .track .ln i,body.cine.cpaused .track button.done i,body.cine.
  <div id="lb" role="dialog" aria-label="Foto ampliada"><img alt=""><p></p></div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
-<script src="stories.js?v=69"></script><!-- mude o v junto com APP_VER, para o navegador baixar os contos novos -->
+<script src="stories.js?v=70"></script><!-- mude o v junto com APP_VER, para o navegador baixar os contos novos -->
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -834,7 +834,10 @@ const HIST={i:S.hy!=null&&S.hy<HY.length?S.hy:HY.indexOf('1914'),data:{},cur:nul
 const HPL=['#f0c978','#a8d08b','#f0a587','#bea7de','#85c8bd','#e9b2c9','#c9d68a','#9fc1e6','#f2d29b','#b7b0e0','#d7a98c','#8fd0b0'],HPN=['#2c4058','#3a3f66','#2f5450','#4c3b5e','#3d4f2f','#5a4433','#2e4a66','#4b3550'];
 const hcolC={};
 function histCol(k){const key=sty()+k;if(hcolC[key])return hcolC[key];let h=0;for(const c of k)h=(h*31+c.charCodeAt(0))|0;const P=sty()==='noite'?HPN:HPL;return hcolC[key]=P[Math.abs(h)%P.length]}
-function histLoad(y,cb){if(HIST.data[y]){cb&&cb();return}fetch('hist/'+y+'.json').then(r=>r.json()).then(o=>{for(const f of o){let best=null,ba=-1;for(const c of f.g.coordinates){const a=d3.geoArea({type:'Polygon',coordinates:c});if(a>ba){ba=a;best=c}}f.lp=d3.geoCentroid({type:'Polygon',coordinates:best});f.sr=d3.geoArea(f.g);f.bb=d3.geoBounds(f.g);f.k=f.s||f.n}HIST.data[y]=o.sort((a,b)=>b.sr-a.sr);cb&&cb();req()}).catch(()=>{})}
+// os anos vêm em pacotes de anos vizinhos (build/hist_pacotes.js escreve HPK); cada ano é preparado só quando pedido
+const HPK={"100":0,"400":0,"800":0,"1000":1,"1200":1,"1279":1,"1300":1,"1400":1,"1492":2,"1500":2,"1530":2,"1600":3,"1650":3,"1700":3,"1783":4,"1800":4,"1815":4,"1880":5,"1900":5,"1914":5,"1920":5,"1938":6,"1945":6,"1960":6,"1994":7,"bc500":0,"bc323":0,"bc200":0,"bc100":0,"bc1":0};const HPKP={};
+function histFile(y){const i=HPK[y];if(i==null)return fetch('hist/'+y+'.json').then(r=>r.json());return (HPKP[i]||(HPKP[i]=fetch('hist/pacote-'+i+'.json').then(r=>r.json()))).then(o=>o[y])}
+function histLoad(y,cb){if(HIST.data[y]){cb&&cb();return}histFile(y).then(o=>{if(HIST.data[y]){cb&&cb();return}for(const f of o){let best=null,ba=-1;for(const c of f.g.coordinates){const a=d3.geoArea({type:'Polygon',coordinates:c});if(a>ba){ba=a;best=c}}f.lp=d3.geoCentroid({type:'Polygon',coordinates:best});f.sr=d3.geoArea(f.g);f.bb=d3.geoBounds(f.g);f.k=f.s||f.n}HIST.data[y]=o.sort((a,b)=>b.sr-a.sr);cb&&cb();req()}).catch(()=>{})}
 function histGo(i){
  HIST.i=clamp(i,0,HY.length-1);S.hy=HIST.i;save();HIST.hover=null;tip.style.display='none';const y=HY[HIST.i];
  histLoad(y,()=>{if(HY[HIST.i]!==y||S.mode!=='hist')return;if(HIST.cur!==HIST.data[y]){HIST.prev=HIST.cur;HIST.cur=HIST.data[y];HIST.t0=performance.now();HIST.e=HIST.prev?0:1}
@@ -1899,6 +1902,10 @@ function qpillUI(){
 }
 // thumbnails for the story list: the cover photo, or a small rendered map around the story's place
 const thumbC={};
+// miniatura de um conto: da imagem única (window.THUMBS, build/miniaturas.py), se estiver lá; se não, o arquivo, a capa ou um mapinha
+function thumbHTML(x){const T=window.THUMBS,j=T&&x.thumb?T.i.indexOf(x.thumb):-1;
+ if(j<0)return `<img src="${esc(x.thumb||x.cover||mapThumb(x))}" alt="" loading="lazy">`;
+ const c=j%T.c,r=Math.floor(j/T.c);return `<i class="thsp" style="background-image:url('${esc(T.f)}');background-size:${T.c*100}% ${T.r*100}%;background-position:${T.c>1?c/(T.c-1)*100:0}% ${T.r>1?r/(T.r-1)*100:0}%"></i>`}
 function mapThumb(x){
  if(thumbC[x.id])return thumbC[x.id];if(!F.length)return '';
  const c0=x.steps&&x.steps[0].cam;if(!x.at&&c0)x={...x,at:[c0[0],c0[1]],zoom:x.zoom||180*c0[2]};if(!x.at)return '';
@@ -1917,7 +1924,7 @@ const GROUPS=['Brasil','Rondônia','Mundo','Geopolítica hoje'];
 function storyList(){
  const all=[...STORIES.map(x=>({...x,ok:true})),...SOON];
  const sel=all.find(x=>x.id===ST.pick)||all[0];
- const cov=x=>x.cover||mapThumb(x),th=x=>x.thumb||x.cover||mapThumb(x);
+ const cov=x=>x.cover||mapThumb(x);
  const groups=[...new Set([...GROUPS,...all.map(x=>x.group||'Outros')])].map(g=>[g,all.filter(x=>(x.group||'Outros')===g).sort((a,b)=>(a.y0??0)-(b.y0??0))]).filter(g=>g[1].length);
  const film=sel.ok&&cineOK(sel);
  const acts=!sel.ok?`<span class="soonb">Em breve</span>`:film?`<button class="btn big" data-story="${esc(sel.id)}" data-cine="1">${IC_FILM}Assistir o conto</button><button class="btn alt" data-story="${esc(sel.id)}">${IC_BOOK}Ler o conto</button>`:`<button class="btn" data-story="${esc(sel.id)}">${IC_BOOK}Ler o conto</button>`;
@@ -1925,7 +1932,7 @@ function storyList(){
  <div class="slw${listWide()?' two':''}"><div class="slp"><div class="prev"><div class="ph"><i class="bg" style="background-image:url('${esc(cov(sel))}')"></i><img class="pim" src="${esc(cov(sel))}" alt=""><span class="pst">${esc(sel.group||'Conto')}</span></div><div class="pv"><p class="meta"><span>${esc(sel.place)}</span><span>${esc(sel.period)}</span>${sel.upd?`<span>Atualizado em ${esc(sel.upd)}</span>`:''}${sel.ok?`<span>${sel.steps.length} capítulos</span>`:''}</p>
  <h3>${esc(sel.title)}</h3><p>${esc(sel.lead)}</p><div class="pact">${acts}</div></div></div></div>
  <div class="sll">${groups.map(([g,xs])=>`<details class="sgrp" ${ST.closed&&ST.closed[g]?'':'open'} data-g="${esc(g)}"><summary>${esc(g)}<span>${xs.filter(x=>x.ok).length} de ${xs.length} prontos</span></summary>
- ${xs.map(x=>`<button class="sitem${x===sel?' on':''}${x.ok?'':' off'}" data-pick="${esc(x.id)}"><img src="${esc(th(x))}" alt="" loading="lazy"><span class="tx"><b>${esc(x.title)}</b><small>${esc(x.period)}</small></span>${x.ok?'<i class="ok">Pronto</i>':'<em>Em breve</em>'}</button>`).join('')}</details>`).join('')}</div></div>`;
+ ${xs.map(x=>`<button class="sitem${x===sel?' on':''}${x.ok?'':' off'}" data-pick="${esc(x.id)}">${thumbHTML(x)}<span class="tx"><b>${esc(x.title)}</b><small>${esc(x.period)}</small></span>${x.ok?'<i class="ok">Pronto</i>':'<em>Em breve</em>'}</button>`).join('')}</details>`).join('')}</div></div>`;
 }
 /* ---------- leitura em voz alta (Web Speech API, voz do próprio aparelho) ---------- */
 const TTS={ok:typeof speechSynthesis!=='undefined'&&typeof SpeechSynthesisUtterance!=='undefined',state:'idle',q:[],k:0,u:null,set:false};
@@ -2358,7 +2365,7 @@ lbx.onclick=lbClose;
 // "Continue por aqui": contos ligados a este (STORY_LINKS, em stories.js), com o motivo da ligação
 function linksOf(id){return ((window.STORY_LINKS||{})[id]||[]).map(([j,w])=>({s:STORIES.find(x=>x.id===j),w})).filter(x=>x.s&&x.s.steps&&x.s.steps.length)}
 function nextHTML(id,attr){const L=linksOf(id);if(!L.length)return '';
- return `<div class="nxt"><small>Continue por aqui</small>${L.map(({s,w})=>`<button ${attr(s)}><img src="${esc(s.thumb||s.cover||mapThumb(s))}" alt="" loading="lazy"><span><b>${esc(s.title)}</b><em>${esc(w)}</em></span></button>`).join('')}</div>`}
+ return `<div class="nxt"><small>Continue por aqui</small>${L.map(({s,w})=>`<button ${attr(s)}>${thumbHTML(s)}<span><b>${esc(s.title)}</b><em>${esc(w)}</em></span></button>`).join('')}</div>`}
 const updHTML=s=>s.upd?`<p class="upd">Conto atualizado em ${esc(s.upd)}. O que aconteceu depois disso ainda não está aqui.</p>`:'';
 function storyBox(){
  if(!ST.s)return storyList();
@@ -2389,7 +2396,7 @@ const IC_CHEV='<svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
  IC_GLOBE='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>',
  IC_TARGET='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>';
 // a janela inicial é um menu
-const APP_VER='69',APP_DATE='dezembro de 2026';
+const APP_VER='70',APP_DATE='dezembro de 2026';
 const IC_CMP='<svg class="i" viewBox="0 0 24 24"><path d="M4 7.5 9 4l5 2.5V13l-5 3-5-2.5z"/><path d="M11 12.5 16 9l4.5 2.5V18L16 21l-5-2.5z" fill="currentColor" fill-opacity=".35"/></svg>',IC_RULER='<svg class="i" viewBox="0 0 24 24"><path d="M3 16.5 16.5 3 21 7.5 7.5 21z"/><path d="m7 12.5 2 2M9.8 9.7l2.6 2.6M12.6 6.9l2 2"/></svg>',
  IC_BR='<svg class="i" viewBox="0 0 24 24"><path d="M4 9.5 9 4l6 1.5 5 4.5-2 6-6.5 4.5L6 17z"/><path d="M9 4.2 11 11l-5 6M11 11l7.8-1M11 11l1.5 9.4"/></svg>',
  IC_PAL='<svg class="i" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.1" fill="currentColor"/><circle cx="10" cy="7.5" r="1.1" fill="currentColor"/><circle cx="14.6" cy="7.5" r="1.1" fill="currentColor"/></svg>';

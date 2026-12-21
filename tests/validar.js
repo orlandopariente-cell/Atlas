@@ -24,6 +24,10 @@ const LAYS = new Set(['rios', 'relevo', 'clima']);
 const IDS = new Set([...JSON.parse(rd('countries.json')).map(f => f.properties.id), ...JSON.parse(rd('states.json')).map(f => f.properties.id)]);
 const HIST = new Set(fs.readdirSync(path.join(R, 'hist')).filter(f => f.endsWith('.json')).map(f => f.replace('.json', '')));
 
+{ const HYl = eval(html.match(/const HY=(\[[^\]]*\])/)[1]), HPK = JSON.parse((html.match(/const HPK=(\{[^}]*\});/) || [])[1] || '{}');
+  for (const y of HYl) { const i = HPK[y]; if (i == null || !fs.existsSync(path.join(R, 'hist', `pacote-${i}.json`))) { console.log(`ERRO  o ano ${y} não está nos pacotes de hist/: rode node build/hist_pacotes.js`); process.exitCode = 1; break }
+   else if (fs.statSync(path.join(R, 'hist', y + '.json')).mtimeMs > fs.statSync(path.join(R, 'hist', `pacote-${i}.json`)).mtimeMs + 1000) { console.log(`ERRO  hist/${y}.json mudou depois do pacote: rode node build/hist_pacotes.js`); process.exitCode = 1; break } }
+  const T = (rd('stories.js').match(/window\.THUMBS = (\{.*\});/) || [])[1]; if (T) for (const f of JSON.parse(T).i) if (!fs.existsSync(path.join(R, f))) { console.log(`ERRO  miniatura ${f} sumiu: rode python -I build/miniaturas.py`); process.exitCode = 1 } }
 { const v = (html.match(/stories\.js\?v=(\w+)/) || [])[1], av = (html.match(/APP_VER='(\w+)'/) || [])[1];
  if (v !== av) { console.log(`ERRO  index.html carrega stories.js?v=${v}, mas APP_VER é ${av}: mude os dois juntos.`); process.exitCode = 1 } }
 const HJ = {};
