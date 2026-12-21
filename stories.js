@@ -17,6 +17,7 @@
    zones com k: 'w' são água (cor do mar do estilo, sem contorno): para lagos que não existem mais, como o de Texcoco.
    lines aceitam v: veículo que acompanha a ponta da seta: 'nau' | 'vapor' | 'trem' | 'tropa' | 'pe' | 'canoa' | 'aviao' | 'foguete' | 'caminhao'.
    Confira os contos com node tests/validar.js antes de testar no navegador.
+   cmp (no capítulo): [{id, to:[lon,lat], n, k, b, out}] cópia de um país ou estado (id) que desliza do lugar real até to, no tamanho real; k: 'o' roxo, 's' laranja (padrão azul); n: '' esconde o rótulo.
    pin (no conto): {p:[lon,lat], n} o lugar principal, com ícone de cidade, visível em todos os capítulos;
      no capítulo: nopin: 1 esconde, pinB = beat em que aparece, pinN = outro nome, pinAt = lado do rótulo.
    lay (no conto ou no capítulo): camadas de geografia física, ['rios', 'relevo', 'clima']; a do capítulo substitui a do conto.
@@ -1547,7 +1548,7 @@ window.STORIES = [
   ],
   img: [{ f: 'img/africa/leopoldo.jpg', fr: 'foto', tl: 'Leopoldo II, c. 1881–1891', c: 'Leopoldo II, rei da Bélgica de 1865 a 1909. Ele nunca esteve no Congo.', a: 'London Stereoscopic and Photographic Company, c. 1881–1891 · domínio público, via Wikimedia Commons' }],
   cam: [18, 0, 3.4],
-  hl: [{ id: 'COD', k: 'o' }, { id: 'BEL', k: 'r', b: 3 }],
+  hl: [{ id: 'COD', k: 'o' }, { id: 'BEL', k: 'r', b: 3 }], cmp: [{ id: 'BEL', to: [18.6, -0.8], n: 'Bélgica (para comparar)', out: 2 }],
   marks: [{ p: [4.35, 50.85], n: 'Bruxelas', k: 'cap', at: 'r', b: 3 }]
  },
  {
@@ -4296,13 +4297,13 @@ window.STORIES = [
  {
   kind: 'intro', y: 'hoje', t: 'Uma terra pequena', nopin: 1,
   beats: [
-   { t: 'Entre o rio Jordão e o mar Mediterrâneo há uma faixa de terra mais ou menos do tamanho do estado de Alagoas. Hoje ela é dividida entre Israel e os territórios palestinos: a Cisjordânia e a Faixa de Gaza.', cam: [35, 31.5, 40], at: [35, 31.6], s: 'r', img: { i: 0 } },
-   { t: 'Dois povos, os judeus israelenses e os árabes palestinos, dizem que essa terra é sua. A disputa já dura mais de cem anos e causou várias guerras.', at: [35.23, 31.78], s: 'r', img: { off: 1 } },
+   { t: 'Entre o rio Jordão e o mar Mediterrâneo há uma faixa de terra mais ou menos do tamanho do estado de Alagoas. Hoje ela é dividida entre Israel e os territórios palestinos: a Cisjordânia e a Faixa de Gaza.', cam: [33.9, 31.4, 19], at: [35, 31.6], s: 'r', img: { i: 0 } },
+   { t: 'Dois povos, os judeus israelenses e os árabes palestinos, dizem que essa terra é sua. A disputa já dura mais de cem anos e causou várias guerras.', at: [35.23, 31.78], s: 'r', img: { off: 1 }, cam: [35, 31.5, 40] },
    { ask: 1 }
   ],
   img: [{ f: 'img/israel/jerusalem.jpg', fr: 'foto', tl: 'Jerusalém', c: 'O Muro das Lamentações, lugar sagrado para os judeus, e logo acima a cúpula dourada do Domo da Rocha, sagrado para os muçulmanos, em Jerusalém, em 2012.', a: 'Lee Thompson, 2012 · CC BY 3.0, via Wikimedia Commons' }],
   cam: [35, 31.5, 40],
-  hl: [{ id: 'ISR', k: 'r' }, { id: 'PSE', k: 'o' }],
+  hl: [{ id: 'ISR', k: 'r' }, { id: 'PSE', k: 'o' }], cmp: [{ id: 'AL', to: [32.6, 31.7], n: 'Alagoas (para comparar)', out: 1 }],
   zones: [{ c: [35.3, 32.0], r: .0001, ol: 0, n: 'Cisjordânia' }, { c: [34.2, 31.2], r: .0001, ol: 0, n: 'Gaza' }],
   marks: [{ p: [35.23, 31.78], n: 'Jerusalém', k: 'cap', at: 'r' }, { p: [34.78, 32.08], n: 'Tel Aviv', k: 'city', at: 'l' }]
  },
@@ -4446,7 +4447,7 @@ window.STORIES = [
   ],
   img: [{ f: 'img/taiwan/taipe.jpg', fr: 'foto', tl: 'Taipé à noite', c: 'Taipé, a capital de Taiwan, à noite, em 2018. O prédio mais alto é o Taipei 101, de 508 metros.', a: 'Heeheemalu, 2018 · CC BY-SA 4.0, via Wikimedia Commons' }],
   cam: [119.8, 24.4, 16],
-  hl: [{ id: 'TWN', k: 'r' }, { id: 'CHN', k: 's', b: 1 }],
+  hl: [{ id: 'TWN', k: 'r' }, { id: 'CHN', k: 's', b: 1 }], cmp: [{ id: 'RJ', to: [117.2, 23.9], n: 'Rio de Janeiro (para comparar)', out: 1 }],
   zones: [{ c: [119.6, 24.2], r: .0001, ol: 0, n: 'Estreito de Taiwan' }],
   marks: [{ p: [121.56, 25.04], n: 'Taipé', k: 'cap', at: 'r' }, { p: [116.4, 39.9], n: 'Pequim', k: 'cap', at: 'r', b: 1 }]
  },

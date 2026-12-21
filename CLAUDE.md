@@ -50,7 +50,8 @@ O dono do projeto não programa. O Claude faz o trabalho criativo e técnico; o 
   - os estados do Brasil começam desligados (a ficha do Brasil tem o botão "Mostrar os estados").
 - **Menu e janelas:**
   - a janela inicial é um menu (`intro()`): Contos, Demonstração e Quiz; o botão ☰ da barra abre e fecha o menu (`goMenu`);
-  - modos (`S.mode`): `explore`, `measure`, `quiz`, `story`, `demo`, `hist`, `time`, `geo`; `setMode`, `toggleMode` e `leaveMode`;
+  - modos (`S.mode`): `explore`, `measure`, `cmp`, `quiz`, `story`, `demo`, `hist`, `time`, `geo`; `setMode`, `toggleMode` e `leaveMode`;
+  - **Comparar tamanhos** (`cmp`, botão na barra e no menu): clicar num país cria uma cópia (`CMP.list`, até 3) que se arrasta sem mudar de tamanho (`moveGeo` gira a esfera); o painel diz em cima de quem ela está e quantas vezes cabe (`cmpUnder`, `sizeRel`). Nos contos, o mesmo vem do campo `cmp` do capítulo (a cópia desliza do lugar real até `to`);
   - **Fronteiras na história** (`hist`): `HY` (os anos), `HNOTE` (o texto de cada ano), `HIST`, `histGo(i)`, `drawHist`; régua de anos embaixo (`#hbar`), setas ← → mudam o ano;
   - **Linha do tempo** (`time`): `WEV` (acontecimentos do mundo) e os contos ordenados por século em `timeBox()`; clicar num acontecimento leva a câmera até ele (`TMK`);
   - **Geopolítica** (`geo`): três abas (`GEO.tab`): mapas temáticos (`GIND`, quintis em `geoClasses`), estreitos do petróleo (`GSTR`, dados da EIA) e disputas (`GDSP`, com hachura);

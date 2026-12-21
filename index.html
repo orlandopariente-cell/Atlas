@@ -121,7 +121,8 @@ dt{color:var(--muted)}dd{margin:0}
 .mhelp .tipx ul{margin:0;padding-left:17px}.mhelp .tipx li{margin:3px 0}
 .msec{font:700 11.5px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:18px 2px 8px}
 .menu{margin-top:0}
-.mtools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mtools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cmpl{list-style:none;margin:10px 0;padding:0;display:grid;gap:8px}.cmpl li{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}.cmpl li>i{flex:none;width:14px;height:14px;border-radius:4px;margin-top:3px}.cmpl li>div{flex:1;min-width:0}.cmpl small{display:block;margin-top:3px;color:var(--muted);line-height:1.4}.cmpx{flex:none;border:0;background:none;color:var(--muted);cursor:pointer;font-size:14px;padding:2px 4px}.cmpx:hover{color:var(--ink)}
 .mtl{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:16px;padding:14px 6px 12px;cursor:pointer;font:600 13px/1.25 Inter,sans-serif;text-align:center;transition:border-color .15s,background .15s}
 .mtl:hover{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 6%,var(--panel))}
 .mtl .i{width:26px;height:26px;color:var(--accent)}
@@ -483,6 +484,7 @@ body.cine.cpaused .track .ln i,body.cine.cpaused .track button.done i,body.cine.
   <div class="grp" role="group" aria-label="Ferramenta">
    <button id="mExplore" aria-pressed="true" title="Explorar: arrastar e clicar nos países" aria-label="Explorar"><svg class="i" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20"/><path d="m9 5 3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3M19 9l3 3-3 3"/></svg></button>
    <button id="mMeasure" aria-pressed="false" title="Medir distâncias" aria-label="Medir distâncias"><svg class="i" viewBox="0 0 24 24"><path d="M3 16.5 16.5 3 21 7.5 7.5 21z"/><path d="m7 12.5 2 2M9.8 9.7l2.6 2.6M12.6 6.9l2 2"/></svg></button>
+   <button id="mCmp" aria-pressed="false" title="Comparar tamanhos: arraste a cópia de um país" aria-label="Comparar tamanhos"><svg class="i" viewBox="0 0 24 24"><path d="M4 7.5 9 4l5 2.5V13l-5 3-5-2.5z"/><path d="M11 12.5 16 9l4.5 2.5V18L16 21l-5-2.5z" fill="currentColor" fill-opacity=".35"/></svg></button>
   </div>
   <div class="grp" role="group" aria-label="Zoom">
    <button id="zin" aria-label="Aproximar" title="Aproximar">+</button><button id="zout" aria-label="Afastar" title="Afastar">−</button>
@@ -742,6 +744,7 @@ function draw(){
  if(S.mode==='geo')drawGeo(st);
  if(S.mode==='time'&&TMK&&visible(TMK.p)){const q=pr(TMK.p);if(q){drawMark({k:'star',n:yrTxt(TMK.y)+' · '+TMK.n,at:'r'},q,1)}}
  if(S.mode==='demo')drawDemo();
+ if(S.mode==='cmp')drawCmp();
  // globe shading
  if(G>.01){const g2=ctx.createRadialGradient(CX-R*.35,CY-R*.4,R*.05,CX,CY,R);g2.addColorStop(0,`rgba(255,255,255,${.13*G})`);g2.addColorStop(.6,'rgba(255,255,255,0)');g2.addColorStop(1,`rgba(0,10,25,${.42*G})`);ctx.fillStyle=g2;ctx.beginPath();path({type:'Sphere'});ctx.fill()}
  ctx.beginPath();path({type:'Sphere'});ctx.strokeStyle='rgba(160,210,255,.35)';ctx.lineWidth=1;ctx.stroke();
@@ -1173,6 +1176,31 @@ const DG={id:'GRL',at:null,r:null},DGN={GRL:'Groenlândia',RUS:'Rússia',BRA:'Br
 function ghostGeo(at){const f=byId[DG.id];if(!f)return null;const c=f.lp,to=at||DG.at||c;const r1=d3.geoRotation([-c[0],-c[1]]),r2=d3.geoRotation([-to[0],-to[1]]);
  const tr=a=>typeof a[0]==='number'?r2.invert(r1(a)):a.map(tr);return {type:f.geometry.type,coordinates:tr(f.geometry.coordinates)}}
 function ghostHit(x,y){const ll=unproj(x,y),g=ghostGeo();if(!ll||!g||!d3.geoContains(g,ll))return false;const at=DG.at||byId[DG.id].lp;return [at[0]-ll[0],at[1]-ll[1]]}
+/* ---------- comparar tamanhos: a forma de um país levada para outro lugar do globo, sem mudar de tamanho ----------
+   Levar a forma girando a esfera (de "from", o ponto do rótulo, até "to") mantém a área real.
+   No mapa plano, a projeção estica ou encolhe a cópia como faz com todo o resto. */
+function moveGeo(f,to,from){const c=from||f.lp,r1=d3.geoRotation([-c[0],-c[1]]),r2=d3.geoRotation([-to[0],-to[1]]);
+ const tr=a=>typeof a[0]==='number'?r2.invert(r1(a)):a.map(tr);return {type:f.geometry.type,coordinates:tr(f.geometry.coordinates)}}
+const areaTxt=a=>a>=995000?nf1.format(a/1e6).replace(/,0$/,'')+(a>=1.95e6?' milhões':' milhão')+' de km²':nf.format(Math.round(a/(a>1e5?1000:a>1e4?100:10))*(a>1e5?1000:a>1e4?100:10))+' km²';
+// quantas vezes um cabe no outro, em palavras
+function sizeRel(a,na,b,nb){const r=a/b;if(r>=1.15)return `${na} é cerca de ${nf1.format(r).replace(/,0$/,'')} vezes ${nb}`;if(r<=1/1.15)return `${nb} é cerca de ${nf1.format(1/r).replace(/,0$/,'')} vezes ${na}`;return `${na} e ${nb} têm quase o mesmo tamanho`}
+const CMP={list:[],cols:['#2a7fc4','#8a4fb0','#e0761e']};
+function cmpGeo(g){const f=byId[g.id],at=g.at||f.lp,k=at+'';if(g._k!==k){g._g=moveGeo(f,at);g._k=k}return g._g}
+function cmpHit(x,y){const ll=unproj(x,y);if(!ll)return null;for(let i=CMP.list.length-1;i>=0;i--){const g=CMP.list[i],f=byId[g.id];if(!f)continue;const at=g.at||f.lp;if(d3.geoContains(cmpGeo(g),ll))return {i,off:[at[0]-ll[0],at[1]-ll[1]]}}return null}
+function cmpUnder(g){const f=byId[g.id];if(!g.at)return null;if(d3.geoContains(f,g.at))return 'self';for(const h of [...(S.states?SF:[]),...F])if(h!==f&&d3.geoContains(h,g.at))return h;return null}
+function cmpAdd(id,at){const f=byId[id];if(!f)return;CMP.list.push({id,at:at||null});if(CMP.list.length>3)CMP.list.shift();req()}
+function drawCmp(){ctx.save();ctx.lineJoin='round';CMP.list.forEach((g,i)=>{const f=byId[g.id];if(!f)return;const c=d3.color(CMP.cols[i%3]);c.opacity=.86;
+ ctx.beginPath();path(cmpGeo(g));ctx.fillStyle=c+'';ctx.shadowColor='rgba(0,0,0,.45)';ctx.shadowBlur=10;ctx.fill();ctx.shadowColor='transparent';ctx.strokeStyle='#122033';ctx.lineWidth=4.5;ctx.stroke();ctx.strokeStyle='#fff';ctx.lineWidth=2.2;ctx.stroke();
+ const at=g.at||f.lp;if(visible(at)){const q=pr(at);if(q){text(f.properties.pt,q[0],q[1]-9,15,700);text(areaTxt(f.properties.area),q[0],q[1]+9,12.5,600)}}});ctx.restore()}
+function cmpBox(){
+ const L=CMP.list,flat=G<.5,ex=[['GRL',[20,4],'Groenlândia sobre a África'],['BRA',[-98,40],'Brasil sobre os Estados Unidos'],['RUS',[22,2],'Rússia sobre a África'],['MNG',[-55,-12],'Mongólia sobre o Brasil']];
+ return `${backBtn()}<h2>Comparar tamanhos</h2><p class="sub">Clique num país${S.states?' ou estado':''} para criar uma cópia dele. Depois arraste a cópia para cima de outro lugar: ela mantém o tamanho real. Até três cópias de cada vez.</p>
+ ${L.length?`<ul class="cmpl">${L.map((g,i)=>{const f=byId[g.id];if(!f)return '';const p=f.properties,u=cmpUnder(g);
+   return `<li><i style="background:${CMP.cols[i%3]}"></i><div><b>${esc(p.pt)}</b> <span class="hint">${areaTxt(p.area)}</span>${u==='self'?`<small>Sobre o lugar de verdade. Arraste para outro país.</small>`:u?`<small>Em cima de ${esc(u.properties.pt)} (${areaTxt(u.properties.area)}). ${esc(sizeRel(p.area,p.pt,u.properties.area,u.properties.pt))}.</small>`:g.at?'':`<small>Arraste a cópia no ${flat?'mapa':'globo'}.</small>`}</div><button class="cmpx" data-cmpx="${i}" aria-label="Tirar ${esc(p.pt)}" title="Tirar">✕</button></li>`}).join('')}</ul>
+  <div class="tags"><button data-cmpx="all">Tirar todas</button></div>`:''}
+ <p class="hint">Experimente:</p><div class="tags">${ex.map(([id,at,n])=>`<button data-cmpq="${id}" data-at="${at}">${esc(n)}</button>`).join('')}</div>
+ ${L.length&&flat?`<p class="note">No mapa plano, a cópia estica ou encolhe quando muda de latitude, como todos os países: é a distorção da projeção. No globo, o tamanho na tela é o real em qualquer lugar.</p>`:''}`;
+}
 function ghostRatio(){if(!DG.at||!flatNow())return null;const gp=d3.geoPath(pr),a=gp.area(ghostGeo(byId[DG.id].lp)),b=gp.area(ghostGeo());return a>0?b/a:null}
 function demoStart(){DM.tissot=S.tissot;spin=false;demoGo(0)}
 function demoEnd(){S.tissot=DM.tissot;cv.style.cursor='';ui()}
@@ -1374,7 +1402,7 @@ function stepEls(st){
  if(!st)return [];
  const ok=o=>!(o.c&&!CIN.on);
  return [...(st.hl||[]).map(h=>typeof h==='string'?{id:h}:h).filter(ok).map(h=>({t:'hl',o:h.id,col:h.k,b:h.b,out:h.out,k:'hl:'+h.id+(h.k||'')})),...(st.zones||[]).filter(ok).map(o=>({t:'z',o,b:o.b,out:o.out,k:'z:'+elKey(o)})),
-  ...(st.lines||[]).filter(ok).map(o=>({t:'l',o,b:o.b,out:o.out,k:'l:'+elKey(o)})),...(st.marks||[]).filter(ok).map(o=>({t:'m',o,b:o.b,out:o.out,k:'m:'+elKey(o)})),
+  ...(st.cmp||[]).filter(ok).map(o=>({t:'c',o,b:o.b,out:o.out,k:'c:'+elKey(o)})),...(st.lines||[]).filter(ok).map(o=>({t:'l',o,b:o.b,out:o.out,k:'l:'+elKey(o)})),...(st.marks||[]).filter(ok).map(o=>({t:'m',o,b:o.b,out:o.out,k:'m:'+elKey(o)})),
   ...(ST.s&&ST.s.pin&&!st.nopin?[{t:'m',o:{p:ST.s.pin.p,n:st.pinN||ST.s.pin.n,k:'town',at:st.pinAt||'r'},b:st.pinB,k:'pin'}]:[])];
 }
 function drawEl(el,e,a){
@@ -1386,6 +1414,11 @@ function drawEl(el,e,a){
   if(z.ol!==0&&z.k!=='w'){ctx.setLineDash([7,6]);ctx.strokeStyle=z.k?ZC[z.k][1]:'#ff5a36';ctx.lineWidth=2.2;ctx.stroke();ctx.setLineDash([])}
   if(z.town)drawTown(z,e);
   const top=z.poly?(z.lab||d3.geoCentroid(polyOf(z))):[z.c[0],z.c[1]+z.r];if(z.n&&visible(top)){const xy=pr(top);text(z.n,xy[0],xy[1]-14,14,600)}return}
+ if(el.t==='c'){const f=byId[o.id];if(!f||!o.to)return;const from=o.from||f.lp,k=d3.easeCubicInOut(clamp(e,0,1)),at=k>=1?o.to:d3.geoInterpolate(from,o.to)(k);
+  // a cópia desliza do lugar de verdade até o destino, sem mudar de tamanho
+  const g=k>=1?(o._g||(o._g=moveGeo(f,o.to,from))):moveGeo(f,at,from);
+  ctx.beginPath();path(g);ctx.fillStyle=o.k==='o'?'rgba(138,79,176,.84)':o.k==='s'?'rgba(255,90,54,.8)':'rgba(42,127,196,.84)';ctx.fill();ctx.strokeStyle='#122033';ctx.lineWidth=4.5;ctx.stroke();ctx.strokeStyle='#fff';ctx.lineWidth=2.2;ctx.stroke();
+  const lp=o.lab||at;if(o.n!==''&&visible(lp)){const q=pr(lp);if(q){text(o.n||f.properties.pt,q[0],q[1]-9,14,700);text(areaTxt(f.properties.area),q[0],q[1]+9,12,600);if(CIN.rec)CIN.obs.push({x:q[0]-70,y:q[1]-22,w:140,h:44,wt:4})}}return}
  if(el.t==='l'){const l=o;
   const lp=clamp((e-(l.d||0))/.5,0,1);if(lp<=0)return;
   const d=dens(l),n=Math.max(2,Math.ceil(lp*(d.length-1))+1),pts=d.slice(0,n),col=LCOL[l.k]||'#fff';
@@ -1401,7 +1434,7 @@ function drawEl(el,e,a){
   return}
  if(el.t==='m'&&visible(o.p)){const xy=pr(o.p);if(xy)drawMark(o,xy,e)}
 }
-const ORDER={hl:0,z:1,l:2,m:3};
+const ORDER={hl:0,z:1,c:1.5,l:2,m:3};
 function drawStory(){
  const st=storyStep();if(!st)return;const e=ST.e,now=performance.now();
  const cur=stepEls(st),ck=new Set(cur.map(x=>x.k));
@@ -1539,11 +1572,12 @@ cv.addEventListener('pointerdown',e=>{
  closeLayers();
  cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.offsetX,e.offsetY]);spin=false;
  if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),k:S.k};drag=null}
- else drag={x:e.offsetX,y:e.offsetY,sx:e.offsetX,sy:e.offsetY,moved:false,ghost:S.mode==='demo'&&DEMO[DM.i].drag&&resting()&&ghostHit(e.offsetX,e.offsetY)||null};
+ else drag={x:e.offsetX,y:e.offsetY,sx:e.offsetX,sy:e.offsetY,moved:false,ghost:S.mode==='demo'&&DEMO[DM.i].drag&&resting()&&ghostHit(e.offsetX,e.offsetY)||null,cg:S.mode==='cmp'&&resting()&&cmpHit(e.offsetX,e.offsetY)||null};
 });
 cv.addEventListener('pointermove',e=>{
  if(ptrs.has(e.pointerId))ptrs.set(e.pointerId,[e.offsetX,e.offsetY]);
  if(pinch&&ptrs.size===2){const [a,b]=[...ptrs.values()];zoomTo(pinch.k*Math.hypot(a[0]-b[0],a[1]-b[1])/pinch.d);return}
+ if(drag&&drag.cg){const ll=unproj(e.offsetX,e.offsetY),g=CMP.list[drag.cg.i];if(ll&&g){g.at=[ll[0]+drag.cg.off[0],clamp(ll[1]+drag.cg.off[1],-80,82)];drag.moved=true;cv.classList.add('drag');req()}return}
  if(drag&&drag.ghost){const ll=unproj(e.offsetX,e.offsetY);if(ll){DG.at=[ll[0]+drag.ghost[0],clamp(ll[1]+drag.ghost[1],-72,80)];drag.moved=true;cv.classList.add('drag');req()}return}
  if(drag&&!anim){
   const dx=e.offsetX-drag.x,dy=e.offsetY-drag.y;drag.x=e.offsetX;drag.y=e.offsetY;
@@ -1557,6 +1591,7 @@ cv.addEventListener('pointermove',e=>{
   return;
  }
  if(S.mode==='demo'&&DEMO[DM.i].drag&&e.pointerType==='mouse')cv.style.cursor=ghostHit(e.offsetX,e.offsetY)?'grab':'';
+ if(S.mode==='cmp'&&e.pointerType==='mouse')cv.style.cursor=resting()&&cmpHit(e.offsetX,e.offsetY)?'grab':'';
  if(S.mode==='hist'){if(e.pointerType==='mouse'&&!anim){const h=histHit(e.offsetX,e.offsetY);if(h!==HIST.hover){HIST.hover=h;req()}histTip(h,e.offsetX,e.offsetY)}return}
  if(e.pointerType==='mouse'&&!anim){const f=hit(e.offsetX,e.offsetY);if(f!==hover){hover=f;req()}showTip(f,e.offsetX,e.offsetY)}
 });
@@ -1564,7 +1599,7 @@ const end=e=>{
  ptrs.delete(e.pointerId);cv.classList.remove('drag');
  if(pinch){if(ptrs.size<2)pinch=null;drag=null;save();return}
  if(drag&&!drag.moved)click(e.offsetX,e.offsetY);
- if(drag&&drag.ghost){const y=pc.scrollTop;panel();pc.scrollTop=y}
+ if(drag&&(drag.ghost||drag.cg)){const y=pc.scrollTop;panel();pc.scrollTop=y}
  else if(drag&&drag.moved)save();
  drag=null;
 };
@@ -1593,6 +1628,7 @@ function click(x,y){
  if(S.mode==='story'||S.mode==='demo')return;
  if(S.mode==='geo'){if(GEO.tab==='map'){const f=hit(x,y);GEO.selC=f?(f.properties.kind?'BRA':f.properties.id):null;const t=pc.scrollTop;panel();pc.scrollTop=t;req()}else{const o=geoHit(x,y);GEO.sel=o;const t=pc.scrollTop;panel();pc.scrollTop=t;req()}return}
  if(S.mode==='hist'){HIST.sel=histHit(x,y);const t=pc.scrollTop;panel();pc.scrollTop=t;req();return}
+ if(S.mode==='cmp'){if(cmpHit(x,y))return;const f=hit(x,y);if(f){cmpAdd(f.properties.id);const t=pc.scrollTop;showPanel();pc.scrollTop=t}return}
  if(S.mode==='measure'){const ll=unproj(x,y);if(!ll)return;const f=hit(x,y);S.pts.push([ll[0],ll[1],f?(f.properties.kind?f.properties.pt+', Brasil':f.properties.pt):ocean(ll)]);save();showPanel();req();return}
  const f=hit(x,y);
  if(S.mode==='quiz'){if(Q.started)quizClick(f);return}
@@ -2331,8 +2367,8 @@ const IC_CHEV='<svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
  IC_GLOBE='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>',
  IC_TARGET='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>';
 // a janela inicial é um menu
-const APP_VER='65',APP_DATE='dezembro de 2026';
-const IC_RULER='<svg class="i" viewBox="0 0 24 24"><path d="M3 16.5 16.5 3 21 7.5 7.5 21z"/><path d="m7 12.5 2 2M9.8 9.7l2.6 2.6M12.6 6.9l2 2"/></svg>',
+const APP_VER='66',APP_DATE='dezembro de 2026';
+const IC_CMP='<svg class="i" viewBox="0 0 24 24"><path d="M4 7.5 9 4l5 2.5V13l-5 3-5-2.5z"/><path d="M11 12.5 16 9l4.5 2.5V18L16 21l-5-2.5z" fill="currentColor" fill-opacity=".35"/></svg>',IC_RULER='<svg class="i" viewBox="0 0 24 24"><path d="M3 16.5 16.5 3 21 7.5 7.5 21z"/><path d="m7 12.5 2 2M9.8 9.7l2.6 2.6M12.6 6.9l2 2"/></svg>',
  IC_BR='<svg class="i" viewBox="0 0 24 24"><path d="M4 9.5 9 4l6 1.5 5 4.5-2 6-6.5 4.5L6 17z"/><path d="M9 4.2 11 11l-5 6M11 11l7.8-1M11 11l1.5 9.4"/></svg>',
  IC_PAL='<svg class="i" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.1" fill="currentColor"/><circle cx="10" cy="7.5" r="1.1" fill="currentColor"/><circle cx="14.6" cy="7.5" r="1.1" fill="currentColor"/></svg>';
 const LOGO=`<svg class="mlogo" viewBox="0 0 74 74" aria-hidden="true"><defs><radialGradient id="lg1" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#7cc3ff"/><stop offset=".55" stop-color="#2a7fc4"/><stop offset="1" stop-color="#123f6e"/></radialGradient></defs>
@@ -2356,6 +2392,7 @@ function intro(){
  </nav>
  <div class="msec">Ferramentas</div>
  <div class="mtools"><button class="mtl" data-menu="measure">${IC_RULER}Medir distâncias<small>Rotas e quilômetros</small></button>
+ <button class="mtl" data-menu="cmp">${IC_CMP}Comparar tamanhos<small>Arraste um país</small></button>
  <button class="mtl${S.states?' on':''}" data-tog="states" aria-pressed="${S.states}">${IC_BR}Estados brasileiros<small>${S.states?'Ligados':'Desligados'}</small></button>
  <button class="mtl" data-open="layers">${IC_PAL}Aparência<small>Estilo, rios, relevo, clima</small></button></div>
  <div class="msec">Para começar, visite</div><div class="tags">${['UKR','TWN','UNK','PSE','KAZ','BA'].map(id=>byId[id]).filter(Boolean).map(chip).join('')}</div>
@@ -2370,6 +2407,7 @@ function panel(){
  $('#show').style.display=!S.panel&&(S.mode!=='explore'||S.sel)?'block':'none';
  let h='';
  if(S.mode==='measure')h=measureBox();
+ if(S.mode==='cmp')h=cmpBox();
  else if(S.mode==='quiz')h=quizBox();
  else if(S.mode==='story')h=storyBox();
  else if(S.mode==='demo')h=demoBox();
@@ -2406,6 +2444,8 @@ pc.addEventListener('click',e=>{
  else if(d.gs!==undefined)geoGo(GSTR[+d.gs]);
  else if(d.gd!==undefined)geoGo(GDSP[+d.gd]);
  else if(d.tev!==undefined){TMK=WEV[+d.tev];const y=pc.scrollTop;panel();pc.scrollTop=y;if(resting())camTo(TMK.p[0],TMK.p[1],Math.max(2.2,Math.min(S.k,4)));req()}
+ else if(d.cmpx!=null){if(d.cmpx==='all')CMP.list=[];else CMP.list.splice(+d.cmpx,1);const y=pc.scrollTop;panel();pc.scrollTop=y;req()}
+ else if(d.cmpq){CMP.list=[];cmpAdd(d.cmpq);const f=byId[d.cmpq],at=d.at.split(',').map(Number);if(f){const g=CMP.list[CMP.list.length-1],a0=f.lp,mid=d3.geoInterpolate(a0,at)(.5),slide=()=>run(1500,e=>{g.at=d3.geoInterpolate(a0,at)(d3.easeCubicInOut(e));req()},()=>{const y=pc.scrollTop;panel();pc.scrollTop=y});spin=false;const y=pc.scrollTop;panel();pc.scrollTop=y;if(resting())camTo(mid[0],mid[1],Math.max(.9,Math.min(1.4,90/d3.geoDistance(a0,at)/57.3)),()=>setTimeout(slide,250));else slide()}}
  else if(d.dg){if(d.dg==='reset')DG.at=null;else{DG.id=d.dg;DG.at=null}const y=pc.scrollTop;panel();pc.scrollTop=y;req()}
  else if(d.go)select(byId[d.go]);
  else if(d.bloc!==undefined){const y=pc.scrollTop;setBloc(d.bloc&&d.bloc===S.bloc?'':d.bloc);pc.scrollTop=y}
@@ -2495,7 +2535,7 @@ function leaveMode(){
 function setMode(m){
  if(m!==S.mode)leaveMode();
  S.mode=m;if(m==='quiz'){Q.state='ask';Q.bad=null}
- cv.classList.toggle('pick',m==='measure');S.panel=true;ui();panel();pc.scrollTop=0;resize();req();save();
+ cv.classList.toggle('pick',m==='measure'||m==='cmp');S.panel=true;ui();panel();pc.scrollTop=0;resize();req();save();
  if(m==='demo')demoStart();
  if(m==='hist'){spin=false;histGo(HIST.i)}
  if(m==='geo'){spin=false;geoLoad()}
@@ -2516,7 +2556,7 @@ function ui(){
  aziUI();
  $('#vGlobe').setAttribute('aria-pressed',S.view==='globe');$('#vMap').setAttribute('aria-pressed',S.view==='map');
  $('#projs').hidden=S.view!=='map';$('#projs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.proj===S.proj));
- for(const [id,m] of [['mExplore','explore'],['mMeasure','measure']])$('#'+id).setAttribute('aria-pressed',S.mode===m);
+ for(const [id,m] of [['mExplore','explore'],['mMeasure','measure'],['mCmp','cmp']])$('#'+id).setAttribute('aria-pressed',S.mode===m);
  $('#tStates').checked=S.states;$('#tLabels').checked=S.labels;$('#tFlags').checked=S.flags;$('#tLines').checked=S.lines;$('#tTissot').checked=S.tissot;$('#tRios').checked=!!S.rios;$('#tRelevo').checked=!!S.relevo;$('#tClima').checked=!!S.clima;
  $('#styles').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.style===S.style));$('#styNote').style.display=ST.s?'block':'none';
  $('#blocs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.bl===S.bloc));
@@ -2529,6 +2569,7 @@ $('#vMap').onclick=()=>switchTo(S.proj);
 $('#projs').onclick=e=>{const b=e.target.closest('[data-proj]');if(!b||!resting())return;S.proj=b.dataset.proj;switchTo(S.proj);save();ui()};
 $('#mExplore').onclick=()=>{if(S.mode!=='explore')setMode('explore')};
 $('#mMeasure').onclick=()=>toggleMode('measure');
+$('#mCmp').onclick=()=>toggleMode('cmp');
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
 function search(){const v=norm($('#q').value);if(!v)return;const all=F.concat(SF);const f=all.find(f=>norm(f.properties.pt)===v)||all.find(f=>norm(f.properties.pt).startsWith(v))||F.find(f=>norm(f.properties.en).startsWith(v));if(f){select(f);$('#q').value='';$('#q').blur()}}
 $('#q').addEventListener('change',search);
@@ -2587,7 +2628,7 @@ async function load(){
  const resume=S.mode==='story'&&S.story;
  if(S.mode==='quiz'||S.mode==='demo'||S.mode==='hist'||S.mode==='time'||S.mode==='geo')S.mode='explore';
  if(S.mode==='explore'&&!S.bloc)S.panel=true;
- Q.on=false;cv.classList.toggle('pick',S.mode==='measure');ui();panel();resize();
+ Q.on=false;cv.classList.toggle('pick',S.mode==='measure'||S.mode==='cmp');ui();panel();resize();
  if(resume){spin=false;openStory(S.story.id,S.story.i)}
 }
 function load50(){
