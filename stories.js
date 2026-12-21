@@ -2138,6 +2138,7 @@ window.STORIES = [
   img: [{ f: 'img/alexandre/busto.jpg', fr: 'foto', tl: 'Um retrato de Alexandre', c: 'Cabeça de mármore de Alexandre, uma cópia romana de um retrato grego. Os artistas o mostravam sempre jovem, sem barba e com a cabeleira jogada para trás.', a: 'Foto: Carole Raddato, 2013 · Ny Carlsberg Glyptotek, Copenhague · CC BY-SA 2.0, via Wikimedia Commons' }],
   cam: [26, 39.5, 9],
   zones: [{ c: [22.3, 40.6], r: 1.3, n: 'Macedônia', k: 's', ol: 0, b: 1 }],
+  hh: [{ n: 'Império Aquemênida (Pérsia)', y: -500, k: 'o', lab: 'Império Persa', at: [60, 35.5], b: 3, out: 4 }],
   marks: [{ p: [23.73, 37.98], n: 'Atenas', k: 'city', at: 'r' }, { p: [22.43, 37.07], n: 'Esparta', k: 'city', at: 'l' }, { p: [22.52, 40.76], n: 'Pela', k: 'cap', at: 'l', b: 1 }, { p: [52.89, 29.93], n: 'Persépolis', k: 'cap', at: 'b', b: 3, out: 4 }]
  },
  {
@@ -2260,6 +2261,7 @@ window.STORIES = [
   ],
   cam: [45, 33, 2.2],
   lines: [{ k: 'r', n: 'Ida', arrow: false, b: 3, p: AIDA }, { k: 's', n: 'Volta', arrow: false, b: 3, p: AVOL }],
+  hh: [{ n: 'Império de Alexandre', y: -323, k: 's', fill: .22, lab: 'O império de Alexandre em 323 a.C.', at: [63, 38.5], b: 0, out: 2 }],
   marks: [{ p: [29.92, 31.2], n: 'Alexandria', k: 'star', at: 'l', b: 2 }]
  }
  ]
