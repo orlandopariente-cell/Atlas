@@ -5327,7 +5327,7 @@ window.STORIES = [
   tt: [1914, 1918], y: '1914–1918', t: 'Os que não escolheram', nopin: 1, hist: 1914,
   beats: [
    { t: 'Milhões de soldados eram jovens camponeses e operários chamados à força. Nas trincheiras conviviam com lama, ratos, piolhos e cadáveres. Muitos voltaram mutilados ou com traumas de guerra que, na época, mal se entendiam.', cam: [12, 45, 2.6], at: [2.88, 50.85], s: 'r', img: { i: 0 } },
-   { t: 'Os impérios trouxeram soldados de suas colônias: mais de 1 milhão de indianos lutaram pelo Reino Unido, e centenas de milhares de africanos, pela França. Na África, milhões de carregadores foram forçados a levar suprimentos, e muitos morreram de fome e doença.', cam: [25, 15, 1.5], at: [77.2, 28.6], s: 'l', img: { i: 1 } },
+   { t: 'Os impérios trouxeram soldados de suas colônias: mais de 1 milhão de indianos lutaram pelo Reino Unido, e centenas de milhares de africanos, pela França. Na África, milhões de carregadores foram forçados a levar suprimentos, e muitos morreram de fome e doença.', cam: [38, 16, 1.4], at: [77.2, 28.6], s: 'l', img: { i: 1 } },
    { np: 1, t: 'No Império Otomano, que entrou na guerra ao lado da Alemanha, o governo deportou e massacrou os armênios a partir de 1915, acusando-os de ajudar a Rússia. Morreram entre centenas de milhares e mais de 1 milhão de pessoas. É o genocídio armênio.', cam: [36, 40, 7], at: [39.5, 39.0], s: 'r', img: { off: 1 } }
   ],
   img: [{ f: 'img/ww1/verdun.jpg', fr: 'foto', tl: 'Soldados franceses', c: 'Soldados franceses de infantaria numa trincheira da região de Verdun, em 1916.', a: 'Agence Rol, 1916 · Biblioteca Nacional da França, domínio público, via Wikimedia Commons' }, { f: 'img/ww1/indianos.jpg', fr: 'foto', tl: 'Soldados indianos', c: 'Soldados indianos feridos caminham por uma aldeia da França, em 1914.', a: 'autor desconhecido, 1914 · Imperial War Museums, domínio público, via Wikimedia Commons' }],
@@ -5506,7 +5506,7 @@ window.STORIES = [
   kind: 'epi', y: 'hoje', t: 'Liberdade, igualdade, fraternidade', nopin: 1,
   beats: [
    { t: 'O lema “liberdade, igualdade, fraternidade” e a Marselhesa são hoje símbolos da França. A revolução também criou o sistema métrico, com o metro e o quilo. Em 1794 aboliu a escravidão nas colônias, depois da revolta do Haiti; Napoleão a restabeleceria em 1802.', cam: [-30, 25, 1.3], at: [2.35, 48.86], s: 'r' },
-   { t: 'As ideias chegaram ao Brasil. Em 1798, na Conjuração Baiana, alfaiates, soldados e escravizados de Salvador pediram uma república e o fim da escravidão; quatro deles foram enforcados em 1799.', at: [-38.5, -12.97], s: 'r' },
+   { t: 'As ideias chegaram ao Brasil. Em 1798, na Conjuração Baiana, alfaiates, soldados e escravizados de Salvador pediram uma república e o fim da escravidão; quatro deles foram enforcados em 1799.', cam: [-30, 8, 1.3], at: [-38.5, -12.97], s: 'r' },
    { ask: 1 },
    { np: 1, t: 'O povo se revoltou porque o reino estava falido, o pão estava caro e os privilégios de poucos pesavam sobre a maioria, enquanto as ideias novas diziam que o poder vem da nação, não do rei.', cam: [2, 47, 8], at: [2.35, 48.86], s: 'r' },
    { t: 'E terminou com um general porque a guerra contra os reis da Europa, as revoltas internas e o Terror deixaram o país cansado e dividido. Um governo fraco abriu espaço para quem tinha o exército e as vitórias.', at: [2.22, 48.84], s: 'l' }
@@ -5898,7 +5898,7 @@ window.STORIES = [
   tt: [1950, 1950], y: 'junho a setembro de 1950', t: 'A invasão', nopin: 1,
   beats: [
    { t: 'Em 25 de junho de 1950, com a aprovação de Stalin, o líder soviético, o exército norte-coreano cruzou o paralelo 38 com tanques. Em três dias tomou Seul. O exército do sul, mal armado, recuou.', cam: [127.5, 37, 30], at: [126.98, 37.57], s: 'r' },
-   { t: 'As Nações Unidas condenaram a invasão, e os Estados Unidos mandaram tropas. Outros 15 países enviaram soldados, entre eles Reino Unido, Turquia, Canadá, Austrália e Colômbia. Ainda assim, em agosto, as forças do sul só controlavam um canto da península, em volta do porto de Busan.', at: [129.04, 35.18], s: 'r' }
+   { t: 'As Nações Unidas condenaram a invasão, e os Estados Unidos mandaram tropas. Outros 15 países enviaram soldados, entre eles Reino Unido, Turquia, Canadá, Austrália e Colômbia. Ainda assim, em agosto, as forças do sul só controlavam um canto da península, em volta do porto de Busan.', cam: [127.8, 36.2, 30], at: [129.04, 35.18], s: 'r' }
   ],
   cam: [127.5, 37, 30],
   hl: [{ id: 'PRK', k: 'r' }, { id: 'KOR', k: 'o' }],

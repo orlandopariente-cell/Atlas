@@ -41,6 +41,7 @@ O dono do projeto não programa. O Claude faz o trabalho criativo e técnico; o 
 | `geo.json` | Indicadores do Banco Mundial (CC BY 4.0) e áreas em disputa (Natural Earth). Gerado por `python build/geo_build.py <pasta_wb> <disputed.geojson>`. |
 | `img/` | Capas (`img/capas/`, créditos em `CREDITOS.md`) e imagens de cada conto. |
 | `tests/` | Testes automáticos com Playwright (veja abaixo). |
+| `build/artifact.js` | Monta em `dist/` a versão do artifact, com as imagens em pacotes (veja Publicação). |
 | `tools/` | `baixar-imagens.sh`, a lista `imagens-pendentes.txt` e `commons.py` (busca e baixa do Wikimedia Commons com crédito e licença: `python tools/commons.py cat "Category:..."`, `info "File:..."`, `baixa nome "File:..."`). |
 
 ## Como o app funciona (resumo)
@@ -86,6 +87,13 @@ O dono do projeto não programa. O Claude faz o trabalho criativo e técnico; o 
 - **Desempenho do mapa:** cada quadro redesenha tudo. Por isso: rios e lagos têm círculo envolvente (`bc`, `br`) e são pulados fora da tela (`VIS`); os rios saem num traço por espessura; os dados usam `pr.precision(0)` (sem reamostragem; a azimutal e as linhas dos contos mantêm `.5`); `clipExtent` corta o que sai da tela; com o quadro lento durante um movimento (`DT` > 20 ms), `LOQ` deixa os rios menores e o contorno branco das divisas para quando a câmera parar. Com os rios ligados, as divisas dos estados são redesenhadas tracejadas por cima (`drawStateMesh`).
 - **Para testes:** o app expõe `window.__atlas = {ST, CIN, cineList, storyStep, Q, byId}`.
 
+- **Busca** (`#q`, tecla `/`): `qIndex()` reúne países, capitais, estados, contos, capítulos e seus lugares, acontecimentos, mapas de época, estreitos, disputas e blocos; `qFind` ordena; setas e Enter escolhem.
+- **Progresso dos contos** (`SPR`, no `localStorage` como `atlas-contos`): capítulo atual e se já foi visto. Alimenta "Continue de onde parou" no menu, "Continuar do capítulo N", "✓ Visto" e o filtro "Só os não vistos".
+- **Alfinetes dos contos** no globo, na lista de contos e na linha do tempo: `spGroups` (agrupa e reserva o lugar), `drawSP`, `spHit`; o lugar vem de `pin` ou da câmera do primeiro capítulo (`spPos`).
+- **Fichas:** números do Banco Mundial com ano e posição (`geoRows`), contos ligados ao lugar (`storiesIn`) e "Comparar tamanho".
+- **Mapa:** a roda do mouse aproxima do ponto sob o cursor (`zoomTo(k, x, y)`) e o arraste desliza ao soltar (`fling`, `dragBy`). Nomes não passam da borda do globo (`onDisc`) nem ficam sob os botões (`uiBoxes`).
+- **Janelas do filme** (`cinePlace`): tentam os lados da âncora em três distâncias e depois os cantos. Pesos do que não cobrir: lugar citado 150, legenda 150, nome marcado 24, alfinete 6, nome de país 5.
+
 ## Rodar e testar
 
 ```bash
@@ -93,7 +101,7 @@ python -m http.server 8765          # na pasta do projeto; abra http://localhost
 npm i -D playwright && npx playwright install chromium   # uma vez
 node tests/validar.js [conto...]    # confere os campos dos contos sem navegador (rode antes de tudo)
 node tests/fluxo.js                 # fluxo do modo filme (tocar, voz, fim, quiz, teclado)
-node tests/filme.js tordesilhas todos D   # captura cada trecho no computador (M = celular)
+node tests/filme.js tordesilhas todos D   # captura cada trecho no computador (M = celular, U = ultrawide)
 python tests/folha.py "tests/out/tordesilhas_D_3_*.png" folha.png 3   # junta as capturas numa folha
 node tests/telas.js                 # lista de contos e quiz, temas claro e escuro
 node tests/hist.js U                # fronteiras na história (D computador, M celular, U ultrawide)
@@ -102,19 +110,23 @@ node tests/geo.js U                 # geopolítica
 node tests/camadas.js               # rios, relevo e clima (LAYS=tRelevo,... com os ids das caixas)
 node tests/proj.js; node tests/srs.js   # projeção azimutal e arrastar país; repetição espaçada
 node tests/fronteiras.js            # botão das fronteiras de época num conto
+node tests/recursos.js              # busca, progresso, alfinetes, zoom no cursor, deslize, fichas, pacotes de imagens
+node tests/auditoria.js U [conto]   # todos os trechos do filme (U, D ou M): janela sobre lugar, nome, legenda ou fora da tela
+node tests/velocidade.js            # abertura, arquivos baixados e tempo de quadro (rode sozinho, sem outros testes)
+python tests/servidor.py 8765       # servidor para rodar vários testes ao mesmo tempo (o http.server recusa conexões)
 node tests/voltar.js                # voltar de capítulo cai no último trecho; foto ampliada pausa no fim do trecho
 ```
 
-Depois de mudar um roteiro (`beats`), **inspecione as capturas** de todos os trechos alterados no computador (`D`) e no celular (`M`). Nenhuma janela pode cobrir o lugar de que o texto fala nem outra janela. O usuário pediu essa conferência visual.
+Depois de mudar um roteiro (`beats`), rode a `auditoria.js` do conto em U, D e M e **inspecione as capturas** de todos os trechos alterados no computador (`D`) e no celular (`M`). Nenhuma janela pode cobrir o lugar de que o texto fala nem outra janela. O usuário pediu essa conferência visual.
 
 ## Publicação
 
 - **GitHub:** https://github.com/orlandopariente-cell/Atlas. Todos os caminhos são relativos, então o site funciona no GitHub Pages. Para ligar, vá em Settings › Pages › Branch `main`, pasta `/ (root)`; o endereço fica https://orlandopariente-cell.github.io/Atlas/.
 - **Artifact no claude.ai:**
   - também existe uma versão como artifact: slug `e591ad65-5296-42d3-b6bd-5a4c307251bc`;
-  - para atualizar, use `publish_files` com `index.html`, `stories.js` e as imagens novas;
-  - o artifact aceita no máximo 512 arquivos: as miniaturas dos contos vão juntas em `img/capas/miniaturas.jpg` (`python -I build/miniaturas.py`, depois de `build/capas.py`; a posição de cada uma fica em `window.THUMBS`, no fim de `stories.js`) e os mapas de época em `hist/pacote-N.json` (`node build/hist_pacotes.js`, depois de qualquer mudança em `hist/`; a tabela fica em `HPK`). Não mande para o artifact os `img/capas/*-p.jpg` nem os `hist/<ano>.json`: ficam no repositório como fonte. O `validar.js` acusa pacote ou miniatura desatualizados;
-  - antes, chame `get_artifact` para obter o `base_version`.
+  - o artifact aceita no máximo 512 arquivos. Por isso ele sai de `node build/artifact.js`, que monta a pasta `dist/` (fora do git) com as imagens de cada pasta juntas em `img/<pasta>.json` (base64) e avisa o app por `window.IMG_PACOTES`; no GitHub as imagens continuam soltas. Hoje são 116 arquivos, e um conto novo soma 2 (capa e pacote);
+  - no app, todo `<img>` de conto passa por `imA(arquivo)`, que usa o arquivo solto ou o pacote (`imLoad`, URLs `blob:`). Não escreva `src` direto;
+  - para atualizar: gere as miniaturas se mudou capa (`python -I build/miniaturas.py`, depois de `build/capas.py`; posições em `window.THUMBS`) e os pacotes se mudou `hist/` (`node build/hist_pacotes.js`; tabela `HPK`); rode `node build/artifact.js`; teste com `ATLAS_URL=http://localhost:8765/dist/index.html node tests/recursos.js`; chame `get_artifact` (para o `base_version`) e `list_files`; mande de `dist/` com `publish_files` só o que mudou (o `sha256` da lista ajuda; no máximo 64 MB por chamada).
 
 ## Pendências
 

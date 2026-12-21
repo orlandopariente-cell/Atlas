@@ -28,7 +28,10 @@ h1{font:600 22px/1.05 Outfit,Inter,sans-serif;margin:0 6px 0 0;white-space:nowra
 select,input{font:16px Inter,sans-serif;min-height:40px;border-radius:10px;border:1px solid var(--chipb);background:var(--chip);color:var(--onbar);padding:0 10px}
 select option{color:#122033;background:#fff}
 input::placeholder{color:rgba(233,241,248,.6)}
-#q{width:220px}
+#q{width:300px}#q::-webkit-search-cancel-button{filter:grayscale(1) brightness(2)}.sbox{position:relative}header{position:relative;z-index:20}
+#qres{position:absolute;right:0;top:calc(100% + 8px);width:min(440px,calc(100vw - 24px));max-height:min(70vh,560px);overflow:auto;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:6px;box-shadow:0 18px 50px rgba(0,0,0,.45)}#qres[hidden]{display:none}
+#qres button{display:flex;align-items:center;gap:11px;width:100%;border:0;background:none;color:inherit;text-align:left;padding:8px 10px;border-radius:11px;cursor:pointer}#qres button.on{background:var(--soft)}
+#qres .qi{flex:none;width:30px;height:24px;display:grid;place-items:center;color:var(--accent)}#qres b{display:block;font:600 15px/1.25 Inter,sans-serif}#qres small{display:block;font-size:13px;line-height:1.35;color:var(--muted)}#qres p{margin:10px 12px;font-size:14px;color:var(--muted)}
 #projs[hidden]{display:none}#projs button{font-size:14px;padding:0 12px}
 .hb.ic{padding:0;width:42px;justify-content:center}.hb.ic .i{width:22px;height:22px}
 .hb{display:flex;align-items:center;gap:8px;border:1px solid var(--chipb);background:var(--chip);color:var(--onbar);border-radius:999px;min-height:40px;padding:0 14px;cursor:pointer;font:500 15px Inter,sans-serif;white-space:nowrap;flex:none}
@@ -59,7 +62,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-v
 /* location pill */
 #where{position:absolute;left:50%;bottom:16px;z-index:2;transform:translateX(-50%);display:none;align-items:center;gap:12px;background:var(--glass);backdrop-filter:blur(6px);color:#eef4f9;border-radius:999px;padding:7px 16px 7px 10px;font-size:14px;white-space:nowrap;border:1px solid rgba(255,255,255,.08);pointer-events:none;max-width:calc(100% - 32px)}
 #where b{font-weight:600}
-#where .co{color:#a9bccc;font-size:13px}
+#where .co{color:#a9bccc;font-size:13px}#where.min .co{display:none}#where.min{bottom:auto;top:12px}#q{text-overflow:ellipsis}
 .scale{display:flex;flex-direction:column;align-items:center;font-size:12px;color:#cfdbe5;line-height:1.1}
 .scale i{display:block;height:6px;border:2px solid #eef4f9;border-top:0;margin-top:2px}
 /* panel */
@@ -280,7 +283,7 @@ blockquote cite{display:block;margin-top:8px;font-style:normal;color:var(--muted
 .prev .ph{position:relative;height:clamp(190px,34vh,320px);overflow:hidden;background:#0e1a28;display:flex;justify-content:center;align-items:center}
 .prev .ph .bg{position:absolute;inset:-90px;background-size:cover;background-position:center;filter:blur(22px) brightness(.5) saturate(1.2)}
 .prev .ph img{position:relative;display:block;max-height:100%;max-width:100%;width:auto;height:auto;box-shadow:0 0 40px rgba(0,0,0,.5)}
-.pact{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}.pact .btn{min-height:50px}.pact .btn .i{width:20px;height:20px}.btn.big{min-height:50px;padding:0 22px;font-size:16px;box-shadow:0 8px 20px rgba(255,90,54,.3)}
+.pact{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}.pact .btn{height:50px;margin:0}.pact .btn .i{width:20px;height:20px}.btn.big{min-height:50px;padding:0 22px;font-size:16px;box-shadow:0 8px 20px rgba(255,90,54,.3)}
 .slw.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
 .slw.two .slp{position:sticky;top:0;z-index:1}.slw.two .prev{margin-top:0}.slw.two .ph{height:clamp(220px,40vh,380px)}
 .prev .ph .pst{position:absolute;left:12px;top:12px;font:600 11.5px Inter,sans-serif;letter-spacing:.03em;color:#fff;background:rgba(8,16,27,.7);backdrop-filter:blur(6px);border-radius:999px;padding:4px 10px}
@@ -294,9 +297,9 @@ blockquote cite{display:block;margin-top:8px;font-style:normal;color:var(--muted
 .sitem:hover{background:var(--soft)}.sitem.on{border-color:var(--accent);box-shadow:0 0 0 2px rgba(255,90,54,.25)}
 .thsp{display:block;background-repeat:no-repeat}.sitem img,.sitem .thsp{width:46px;height:34px;border-radius:7px;object-fit:cover;flex:none;background:#cfd9e2}
 .sitem b{display:block;font:600 14.5px/1.2 Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sitem small{display:block;font-size:12px;color:var(--muted);margin-top:1px}
-.sitem .ok{font-style:normal;font-size:11px;font-weight:600;color:#fff;background:var(--accent);border-radius:999px;padding:3px 8px;flex:none}
 .sitem .tx{flex:1;min-width:0}.sitem em{font-style:normal;font-size:11.5px;font-weight:600;color:var(--muted);background:var(--soft);border-radius:999px;padding:3px 8px;flex:none}
-.sitem.off b{color:var(--muted)}
+.sitem.off b{color:var(--muted)}.sitem em.ok{color:light-dark(#1d7a56,#7fd6b1);background:none}.sitem em.go{color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.sfil{display:flex;gap:8px;margin:0 0 8px;position:sticky;top:0;z-index:2;background:var(--panel);padding:2px 0 6px}.sfil input{flex:1;background:var(--soft);color:var(--ink);border-color:var(--line);font-size:15px}.sfil input::placeholder{color:var(--muted)}.sfil button{flex:none;border:1px solid var(--line);background:none;color:var(--ink);border-radius:10px;padding:0 12px;min-height:40px;font:500 14px Inter,sans-serif;cursor:pointer}.sfil button.on{background:var(--ink);color:var(--panel)}
 .story{display:block;width:100%;text-align:left;border:1px solid var(--line);background:none;color:var(--ink);border-radius:14px;padding:14px;margin:10px 0;cursor:pointer;font:inherit}
 .story:hover{border-color:var(--accent)}.story b{display:block;font:600 20px/1.15 Outfit,Inter,sans-serif;margin-bottom:4px}.story span{display:block;font-size:14px;color:var(--muted)}
 .src{font-size:13px;color:var(--muted);margin-top:16px}
@@ -340,12 +343,12 @@ blockquote cite{display:block;margin-top:8px;font-style:normal;color:var(--muted
 .track button.on{color:#fff;font-weight:600}
 .track button.on i{width:16px;height:16px;margin-top:-3px;background:var(--accent);border:3px solid #fff;box-shadow:0 0 0 4px rgba(255,90,54,.35)}
 .track button.ie span{color:#cfdbe6}
-.track button span{max-width:110px;overflow:hidden;text-overflow:ellipsis}
+.track button.on span{max-width:210px!important}.track button span{max-width:110px;overflow:hidden;text-overflow:ellipsis}
 #tl .track button:not(.on):not(.ie) span{display:none}
 #tl .track button:not(.on):not(.ie):hover span{display:block;position:absolute;top:22px;background:#0b1520;border-radius:6px;padding:2px 7px;color:#fff;z-index:2}
 @media(max-width:760px){
  header{flex-wrap:wrap;gap:8px;padding-bottom:8px}h1{font-size:20px;flex:1}
- .hrow{order:3;width:100%;flex:none;overflow-x:auto;scrollbar-width:none}.hrow .grow{display:none}#q{width:170px;flex:none}
+ .hrow{order:3;width:100%;flex:none;overflow-x:auto;scrollbar-width:none}.hrow .grow{display:none}#q{width:136px}.sbox{flex:none}#layersBtn{font-size:0;gap:0;padding:0 12px}#qres{position:fixed;left:12px;right:12px;top:112px;width:auto;max-height:60vh}
  #wins{top:auto!important;bottom:0;right:0!important;left:0!important;width:auto!important;max-height:48%!important;gap:0;background:var(--panel);border-radius:18px 18px 0 0;overflow:hidden;box-shadow:0 -10px 30px rgba(0,0,0,.35)}
  #wins aside{border-radius:0;box-shadow:none;background:none}
  #bwin{border-top:1px solid var(--line);max-height:50%}
@@ -399,10 +402,10 @@ body.cine #wins,body.cine #show,body.cine #where{display:none!important}
 .gtop button{all:unset;cursor:pointer;display:flex;align-items:center;gap:6px;width:100%;padding:4px 6px;border-radius:8px;font-size:13px;box-sizing:border-box}.gtop button:hover{background:var(--soft)}.gtop button span.nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gtop button b{font-weight:600;white-space:nowrap}
 .gbars{list-style:none;margin:12px 0;padding:0}.gbars .note{margin:4px 0 10px}.gbars button{all:unset;cursor:pointer;display:grid;grid-template-columns:160px 1fr 38px;align-items:center;gap:8px;width:100%;padding:5px 6px;border-radius:8px;box-sizing:border-box;font-size:13.5px}.gbars button:hover,.gbars button.on{background:var(--soft)}.gbars i{height:12px;border-radius:6px;background:var(--accent)}.gbars i.cape{background:repeating-linear-gradient(90deg,var(--accent) 0 6px,transparent 6px 9px)}.gbars b{text-align:right}
 .gdl{list-style:none;margin:12px 0;padding:0}.gdl button{all:unset;cursor:pointer;display:block;width:100%;padding:7px 10px;border-radius:10px;box-sizing:border-box;border:1px solid transparent}.gdl button:hover{background:var(--soft)}.gdl button.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--panel))}.gdl b{display:block;font-size:15px}.gdl small{color:var(--muted);font-size:13px}.gdl button p{margin:8px 0 2px;font-size:14.5px;line-height:1.5}
-.tline{list-style:none;margin:10px 0;padding:0 0 0 2px;position:relative}.tline:before{content:'';position:absolute;left:62px;top:6px;bottom:6px;width:2px;background:var(--line)}
-.tline li{display:flex;gap:16px;align-items:flex-start;margin:0 0 8px;position:relative}.tline .ty{flex:none;width:50px;text-align:right;font:600 13px Inter,sans-serif;color:var(--muted);padding-top:8px}
-.tline li:not(.tcen):after{content:'';position:absolute;left:57px;top:11px;width:8px;height:8px;border-radius:50%;background:var(--panel);border:2px solid #7a5bb8}.tline li.tst:after{background:var(--accent);border-color:var(--accent);width:10px;height:10px;left:56px;top:10px}.tline li.soon:after{background:var(--panel);border-color:var(--muted)}
-.tline .tcen{margin:16px 0 8px 76px;font:700 11.5px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tline{list-style:none;margin:10px 0;padding:0 0 0 2px;position:relative}.tline:before{content:'';position:absolute;left:82px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tline li{display:flex;gap:16px;align-items:flex-start;margin:0 0 8px;position:relative}.tline .ty{flex:none;width:70px;white-space:nowrap;text-align:right;font:600 13px Inter,sans-serif;color:var(--muted);padding-top:8px}
+.tline li:not(.tcen):after{content:'';position:absolute;left:77px;top:11px;width:8px;height:8px;border-radius:50%;background:var(--panel);border:2px solid #7a5bb8}.tline li.tst:after{background:var(--accent);border-color:var(--accent);width:10px;height:10px;left:76px;top:10px}.tline li.soon:after{background:var(--panel);border-color:var(--muted)}
+.tline .tcen{margin:16px 0 8px 96px;font:700 11.5px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .tline button,.tline li>div{all:unset;flex:1;display:block;margin-left:12px;padding:7px 11px;border-radius:12px;cursor:pointer;border:1px solid transparent}.tline li>div{cursor:default;opacity:.6}
 .tline button:hover{background:var(--soft);border-color:var(--line)}.tline li.on button{background:color-mix(in srgb,#7a5bb8 12%,var(--panel));border-color:#7a5bb8}
 .tline b{display:block;font:600 15px Inter,sans-serif}.tline small{display:block;font-size:13.5px;color:var(--muted);line-height:1.4;margin-top:2px}.tline .tst button{background:color-mix(in srgb,var(--accent) 8%,var(--panel));border-color:color-mix(in srgb,var(--accent) 35%,transparent)}.tline .tst b{font-family:Outfit,Inter,sans-serif;font-size:17px}
@@ -451,11 +454,13 @@ body.cine.cpaused .track .ln i,body.cine.cpaused .track button.done i,body.cine.
 #cEnd h3{font:600 24px Outfit,Inter,sans-serif;margin:0 0 6px}#cEnd p{margin:0 0 16px;color:#5a6a7a}#cEnd div{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .cta{display:flex;align-items:center;gap:14px;width:100%;margin:2px 0 14px;padding:14px 16px;border-radius:16px;border:0;background:linear-gradient(135deg,#ff5a36,#ff7a4a);color:#fff;cursor:pointer;text-align:left;box-shadow:0 8px 22px rgba(255,90,54,.3)}
 .cta:hover{filter:brightness(1.05)}.cta .i{width:34px;height:34px;flex:none}.cta b{display:block;font:600 18px Outfit,Inter,sans-serif}.cta small{display:block;font:500 13px Inter,sans-serif;opacity:.92}
+/* telas largas (ultrawide): letra maior no filme */
+@media(min-width:1800px){#cTxt{width:440px;font-size:19px;padding:17px 22px 18px}#cTxt.cask{width:560px;font-size:26px}#cImg img{max-width:480px}#cImg .cap>span{font-size:14.5px}#cImg .cdesc{width:400px;font-size:15px}#cImg .cdesc small{font-size:13px}.track button{font-size:13px}.track .tk{font-size:12px}}
 @media(max-width:760px){
- body.cine .rail{display:none}
+ body.cine .rail,body.cine .hrow{display:none}
  #cHead{top:12px;width:calc(100% - 20px);padding:10px 14px 12px}#cHead h2{font-size:22px}#cHead small{font-size:10.5px;letter-spacing:.12em}#cHead small:before,#cHead small:after{width:18px}
  #cSet{left:10px!important;right:10px;width:auto;transform:none!important}
- #cTxt{left:10px;right:10px;top:auto;bottom:var(--cbh,74px);width:auto!important;transform:none!important;font-size:15.5px;max-height:36%;overflow:auto;padding:12px 15px}
+ #cTxt{left:10px;right:10px;top:auto;bottom:var(--cbh,74px);width:auto!important;transform:none!important;font-size:15.5px;max-height:44%;overflow:auto;padding:12px 15px}
  #cTxt.cask{font-size:18px}
  #cBar{left:10px;right:10px;bottom:10px;translate:none;justify-content:space-between}
  #cBar .lg{display:none}.cdots{gap:4px;padding:0 4px}
@@ -477,8 +482,7 @@ body.cine.cpaused .track .ln i,body.cine.cpaused .track button.done i,body.cine.
    <button data-proj="natural" aria-pressed="false">Natural Earth</button><button data-proj="equirect" aria-pressed="false">Equiretangular</button><button data-proj="mercator" aria-pressed="false">Mercator</button><button data-proj="azi" aria-pressed="false" title="Azimutal equidistante: distâncias verdadeiras a partir do centro">Azimutal</button>
   </div>
   <div class="grow"></div>
-  <input id="q" list="names" placeholder="Buscar país ou estado" autocomplete="off" aria-label="Buscar país ou estado">
-  <datalist id="names"></datalist>
+  <div class="sbox"><input id="q" type="search" role="combobox" aria-expanded="false" aria-controls="qres" aria-autocomplete="list" placeholder="Buscar país, capital, conto, ano…" autocomplete="off" spellcheck="false" aria-label="Buscar no atlas" title="Atalho: tecla /"><div id="qres" role="listbox" aria-label="Resultados" hidden></div></div>
   <button class="hb" id="layersBtn" aria-expanded="false" aria-controls="layers"><svg class="i" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.1" fill="currentColor"/><circle cx="10" cy="7.5" r="1.1" fill="currentColor"/><circle cx="14.6" cy="7.5" r="1.1" fill="currentColor"/></svg>Aparência</button>
  </div>
 </header>
@@ -544,7 +548,7 @@ body.cine.cpaused .track .ln i,body.cine.cpaused .track button.done i,body.cine.
  <div id="lb" role="dialog" aria-label="Foto ampliada"><img alt=""><p></p></div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
-<script src="stories.js?v=70"></script><!-- mude o v junto com APP_VER, para o navegador baixar os contos novos -->
+<script src="stories.js?v=71"></script><!-- mude o v junto com APP_VER, para o navegador baixar os contos novos -->
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -557,6 +561,18 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const BRASILIA=[-47.88,-15.79];
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const STORIES=window.STORIES||[];
+/* ---------- imagens dos contos ----------
+   No repositório, cada imagem é um arquivo. No artifact (no máximo 512 arquivos), as imagens de cada pasta vão juntas
+   em img/<pasta>.json (build/artifact.js escreve window.IMG_PACOTES). imA(f) devolve os atributos de um <img>. */
+const IPK=new Set(window.IMG_PACOTES||[]),IPB={},IPP={},IPX='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+const pkOf=f=>{const m=/^img\/([^/]+)\//.exec(f||'');return m&&IPK.has(m[1])?m[1]:''};
+function imLoad(k){return IPP[k]||(IPP[k]=fetch('img/'+k+'.json').then(r=>r.json()).then(o=>{
+ for(const n in o){const b=atob(o[n]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);IPB['img/'+k+'/'+n]=URL.createObjectURL(new Blob([u],{type:n.endsWith('.png')?'image/png':'image/jpeg'}))}
+ for(const el of document.querySelectorAll('img[data-pk]')){const u=IPB[el.dataset.pk];if(u){el.removeAttribute('data-pk');el.src=u}}}).catch(()=>{delete IPP[k]}))}
+function imA(f){if(IPB[f])return `src="${IPB[f]}"`;const k=pkOf(f);if(k){imLoad(k);return `src="${IPX}" data-pk="${esc(f)}"`}return `src="${esc(f)}"`}
+// baixa antes as imagens do capítulo, para não aparecerem com atraso no filme
+const IMQ=new Set();
+function imPre(st){for(const x of (st&&st.img)||[]){const k=pkOf(x.f);if(k)imLoad(k);else if(!IMQ.has(x.f)){IMQ.add(x.f);new Image().src=x.f}}}
 // contos com roteiro do modo filme: os parágrafos do modo leitura saem dos beats, assim o texto existe num lugar só
 for(const s of STORIES)for(const st of s.steps)if(st.beats&&!st.p){const p=[];for(const b of st.beats){if(!b.t||b.mw)continue;if(b.np||!p.length)p.push(b.t);else p[p.length-1]+=' '+b.t}st.p=p}
 
@@ -721,6 +737,7 @@ function draw(){
  if(S.k>2.2&&!L50)load50();
  let cull=null;
  if(S.k>2){const c=viewCenter();if(c)cull={c,vr:Math.min(Math.PI,Math.hypot(W,H)/2/R*1.5)}}
+ if(G>.999&&(!cull||cull.vr>Math.PI/2))cull={c:center(),vr:Math.PI/2+.02};
  VIS=f=>!cull||d3.geoDistance(cull.c,f.bc)<cull.vr+f.br;
  const dh=S.mode==='demo'?demoHl():null;
  const fillOf=f=>{if(S.mode==='geo')return GEO.tab==='map'?geoCol(f.properties.kind?'BRA':f.properties.id,st):st.off;let c=landOf(f,st);if(dh){const id=f.properties.kind?'BRA':f.properties.id;c=dh[id]||st.off}if(bl)c=bl.has(f.properties.kind?'BRA':f.properties.id)?'#ff5a36':st.off;if(Q.on&&Q.state!=='ask'&&f===Q.target)c='#ff5a36';if(S.mode==='quiz'&&Q.prog&&!Q.started)c=(Q.scope==='BR'?!!f.properties.kind:!f.properties.kind&&(!Q.scope||f.properties.reg===Q.scope))?PROGC[srsSt(srsKey(f))]:st.off;return c};
@@ -742,11 +759,12 @@ function draw(){
  if(S.tissot){ctx.fillStyle='rgba(255,90,54,.45)';ctx.strokeStyle='#fff';ctx.lineWidth=1;for(const c of tissot){ctx.beginPath();path(c);ctx.fill();ctx.stroke()}}
  if(S.lines)drawLines();
  if(B.key==='azi'&&resting()&&S.mode!=='story')drawAzi();
- LBOX=[];if(S.mode==='hist')histLabels(R);else if(SL&&SL.cur&&SL.e>.5)histLabels(R,SL.cur);else if(S.labels&&!Q.on&&!(S.mode==='geo'&&GEO.tab!=='map'))drawLabels(R);
+ LBOX=[...uiBoxes()];spGroups();if(S.mode==='hist')histLabels(R);else if(SL&&SL.cur&&SL.e>.5)histLabels(R,SL.cur);else if(S.labels&&!Q.on&&!(S.mode==='geo'&&GEO.tab!=='map'))drawLabels(R);
  if(layOn('rios')&&!Q.on)drawRivLabels();
  legendUI();
  if(S.mode==='story')drawStory();
  if(S.mode==='geo')drawGeo(st);
+ drawSP();
  if(S.mode==='time'&&TMK&&visible(TMK.p)){const q=pr(TMK.p);if(q){drawMark({k:'star',n:yrTxt(TMK.y)+' · '+TMK.n,at:'r'},q,1)}}
  if(S.mode==='demo')drawDemo();
  if(S.mode==='cmp')drawCmp();
@@ -760,8 +778,14 @@ function draw(){
 function text(t,x,y,size=13,weight=500,col,align='center'){
  const st=STYLES[sty()];
  ctx.font=`${weight} ${size}px Inter, system-ui, sans-serif`;ctx.textAlign=align;ctx.textBaseline='middle';
- ctx.lineJoin='round';ctx.lineWidth=3.5;ctx.strokeStyle=st.halo;ctx.strokeText(t,x,y);if(CIN.rec){const w=ctx.measureText(t).width+8;CIN.obs.push({x:align==='left'?x-4:align==='right'?x-w+4:x-w/2,y:y-size*.75,w,h:size*1.5,wt:8})}ctx.fillStyle=col||st.lab;ctx.fillText(t,x,y);
+ ctx.lineJoin='round';ctx.lineWidth=3.5;ctx.strokeStyle=st.halo;ctx.strokeText(t,x,y);if(CIN.rec){const w=ctx.measureText(t).width+8;CIN.obs.push({x:align==='left'?x-4:align==='right'?x-w+4:x-w/2,y:y-size*.75,w,h:size*1.5,wt:weight>500?24:5})}ctx.fillStyle=col||st.lab;ctx.fillText(t,x,y);
 }
+// lugares ocupados por botões e etiquetas sobre o mapa: nenhum nome fica por baixo deles
+let UIB=[],UIT=-1e9;
+function uiBoxes(){const t=performance.now();if(t-UIT<400)return UIB;UIT=t;const o=cv.getBoundingClientRect();
+ return UIB=[...document.querySelectorAll('.rail .grp,#where,#mini,#hbar,#legend')].map(e=>e.getBoundingClientRect()).filter(r=>r.width&&r.height).map(r=>[r.left-o.left-3,r.top-o.top-3,r.right-o.left+3,r.bottom-o.top+3])}
+// no globo, um nome só aparece se couber inteiro dentro do disco
+const onDisc=(b,R)=>G<.999||[[b[0],b[1]],[b[2],b[1]],[b[0],b[3]],[b[2],b[3]]].every(q=>Math.hypot(q[0]-CX,q[1]-CY)<R);
 function drawLabels(R){
  const boxes=LBOX,scale2=R*R,withSt=S.states&&R>700;
  const list=withSt?F.filter(f=>f.properties.id!=='BRA').concat(SF).sort((a,b)=>b.sr-a.sr):F;
@@ -774,7 +798,7 @@ function drawLabels(R){
   ctx.font=`500 ${size}px Inter, system-ui, sans-serif`;
   const fw=S.flags&&FLI[p.id]!=null&&(!p.kind||f.sr*scale2>=5000)?22:0;
   const w=ctx.measureText(name).width+6,h=size+4+(fw?20:0),b=[xy[0]-Math.max(w,fw)/2,xy[1]-h/2,xy[0]+Math.max(w,fw)/2,xy[1]+h/2];
-  if(b[0]<0||b[2]>W||boxes.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]))continue;
+  if(b[0]<CX-WU/2||b[2]>W||!onDisc(b,R)||boxes.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]))continue;
   boxes.push(b);
   if(fw){flagDraw(p.id,xy[0]-11,b[1],22);text(name,xy[0],b[3]-size/2-2,size)}else text(name,xy[0],xy[1],size);
  }
@@ -887,7 +911,7 @@ function histLabels(R,SL){
  // nos contos, só os nomes dos territórios maiores: o texto e os alfinetes têm a prioridade
  for(const f of L){const a=f.sr*r2;if(a<amin)continue;if(!visible(f.lp))continue;const xy=pr(f.lp);if(!xy||!isFinite(xy[0]))continue;
   const size=a>20000?14:a>6000?13:12;ctx.font=`500 ${size}px Inter, system-ui, sans-serif`;const w=ctx.measureText(f.n).width+6,h=size+4,b=[xy[0]-w/2,xy[1]-h/2,xy[0]+w/2,xy[1]+h/2];
-  if(b[0]<0||b[2]>W||LBOX.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]))continue;LBOX.push(b);text(f.n,xy[0],xy[1],size)}
+  if(b[0]<CX-WU/2||b[2]>W||!onDisc(b,R)||LBOX.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]))continue;LBOX.push(b);text(f.n,xy[0],xy[1],size)}
 }
 function histTip(f,x,y){if(!f){tip.style.display='none';return}tip.innerHTML=`${esc(f.n)}${f.s?`<small>Sob o domínio de ${esc(f.s)}</small>`:''}`;tip.style.display='block';tip.style.left=Math.min(x,W-270)+'px';tip.style.top=y+'px'}
 function histBox(){
@@ -914,12 +938,13 @@ const GIND={
  'SP.POP.TOTL':{n:'População',f:v=>v>=1e6?nf1.format(v/1e6)+' milhões':nf0.format(v),log:1,d:'Número de habitantes. Os números do ano mais recente são estimativas.'},
  'EN.POP.DNST':{n:'Densidade',f:v=>nf1.format(v)+' hab./km²',log:1,d:'Habitantes por quilômetro quadrado de terra. Um país grande e vazio pode ter uma cidade enorme: é uma média do território todo.'}};
 const GPAL=['#fdebc8','#f7c27c','#ee8f4d','#d35a2c','#9b2f1f'];
-function geoLoad(){if(GEO.data||GEO.ld)return;GEO.ld=1;fetch('geo.json').then(r=>r.json()).then(o=>{GEO.data=o;GEO.cs=null;if(S.mode==='geo'){panel();req()}}).catch(()=>{GEO.ld=0})}
+function geoLoad(){if(GEO.data||GEO.ld)return;GEO.ld=1;fetch('geo.json').then(r=>r.json()).then(o=>{GEO.data=o;GEO.cs=null;if(S.mode==='geo'||(S.mode==='explore'&&S.sel)){const y=pc.scrollTop;panel();pc.scrollTop=y;req()}}).catch(()=>{GEO.ld=0})}
 // classes por quintis: cada cor reúne um quinto dos países com dado
 function geoClasses(){const D=GEO.data&&GEO.data.ind[GEO.ind];if(!D)return null;if(GEO.cs&&GEO.cs.k===GEO.ind)return GEO.cs;
  const v=Object.values(D).map(x=>x[0]).sort((a,b)=>a-b),q=[1,2,3,4].map(i=>v[Math.floor(i*v.length/5)]);
  const rank=Object.entries(D).sort((a,b)=>b[1][0]-a[1][0]).map(x=>x[0]);
  const ys=Object.values(D).map(x=>x[1]);return GEO.cs={k:GEO.ind,q,min:v[0],max:v[v.length-1],rank,n:v.length,y0:Math.min(...ys),y1:Math.max(...ys)}}
+const geoVal2=id=>GEO.data&&GEO.data.ind['SP.POP.TOTL'][id];
 function geoVal(id){const D=GEO.data&&GEO.data.ind[GEO.ind];return D&&D[id]}
 function geoCol(id,st){const c=geoClasses(),x=geoVal(id);if(!c||!x)return st.off;let i=0;while(i<4&&x[0]>=c.q[i])i++;return GPAL[i]}
 const GSTR=[
@@ -1214,8 +1239,8 @@ function cmpBox(){
  ${L.length&&flat?`<p class="note">No mapa plano, a cópia estica ou encolhe quando muda de latitude, como todos os países: é a distorção da projeção. No globo, o tamanho na tela é o real em qualquer lugar.</p>`:''}`;
 }
 function ghostRatio(){if(!DG.at||!flatNow())return null;const gp=d3.geoPath(pr),a=gp.area(ghostGeo(byId[DG.id].lp)),b=gp.area(ghostGeo());return a>0?b/a:null}
-function demoStart(){DM.tissot=S.tissot;spin=false;demoGo(0)}
-function demoEnd(){S.tissot=DM.tissot;cv.style.cursor='';ui()}
+function demoStart(){DM.tissot=S.tissot;DM.st=S.states;S.states=false;spin=false;demoGo(0)}
+function demoEnd(){S.tissot=DM.tissot;if(DM.st!=null){S.states=DM.st;DM.st=null}cv.style.cursor='';ui()}
 function demoGo(i){
  if(S.mode!=='demo')return;DM.i=clamp(i,0,DEMO.length-1);const d=DEMO[DM.i];
  S.tissot=!!d.tissot;ui();panel();pc.scrollTop=0;req();
@@ -1511,7 +1536,7 @@ function updateWhere(now){
  let sc='';
  if(resting()){const a=unproj(CX-60,CY),b=unproj(CX+60,CY);if(a&&b){const d=km(a,b);const p=Math.pow(10,Math.floor(Math.log10(d)));const nice=[5,2,1].map(m=>m*p).find(v=>v<=d)||p;const px=nice/d*120;sc=`<span class="scale">${nice>=1?nf.format(nice)+' km':nf.format(nice*1000)+' m'}<i style="width:${px.toFixed(0)}px"></i></span>`}}
  const html=`${fid?flagHTML(fid,24):''}<span><b>${esc(name)}</b>${sub?' · '+esc(sub):''}</span><span class="co">${coord}</span>${sc}`;
- if(html!==whereKey){where.innerHTML=html;whereKey=html}
+ where.classList.toggle('min',WU<480);if(html!==whereKey){where.innerHTML=html;whereKey=html}
  where.style.display='flex';
  const tl=$('#tl');where.style.bottom=(tl.style.display==='flex'?tl.offsetHeight+28:16)+'px';
 }
@@ -1526,11 +1551,12 @@ function frame(now){
  raf=0;
  if(anim){const e=anim.dur<=0?1:Math.min(1,(now-anim.t0)/anim.dur);anim.step(ease(e));if(e>=1){const d=anim.done;anim=null;d&&d()}}
  if(spin&&!anim){S.lon+=.06}
+ if(fling){if(anim||!resting())fling=null;else{const t=performance.now(),dt=Math.min(50,t-fling.t),d=Math.exp(-dt/260);fling.t=t;dragBy(fling.x*dt,fling.y*dt,sB*S.k);fling.x*=d;fling.y*=d;if(Math.hypot(fling.x,fling.y)<.015){fling=null;save()}}}
  if(ST.s&&ST.e<1&&ST.t0<now)ST.e=reduce?1:Math.min(1,(now-ST.t0)/1900);
  // qualidade adaptativa: se o quadro passa do tempo durante um movimento, os detalhes menores esperam a câmera parar
  if(F.length){const t0=performance.now();draw();DT=DT*.75+(performance.now()-t0)*.25;LOQ=!!anim&&DT>20;updateWhere(now);if(CIN.on){cineLayout();if(now-CIN.last<2100||now<(CIN.htEnd||0)+80)req()}}
  if(S.mode==='hist'&&HIST.e<1)HIST.e=Math.min(1,(now-HIST.t0)/700);
- if(anim||spin||(ST.s&&ST.e<1)||(S.mode==='hist'&&HIST.e<1)||(S.mode==='demo'&&DEMO[DM.i].routes))req();
+ if(anim||spin||fling||(ST.s&&ST.e<1)||(S.mode==='hist'&&HIST.e<1)||(S.mode==='demo'&&DEMO[DM.i].routes))req();
  else if(F.length)setTimeout(()=>{whereT=0;updateWhere(performance.now())},130);
 }
 const vRaw=key=>RAWS[key];
@@ -1585,9 +1611,11 @@ function hitIn(list,ll){
 }
 
 /* ---------- pointer input ---------- */
-const ptrs=new Map();let drag=null,pinch=null;
+const ptrs=new Map();let drag=null,pinch=null,fling=null;
+// longe do Equador, um grau de longitude é mais curto: sem dividir pelo cosseno, o globo ficava para trás do cursor
+function dragBy(dx,dy,s){if(ROT(B.key)){S.lon+=dx/s*DEG/Math.max(.25,Math.cos(S.tilt*RAD));S.tilt=clamp(S.tilt-dy/s*DEG,-89,89)}else{S.lon+=dx/s*DEG;myB=clampMy(myB+dy);S.my=myB}}
 cv.addEventListener('pointerdown',e=>{
- closeLayers();
+ closeLayers();fling=null;
  cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.offsetX,e.offsetY]);spin=false;
  if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),k:S.k};drag=null}
  else drag={x:e.offsetX,y:e.offsetY,sx:e.offsetX,sy:e.offsetY,moved:false,ghost:S.mode==='demo'&&DEMO[DM.i].drag&&resting()&&ghostHit(e.offsetX,e.offsetY)||null,cg:S.mode==='cmp'&&resting()&&cmpHit(e.offsetX,e.offsetY)||null};
@@ -1601,15 +1629,14 @@ cv.addEventListener('pointermove',e=>{
   const dx=e.offsetX-drag.x,dy=e.offsetY-drag.y;drag.x=e.offsetX;drag.y=e.offsetY;
   if(Math.hypot(e.offsetX-drag.sx,e.offsetY-drag.sy)>5){drag.moved=true;cv.classList.add('drag')}
   if(drag.moved){
-   const s=sB*S.k;S.lon+=dx/s*DEG;
-   if(ROT(B.key)){S.tilt=clamp(S.tilt-dy/s*DEG,-89,89);}
-   else{myB=clampMy(myB+dy);S.my=myB}
+   const s=sB*S.k,t=performance.now(),v=drag.v||(drag.v={x:0,y:0,t});dragBy(dx,dy,s);{const dt=Math.max(4,t-v.t),q=Math.min(1,dt/40);v.x+=(dx/dt-v.x)*q;v.y+=(dy/dt-v.y)*q;v.t=t}
    tip.style.display='none';req();
   }
   return;
  }
  if(S.mode==='demo'&&DEMO[DM.i].drag&&e.pointerType==='mouse')cv.style.cursor=ghostHit(e.offsetX,e.offsetY)?'grab':'';
  if(S.mode==='cmp'&&e.pointerType==='mouse')cv.style.cursor=resting()&&cmpHit(e.offsetX,e.offsetY)?'grab':'';
+ if(spOn()&&e.pointerType==='mouse'){const g=spHit(e.offsetX,e.offsetY);if((g&&g.L[0])!==(spHov&&spHov.L[0])){spHov=g;req()}cv.style.cursor=g?'pointer':'';if(g){hover=null;tip.innerHTML=g.L.slice(0,6).map(s=>`${esc(s.title)}<small>${esc(s.period)}${SPR[s.id]&&SPR[s.id].d?' · já visto':''}</small>`).join('');tip.style.display='block';tip.style.left=Math.min(e.offsetX,W-270)+'px';tip.style.top=e.offsetY+'px';return}}
  if(S.mode==='hist'){if(e.pointerType==='mouse'&&!anim){const h=histHit(e.offsetX,e.offsetY);if(h!==HIST.hover){HIST.hover=h;req()}histTip(h,e.offsetX,e.offsetY)}return}
  if(e.pointerType==='mouse'&&!anim){const f=hit(e.offsetX,e.offsetY);if(f!==hover){hover=f;req()}showTip(f,e.offsetX,e.offsetY)}
 });
@@ -1618,7 +1645,7 @@ const end=e=>{
  if(pinch){if(ptrs.size<2)pinch=null;drag=null;save();return}
  if(drag&&!drag.moved)click(e.offsetX,e.offsetY);
  if(drag&&(drag.ghost||drag.cg)){const y=pc.scrollTop;panel();pc.scrollTop=y}
- else if(drag&&drag.moved)save();
+ else if(drag&&drag.moved){const v=drag.v;if(v&&!reduce&&performance.now()-v.t<120&&Math.hypot(v.x,v.y)>.12)fling={x:clamp(v.x,-4,4),y:clamp(v.y,-4,4),t:performance.now()};save();req()}
  drag=null;
 };
 cv.addEventListener('dblclick',e=>{
@@ -1628,8 +1655,12 @@ cv.addEventListener('dblclick',e=>{
 });
 cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
 cv.addEventListener('pointerleave',()=>{if(hover){hover=null;req()}tip.style.display='none'});
-cv.addEventListener('wheel',e=>{e.preventDefault();spin=false;zoomTo(S.k*Math.exp(-e.deltaY*.0015));clearTimeout(cv._t);cv._t=setTimeout(save,300)},{passive:false});
-function zoomTo(k){if(!resting())return;k=clamp(k,.6,2000);myB=clampMy(myB*k/S.k,k);S.my=myB;S.k=k;req()}
+cv.addEventListener('wheel',e=>{e.preventDefault();spin=false;fling=null;zoomTo(S.k*Math.exp(-e.deltaY*(e.deltaMode===1?.04:.0015)),e.offsetX,e.offsetY);clearTimeout(cv._t);cv._t=setTimeout(save,300)},{passive:false});
+// com px, py: o lugar que está debaixo do cursor continua debaixo dele
+function zoomTo(k,px,py){if(!resting()||anim)return;k=clamp(k,.6,2000);const p0=px!=null&&S.k>=.9?unproj(px,py):null;
+ if(p0&&!ROT(B.key))myB=clampMy((py-CY)-(py-CY-myB)*k/S.k,k);else myB=clampMy(myB*k/S.k,k);S.my=myB;S.k=k;
+ if(p0)for(let i=0;i<3;i++){const p1=unproj(px,py);if(!p1)break;let dl=p1[0]-p0[0];while(dl>180)dl-=360;while(dl<-180)dl+=360;if(Math.abs(dl)>60)break;S.lon+=dl;if(ROT(B.key))S.tilt=clamp(S.tilt+(p1[1]-p0[1]),-89,89)}
+ req()}
 const zoomBy=f=>{if(!resting())return;const k0=S.k,m0=myB;spin=false;run(260,e=>{const k=clamp(k0*Math.pow(f,e),.6,2000);myB=clampMy(m0*k/k0,k);S.my=myB;S.k=k},save)};
 $('#zin').onclick=()=>zoomBy(1.6);$('#zout').onclick=()=>zoomBy(1/1.6);
 const tip=$('#tip');
@@ -1644,6 +1675,7 @@ function showTip(f,x,y){
 
 /* ---------- clicks by mode ---------- */
 function click(x,y){
+ if(spOn()){const g=spHit(x,y);if(g){spClick(g);return}}
  if(S.mode==='story'||S.mode==='demo')return;
  if(S.mode==='geo'){if(GEO.tab==='map'){const f=hit(x,y);GEO.selC=f?(f.properties.kind?'BRA':f.properties.id):null;const t=pc.scrollTop;panel();pc.scrollTop=t;req()}else{const o=geoHit(x,y);GEO.sel=o;const t=pc.scrollTop;panel();pc.scrollTop=t;req()}return}
  if(S.mode==='hist'){HIST.sel=histHit(x,y);const t=pc.scrollTop;panel();pc.scrollTop=t;req();return}
@@ -1653,7 +1685,7 @@ function click(x,y){
  if(S.mode==='quiz'){if(Q.started)quizClick(f);return}
  S.sel=f;if(f)showPanel();else panel();req();
 }
-function select(f){if(!f)return;if(S.mode==='quiz'||S.mode==='story'||S.mode==='demo')setMode('explore');if(f.properties.kind&&!S.states){S.states=true;ui()}S.sel=f;showPanel();flyTo(f);req()}
+function select(f){if(!f)return;if(S.mode!=='explore')setMode('explore');if(f.properties.kind&&!S.states){S.states=true;ui()}S.sel=f;showPanel();flyTo(f);req()}
 
 /* ---------- quiz ---------- */
 function quizPool(){
@@ -1726,6 +1758,7 @@ function goStep(i){
  ST.prev=was;ST.prevT=performance.now();const pk=new Set(stepEls(was).map(x=>x.k));ST.keep=new Set(stepEls(st).map(x=>x.k).filter(k=>pk.has(k)));
  ST.e=0;ST.im=0;ST.t0=Infinity;ST.hv=null;S.sel=null;S.story={id:s.id,i:ST.i};save();showPanel();$('#pc').scrollTop=0;updTrack();
  const start=()=>{ST.t0=performance.now();req()};
+ imPre(st);setTimeout(()=>{if(ST.s===s)imPre(s.steps[ST.i+1])},600);stSee(s,ST.i);
  ttsStop();if(CIN.on){start();cineEnter();return}
  if(S.ttsAuto&&!cineOK(s))setTimeout(()=>{if(ST.s&&storyStep()===st)ttsPlay()},450);
  if(st.cam)camTo(st.cam[0],st.cam[1],st.cam[2],start);else start();
@@ -1765,7 +1798,7 @@ function updTrack(){
  // year ticks + bars for chapters that cover a span of years
  // one tick per year in which a chapter starts, placed on that chapter's dot
  let html='',lastX=-99,lastY=0;
- s.steps.forEach((x,j)=>{if(x.kind)return;const y=Math.floor([].concat(x.tt)[0]),px=L.xs[j];if(y===lastY||px-lastX<30)return;html+=`<span class="tk" style="left:${px}px">${y}</span>`;lastX=px;lastY=y});
+ s.steps.forEach((x,j)=>{if(x.kind)return;const y=Math.floor([].concat(x.tt)[0]),px=L.xs[j];if(y===lastY||px-lastX<(y<0?W>1700?66:56:W>1700?38:30))return;html+=`<span class="tk" style="left:${px}px">${yrTxt(y)}</span>`;lastX=px;lastY=y});
  $('#tks').innerHTML=html;
 }
 $('#track').addEventListener('click',e=>{let b=e.target.closest('button');
@@ -1792,14 +1825,18 @@ document.addEventListener('keydown',e=>{
 const pc=$('#pc');
 const ofBr=a=>{const r=a/8515767;return r>=1?`${nf1.format(r)}× o Brasil`:`${nf1.format(r*100)}% do Brasil`};
 const chip=f=>`<button data-go="${esc(f.properties.id)}">${flagHTML(f.properties.id,20)}${esc(f.properties.pt)}</button>`;
+// números do Banco Mundial na ficha (geo.json), com o ano de cada um e a posição no mundo
+function geoRows(id){if(!GEO.data){geoLoad();return []}
+ return [['População','SP.POP.TOTL'],['PIB por pessoa','NY.GDP.PCAP.CD'],['Expectativa de vida','SP.DYN.LE00.IN'],['Nas cidades','SP.URB.TOTL.IN.ZS']].map(([n,k])=>{const D=GEO.data.ind[k],x=D&&D[id];if(!x)return [n,''];
+  let r=1;for(const j in D)if(D[j][0]>x[0])r++;return [n,`${GIND[k].f(x[0])} (${x[1]}) · ${r}º de ${Object.keys(D).length}`]})}
 function card(f){
  const p=f.properties;
  const blocs=Object.keys(BLOCS).filter(k=>BLOCS[k].set.has(p.id));
  const nb=p.nb.map(id=>byId[id]).filter(Boolean);
  const rows=[
   ['Capital',p.cap],['Região',p.sub?`${p.sub} (${p.reg})`:p.reg],
-  ['Área',p.area?`${nf.format(p.area)} km² · ${ofBr(p.area)}`:''],
-  ['Idiomas',p.lang.join(', ')],['Moeda',p.cur.join(', ')],
+  ['Área',p.area?`${nf.format(p.area)} km²${p.id==='BRA'?'':' · '+ofBr(p.area)}`:''],
+  ...geoRows(p.id),['Idiomas',p.lang.join(', ')],['Moeda',p.cur.join(', ')],
   ['Membro da ONU',p.un?'Sim':'Não'],['Saída para o mar',p.ll?'Não (país sem litoral)':(p.id==='ATA'?'':'Sim')],
   ['Até Brasília',p.id==='BRA'?'':`${nf.format(km(f.lp,BRASILIA))} km do centro do país`]
  ].filter(r=>r[1]);
@@ -1809,7 +1846,8 @@ function card(f){
  ${p.id==='BRA'?statesSw():''}
  ${blocs.length?`<h3>Blocos e alianças</h3><div class="tags">${blocs.map(k=>`<button data-bloc="${k}" class="${S.bloc===k?'on':''}" aria-pressed="${S.bloc===k}" title="${S.bloc===k?'Tirar o destaque':'Destacar no mapa'}">${k}</button>`).join('')}</div>`:''}
  ${nb.length?`<h3>Faz fronteira com</h3><div class="tags">${nb.map(chip).join('')}</div>`:''}
- <div class="row"><button class="btn alt" data-fly="1">Centralizar</button></div>`;
+ ${storiesInHTML(f)}
+ <div class="row"><button class="btn alt" data-fly="1">Centralizar</button><button class="btn alt" data-cmpa="${esc(p.id)}">${IC_CMP}Comparar tamanho</button></div>${GEO.data&&geoVal2(p.id)?'<p class="hint">Números do Banco Mundial (CC BY 4.0), do ano entre parênteses. A posição conta só os países com dado.</p>':''}`;
 }
 function stateCard(f){
  const p=f.properties,rank=SF.slice().sort((a,b)=>b.properties.pop-a.properties.pop).indexOf(f)+1;
@@ -1822,7 +1860,8 @@ function stateCard(f){
  <dl>${rows.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>
  ${statesSw()}
  ${nb.length?`<h3>Faz divisa com</h3><div class="tags">${nb.map(chip).join('')}</div>`:''}
- <div class="row"><button class="btn alt" data-fly="1">Centralizar</button><button class="btn alt" data-go="BRA">${flagHTML('BRA',20)}Ver o Brasil</button></div>`;
+ ${storiesInHTML(f)}
+ <div class="row"><button class="btn alt" data-fly="1">Centralizar</button><button class="btn alt" data-cmpa="${esc(p.id)}">${IC_CMP}Comparar tamanho</button><button class="btn alt" data-go="BRA">${flagHTML('BRA',20)}Ver o Brasil</button></div>`;
 }
 const statesSw=()=>`<label class="sw opt"><span>Mostrar os estados<small>As 27 unidades: 26 estados e o Distrito Federal</small></span><input type="checkbox" data-states ${S.states?'checked':''}></label>`;
 const IC_X='<svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>';
@@ -1919,21 +1958,65 @@ function mapThumb(x){
  g.fillStyle='rgba(20,30,40,.08)';g.fillRect(0,0,w,h);
  return thumbC[x.id]=c.toDataURL('image/jpeg',.85);
 }
+// progresso: {id:{i: capítulo atual, d: 1 se já chegou ao fim, t: quando}}, guardado só neste navegador
+let SPR={};try{SPR=JSON.parse(localStorage.getItem('atlas-contos')||'{}')||{}}catch(e){}
+function stSee(s,i,end){const p=SPR[s.id]||(SPR[s.id]={});p.i=i;p.t=Date.now();if(end||(!CIN.on&&i===s.steps.length-1))p.d=1;try{localStorage.setItem('atlas-contos',JSON.stringify(SPR))}catch(e){}}
+const stGoing=x=>{const p=SPR[x.id];return p&&p.i>0&&p.i<x.steps.length-1?p.i:0};
+// lugar de cada conto no globo, para os alfinetes da lista e da linha do tempo
+const spPos=s=>s._sp||(s._sp=s.pin?s.pin.p:(c=>[c[0],c[1]])((s.steps.find(x=>!x.kind&&x.cam)||s.steps[0]).cam));
+const spOn=()=>(S.mode==='story'&&!ST.s)||S.mode==='time';
+let SPG=[],spHov=null;
+const spPick=()=>S.mode==='story'?(ST.pick||STORIES[0].id):null;
+// agrupa os alfinetes próximos e reserva o lugar deles, para os nomes dos países não ficarem por baixo
+function spGroups(){
+ SPG=[];if(!spOn())return;const G2=SPG,pick=spPick();ctx.font='600 14px Inter, system-ui, sans-serif';
+ for(const s of STORIES){const p=spPos(s);if(!visible(p))continue;const q=pr(p);if(!q||q[0]<CX-WU/2-10||q[0]>W+10||q[1]<-10||q[1]>H+10)continue;
+  const g=G2.find(g=>Math.hypot(g.x-q[0],g.y-q[1])<19);if(g)g.L.push(s);else G2.push({x:q[0],y:q[1],L:[s]})}
+ for(const g of G2){const on=g.L.find(s=>s.id===pick),r=on?14:g.L.length>1?12:10;LBOX.push([g.x-r,g.y-r,g.x+r,g.y+r]);
+  if(on){g.t=on.title.split(':')[0];g.w=ctx.measureText(g.t).width+20;g.tx=clamp(g.x,CX-WU/2+g.w/2+8,W-g.w/2-8);LBOX.push([g.tx-g.w/2,g.y+19,g.tx+g.w/2,g.y+45])}}}
+function drawSP(){
+ if(!spOn())return;const G2=SPG,pick=spPick();ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';
+ for(const g of [...G2].sort((a,b)=>a.L.some(s=>s.id===pick)-b.L.some(s=>s.id===pick))){const on=g.L.some(s=>s.id===pick),h=spHov&&g.L.includes(spHov.L[0]),r=on?11:h?10.5:g.L.length>1?9.5:7.5,seen=g.L.every(s=>SPR[s.id]&&SPR[s.id].d);
+  ctx.beginPath();ctx.arc(g.x,g.y,r+2.5,0,7);ctx.fillStyle='#fff';ctx.shadowColor='rgba(0,0,0,.5)';ctx.shadowBlur=6;ctx.fill();ctx.shadowColor='transparent';
+  ctx.beginPath();ctx.arc(g.x,g.y,r,0,7);ctx.fillStyle=on?'#ff5a36':seen?'#2f8f6b':'#1d3a5c';ctx.fill();
+  if(g.L.length>1){ctx.font='700 11.5px Inter, system-ui, sans-serif';ctx.fillStyle='#fff';ctx.fillText(g.L.length,g.x,g.y+.5)}
+  if(on){const {t,w,tx:x}=g;ctx.font='600 14px Inter, system-ui, sans-serif';ctx.fillStyle='#ff5a36';ctx.beginPath();ctx.roundRect(x-w/2,g.y+r+8,w,26,13);ctx.fill();ctx.fillStyle='#fff';ctx.fillText(t,x,g.y+r+21.5)}}
+ ctx.restore()}
+const spHit=(x,y)=>{let b=null,d=17;for(const g of SPG){const k=Math.hypot(g.x-x,g.y-y);if(k<d){d=k;b=g}}return b};
+function spClick(g){const cur=S.mode==='story'?g.L.findIndex(s=>s.id===ST.pick):-1,s=g.L[(cur+1)%g.L.length];if(S.mode!=='story')setMode('story');ST.pick=s.id;listTo(s.id,1)}
+// mostra um conto na lista: abre o grupo dele, rola até ele e leva a câmera ao lugar
+function listTo(id,still){const s=STORIES.find(x=>x.id===id);if(!s)return;ST.flt='';if(ST.closed)ST.closed[s.group||'Outros']=false;panel();const el=pc.querySelector(`[data-pick="${id}"]`);if(el)el.scrollIntoView({block:'center'});if(!still)spFly(s)}
+function spFly(s){if(W<=760||!resting())return;const p=spPos(s);camTo(p[0],clamp(p[1],-70,70),clamp(S.k,1.05,2.6))}
+// contos que passam por um país ou estado: primeiro os que acontecem lá, depois os que o destacam no mapa
+let SIN=null;
+function storiesIn(f){
+ if(!SIN){SIN={};for(const s of STORIES){const here=new Set();if(s.pin)for(const L of [F,SF]){const g=hitIn(L,s.pin.p);if(g)here.add(g.properties.id)}
+  const n={};for(const st of s.steps)for(const h of st.hl||[]){const id=h.id||h;n[id]=(n[id]||0)+1}
+  for(const id of new Set([...here,...Object.keys(n)]))(SIN[id]=SIN[id]||[]).push({s,w:(here.has(id)?100:0)+(n[id]||0)})}
+  for(const k in SIN)SIN[k].sort((a,b)=>b.w-a.w)}
+ return (SIN[f.properties.id]||[]).filter(x=>x.w>1).slice(0,4).map(x=>x.s)}
+const storiesInHTML=f=>{const L=storiesIn(f);return L.length?`<div class="nxt"><small>Contos ligados a este lugar</small>${L.map(s=>`<button data-cst="${esc(s.id)}">${thumbHTML(s)}<span><b>${esc(s.title)}</b><em>${esc(s.period)}</em></span></button>`).join('')}</div>`:''};
 const SOON=window.STORIES_SOON||[];
 const GROUPS=['Brasil','Rondônia','Mundo','Geopolítica hoje'];
 function storyList(){
  const all=[...STORIES.map(x=>({...x,ok:true})),...SOON];
  const sel=all.find(x=>x.id===ST.pick)||all[0];
  const cov=x=>x.cover||mapThumb(x);
- const groups=[...new Set([...GROUPS,...all.map(x=>x.group||'Outros')])].map(g=>[g,all.filter(x=>(x.group||'Outros')===g).sort((a,b)=>(a.y0??0)-(b.y0??0))]).filter(g=>g[1].length);
  const film=sel.ok&&cineOK(sel);
- const acts=!sel.ok?`<span class="soonb">Em breve</span>`:film?`<button class="btn big" data-story="${esc(sel.id)}" data-cine="1">${IC_FILM}Assistir o conto</button><button class="btn alt" data-story="${esc(sel.id)}">${IC_BOOK}Ler o conto</button>`:`<button class="btn" data-story="${esc(sel.id)}">${IC_BOOK}Ler o conto</button>`;
- return `${backBtn()}<h2>Contos</h2><p class="sub">Histórias reais contadas no mapa, com câmera, setas, fotos e linha do tempo.</p>
+ const go=sel.ok?stGoing(sel):0,at=go?` data-i="${go}"`:'';
+ const acts=!sel.ok?`<span class="soonb">Em breve</span>`:`${film?`<button class="btn big" data-story="${esc(sel.id)}" data-cine="1"${at}>${IC_FILM}${go?`Continuar do capítulo ${go+1}`:'Assistir o conto'}</button>`:''}<button class="btn${film?' alt':''}" data-story="${esc(sel.id)}"${at}>${IC_BOOK}Ler o conto</button>${go&&film?`<button class="btn alt" data-story="${esc(sel.id)}" data-cine="1">Do começo</button>`:''}`;
+ const seen=STORIES.filter(x=>SPR[x.id]&&SPR[x.id].d).length;
+ return `${backBtn()}<h2>Contos</h2><p class="sub">Histórias reais contadas no mapa. Os pontos no globo mostram onde cada uma acontece; clique num deles para escolher.${seen?` Você já viu <b>${seen} de ${STORIES.length}</b>.`:''}</p>
  <div class="slw${listWide()?' two':''}"><div class="slp"><div class="prev"><div class="ph"><i class="bg" style="background-image:url('${esc(cov(sel))}')"></i><img class="pim" src="${esc(cov(sel))}" alt=""><span class="pst">${esc(sel.group||'Conto')}</span></div><div class="pv"><p class="meta"><span>${esc(sel.place)}</span><span>${esc(sel.period)}</span>${sel.upd?`<span>Atualizado em ${esc(sel.upd)}</span>`:''}${sel.ok?`<span>${sel.steps.length} capítulos</span>`:''}</p>
  <h3>${esc(sel.title)}</h3><p>${esc(sel.lead)}</p><div class="pact">${acts}</div></div></div></div>
- <div class="sll">${groups.map(([g,xs])=>`<details class="sgrp" ${ST.closed&&ST.closed[g]?'':'open'} data-g="${esc(g)}"><summary>${esc(g)}<span>${xs.filter(x=>x.ok).length} de ${xs.length} prontos</span></summary>
- ${xs.map(x=>`<button class="sitem${x===sel?' on':''}${x.ok?'':' off'}" data-pick="${esc(x.id)}">${thumbHTML(x)}<span class="tx"><b>${esc(x.title)}</b><small>${esc(x.period)}</small></span>${x.ok?'<i class="ok">Pronto</i>':'<em>Em breve</em>'}</button>`).join('')}</details>`).join('')}</div></div>`;
+ <div class="sll"><div class="sfil"><input id="sflt" type="search" placeholder="Filtrar por título, lugar ou época" aria-label="Filtrar contos" value="${esc(ST.flt||'')}" autocomplete="off"><button data-snew="1" class="${ST.onlyNew?'on':''}" aria-pressed="${!!ST.onlyNew}">Só os não vistos</button></div><div id="sgr">${storyGroups(sel)}</div></div></div>`;
 }
+function storyGroups(sel){
+ const v=norm(ST.flt||''),all=[...STORIES.map(x=>({...x,ok:true})),...SOON],ok=x=>(!v||norm(`${x.title} ${x.place} ${x.period} ${x.lead||''}`).includes(v))&&(!ST.onlyNew||!(SPR[x.id]&&SPR[x.id].d));
+ const h=[...new Set([...GROUPS,...all.map(x=>x.group||'Outros')])].map(g=>[g,all.filter(x=>(x.group||'Outros')===g).sort((a,b)=>(a.y0??0)-(b.y0??0))]).map(([g,xs])=>{const L=xs.filter(ok);if(!L.length)return '';const n=xs.filter(x=>SPR[x.id]&&SPR[x.id].d).length;
+  return `<details class="sgrp" ${!v&&ST.closed&&ST.closed[g]?'':'open'} data-g="${esc(g)}"><summary>${esc(g)}<span>${v||ST.onlyNew?L.length+' de ':n?n+' vistos de ':''}${xs.length}${v||ST.onlyNew||n?'':' contos'}</span></summary>
+ ${L.map(x=>{const p=SPR[x.id],i=x.ok?stGoing(x):0;return `<button class="sitem${x.id===sel.id?' on':''}${x.ok?'':' off'}" data-pick="${esc(x.id)}">${thumbHTML(x)}<span class="tx"><b>${esc(x.title)}</b><small>${esc(x.period)} · ${esc(x.place||'')}</small></span>${!x.ok?'<em>Em breve</em>':i?`<em class="go">Cap. ${i+1}/${x.steps.length}</em>`:p&&p.d?'<em class="ok" title="Você já viu este conto">✓ Visto</em>':''}</button>`}).join('')}</details>`}).join('');
+ return h||`<p class="hint">Nenhum conto encontrado${v?` para “${esc(ST.flt)}”`:''}.</p>`}
 /* ---------- leitura em voz alta (Web Speech API, voz do próprio aparelho) ---------- */
 const TTS={ok:typeof speechSynthesis!=='undefined'&&typeof SpeechSynthesisUtterance!=='undefined',state:'idle',q:[],k:0,u:null,set:false};
 const RATES=[.75,1,1.25,1.5,1.75,2],fmtR=r=>String(r).replace('.',',')+'×';
@@ -2204,7 +2287,7 @@ function cineCards(st,L,r){
   CIN.img=im;
   if(!im||im.off||!st.img||!st.img[im.i||0])cImg.hidden=true;
   else{const x=st.img[im.i||0];cImg.className='cc f-'+(x.fr||'quadro');
-   cImg.innerHTML=`<button class="fr" data-c="lb" aria-label="Ampliar a imagem"><img src="${esc(x.f)}" alt="${esc((x.tl||x.c).replace(/_/g,''))}"></button><div class="cap"><span>${esc(x.tl||'')}</span><button class="qm" data-c="desc" aria-label="Sobre a imagem" aria-expanded="false">?</button><div class="cdesc">${rich(x.c)}<small>${rich(x.a)}</small></div></div>`;
+   cImg.innerHTML=`<button class="fr" data-c="lb" aria-label="Ampliar a imagem"><img ${imA(x.f)} alt="${esc((x.tl||x.c).replace(/_/g,''))}"></button><div class="cap"><span>${esc(x.tl||'')}</span><button class="qm" data-c="desc" aria-label="Sobre a imagem" aria-expanded="false">?</button><div class="cdesc">${rich(x.c)}<small>${rich(x.a)}</small></div></div>`;
    cImg.hidden=false;replay(cImg);cImg.querySelector('img').onload=req}
  }
 }
@@ -2216,17 +2299,17 @@ function cinePlace(w,h,a,pref,avoid,A0,key,dflt){
   // sem âncora, no canto de cima: desce abaixo da legenda (ex.: a caixa das fronteiras de época)
   if(d==='tr')for(const R of avoid)if(R&&R.wt>=40&&R.x<x+w&&R.x+R.w>x&&R.y<y+h&&R.y+R.h>y)y=R.y+R.h+10;
   return {x,y:cy(y),p:null}}
- const g=key==='img'?44:28,g2=g*.72;
- const C={r:[p[0]+g,p[1]-h/2],l:[p[0]-g-w,p[1]-h/2],t:[p[0]-w/2,p[1]-g-h],b:[p[0]-w/2,p[1]+g],tr:[p[0]+g2,p[1]-g2-h],br:[p[0]+g2,p[1]+g2],tl:[p[0]-g2-w,p[1]-g2-h],bl:[p[0]-g2-w,p[1]+g2]};
+ // três distâncias: colada à âncora e, se cobrir algum nome, um pouco mais longe (a linha pontilhada liga as duas)
+ const G0=key==='img'?44:28,cand=g=>{const g2=g*.72;return {r:[p[0]+g,p[1]-h/2],l:[p[0]-g-w,p[1]-h/2],t:[p[0]-w/2,p[1]-g-h],b:[p[0]-w/2,p[1]+g],tr:[p[0]+g2,p[1]-g2-h],br:[p[0]+g2,p[1]+g2],tl:[p[0]-g2-w,p[1]-g2-h],bl:[p[0]-g2-w,p[1]+g2]}};
  const order=pref?[pref,...SIDES.filter(s=>s!==pref)]:SIDES;let best=null;
- order.forEach((s,i)=>{
-  const [x0,y0]=C[s],x=cx(x0),y=cy(y0);
-  let pen=Math.hypot(x-x0,y-y0)*1.5+(pref?(i?220+i*6:0):i*10);
+ for(const [m,far] of W>760?[[0,G0],[1,G0+70],[2,G0+150]]:[[0,G0]]){const C=cand(far);order.forEach((s0,i)=>{
+  const s=s0+(m||''),[x0,y0]=C[s0],x=cx(x0),y=cy(y0);
+  let pen=m*70+Math.hypot(x-x0,y-y0)*1.5+(pref?(i?220+i*6:0):i*10);
   if(p[0]>x-8&&p[0]<x+w+8&&p[1]>y-8&&p[1]<y+h+8)pen+=2000;
   for(const R of avoid){if(!R)continue;const ox=Math.max(0,Math.min(x+w,R.x+R.w)-Math.max(x,R.x)),oy=Math.max(0,Math.min(y+h,R.y+R.h)-Math.max(y,R.y));pen+=ox*oy*(R.wt||1)/40}
   if(CIN.side[key]===s)pen-=30;
   if(!best||pen<best.pen)best={x,y,pen,s};
- });
+ })}
  // saída de emergência: os cantos da área livre, quando todo lado perto da âncora cobre algo
  if(best.pen>320)[['c1',A0.x0,A0.y0],['c2',A0.x1-w,A0.y0],['c3',A0.x0,A0.y1-h],['c4',A0.x1-w,A0.y1-h]].forEach(([s,x0,y0])=>{
   const x=cx(x0),y=cy(y0);let pen=300+Math.hypot(x+w/2-p[0],y+h/2-p[1])*.15;
@@ -2240,7 +2323,7 @@ function cineLayout(){
  if(!CIN.on||!storyStep())return;const wide=W>760,sr=stage.getBoundingClientRect(),tl=$('#tl');
  if(wide){const t=tl.style.display==='flex'?tl.getBoundingClientRect():null;cBar.style.left=(t?t.left-sr.left+t.width/2:W/2)+'px';cBar.style.bottom=(t?sr.bottom-t.top+10:16)+'px'}
  else{cBar.style.left='';cBar.style.bottom='';cine.style.setProperty('--cbh',(cBar.offsetHeight+18)+'px')}
- cImg.style.setProperty('--ih',Math.round(wide?clamp(H*.27,150,250):clamp(H*.16,90,124))+'px');
+ cImg.style.setProperty('--ih',Math.round(wide?clamp(H*.27,150,W>1700?320:250):clamp(H*.16,90,124))+'px');
  const bb=cBar.getBoundingClientRect(),hd=performance.now()<(CIN.htEnd||0)?relR(cHead,sr):null;
  const A0={x0:12,y0:12,x1:W-12,y1:bb.top-sr.top-10};
  if(hd)hd.wt=6;
@@ -2248,8 +2331,8 @@ function cineLayout(){
  const f=n=>n.toFixed(1),dot=p=>`<circle cx="${f(p[0])}" cy="${f(p[1])}" r="5"/>`;
  const line=(p,R)=>{const q=[clamp(p[0],R.x,R.x+R.w),clamp(p[1],R.y,R.y+R.h)];return Math.hypot(q[0]-p[0],q[1]-p[1])>12?`<line x1="${f(p[0])}" y1="${f(p[1])}" x2="${f(q[0])}" y2="${f(q[1])}"/>`:''};
  const tap=CIN.ta&&!cTxt.hidden&&visible(CIN.ta)?pr(CIN.ta):null;
- const lg=relR($('#legend'),sr);if(lg)lg.wt=40;
- const avoid=[relR($('.rail'),sr),relR(mini,sr),hd,lg,...(CIN.obs||[]),tap&&{x:tap[0]-14,y:tap[1]-14,w:28,h:28,wt:20}];
+ const lg=relR($('#legend'),sr);if(lg)lg.wt=150;
+ const avoid=[relR($('.rail'),sr),relR(mini,sr),hd,lg,...(CIN.obs||[]),tap&&{x:tap[0]-16,y:tap[1]-16,w:32,h:32,wt:150}];
  let lead='',IR=null;
  if(!cImg.hidden&&CIN.img){const w=cImg.offsetWidth,h=cImg.offsetHeight,pl=cinePlace(w,h,CIN.img.at,CIN.img.s,avoid,A0,'img');
   IR={x:pl.x-10,y:pl.y-10,w:w+20,h:h+20,wt:60};cImg.style.transform=`translate(${f(pl.x)}px,${f(pl.y)}px)`;if(pl.p)lead+=line(pl.p,{x:pl.x,y:pl.y,w,h})+dot(pl.p)}
@@ -2300,7 +2383,7 @@ function cinePlay(){if(CIN.done)return cineAgain();CIN.hold=CIN.held=false;CIN.p
 function cinePause(){CIN.play=false;cineHush();cineBar();musStop(.8)}
 function cineAgain(){CIN.play=true;cEnd.hidden=true;if(ST.i===0)cineEnter();else goStep(0)}
 function cineFinish(){
- CIN.play=false;CIN.done=true;cineHush();cineBar();musStop(1.5);musClose();cTxt.hidden=true;cImg.hidden=true;CIN.img=undefined;cLead.innerHTML='';CIN.lead='';cEnd.hidden=false;
+ CIN.play=false;CIN.done=true;stSee(ST.s,ST.i,1);cineHush();cineBar();musStop(1.5);musClose();cTxt.hidden=true;cImg.hidden=true;CIN.img=undefined;cLead.innerHTML='';CIN.lead='';cEnd.hidden=false;
  cEnd.innerHTML=`<button class="x" data-c="close" aria-label="Fechar" title="Fechar"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><h3>Fim do conto</h3><p>Agora veja o quanto ficou na memória. Tentar lembrar fixa a história melhor do que rever.</p><div>${storyStep().quiz?'<button class="btn" data-c="quiz">Teste sua memória</button>':''}<button class="btn alt" data-c="again">Assistir de novo</button><button class="btn alt" data-c="others">Ver outros contos</button></div>${nextHTML(ST.s.id,x=>`data-c="go" data-id="${esc(x.id)}"`)}${updHTML(ST.s)}`;
 }
 function cineStart(){
@@ -2351,12 +2434,12 @@ function quizHTML(qz){
 }
 function figHTML(st){
  const im=st.img||[];if(!im.length)return '';const k=clamp(ST.im||0,0,im.length-1),x=im[k];
- return `<figure class="fig"><button class="ph0" data-lb="${k}" aria-label="Ampliar foto"><img src="${esc(x.f)}" alt="${esc(x.c.replace(/_/g,''))}" loading="lazy" onerror="this.closest('figure').remove()"></button>
+ return `<figure class="fig"><button class="ph0" data-lb="${k}" aria-label="Ampliar foto"><img ${imA(x.f)} alt="${esc(x.c.replace(/_/g,''))}" loading="lazy" onerror="this.closest('figure').remove()"></button>
  <figcaption>${rich(x.c)}<small>${rich(x.a)}</small></figcaption>
- ${im.length>1?`<div class="th">${im.map((y,j)=>`<button data-im="${j}" class="${j===k?'on':''}" aria-label="Foto ${j+1}"><img src="${esc(y.f)}" alt="" loading="lazy"></button>`).join('')}</div>`:''}</figure>`;
+ ${im.length>1?`<div class="th">${im.map((y,j)=>`<button data-im="${j}" class="${j===k?'on':''}" aria-label="Foto ${j+1}"><img ${imA(y.f)} alt="" loading="lazy"></button>`).join('')}</div>`:''}</figure>`;
 }
 const lbx=$('#lb');
-function openLb(x){lbx.querySelector('img').src=x.f;lbx.querySelector('p').innerHTML=`${rich(x.c)}<small>${rich(x.a)}</small>`;lbx.style.display='flex'}
+function openLb(x){lbx.querySelector('img').outerHTML=`<img ${imA(x.f)} alt="">`;lbx.querySelector('p').innerHTML=`${rich(x.c)}<small>${rich(x.a)}</small>`;lbx.style.display='flex'}
 // foto ampliada: como um termo do glossário, o conto segue até o fim do trecho e pausa; fechar a foto continua
 function lbClose(){lbx.style.display='none';
  if(CIN.lbHold){CIN.lbHold=false;if(!cTxt.querySelector('.gl.open')){CIN.hold=false;if(CIN.held){CIN.held=false;cinePlay()}}}
@@ -2396,7 +2479,7 @@ const IC_CHEV='<svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
  IC_GLOBE='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>',
  IC_TARGET='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>';
 // a janela inicial é um menu
-const APP_VER='70',APP_DATE='dezembro de 2026';
+const APP_VER='71',APP_DATE='dezembro de 2026';
 const IC_CMP='<svg class="i" viewBox="0 0 24 24"><path d="M4 7.5 9 4l5 2.5V13l-5 3-5-2.5z"/><path d="M11 12.5 16 9l4.5 2.5V18L16 21l-5-2.5z" fill="currentColor" fill-opacity=".35"/></svg>',IC_RULER='<svg class="i" viewBox="0 0 24 24"><path d="M3 16.5 16.5 3 21 7.5 7.5 21z"/><path d="m7 12.5 2 2M9.8 9.7l2.6 2.6M12.6 6.9l2 2"/></svg>',
  IC_BR='<svg class="i" viewBox="0 0 24 24"><path d="M4 9.5 9 4l6 1.5 5 4.5-2 6-6.5 4.5L6 17z"/><path d="M9 4.2 11 11l-5 6M11 11l7.8-1M11 11l1.5 9.4"/></svg>',
  IC_PAL='<svg class="i" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.1" fill="currentColor"/><circle cx="10" cy="7.5" r="1.1" fill="currentColor"/><circle cx="14.6" cy="7.5" r="1.1" fill="currentColor"/></svg>';
@@ -2409,7 +2492,8 @@ function intro(){
  const n=STORIES.length;
  return `<div class="mhero">${LOGO}<h2 class="mtitle">Atlas <span>interativo</span></h2><p class="mtag">Geografia e história no globo</p>
  <div class="mhelp"><button type="button" aria-label="Como usar o atlas">?</button><div class="tipx" role="tooltip"><b>Como usar</b><ul>
- <li>Arraste para girar o globo.</li><li>Use a roda do mouse ou a pinça para aproximar.</li><li>Clique num país ou estado para ver a ficha; clique duas vezes para chegar perto.</li><li>Troque entre Globo e Mapa na barra de cima.</li><li>Nos contos, as setas ← → do teclado mudam o capítulo e o espaço pausa.</li></ul></div></div></div>
+ <li>Arraste para girar o globo.</li><li>Use a roda do mouse ou a pinça para aproximar.</li><li>Clique num país ou estado para ver a ficha; clique duas vezes para chegar perto.</li><li>Troque entre Globo e Mapa na barra de cima.</li><li>A tecla / abre a busca: países, capitais, contos, capítulos e anos.</li><li>Nos contos, as setas ← → do teclado mudam o capítulo e o espaço pausa.</li></ul></div></div></div>
+ ${(()=>{const L=STORIES.filter(stGoing).sort((a,b)=>SPR[b.id].t-SPR[a.id].t);if(!L.length)return '';const s=L[0],i=stGoing(s);return `<div class="nxt" style="margin-top:14px"><small>Continue de onde parou</small><button data-story="${esc(s.id)}" data-cine="1" data-i="${i}">${thumbHTML(s)}<span><b>${esc(s.title)}</b><em>Capítulo ${i+1} de ${s.steps.length}: ${esc(s.steps[i].t)}</em></span></button></div>`})()}
  <div class="msec">Aprender</div>
  <nav class="menu" aria-label="Atividades">
  <button class="mi" data-menu="story"><span class="mic">${IC_BOOK}</span><span class="mt"><b>Contos históricos</b><small>Histórias reais narradas no mapa, com câmera, setas e imagens de época</small></span><span class="nbad" title="${n} contos prontos">${n}</span>${IC_CHEV}</button>
@@ -2436,7 +2520,7 @@ function panel(){
  $('#show').style.display=!S.panel&&(S.mode!=='explore'||S.sel)?'block':'none';
  let h='';
  if(S.mode==='measure')h=measureBox();
- if(S.mode==='cmp')h=cmpBox();
+ else if(S.mode==='cmp')h=cmpBox();
  else if(S.mode==='quiz')h=quizBox();
  else if(S.mode==='story')h=storyBox();
  else if(S.mode==='demo')h=demoBox();
@@ -2459,6 +2543,7 @@ function showPanel(){const was=S.panel;S.panel=true;panel();if(!was)resize()}
 pc.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.sgrp')){ST.closed=ST.closed||{};ST.closed[d.dataset.g]=!d.open}},true);
 pc.addEventListener('change',e=>{const t=e.target;if(t.matches&&t.matches('[data-ttsv]')){S.ttsVoice=t.value;save();pickVoice();ttsSample()}
  else if(t.matches&&t.matches('[data-states]')){S.states=t.checked;save();ui();if(!S.states&&S.sel&&S.sel.properties.kind)S.sel=byId.BRA;const y=pc.scrollTop;panel();pc.scrollTop=y;req()}});
+pc.addEventListener('input',e=>{if(e.target.id!=='sflt')return;ST.flt=e.target.value;const all=[...STORIES,...SOON];$('#sgr').innerHTML=storyGroups(all.find(x=>x.id===ST.pick)||all[0])});
 pc.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.menu){if(d.menu==='home')goMenu();else setMode(d.menu)}
@@ -2492,10 +2577,13 @@ pc.addEventListener('click',e=>{
  else if(d.qd){Q.diff=d.qd;save();const y=pc.scrollTop;panel();pc.scrollTop=y}
  else if(d.act==='start')quizStart();
  else if(d.act==='setup'){Q.rev=null;Q.started=false;Q.on=false;Q.over=false;Q.target=null;Q.bad=null;Q.state='ask';panel();pc.scrollTop=0;req()}
- else if(d.story){openStory(d.story);pc.scrollTop=0;if(d.cine)cineStart()}
+ else if(d.story){openStory(d.story,+d.i||0);pc.scrollTop=0;if(d.cine)cineStart()}
+ else if(d.cst){setMode('story');ST.pick=d.cst;listTo(d.cst)}
+ else if(d.snew){ST.onlyNew=!ST.onlyNew;const y=pc.scrollTop;panel();pc.scrollTop=y}
+ else if(d.cmpa){const id=d.cmpa;setMode('cmp');if(!CMP.list.some(g=>g.id===id))cmpAdd(id);panel()}
  else if(d.st==='next')goStep(ST.i+1);
  else if(d.st==='prev')goStep(ST.i-1);
- else if(d.pick!==undefined){const y=pc.scrollTop;ST.pick=d.pick;panel();pc.scrollTop=y;if(!listWide())pc.scrollTo({top:0,behavior:'smooth'})}
+ else if(d.pick!==undefined){const y=pc.scrollTop;ST.pick=d.pick;panel();pc.scrollTop=y;{const s=STORIES.find(x=>x.id===d.pick);if(s)spFly(s)}if(!listWide())pc.scrollTo({top:0,behavior:'smooth'})}
  else if(d.st==='exit')closeStory();
  else if(d.sj!==undefined)goStep(+d.sj);
  else if(d.tts){if(d.tts==='cine')cineStart();else if(d.tts==='set'){TTS.set=!TTS.set;ttsUI();ttsSetUI()}else if(d.tts.startsWith('r:')){S.ttsRate=+d.tts.slice(2);save();ttsUI();ttsSetUI();ttsRestart()}else if(d.tts==='auto'){S.ttsAuto=!S.ttsAuto;save();if(S.ttsAuto&&TTS.state!=='play')ttsPlay();ttsUI()}else ttsToggle()}
@@ -2558,12 +2646,13 @@ function leaveMode(){
  if(S.mode==='demo')demoEnd();
  if(S.mode==='hist'){HIST.sel=HIST.hover=null;setTimeout(hbarUI)}
  if(S.mode==='time')TMK=null;
+ spHov=null;cv.style.cursor='';
  if(S.mode==='geo'){GEO.sel=null;GEO.selC=null}
  Q.on=false;Q.started=false;Q.target=null;Q.prog=false;Q.rev=null;cv.classList.remove('pick');
 }
 function setMode(m){
  if(m!==S.mode)leaveMode();
- S.mode=m;if(m==='quiz'){Q.state='ask';Q.bad=null}
+ S.mode=m;if(m!=='explore'&&m!=='measure')S.sel=null;if(m==='quiz'){Q.state='ask';Q.bad=null}
  cv.classList.toggle('pick',m==='measure'||m==='cmp');S.panel=true;ui();panel();pc.scrollTop=0;resize();req();save();
  if(m==='demo')demoStart();
  if(m==='hist'){spin=false;histGo(HIST.i)}
@@ -2600,9 +2689,35 @@ $('#mExplore').onclick=()=>{if(S.mode!=='explore')setMode('explore')};
 $('#mMeasure').onclick=()=>toggleMode('measure');
 $('#mCmp').onclick=()=>toggleMode('cmp');
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
-function search(){const v=norm($('#q').value);if(!v)return;const all=F.concat(SF);const f=all.find(f=>norm(f.properties.pt)===v)||all.find(f=>norm(f.properties.pt).startsWith(v))||F.find(f=>norm(f.properties.en).startsWith(v));if(f){select(f);$('#q').value='';$('#q').blur()}}
-$('#q').addEventListener('change',search);
-$('#q').addEventListener('keydown',e=>{if(e.key==='Enter')search()});
+// busca: países, estados, capitais, contos e capítulos, acontecimentos, mapas de época, estreitos, disputas e blocos
+let QIX=null,QR=[],QK=0;
+function qIndex(){
+ if(QIX)return QIX;if(!F.length)return [];const L=[],add=(o,t,sub,ico,pr,go,...ks)=>L.push({t,sub,ico,pr,go,o,ks:[t,...ks].filter(Boolean).map(norm)});
+ for(const f of F){const p=f.properties;add('p',p.pt,'País'+(p.cap?' · capital: '+p.cap:''),flagHTML(p.id,26),0,()=>pickPlace(f),p.en,p.cap,p.off)}
+ for(const f of SF){const p=f.properties;add('e',p.pt,(p.id==='DF'?'Distrito Federal':'Estado do Brasil')+' · capital: '+p.cap,flagHTML(p.id,26),1,()=>pickPlace(f),p.cap,p.id)}
+ for(const s of STORIES){add('c',s.title,`Conto · ${s.period} · ${s.place}`,IC_BOOK,1,()=>{setMode('story');ST.pick=s.id;listTo(s.id)},s.place,s.period);
+  s.steps.forEach((x,i)=>{if(!x.kind)add('k',x.t,`Capítulo ${i+1} de “${s.title}” · ${x.y}`,IC_BOOK,3,()=>openStory(s.id,i),...(x.marks||[]).map(m=>m.n))})}
+ for(const e of WEV)add('t',e.n,`Acontecimento · ${yrTxt(e.y)}`,IC_TL,2,()=>{setMode('time');TMK=e;panel();const el=pc.querySelector('.tev.on');if(el)el.scrollIntoView({block:'center'});camTo(e.p[0],e.p[1],2.4)});
+ HY.forEach((y,i)=>add('h','O mundo em '+hyLabel(y),'Fronteiras na história',IC_CLOCK,2,()=>{setMode('hist');histGo(i)},hyLabel(y)));
+ for(const [tab,G,n] of [['str',GSTR,'Rota do petróleo'],['disp',GDSP,'Fronteira em disputa']])for(const o of G)add('g',o.n,n,IC_GEO,2,()=>{setMode('geo');GEO.tab=S.gtab=tab;panel();geoGo(o)});
+ for(const k in BLOCS)add('b',k,'Bloco · '+BLOCS[k].m.split(' ').length+' membros',IC_FLAG,2,()=>{if(S.mode!=='explore')setMode('explore');setBloc(k)});
+ return QIX=L}
+function pickPlace(f){if(S.mode==='cmp'){cmpAdd(f.properties.id);panel();flyTo(f,3);return}if(S.mode==='measure'){flyTo(f);return}select(f)}
+function qFind(v){v=norm(v);if(!v)return [];const out=[];
+ for(const x of qIndex()){let b=9;x.ks.forEach((k,i)=>{const r=k===v?0:k.startsWith(v)?1:k.includes(' '+v)?2:v.length>2&&k.includes(v)?3:9;if(r<9)b=Math.min(b,r+(i?.5:0))});if(b<9)out.push([b*4+x.pr,x])}
+ out.sort((a,b)=>a[0]-b[0]||a[1].t.length-b[1].t.length);let caps=0;return out.map(x=>x[1]).filter(x=>x.o!=='k'||++caps<=4).slice(0,9)}
+const qEl=$('#q'),qBox=$('#qres');
+function qShow(){const v=qEl.value.trim();QR=qFind(v);QK=0;qBox.hidden=!v;qEl.setAttribute('aria-expanded',!!v);if(!v)return;
+ qBox.innerHTML=QR.length?QR.map((x,i)=>`<button type="button" role="option" id="qo${i}" data-qi="${i}" tabindex="-1" class="${i?'':'on'}" aria-selected="${!i}"><span class="qi">${x.ico}</span><span><b>${esc(x.t)}</b><small>${esc(x.sub)}</small></span></button>`).join(''):'<p>Nada encontrado. Tente um país, uma capital, um conto ou um ano, como 1914.</p>';qMark()}
+function qMark(){qBox.querySelectorAll('button').forEach((b,i)=>{b.classList.toggle('on',i===QK);b.setAttribute('aria-selected',i===QK);if(i===QK)b.scrollIntoView({block:'nearest'})});if(QR.length)qEl.setAttribute('aria-activedescendant','qo'+QK);else qEl.removeAttribute('aria-activedescendant')}
+function qClose(){qBox.hidden=true;qEl.setAttribute('aria-expanded',false);qEl.removeAttribute('aria-activedescendant')}
+function qGo(i){const x=QR[i];if(!x)return;qEl.value='';qClose();qEl.blur();spin=false;fling=null;x.go();req()}
+qEl.addEventListener('input',qShow);qEl.addEventListener('focus',()=>{if(qEl.value.trim())qShow()});
+qEl.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){if(QR.length){QK=(QK+(e.key==='ArrowDown'?1:-1)+QR.length)%QR.length;qMark()}e.preventDefault()}else if(e.key==='Enter'){if(qBox.hidden)qShow();qGo(QK)}else if(e.key==='Escape'){qEl.value='';qClose();qEl.blur();e.stopPropagation()}});
+qBox.addEventListener('pointerdown',e=>e.preventDefault());qBox.addEventListener('click',e=>{const b=e.target.closest('[data-qi]');if(b)qGo(+b.dataset.qi)});
+qBox.addEventListener('pointermove',e=>{const b=e.target.closest('[data-qi]');if(b&&+b.dataset.qi!==QK){QK=+b.dataset.qi;qMark()}});
+qEl.addEventListener('blur',()=>setTimeout(qClose,120));
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName||'')){e.preventDefault();qEl.focus();qEl.select()}});
 
 /* ---------- size ---------- */
 const stage=$('#stage');
@@ -2649,7 +2764,6 @@ async function load(){
  const fix={USA:[-98.5,39.5],CAN:[-105,58],RUS:[95,62],NOR:[9,61.5],FRA:[2.5,46.6],CHL:[-71,-33],ATA:[0,-85]};
  for(const id in fix)if(byId[id])byId[id].lp=fix[id];
  F.sort((a,b)=>b.sr-a.sr);SF.sort((a,b)=>b.sr-a.sr);
- $('#names').innerHTML=F.concat(SF).map(f=>f.properties.pt).sort((a,b)=>a.localeCompare(b,'pt')).map(n=>`<option value="${esc(n)}">`).join('');
  $('#load').remove();
  if(!ROT(B.key))myB=clampMy(S.my);
  const deep=STORIES.find(x=>x.id===location.hash.slice(1));
@@ -2659,6 +2773,7 @@ async function load(){
  if(S.mode==='explore'&&!S.bloc)S.panel=true;
  Q.on=false;cv.classList.toggle('pick',S.mode==='measure'||S.mode==='cmp');ui();panel();resize();
  if(resume){spin=false;openStory(S.story.id,S.story.i)}
+ setTimeout(()=>{if(!L50)load50();geoLoad()},1200);
 }
 function load50(){
  L50=fetch('countries50.json').then(r=>r.json()).then(o=>{for(const id in o)if(byId[id])byId[id].g50={type:'Feature',properties:byId[id].properties,geometry:o[id]};req()}).catch(()=>{});
