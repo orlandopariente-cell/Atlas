@@ -4,9 +4,10 @@
 // Uso: node build/artifact.js            (dist/ é refeita do zero; não vai para o git)
 const fs=require('fs'),path=require('path');
 const R=path.join(__dirname,'..'),D=path.join(R,'dist'),at=(...p)=>path.join(R,...p);
-global.window={};require(at('stories.js'));
+global.window={};require(at('stories.js'));require(at('extras.js'));
 const used={},solo=new Set();
 for(const s of window.STORIES){if(s.cover)solo.add(s.cover);for(const st of s.steps)for(const x of st.img||[]){const m=/^img\/([^/]+)\/([^/]+)$/.exec(x.f);if(!m)throw Error('caminho inesperado: '+x.f);(used[m[1]]=used[m[1]]||new Set()).add(m[2])}}
+for(const k in window.PESSOAS||{})for(const x of window.PESSOAS[k])(used.rostos=used.rostos||new Set()).add(x.f+'.jpg');
 if(window.THUMBS)solo.add(window.THUMBS.f);
 fs.rmSync(D,{recursive:true,force:true});
 const copy=f=>{fs.mkdirSync(path.dirname(path.join(D,f)),{recursive:true});fs.copyFileSync(at(f),path.join(D,f))};
