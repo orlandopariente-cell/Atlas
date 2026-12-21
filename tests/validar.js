@@ -1,0 +1,93 @@
+// Confere os contos de stories.js sem abrir o navegador: campos com valor errado, imagens que faltam,
+// países e estados que não existem, trechos fora do roteiro, quiz incompleto.
+// node tests/validar.js            (todos os contos)
+// node tests/validar.js lua artico (só esses)
+// Sai com código 1 se houver erro; avisos não contam como erro.
+const fs = require('fs'), path = require('path');
+const R = path.join(__dirname, '..'), rd = f => fs.readFileSync(path.join(R, f), 'utf8');
+global.window = {}; eval(rd('stories.js'));
+const html = rd('index.html');
+
+// o que o app aceita, lido do próprio index.html para não ficar desatualizado
+const keysOf = (name) => { const a = html.indexOf('const ' + name + '={'); if (a < 0) return []; let d = 0, q = '', out = [], tok = '';
+ for (let i = html.indexOf('{', a); i < html.length; i++) { const ch = html[i];
+  if (q) { if (ch === q && html[i - 1] !== '\\') q = ''; continue }
+  if (ch === "'" || ch === '"' || ch === '`') { q = ch; continue }
+  if ('{[('.includes(ch)) { d++; tok = ''; continue } if ('}])'.includes(ch)) { d--; tok = ''; if (d === 0) break; continue }
+  if (d !== 1) continue; if (ch === ':') { const m = tok.trim().match(/^[a-zA-Z_]\w*$/); if (m) out.push(m[0]); tok = '' } else if (ch === ',') tok = ''; else tok += ch }
+ return out };
+const MOODS = new Set(keysOf('MOODS')), VEH = new Set([...html.matchAll(/^ ([a-z]+):g=>/gm)].map(m => m[1])), LCOL = new Set(keysOf('LCOL'));
+const SIDES = new Set(['r', 'l', 't', 'b', 'tr', 'tl', 'br', 'bl']);
+const MARKS = new Set(['city', 'star', 'battle', 'cap', 'church', 'town', 'volcano']);
+const FRAMES = new Set(['quadro', 'foto', 'doc', 'mapa', 'figurinha']);
+const LAYS = new Set(['rios', 'relevo', 'clima']);
+const IDS = new Set([...JSON.parse(rd('countries.json')).map(f => f.properties.id), ...JSON.parse(rd('states.json')).map(f => f.properties.id)]);
+const HIST = new Set(fs.readdirSync(path.join(R, 'hist')).filter(f => f.endsWith('.json')).map(f => f.replace('.json', '')));
+
+const only = process.argv.slice(2);
+let nErr = 0, nWarn = 0;
+const ids = new Set();
+for (const s of window.STORIES) {
+ if (only.length && !only.includes(s.id)) continue;
+ const err = [], warn = [], E = (w, m) => err.push(w + ': ' + m), W = (w, m) => warn.push(w + ': ' + m);
+ if (ids.has(s.id)) E('conto', 'id repetido'); ids.add(s.id);
+ const file = (w, f) => { if (!f) return; if (!fs.existsSync(path.join(R, f))) E(w, 'arquivo não existe: ' + f) };
+ const isLL = p => Array.isArray(p) && p.length >= 2 && p.every(Number.isFinite) && Math.abs(p[0]) <= 180 && Math.abs(p[1]) <= 90;
+ const cam = (w, c) => { if (c == null) return; if (!Array.isArray(c) || c.length !== 3 || !c.every(Number.isFinite) || Math.abs(c[0]) > 360 || Math.abs(c[1]) > 90 || c[2] <= 0) E(w, 'cam inválida ' + JSON.stringify(c)) };
+ const at = (w, a) => { if (a == null || typeof a === 'string') return; if (!isLL(a)) E(w, 'at inválido ' + JSON.stringify(a)) };
+ const hist = (w, y) => { if (y == null || y === 0) return; if (!HIST.has(String(y).replace(/^-/, 'bc'))) E(w, `hist ${y} não existe em hist/`) };
+ const som = (w, m) => { if (m != null && !MOODS.has(m)) E(w, `som '${m}' não existe (há: ${[...MOODS].join(', ')})`) };
+ const lay = (w, l) => { if (l == null) return; if (!Array.isArray(l)) return E(w, 'lay deve ser lista'); l.forEach(x => { if (!LAYS.has(x)) E(w, `camada '${x}' não existe`) }) };
+ const gloss = (w, t) => { if (typeof t !== 'string') return; const a = (t.match(/\[\[/g) || []).length, b = (t.match(/\]\]/g) || []).length; if (a !== b) E(w, 'glossário [[...]] sem fechar'); (t.match(/\[\[[^\]]*\]\]/g) || []).forEach(g => { if (!g.includes('|')) E(w, 'glossário sem explicação: ' + g) }) };
+
+ for (const k of ['id', 'title', 'steps']) if (!s[k]) E('conto', 'falta ' + k);
+ file('capa', s.cover); file('miniatura', s.thumb);
+ if (s.pin && !isLL(s.pin.p)) E('pin', 'p inválido');
+ hist('conto', s.hist); lay('conto', s.lay);
+ if (Array.isArray(s.som)) { if (s.som.length !== s.steps.length) E('som', `${s.som.length} climas para ${s.steps.length} capítulos`); s.som.forEach((m, i) => som('som ' + i, m)) } else som('som', s.som);
+ const film = s.steps.some(x => x.beats);
+ s.steps.forEach((st, i) => {
+  const w0 = `cap ${i} (${st.t || '?'})`;
+  if (!st.t) E(w0, 'sem título');
+  cam(w0, st.cam); hist(w0, st.hist); lay(w0, st.lay); som(w0, st.som);
+  if (film && !st.beats) E(w0, 'sem beats (o modo filme precisa deles em todos os capítulos)');
+  (st.img || []).forEach((im, j) => { file(`${w0} img ${j}`, im.f); if (!im.a) W(`${w0} img ${j}`, 'sem crédito (a)'); if (im.fr && !FRAMES.has(im.fr)) E(`${w0} img ${j}`, `moldura '${im.fr}' não existe`) });
+  const nb = (st.beats || []).length, nimg = (st.img || []).length;
+  const when = (w, el) => {
+   for (const k of ['b', 'out']) if (el[k] != null && (!Number.isInteger(el[k]) || el[k] < 0 || el[k] > nb + 1)) E(w, `${k}:${el[k]} fora do roteiro (há ${nb} trechos)`);
+   if (el.b != null && el.out != null && el.out <= el.b) E(w, `out:${el.out} não vem depois de b:${el.b}`) };
+  const seen = new Set();
+  (st.hl || []).forEach((h, j) => { const id = typeof h === 'string' ? h : h.id, w = `${w0} hl ${id}`;
+   if (!IDS.has(id)) E(w, 'país ou estado não existe'); if (typeof h === 'object') { when(w, h); if (h.k && !['s', 'r', 'o'].includes(h.k)) E(w, `cor '${h.k}' não existe (s, r, o)`) }
+   const key = id + '|' + (h.k || ''); if (seen.has(key)) W(w, 'destaque repetido no mesmo capítulo'); seen.add(key) });
+  (st.zones || []).forEach((z, j) => { const w = `${w0} zona ${z.n || j}`; when(w, z);
+   if (!z.poly && !isLL(z.c)) E(w, 'centro inválido'); if (!z.c && !z.poly) E(w, 'sem c nem poly'); if (z.poly && !z.poly.every(isLL)) E(w, 'poly com ponto inválido'); if (z.lab && !isLL(z.lab)) E(w, 'lab inválido') });
+  (st.lines || []).forEach((l, j) => { const w = `${w0} linha ${l.n || j}`; when(w, l);
+   if (!Array.isArray(l.p) || l.p.length < 2 || !l.p.every(isLL)) E(w, 'p precisa de 2 ou mais pontos [lon,lat]');
+   if (l.k && !LCOL.has(l.k)) E(w, `tipo '${l.k}' não existe (${[...LCOL].join(', ')})`);
+   if (l.v && !VEH.has(l.v)) E(w, `veículo '${l.v}' não existe (${[...VEH].join(', ')})`);
+   if (l.np && !isLL(l.np)) E(w, 'np inválido') });
+  (st.marks || []).forEach((m, j) => { const w = `${w0} marca ${m.n || j}`; when(w, m);
+   if (!isLL(m.p)) E(w, 'p inválido'); if (m.k && !MARKS.has(m.k)) W(w, `ícone '${m.k}' desconhecido (vira cidade)`); if (m.at && !SIDES.has(m.at)) E(w, `lado do rótulo '${m.at}' não existe`) });
+  if (st.box) gloss(w0 + ' box', st.box.p);
+  (st.p || []).forEach((x, j) => gloss(`${w0} §${j}`, x));
+  (st.beats || []).forEach((b, r) => { const w = `${w0} trecho ${r + 1}`;
+   if (!b.t && !b.q && !b.box && !b.ask) E(w, 'sem texto (t), citação, caixa ou pergunta');
+   if (b.q && !st.q) E(w, 'q:1 mas o capítulo não tem citação (q)');
+   if (b.box && !st.box) E(w, 'box:1 mas o capítulo não tem caixa (box)');
+   if (b.s != null && !SIDES.has(b.s)) E(w, `lado '${b.s}' não existe (${[...SIDES].join(', ')}). Atenção: s é o lado da janela, não a cor`);
+   cam(w, b.cam); at(w, b.at); hist(w, b.hist); som(w, b.som); gloss(w, b.t);
+   if (b.img && !b.img.off) { if (!Number.isInteger(b.img.i) || b.img.i < 0 || b.img.i >= nimg) E(w, `img.i ${b.img.i} fora das ${nimg} imagens do capítulo`); at(w + ' img', b.img.at); if (b.img.s != null && !SIDES.has(b.img.s)) E(w + ' img', `lado '${b.img.s}' não existe`) }
+   if (b.mw && b.mk && !isLL(b.mk.p)) E(w, 'mk.p inválido');
+   if (b.t && b.t.length > 420) W(w, `trecho longo (${b.t.length} letras): no celular pode cobrir o mapa`) });
+  if (st.quiz) { if (st.quiz.length !== 3) W(w0, `quiz com ${st.quiz.length} perguntas (o guia pede 3)`);
+   st.quiz.forEach((q, j) => { const w = `${w0} quiz ${j + 1}`; if (!q.q) E(w, 'sem pergunta'); if (!Array.isArray(q.o) || q.o.length < 2) E(w, 'sem opções'); else if (!Number.isInteger(q.a) || q.a < 0 || q.a >= q.o.length) E(w, `resposta certa a:${q.a} fora das opções`); if (!q.e) W(w, 'sem explicação (e)') }) }
+ });
+ if (!s.steps.some(x => x.quiz)) W('conto', 'sem quiz');
+ if (s.steps.length && s.steps[s.steps.length - 1].kind !== 'epi') W('conto', 'o último capítulo não é epílogo (kind: epi)');
+ nErr += err.length; nWarn += warn.length;
+ if (err.length || warn.length) { console.log(`\n## ${s.id}`); err.forEach(x => console.log('  ERRO  ' + x)); warn.forEach(x => console.log('  aviso ' + x)) }
+}
+for (const s of window.STORIES_SOON || []) if (ids.has(s.id)) console.log(`\n## ${s.id}: também está em "Em breve"`);
+console.log(`\n${ids.size} contos conferidos: ${nErr} erro(s), ${nWarn} aviso(s).`);
+process.exit(nErr ? 1 : 0);

@@ -13,9 +13,10 @@
    Modo filme (opcional): beats: [{t: trecho narrado, np: 1 começa parágrafo, cam, at: [lon,lat] onde o texto aparece, s: lado 'r'|'l'|'t'|'b'|'tr'|'tl'|'br'|'bl',
      img: {i: índice em img, at, s} ou {off: 1} para tirar a imagem de cena}, {q: 1} citação, {box: 1} caixa, {ask: 1} pergunta]. Com beats, os parágrafos (p) saem dos próprios beats.
    Nos elementos (hl, zones, lines, marks): b = beat em que aparece, out = beat em que sai, c: 1 = só no modo filme.
-   hl aceita {id, k: 's'|'r'|'o'} (cor de Portugal, Castela ou outros); zones aceitam k (cor) e ol: 0 (sem contorno); img aceita fr (moldura: quadro|foto|doc|mapa|figurinha) e tl (título curto).
+   hl aceita {id, k: 's'|'r'|'o'} (cor de Portugal, Castela ou outros); zones aceitam k (cor) e ol: 0 (sem contorno); img aceita fr (moldura: quadro para pinturas | foto para fotos, objetos e esculturas | doc para papel: gravura, desenho, jornal, cartaz | mapa | figurinha para bandeiras e selos) e tl (título curto).
    zones com k: 'w' são água (cor do mar do estilo, sem contorno): para lagos que não existem mais, como o de Texcoco.
-   lines aceitam v: veículo que acompanha a ponta da seta: 'nau' | 'vapor' | 'trem' | 'tropa' | 'pe' | 'canoa' | 'aviao' | 'foguete'.
+   lines aceitam v: veículo que acompanha a ponta da seta: 'nau' | 'vapor' | 'trem' | 'tropa' | 'pe' | 'canoa' | 'aviao' | 'foguete' | 'caminhao'.
+   Confira os contos com node tests/validar.js antes de testar no navegador.
    pin (no conto): {p:[lon,lat], n} o lugar principal, com ícone de cidade, visível em todos os capítulos;
      no capítulo: nopin: 1 esconde, pinB = beat em que aparece, pinN = outro nome, pinAt = lado do rótulo.
    lay (no conto ou no capítulo): camadas de geografia física, ['rios', 'relevo', 'clima']; a do capítulo substitui a do conto.
@@ -23,7 +24,7 @@
    hist (no conto ou no capítulo): ano do mapa de época usado como base, um dos da pasta hist/ (ex.: 1492, 1600, 'bc1'); a do capítulo substitui a do conto.
    Também num trecho do roteiro (beats): hist: 1900 troca o mapa a partir dali, hist: 0 volta às fronteiras de hoje; num trecho mw, vale só durante ele.
    Use pouco e só quando a fronteira antiga explica algo: o padrão é o mapa de hoje, para o leitor se situar. O leitor pode alternar pelo botão da legenda.
-   som (no conto): clima da música de fundo do modo filme, um por capítulo: 'calmo' | 'misterio' | 'tenso' | 'triste' | 'epico' | 'mar' | 'viagem'.
+   som (no conto): clima da música de fundo do modo filme, um por capítulo: 'calmo' | 'misterio' | 'tenso' | 'triste' | 'epico' | 'mar' | 'viagem' | 'guerra' | 'antigo' | 'oriente' | 'espaco'.
      Também vale som no capítulo ou num trecho do roteiro (beats). Sem som, a abertura é 'misterio', o epílogo 'calmo' e capítulo com batalha 'tenso'. */
 const TL = { k: 'd', n: 'Linha de Tordesilhas (aprox.)', arrow: false, at: .12, p: [[-48.6, 10], [-48.6, -36]] };
 // ajudas para o modo filme: um paralelo (linha leste-oeste) e um retângulo que segue os paralelos
@@ -2899,7 +2900,7 @@ window.STORIES = [
    { t: 'Em 1507, o comandante português Afonso de Albuquerque atacou a ilha e obrigou o rei a pagar tributo a Portugal. Em 1515, voltou de Goa, na Índia, e terminou uma fortaleza. Por mais de cem anos, Portugal controlou a porta do golfo.', cam: [64, 22, 4], at: [73.8, 15.5], s: 'l', img: { i: 0 } },
    { np: 1, t: 'Em 1622, o xá Abbas I, governante da Pérsia, atacou com a ajuda de navios da Companhia Inglesa das Índias Orientais, e os portugueses perderam Ormuz. O porto da costa em frente ganhou o nome do xá: Bandar Abbas, “o porto de Abbas”.', cam: [56.4, 26.8, 40], at: [56.27, 27.18], s: 'l', img: { i: 1 } }
   ],
-  img: [{ f: 'img/ormuz/fortaleza.jpg', fr: 'gravura', tl: 'A fortaleza de Ormuz', c: 'A cidade e a fortaleza portuguesa de Ormuz no século XVI, num desenho das _Lendas da Índia_, do cronista Gaspar Correia.', a: 'Gaspar Correia, século XVI (edição de 1858–1864) · domínio público, via Wikimedia Commons' }, { f: 'img/ormuz/abbas.jpg', fr: 'desenho', tl: 'O xá Abbas I', c: 'O xá Abbas I, da Pérsia, num desenho atribuído ao pintor indiano Bishandas, por volta de 1617.', a: 'Atribuído a Bishandas, c. 1617 · domínio público, via Wikimedia Commons' }],
+  img: [{ f: 'img/ormuz/fortaleza.jpg', fr: 'doc', tl: 'A fortaleza de Ormuz', c: 'A cidade e a fortaleza portuguesa de Ormuz no século XVI, num desenho das _Lendas da Índia_, do cronista Gaspar Correia.', a: 'Gaspar Correia, século XVI (edição de 1858–1864) · domínio público, via Wikimedia Commons' }, { f: 'img/ormuz/abbas.jpg', fr: 'doc', tl: 'O xá Abbas I', c: 'O xá Abbas I, da Pérsia, num desenho atribuído ao pintor indiano Bishandas, por volta de 1617.', a: 'Atribuído a Bishandas, c. 1617 · domínio público, via Wikimedia Commons' }],
   cam: [56.4, 26.8, 40],
   lines: [{ k: 'r', n: 'Albuquerque volta de Goa, 1515', v: 'nau', at: .3, b: 1, out: 2, p: [[73.8, 15.5], [69, 19], [63, 22.6], [58.6, 24.6], [56.5, 26.6], [56.46, 27.0]] }],
   marks: [{ p: [56.46, 27.06], n: 'Ilha de Ormuz', k: 'church', at: 'r' }, { p: [73.83, 15.5], n: 'Goa (portuguesa desde 1510)', k: 'city', at: 'r', b: 1, out: 2 }, { p: [56.27, 27.18], n: 'Bandar Abbas', k: 'city', at: 'l', b: 2 }]
@@ -3070,7 +3071,7 @@ window.STORIES = [
    { t: 'Quando o rato morre, a pulga pica uma pessoa. Surgem febre e caroços doloridos, chamados [[bubões|ínguas inchadas, no pescoço, nas axilas ou na virilha; deles vem o nome peste bubônica]]. Quando a bactéria chega aos pulmões, a pessoa tosse sangue e passa a doença aos outros pelo ar. Os historiadores ainda discutem qual dos caminhos pesou mais.', at: [10, 45], s: 'r', img: { i: 1 } },
    { np: 1, t: 'Em 1348, ninguém conhecia micróbios. Os médicos da Universidade de Paris disseram que a causa era um encontro dos planetas Saturno, Júpiter e Marte, em 1345, que teria estragado o ar. Muitos padres diziam que era um castigo de Deus.', at: [2.35, 48.85], s: 'l', img: { i: 2 } }
   ],
-  img: [{ f: 'img/peste/pulga.jpg', fr: 'foto', tl: 'A pulga do rato', c: 'Uma pulga de rato, _Xenopsylla cheopis_, infectada com a bactéria da peste, em foto de laboratório de 1948. A mancha escura é o sangue com as bactérias.', a: 'CDC / Dr. Pratt, 1948 · domínio público, via Wikimedia Commons' }, { f: 'img/peste/doentes.jpg', fr: 'pintura', tl: 'Doentes cobertos de feridas', c: 'Pintura de 1411, da Bíblia de Toggenburg, na Suíça. Ela mostra as úlceras, uma das pragas do Egito contadas na Bíblia; o pintor não diz que pintou a peste, mas a imagem é muito usada para mostrar como eram os doentes.', a: 'Autor desconhecido, 1411 · domínio público, via Wikimedia Commons' }, { f: 'img/peste/clemente.jpg', fr: 'pintura', tl: 'O papa Clemente VI', c: 'O papa Clemente VI, que vivia em Avinhão, no sul da França, durante a peste, num afresco de Matteo Giovannetti no palácio dos papas.', a: 'Matteo Giovannetti, século XIV · domínio público, via Wikimedia Commons' }],
+  img: [{ f: 'img/peste/pulga.jpg', fr: 'foto', tl: 'A pulga do rato', c: 'Uma pulga de rato, _Xenopsylla cheopis_, infectada com a bactéria da peste, em foto de laboratório de 1948. A mancha escura é o sangue com as bactérias.', a: 'CDC / Dr. Pratt, 1948 · domínio público, via Wikimedia Commons' }, { f: 'img/peste/doentes.jpg', fr: 'quadro', tl: 'Doentes cobertos de feridas', c: 'Pintura de 1411, da Bíblia de Toggenburg, na Suíça. Ela mostra as úlceras, uma das pragas do Egito contadas na Bíblia; o pintor não diz que pintou a peste, mas a imagem é muito usada para mostrar como eram os doentes.', a: 'Autor desconhecido, 1411 · domínio público, via Wikimedia Commons' }, { f: 'img/peste/clemente.jpg', fr: 'quadro', tl: 'O papa Clemente VI', c: 'O papa Clemente VI, que vivia em Avinhão, no sul da França, durante a peste, num afresco de Matteo Giovannetti no palácio dos papas.', a: 'Matteo Giovannetti, século XIV · domínio público, via Wikimedia Commons' }],
   cam: [10, 45, 5],
   marks: [{ p: [2.35, 48.85], n: 'Paris', k: 'cap', at: 'r', b: 2 }, { p: [4.81, 43.95], n: 'Avinhão, a cidade do papa', k: 'church', at: 'l', b: 2 }]
  },
@@ -3081,7 +3082,7 @@ window.STORIES = [
    { t: 'No verão, chegou a Paris. Em junho, um navio a levou ao porto de Melcombe, no sul da Inglaterra, e no outono ela estava em Londres.', at: [-0.1, 51.5], s: 'l' },
    { np: 1, t: 'Famílias abandonavam os doentes por medo, e faltavam padres para os enterros e médicos para os doentes. Em muitas aldeias, quase ninguém sobrou para colher o trigo.', at: [3.39, 50.6], s: 'r', img: { i: 0 } }
   ],
-  img: [{ f: 'img/peste/tournai.jpg', fr: 'pintura', tl: 'Os enterros de Tournai', c: 'Moradores de Tournai, na atual Bélgica, enterram os mortos da peste, numa pintura da crônica do abade Gilles Li Muisis, que viveu a epidemia.', a: 'Autor desconhecido, c. 1350 · domínio público, via Wikimedia Commons' }],
+  img: [{ f: 'img/peste/tournai.jpg', fr: 'quadro', tl: 'Os enterros de Tournai', c: 'Moradores de Tournai, na atual Bélgica, enterram os mortos da peste, numa pintura da crônica do abade Gilles Li Muisis, que viveu a epidemia.', a: 'Autor desconhecido, c. 1350 · domínio público, via Wikimedia Commons' }],
   cam: [5, 47, 5],
   lines: [{ k: 's', n: 'Pela Itália', v: 'pe', at: .5, p: [[8.93, 44.41], [10.4, 43.72], [11.25, 43.77]] }, { k: 's', n: 'Subindo o rio Ródano', v: 'pe', at: .5, p: [[5.37, 43.3], [4.81, 43.95], [4.85, 45.75], [3.5, 47.5], [2.35, 48.85]] }, { k: 's', n: 'Para a Inglaterra', v: 'nau', at: .5, b: 1, p: [[-1.5, 46.5], [-4.5, 48.2], [-3.5, 49.8], [-2.46, 50.61]] }, { k: 's', v: 'pe', b: 1, p: [[-2.46, 50.61], [-1.3, 51.1], [-0.1, 51.5]] }, { k: 's', v: 'pe', b: 2, p: [[2.35, 48.85], [3.0, 49.7], [3.39, 50.6]] }],
   marks: [{ p: [11.25, 43.77], n: 'Florença', k: 'city', at: 'r' }, { p: [2.35, 48.85], n: 'Paris', k: 'cap', at: 'r' }, { p: [-2.46, 50.61], n: 'Melcombe', k: 'city', at: 'l', b: 1 }, { p: [-0.1, 51.5], n: 'Londres', k: 'cap', at: 't', b: 1 }, { p: [3.39, 50.6], n: 'Tournai', k: 'city', at: 't', b: 2 }]
@@ -3094,7 +3095,7 @@ window.STORIES = [
    { np: 1, t: 'Em 1348, o papa Clemente VI escreveu que os judeus não tinham culpa, já que morriam também e a peste chegava a lugares onde não vivia nenhum judeu. Poucos o ouviram.', at: [8.27, 50.0], s: 'r' },
    { t: 'Outros andavam em procissão de cidade em cidade chicoteando as próprias costas, para pedir perdão a Deus. Eram os [[flagelantes|grupos que se chicoteavam em público como penitência; o papa os condenou em 1349]].', at: [3.39, 50.6], s: 'l', img: { i: 0 } }
   ],
-  img: [{ f: 'img/peste/flagelantes.jpg', fr: 'pintura', tl: 'Os flagelantes', c: 'Flagelantes em Tournai, em 1349, numa pintura de Pierart dou Tielt para a crônica de Gilles Li Muisis.', a: 'Pierart dou Tielt, c. 1350 · domínio público, via Wikimedia Commons' }],
+  img: [{ f: 'img/peste/flagelantes.jpg', fr: 'quadro', tl: 'Os flagelantes', c: 'Flagelantes em Tournai, em 1349, numa pintura de Pierart dou Tielt para a crônica de Gilles Li Muisis.', a: 'Pierart dou Tielt, c. 1350 · domínio público, via Wikimedia Commons' }],
   cam: [8, 49, 12],
   marks: [{ p: [7.75, 48.58], n: 'Estrasburgo, fev. 1349', k: 'battle', at: 'l' }, { p: [7.59, 47.56], n: 'Basileia', k: 'battle', at: 'l', b: 1 }, { p: [8.27, 50.0], n: 'Mainz', k: 'battle', at: 'l', b: 1 }, { p: [6.96, 50.94], n: 'Colônia', k: 'battle', at: 'l', b: 1 }, { p: [3.39, 50.6], n: 'Tournai', k: 'city', at: 'l', b: 3 }]
  },
@@ -3128,7 +3129,7 @@ window.STORIES = [
    { t: 'E o que mudou? Com menos gente para trabalhar, os camponeses que sobreviveram passaram a pedir salários maiores. Na Inglaterra, uma lei de 1351 tentou proibir os aumentos. A raiva acumulada ajudou a causar a Revolta dos Camponeses de 1381.', at: [-0.1, 51.5], s: 'r', img: { i: 0 } },
    { t: 'A peste voltou de tempos em tempos até o século XVIII. Só em 1894 o médico Alexandre Yersin descobriu a bactéria. Hoje a doença ainda existe em alguns lugares, mas é curada com antibióticos.', at: [12, 47], s: 'r', img: { off: 1 } }
   ],
-  img: [{ f: 'img/peste/tyler.jpg', fr: 'pintura', tl: 'A Revolta dos Camponeses', c: 'A morte de Wat Tyler, líder da Revolta dos Camponeses de 1381, diante do rei Ricardo II, numa pintura das _Crônicas_ de Jean Froissart feita por volta de 1483.', a: 'Crônicas de Froissart, c. 1483 · domínio público, via Wikimedia Commons' }],
+  img: [{ f: 'img/peste/tyler.jpg', fr: 'quadro', tl: 'A Revolta dos Camponeses', c: 'A morte de Wat Tyler, líder da Revolta dos Camponeses de 1381, diante do rei Ricardo II, numa pintura das _Crônicas_ de Jean Froissart feita por volta de 1483.', a: 'Crônicas de Froissart, c. 1483 · domínio público, via Wikimedia Commons' }],
   quiz: [
    { q: 'Por que a peste se espalhou tão depressa pelo Mediterrâneo?', o: ['Porque o vento levava a doença por cima do mar', 'Porque viajava nos navios de comércio, com ratos, pulgas e marinheiros doentes, de porto em porto', 'Porque os exércitos mongóis invadiram a Itália'], a: 1, e: 'Os navios genoveses saídos do mar Negro levaram a doença a Constantinopla, Messina, Alexandria, Marselha e Veneza em poucos meses.' },
    { q: 'Por que comunidades judaicas foram massacradas em 1348 e 1349?', o: ['Porque um boato falso dizia que os judeus envenenavam os poços', 'Porque os judeus não pegavam a peste', 'Porque o papa mandou'], a: 0, e: 'Era mentira: os judeus morriam também. O próprio papa Clemente VI escreveu que eles não tinham culpa.' },
@@ -3160,7 +3161,7 @@ window.STORIES = [
    { np: 1, t: 'Quase tudo o que sabemos vem de dois historiadores antigos: o grego Políbio, que conversou com pessoas que viveram a guerra, e o romano Tito Lívio, que escreveu quase dois séculos depois. Os dois contam a história do lado de Roma.', at: [12.48, 41.89], s: 'r', img: { off: 1 } },
    { ask: 1 }
   ],
-  img: [{ f: 'img/anibal/busto.jpg', fr: 'escultura', tl: 'Um retrato de Aníbal?', c: 'Busto de mármore achado em Cápua, na Itália, que por muito tempo foi chamado de retrato de Aníbal. Não se sabe se é mesmo ele.', a: 'Foto de H. L. Havell, _Republican Rome_ (1914) · domínio público, via Wikimedia Commons' }],
+  img: [{ f: 'img/anibal/busto.jpg', fr: 'foto', tl: 'Um retrato de Aníbal?', c: 'Busto de mármore achado em Cápua, na Itália, que por muito tempo foi chamado de retrato de Aníbal. Não se sabe se é mesmo ele.', a: 'Foto de H. L. Havell, _Republican Rome_ (1914) · domínio público, via Wikimedia Commons' }],
   cam: [8, 45.5, 13], lay: ['relevo'],
   marks: [{ p: [7, 45.15], n: 'Alpes', k: 'city', at: 'b' }, { p: [10.32, 36.85], n: 'Cartago', k: 'cap', at: 'r', b: 1 }, { p: [12.48, 41.89], n: 'Roma', k: 'cap', at: 'r', b: 1 }]
  },
@@ -3182,7 +3183,7 @@ window.STORIES = [
    { t: 'Segundo Políbio, o próprio Aníbal contou, muitos anos depois, que o pai o fez jurar diante de um altar que nunca seria amigo de Roma.', at: [-0.98, 37.6], s: 'r', img: { i: 0 } },
    { np: 1, t: 'O cunhado dele fundou Cartago Nova, a Cartagena de hoje. Em 221 a.C., Aníbal, com 25 anos, assumiu o comando. Em 219, cercou por oito meses Sagunto, uma cidade aliada de Roma, e a tomou. Roma declarou guerra: começava a Segunda Guerra Púnica.', at: [-0.27, 39.68], s: 'l', img: { i: 1 } }
   ],
-  img: [{ f: 'img/anibal/juramento.jpg', fr: 'pintura', tl: 'O juramento de Aníbal', c: '_O juramento de Aníbal_, como o imaginou o pintor Benjamin West em 1770, quase dois mil anos depois.', a: 'Benjamin West, 1770 · Royal Collection · domínio público, via Wikimedia Commons' }, { f: 'img/anibal/sagunto.jpg', fr: 'foto', tl: 'O morro de Sagunto', c: 'O castelo de Sagunto, perto de Valência, na Espanha, construído muito depois, no mesmo morro da cidade que Aníbal cercou.', a: 'Diego Delso, 2015 · CC BY-SA 4.0, via Wikimedia Commons' }],
+  img: [{ f: 'img/anibal/juramento.jpg', fr: 'quadro', tl: 'O juramento de Aníbal', c: '_O juramento de Aníbal_, como o imaginou o pintor Benjamin West em 1770, quase dois mil anos depois.', a: 'Benjamin West, 1770 · Royal Collection · domínio público, via Wikimedia Commons' }, { f: 'img/anibal/sagunto.jpg', fr: 'foto', tl: 'O morro de Sagunto', c: 'O castelo de Sagunto, perto de Valência, na Espanha, construído muito depois, no mesmo morro da cidade que Aníbal cercou.', a: 'Diego Delso, 2015 · CC BY-SA 4.0, via Wikimedia Commons' }],
   cam: [-1, 39.5, 9],
   marks: [{ p: [-0.98, 37.6], n: 'Cartago Nova', k: 'city', at: 'r' }, { p: [-0.27, 39.68], n: 'Sagunto, 219 a.C.', k: 'battle', at: 'r', b: 2 }]
  },
@@ -3193,7 +3194,7 @@ window.STORIES = [
    { t: 'Atravessou o rio Ebro e os Pireneus, as montanhas entre a Espanha e a França de hoje, lutando com os povos do caminho e deixando tropas para trás.', at: [2.9, 42.45], s: 'r' },
    { np: 1, t: 'No sul da Gália, a França de hoje, chegou ao largo rio Ródano. Os soldados cruzaram em barcos e canoas. Para os elefantes, construíram grandes jangadas cobertas de terra, para que parecessem chão firme.', at: [4.7, 43.95], s: 'r', img: { i: 0 } }
   ],
-  img: [{ f: 'img/anibal/rodano.jpg', fr: 'gravura', tl: 'Elefantes no Ródano', c: 'A travessia dos elefantes pelo rio Ródano, numa gravura de Carl Emil Doepler de 1849.', a: 'Carl Emil Doepler, 1849 · domínio público, via Wikimedia Commons' }],
+  img: [{ f: 'img/anibal/rodano.jpg', fr: 'doc', tl: 'Elefantes no Ródano', c: 'A travessia dos elefantes pelo rio Ródano, numa gravura de Carl Emil Doepler de 1849.', a: 'Carl Emil Doepler, 1849 · domínio público, via Wikimedia Commons' }],
   cam: [2.5, 42.5, 6], lay: ['relevo'],
   lines: [{ k: 's', n: 'Marcha de Aníbal', v: 'tropa', at: .45, p: [[-0.98, 37.6], [-0.4, 39.4], [0.6, 40.7], [2.2, 41.6], [2.9, 42.45], [3.3, 43.2], [4.7, 43.95]] }],
   marks: [{ p: [-0.98, 37.6], n: 'Cartago Nova', k: 'city', at: 'r' }, { p: [2.9, 42.45], n: 'Pireneus', k: 'city', at: 'r', b: 1 }, { p: [4.7, 43.95], n: 'Travessia do Ródano', k: 'star', at: 'r', b: 2 }]
@@ -3205,7 +3206,7 @@ window.STORIES = [
    { t: 'Era outono, e já nevava no alto. Povos da montanha atacavam a coluna nos desfiladeiros; homens, cavalos e animais de carga caíam nos precipícios. Lívio conta que uma rocha bloqueou o caminho e foi quebrada com fogo e vinagre; muitos historiadores duvidam.', at: [7.0, 45.15], s: 'r', img: { i: 0 } },
    { np: 1, t: 'Cerca de 15 dias depois, o exército desceu para o vale do rio Pó, no norte da Itália. Segundo uma inscrição que o próprio Aníbal mandou gravar, chegaram uns 20 mil soldados a pé e 6 mil cavaleiros. Os elefantes sobreviveram à travessia.', at: [7.68, 45.07], s: 'r', img: { off: 1 } }
   ],
-  img: [{ f: 'img/anibal/alpes.jpg', fr: 'pintura', tl: 'Tempestade nos Alpes', c: '_Tempestade de neve: Aníbal e o seu exército atravessando os Alpes_, quadro do pintor inglês William Turner, de 1812. A tempestade escura quase esconde os soldados, lá embaixo.', a: 'J. M. W. Turner, 1812 · Tate, Londres · domínio público, via Wikimedia Commons' }],
+  img: [{ f: 'img/anibal/alpes.jpg', fr: 'quadro', tl: 'Tempestade nos Alpes', c: '_Tempestade de neve: Aníbal e o seu exército atravessando os Alpes_, quadro do pintor inglês William Turner, de 1812. A tempestade escura quase esconde os soldados, lá embaixo.', a: 'J. M. W. Turner, 1812 · Tate, Londres · domínio público, via Wikimedia Commons' }],
   cam: [7.5, 45.3, 15], lay: ['relevo'],
   lines: [{ k: 's', n: 'Um caminho possível', v: 'tropa', at: .4, p: [[4.7, 43.95], [5.1, 44.4], [5.6, 44.85], [6.3, 45.1], [6.9, 45.2], [7.68, 45.07]] }],
   marks: [{ p: [7.68, 45.07], n: 'Vale do Pó (atual Turim)', k: 'city', at: 'r', b: 2 }]
@@ -3242,7 +3243,7 @@ window.STORIES = [
    { np: 1, t: 'Quem mais sofreu foram os camponeses do sul da Itália. Por 15 anos, os dois exércitos queimaram plantações, levaram o gado e destruíram aldeias para não deixar comida ao inimigo. Cidades que mudaram de lado foram punidas: quando Roma retomou Cápua, em 211 a.C., executou os seus líderes e vendeu muitos moradores como escravos.', at: [15.5, 40.8], s: 'r', img: { i: 0 } },
    { t: 'Em 207 a.C., o irmão de Aníbal, Asdrúbal, também atravessou os Alpes com reforços, mas foi derrotado e morto no rio Metauro antes de encontrá-lo.', at: [12.95, 43.75], s: 'r', img: { off: 1 } }
   ],
-  img: [{ f: 'img/anibal/moeda.jpg', fr: 'moeda', tl: 'Uma moeda com elefante', c: 'Moeda de prata de Cartago, cunhada entre 213 e 210 a.C., durante a guerra, provavelmente para pagar os soldados. No verso, um elefante.', a: 'ArchaiOptix, 2022 · British Museum · CC BY-SA 4.0, via Wikimedia Commons' }],
+  img: [{ f: 'img/anibal/moeda.jpg', fr: 'foto', tl: 'Uma moeda com elefante', c: 'Moeda de prata de Cartago, cunhada entre 213 e 210 a.C., durante a guerra, provavelmente para pagar os soldados. No verso, um elefante.', a: 'ArchaiOptix, 2022 · British Museum · CC BY-SA 4.0, via Wikimedia Commons' }],
   cam: [14, 41.5, 7],
   lines: [{ k: 's', n: 'Asdrúbal, 207 a.C.', v: 'tropa', at: .5, b: 3, p: [[7.68, 45.07], [9.7, 45.05], [11.3, 44.5], [12.95, 43.75]] }],
   marks: [{ p: [14.25, 41.08], n: 'Cápua', k: 'city', at: 'r' }, { p: [12.48, 41.89], n: 'Roma', k: 'cap', at: 'l', b: 1 }, { p: [12.95, 43.75], n: 'Metauro, 207 a.C.', k: 'battle', at: 'r', b: 3 }]
@@ -3254,7 +3255,7 @@ window.STORIES = [
    { t: 'Em 204, Cipião desembarcou na África, perto de Cartago. Desesperada, Cartago chamou Aníbal de volta. Depois de 15 anos na Itália, ele embarcou com o seu exército em 203.', at: [10.06, 37.06], s: 'r' },
    { np: 1, t: 'Em 202 a.C., os dois se enfrentaram em Zama, ao sul de Cartago. Aníbal tinha 80 elefantes, mas os romanos abriram corredores nas suas fileiras e deixaram os animais passar. A cavalaria de Masinissa, um rei da Numídia aliado de Roma, decidiu a batalha. Aníbal perdeu.', cam: [10, 36.7, 14], at: [9.45, 36.3], s: 'l', img: { i: 0 } }
   ],
-  img: [{ f: 'img/anibal/zama.jpg', fr: 'gravura', tl: 'A batalha de Zama', c: 'A batalha de Zama, numa gravura de 1567 de Cornelis Cort, feita a partir de um desenho do pintor Giulio Romano. Os elefantes aparecem com torres nas costas.', a: 'Cornelis Cort, 1567 · Art Institute of Chicago · domínio público, via Wikimedia Commons' }],
+  img: [{ f: 'img/anibal/zama.jpg', fr: 'doc', tl: 'A batalha de Zama', c: 'A batalha de Zama, numa gravura de 1567 de Cornelis Cort, feita a partir de um desenho do pintor Giulio Romano. Os elefantes aparecem com torres nas costas.', a: 'Cornelis Cort, 1567 · Art Institute of Chicago · domínio público, via Wikimedia Commons' }],
   cam: [6, 39.5, 4.6],
   lines: [{ k: 'r', n: 'Cipião na Espanha, 209 a.C.', v: 'nau', at: .5, out: 1, p: [[12.48, 41.89], [9, 41], [4, 40], [0.5, 38.5], [-0.98, 37.6]] }, { k: 'r', n: 'Cipião na África, 204', v: 'nau', at: .5, b: 1, p: [[12.44, 37.8], [11.4, 37.5], [10.06, 37.06]] }, { k: 's', n: 'Aníbal volta, 203', v: 'nau', at: .5, b: 1, p: [[17.13, 39.08], [15, 37], [12.5, 36], [10.64, 35.83]] }],
   marks: [{ p: [-0.98, 37.6], n: 'Cartago Nova, 209', k: 'battle', at: 'r', out: 1 }, { p: [10.32, 36.85], n: 'Cartago', k: 'cap', at: 'r', b: 1 }, { p: [10.06, 37.06], n: 'Útica', k: 'city', at: 'l', b: 1 }, { p: [9.45, 36.3], n: 'Zama, 202 a.C.', k: 'battle', at: 'r', b: 2 }]
@@ -3322,7 +3323,7 @@ window.STORIES = [
    { t: 'Em 1354, os otomanos atravessaram para a Europa por Galípoli. Conquistaram a Grécia do norte, a Bulgária e a Sérvia, e mudaram a capital para Edirne. O mapa mostra o ano 1400: Constantinopla tinha virado uma ilha cercada por terras otomanas.', at: [26.555, 41.677], s: 'r' },
    { np: 1, t: 'Em 1451, um novo sultão subiu ao trono: Maomé II, de 19 anos. Desde o começo, ele queria uma coisa: tomar Constantinopla.', at: [26.555, 41.677], s: 'r', img: { i: 0 } }
   ],
-  img: [{ f: 'img/constantinopla/mehmed.jpg', fr: 'pintura', tl: 'Maomé II', c: 'Maomé II pintado em 1480 por Gentile Bellini, um pintor de Veneza que passou mais de um ano na corte do sultão.', a: 'Gentile Bellini, 1480 · National Gallery, Londres · domínio público, via Wikimedia Commons' }],
+  img: [{ f: 'img/constantinopla/mehmed.jpg', fr: 'quadro', tl: 'Maomé II', c: 'Maomé II pintado em 1480 por Gentile Bellini, um pintor de Veneza que passou mais de um ano na corte do sultão.', a: 'Gentile Bellini, 1480 · National Gallery, Londres · domínio público, via Wikimedia Commons' }],
   cam: [26, 40, 7],
   marks: [{ p: [29.06, 40.19], n: 'Bursa', k: 'city', at: 'r' }, { p: [26.67, 40.41], n: 'Galípoli, 1354', k: 'battle', at: 'l', b: 1 }, { p: [26.555, 41.677], n: 'Edirne', k: 'cap', at: 'l', b: 1 }, { p: [28.98, 41.008], n: 'Constantinopla', k: 'city', at: 'r', b: 1 }]
  },
@@ -3357,7 +3358,7 @@ window.STORIES = [
    { t: 'Dentro estava o imperador Constantino XI. Um dos seus ministros, Jorge Esfrantzes, contou os homens capazes de lutar: menos de 5 mil gregos e uns 2 mil estrangeiros. Entre estes estava o genovês Giovanni Giustiniani, que chegou com 700 soldados e assumiu a defesa das muralhas.', at: [28.98, 41.008], s: 'r', img: { i: 0 } },
    { np: 1, t: 'A entrada do Chifre de Ouro, o braço de mar que forma o porto da cidade, foi fechada com uma grande corrente de ferro, presa a boias de madeira. Os navios otomanos não conseguiram rompê-la.', at: [28.978, 41.02], s: 'r', img: { i: 1 } }
   ],
-  img: [{ f: 'img/constantinopla/constantino.jpg', fr: 'manuscrito', tl: 'Constantino XI', c: 'Constantino XI, o último imperador bizantino, num manuscrito do século XV.', a: 'Artista bizantino desconhecido, século XV · Biblioteca Estense, Módena · domínio público, via Wikimedia Commons' }, { f: 'img/constantinopla/corrente.jpg', fr: 'foto', tl: 'A corrente do Chifre de Ouro', c: 'Elos de uma corrente exposta no Museu Militar de Istambul como a que fechava o Chifre de Ouro em 1453. Não se sabe ao certo se é a mesma.', a: 'Dosseman, 2016 · CC BY-SA 4.0, via Wikimedia Commons' }],
+  img: [{ f: 'img/constantinopla/constantino.jpg', fr: 'doc', tl: 'Constantino XI', c: 'Constantino XI, o último imperador bizantino, num manuscrito do século XV.', a: 'Artista bizantino desconhecido, século XV · Biblioteca Estense, Módena · domínio público, via Wikimedia Commons' }, { f: 'img/constantinopla/corrente.jpg', fr: 'foto', tl: 'A corrente do Chifre de Ouro', c: 'Elos de uma corrente exposta no Museu Militar de Istambul como a que fechava o Chifre de Ouro em 1453. Não se sabe ao certo se é a mesma.', a: 'Dosseman, 2016 · CC BY-SA 4.0, via Wikimedia Commons' }],
   cam: [28.95, 41.02, 900],
   zones: [{ c: [28.905, 41.018], r: .012, k: 's', n: 'Exército otomano' }],
   lines: [{ k: 'w', b: 2, arrow: false, p: [[28.982, 41.019], [28.972, 41.022], [28.961, 41.028], [28.95, 41.034], [28.942, 41.041], [28.934, 41.047]] }, { k: 'r', arrow: false, p: [[28.9405, 41.0365], [28.932, 41.026], [28.925, 41.012], [28.921, 40.996]] }, { k: 'r', n: 'Corrente', arrow: false, at: .5, b: 2, p: [[28.981, 41.0165], [28.976, 41.0225]] }],
@@ -3370,7 +3371,7 @@ window.STORIES = [
    { t: 'Como não conseguia romper a corrente, Maomé mandou abrir um caminho por trás de Gálata. Na noite de 21 para 22 de abril, cerca de 70 navios foram puxados por terra, morro acima, sobre troncos untados de gordura, e desceram na água do Chifre de Ouro.', at: [28.98, 41.044], s: 'r', img: { i: 0 } },
    { np: 1, t: 'Para os defensores, foi um golpe enorme. Agora também tinham de vigiar as muralhas do lado do porto, e os poucos soldados ficaram ainda mais espalhados.', at: [28.955, 41.03], s: 'b', img: { off: 1 } }
   ],
-  img: [{ f: 'img/constantinopla/tavernier.jpg', fr: 'iluminura', tl: 'O cerco numa pintura de 1455', c: 'O cerco de Constantinopla pintado por Jean Le Tavernier pouco depois de 1455. Do lado esquerdo, aparecem navios sendo levados por terra.', a: 'Jean Le Tavernier, depois de 1455 · Biblioteca Nacional da França · domínio público, via Wikimedia Commons' }],
+  img: [{ f: 'img/constantinopla/tavernier.jpg', fr: 'doc', tl: 'O cerco numa pintura de 1455', c: 'O cerco de Constantinopla pintado por Jean Le Tavernier pouco depois de 1455. Do lado esquerdo, aparecem navios sendo levados por terra.', a: 'Jean Le Tavernier, depois de 1455 · Biblioteca Nacional da França · domínio público, via Wikimedia Commons' }],
   cam: [28.97, 41.03, 1100],
   lines: [{ k: 'w', n: 'Chifre de Ouro', arrow: false, at: .6, p: [[28.982, 41.019], [28.972, 41.022], [28.961, 41.028], [28.95, 41.034], [28.942, 41.041], [28.934, 41.047]] }, { k: 'r', arrow: false, p: [[28.981, 41.0165], [28.976, 41.0225]] }, { k: 's', n: 'Navios por terra', v: 'nau', at: .5, b: 1, p: [[29.0, 41.038], [28.99, 41.046], [28.978, 41.046], [28.966, 41.039], [28.96, 41.031]] }],
   marks: [{ p: [28.974, 41.026], n: 'Gálata', k: 'city', at: 'r' }]
@@ -3490,7 +3491,7 @@ window.STORIES = [
    { t: 'Por volta do ano 1000, Leif Eriksson, filho de Érico, comprou o navio de Bjarni e foi procurar essas terras. A saga conta que ele deu nome a três: Helluland, “terra das pedras chatas”; Markland, “terra das florestas”; e Vinland, “terra das uvas”.', at: [-65, 64], s: 'r', img: { i: 0 } },
    { np: 1, t: 'Hoje, os historiadores acham que Helluland era a ilha de Baffin, Markland era o Labrador, e Vinland ficava em volta da Terra Nova e do golfo de São Lourenço, no atual Canadá. Não há certeza.', at: [-58, 54], s: 'r', img: { off: 1 } }
   ],
-  img: [{ f: 'img/vikings/krohg.jpg', fr: 'pintura', tl: 'Leif avista a América', c: '_Leif Eriksson descobre a América_, como o imaginou o pintor norueguês Christian Krohg em 1893, quase 900 anos depois.', a: 'Christian Krohg, 1893 · Museu Nacional, Oslo · domínio público, via Wikimedia Commons' }],
+  img: [{ f: 'img/vikings/krohg.jpg', fr: 'quadro', tl: 'Leif avista a América', c: '_Leif Eriksson descobre a América_, como o imaginou o pintor norueguês Christian Krohg em 1893, quase 900 anos depois.', a: 'Christian Krohg, 1893 · Museu Nacional, Oslo · domínio público, via Wikimedia Commons' }],
   cam: [-55, 59, 4],
   lines: [{ k: 's', n: 'Leif Eriksson, c. 1000', v: 'nau', at: .35, b: 1, p: [[-45.52, 61.15], [-52, 63.5], [-60, 64], [-65, 63], [-62, 58], [-59, 55], [-56.5, 52.5], [-55.53, 51.6]] }],
   zones: [{ c: [-58, 57], r: .0001, ol: 0, n: 'Terras vistas por Bjarni?', out: 1 }, { c: [-68, 66], r: 3, k: 's', n: 'Helluland?', b: 2 }, { c: [-61, 55.5], r: 2.3, k: 's', n: 'Markland?', b: 2 }, { c: [-60, 49.5], r: 3, k: 's', n: 'Vinland?', b: 2 }],
@@ -3503,7 +3504,7 @@ window.STORIES = [
    { t: 'As duas não concordam em tudo. Falam de várias viagens: de Leif, do seu irmão Thorvald e de um comerciante chamado Thorfinn Karlsefni, que teria ido com a mulher, Gudrid, e umas 60 pessoas, e até levado gado.', at: [-55.53, 51.6], s: 'r', img: { off: 1 } },
    { np: 1, t: 'Segundo as sagas, Gudrid teve um filho na nova terra, chamado Snorri. Se for verdade, foi a primeira criança de família europeia nascida na América.', at: [-55.53, 51.6], s: 'r' }
   ],
-  img: [{ f: 'img/vikings/flateyjarbok.jpg', fr: 'manuscrito', tl: 'Um livro de sagas', c: 'Uma página do _Flateyjarbók_, um grande livro copiado na Islândia entre 1387 e 1394. É o único manuscrito antigo que guarda a _Saga dos Groenlandeses_.', a: 'Jón Þórðarson e Magnús Þórhallsson, 1387–1394 · Instituto Árni Magnússon · CC BY 4.0, via Wikimedia Commons' }],
+  img: [{ f: 'img/vikings/flateyjarbok.jpg', fr: 'doc', tl: 'Um livro de sagas', c: 'Uma página do _Flateyjarbók_, um grande livro copiado na Islândia entre 1387 e 1394. É o único manuscrito antigo que guarda a _Saga dos Groenlandeses_.', a: 'Jón Þórðarson e Magnús Þórhallsson, 1387–1394 · Instituto Árni Magnússon · CC BY 4.0, via Wikimedia Commons' }],
   cam: [-40, 60, 3.6],
   lines: [{ k: 's', arrow: false, p: [[-21.9, 64.1], [-30, 64.5], [-37, 63], [-42.5, 61], [-45.52, 61.15], [-52, 63.5], [-60, 64], [-65, 63], [-62, 58], [-59, 55], [-56.5, 52.5], [-55.53, 51.6]] }],
   hl: [{ id: 'ISL', k: 's', out: 1 }],
@@ -3516,7 +3517,7 @@ window.STORIES = [
    { t: 'A _Saga dos Groenlandeses_ conta que os homens de Thorvald acharam nove pessoas dormindo sob barcos de couro e mataram oito. Depois, os nativos voltaram em muitos barcos e atacaram; Thorvald morreu com uma flecha.', at: [-57.5, 51.2], s: 'r' },
    { np: 1, t: 'Com Karlsefni, houve comércio: os nativos trocavam peles por pano vermelho. Mas também houve brigas e mortes. Segundo as sagas, foi por causa desses conflitos que os nórdicos desistiram de viver em Vinland.', at: [-55.53, 51.6], s: 'r', img: { i: 0 } }
   ],
-  img: [{ f: 'img/vikings/encontro.jpg', fr: 'escultura', tl: 'O encontro de dois mundos', c: '_O encontro de dois mundos_, escultura de bronze de Luben Boykov e Richard Brixel em L’Anse aux Meadows. Lembra o encontro entre os nórdicos e os povos que já viviam na América.', a: 'Foto de Gordon Leggett, 2022 · CC BY 4.0, via Wikimedia Commons' }],
+  img: [{ f: 'img/vikings/encontro.jpg', fr: 'foto', tl: 'O encontro de dois mundos', c: '_O encontro de dois mundos_, escultura de bronze de Luben Boykov e Richard Brixel em L’Anse aux Meadows. Lembra o encontro entre os nórdicos e os povos que já viviam na América.', a: 'Foto de Gordon Leggett, 2022 · CC BY 4.0, via Wikimedia Commons' }],
   cam: [-58, 52, 10],
   zones: [{ c: [-56, 49], r: 1.6, k: 's', n: 'Terra Nova' }, { c: [-61, 53.5], r: .0001, ol: 0, n: 'Labrador' }],
   marks: [{ p: [-55.53, 51.6], n: "L'Anse aux Meadows", k: 'town', at: 'r' }]
@@ -3600,7 +3601,7 @@ window.STORIES = [
    { t: 'Em 1519, Tenochtitlan talvez tivesse uns 200 mil habitantes, segundo estimativas incertas. Nenhuma cidade da Espanha chegava perto.', at: [-99.133, 19.434], s: 'r', img: { off: 1 } },
    { np: 1, t: 'Os mexicas, aliados a duas outras cidades, dominavam boa parte do México central. Os povos dominados pagavam tributos e entregavam prisioneiros, que eram sacrificados aos deuses nos templos. Muitos desses povos odiavam os mexicas.', cam: [-98.3, 19.2, 14], at: [-97.5, 19], s: 'r' }
   ],
-  img: [{ f: 'img/tenochtitlan/mendoza.jpg', fr: 'manuscrito', tl: 'A fundação da cidade', c: 'A fundação de Tenochtitlan no _Códice Mendoza_, um livro pintado por artistas indígenas por volta de 1541. No centro, a águia sobre o cacto, símbolo que hoje está na bandeira do México.', a: 'Códice Mendoza, c. 1541 · Biblioteca Bodleiana, Oxford · domínio público, via Wikimedia Commons' }],
+  img: [{ f: 'img/tenochtitlan/mendoza.jpg', fr: 'doc', tl: 'A fundação da cidade', c: 'A fundação de Tenochtitlan no _Códice Mendoza_, um livro pintado por artistas indígenas por volta de 1541. No centro, a águia sobre o cacto, símbolo que hoje está na bandeira do México.', a: 'Códice Mendoza, c. 1541 · Biblioteca Bodleiana, Oxford · domínio público, via Wikimedia Commons' }],
   cam: [-99.08, 19.43, 160],
   zones: [{ poly: [[-99.17, 19.48], [-99.1, 19.6], [-99.02, 19.62], [-98.95, 19.57], [-98.9, 19.5], [-98.95, 19.42], [-99.02, 19.36], [-99.08, 19.33], [-99.13, 19.36], [-99.18, 19.4]], k: 'w', n: 'Lago de Texcoco', lab: [-98.98, 19.48] }, { poly: [[-99.15, 19.3], [-99.05, 19.33], [-98.95, 19.3], [-98.85, 19.27], [-98.87, 19.22], [-98.98, 19.24], [-99.1, 19.25], [-99.16, 19.27]], k: 'w' }, { c: [-99.133, 19.434], r: .022, town: 1, n: '' }, { c: [-98.6, 19.0], r: 2.1, k: 'r', n: 'Domínio dos mexicas (aproximado)', b: 2 }],
   lines: [{ k: 'r', arrow: false, p: [[-99.133, 19.434], [-99.13, 19.36], [-99.1, 19.355]] }, { k: 'r', arrow: false, p: [[-99.133, 19.434], [-99.19, 19.455]] }, { k: 'r', arrow: false, p: [[-99.133, 19.434], [-99.12, 19.49]] }],
@@ -3613,7 +3614,7 @@ window.STORIES = [
    { t: 'No caminho, recebeu de presente dos maias uma jovem escravizada que falava a língua dos maias e a dos mexicas. Os espanhóis a chamavam de dona Marina; os mexicas, de Malintzin. Ela virou a intérprete de Cortés, e sem ela o resto não teria acontecido.', at: [-92.6, 18.5], s: 'r', img: { i: 1 } },
    { np: 1, t: 'Em abril, a expedição desembarcou perto da atual Veracruz e fundou uma vila. Para que ninguém pensasse em voltar, Cortés mandou encalhar os navios.', at: [-96.4, 19.6], s: 'r', img: { off: 1 } }
   ],
-  img: [{ f: 'img/tenochtitlan/cortes.jpg', fr: 'pintura', tl: 'Hernán Cortés', c: 'Retrato de Hernán Cortés pintado no século XVIII, copiando um retrato que o próprio Cortés tinha enviado a um escritor italiano.', a: 'Artista desconhecido, século XVIII · domínio público, via Wikimedia Commons' }, { f: 'img/tenochtitlan/malinche.jpg', fr: 'manuscrito', tl: 'Malintzin e Cortés', c: 'Cortés, sentado, e Malintzin, de pé ao lado dele, recebem presentes de um povo do caminho. Desenho do _Lienzo de Tlaxcala_, pintado pelos tlaxcaltecas no século XVI.', a: 'Lienzo de Tlaxcala, cópia de Diego Muñoz Camargo, c. 1585 · domínio público, via Wikimedia Commons' }],
+  img: [{ f: 'img/tenochtitlan/cortes.jpg', fr: 'quadro', tl: 'Hernán Cortés', c: 'Retrato de Hernán Cortés pintado no século XVIII, copiando um retrato que o próprio Cortés tinha enviado a um escritor italiano.', a: 'Artista desconhecido, século XVIII · domínio público, via Wikimedia Commons' }, { f: 'img/tenochtitlan/malinche.jpg', fr: 'doc', tl: 'Malintzin e Cortés', c: 'Cortés, sentado, e Malintzin, de pé ao lado dele, recebem presentes de um povo do caminho. Desenho do _Lienzo de Tlaxcala_, pintado pelos tlaxcaltecas no século XVI.', a: 'Lienzo de Tlaxcala, cópia de Diego Muñoz Camargo, c. 1585 · domínio público, via Wikimedia Commons' }],
   cam: [-89, 20.5, 5],
   lines: [{ k: 's', n: 'Cortés, 1519', v: 'nau', at: .4, p: [[-80, 22], [-84.9, 21.8], [-86.95, 20.43], [-89.5, 21.6], [-91.5, 19.4], [-92.6, 18.5], [-94.5, 18.3], [-96.4, 19.6]] }],
   marks: [{ p: [-80, 22], n: 'Cuba', k: 'city', at: 'b' }, { p: [-92.6, 18.5], n: 'Terra dos maias', k: 'city', at: 'b', b: 1 }, { p: [-96.4, 19.6], n: 'Veracruz', k: 'town', at: 'r', b: 2 }]
@@ -3625,7 +3626,7 @@ window.STORIES = [
    { t: 'No caminho ficava Tlaxcala, uma terra de povos que lutavam contra os mexicas havia décadas e nunca tinham sido vencidos por eles. Primeiro, os tlaxcaltecas atacaram os espanhóis; depois de várias batalhas, viraram os seus aliados mais importantes.', at: [-98.24, 19.32], s: 'r' },
    { np: 1, t: 'Em outubro, na cidade sagrada de Cholula, aliada dos mexicas, espanhóis e tlaxcaltecas mataram milhares de pessoas desarmadas. Cortés disse que tinha descoberto uma emboscada; não se sabe se ela existia.', at: [-98.3, 19.06], s: 'b', img: { i: 0 } }
   ],
-  img: [{ f: 'img/tenochtitlan/cholula.jpg', fr: 'manuscrito', tl: 'O massacre de Cholula', c: 'O massacre de Cholula no _Lienzo de Tlaxcala_. Malintzin aparece à direita; um cavaleiro espanhol ataca no centro.', a: 'Lienzo de Tlaxcala, século XVI · domínio público, via Wikimedia Commons' }],
+  img: [{ f: 'img/tenochtitlan/cholula.jpg', fr: 'doc', tl: 'O massacre de Cholula', c: 'O massacre de Cholula no _Lienzo de Tlaxcala_. Malintzin aparece à direita; um cavaleiro espanhol ataca no centro.', a: 'Lienzo de Tlaxcala, século XVI · domínio público, via Wikimedia Commons' }],
   cam: [-97.6, 19.35, 22],
   lines: [{ k: 's', n: 'Marcha de Cortés', v: 'tropa', at: .3, p: [[-96.4, 19.6], [-96.41, 19.44], [-96.9, 19.53], [-97.5, 19.4], [-98.24, 19.32], [-98.3, 19.06]] }],
   marks: [{ p: [-96.41, 19.44], n: 'Cempoala', k: 'city', at: 'b' }, { p: [-98.24, 19.32], n: 'Tlaxcala', k: 'city', at: 't', b: 1 }, { p: [-98.3, 19.06], n: 'Cholula', k: 'battle', at: 'l', b: 2 }]
@@ -3637,7 +3638,7 @@ window.STORIES = [
    { t: 'Moctezuma hospedou os espanhóis e os seus aliados num palácio e lhes deu comida e ouro. Ninguém sabe ao certo o que ele pretendia: os relatos foram escritos depois, pelos vencedores e pelos vencidos, e se contradizem.', cam: [-99.08, 19.43, 160], at: [-99.133, 19.434], s: 'r', img: { i: 0 } },
    { np: 1, t: 'Poucos dias depois, Cortés prendeu Moctezuma no próprio palácio e passou a governar por meio dele.', at: [-99.133, 19.434], s: 'r', img: { off: 1 } }
   ],
-  img: [{ f: 'img/tenochtitlan/presentes.jpg', fr: 'manuscrito', tl: 'Comida para os visitantes', c: 'Enviados mexicas levam tortilhas, aves e outros alimentos para Cortés, os seus soldados e os cavalos. Cena do _Lienzo de Tlaxcala_.', a: 'Lienzo de Tlaxcala, século XVI · domínio público, via Wikimedia Commons' }],
+  img: [{ f: 'img/tenochtitlan/presentes.jpg', fr: 'doc', tl: 'Comida para os visitantes', c: 'Enviados mexicas levam tortilhas, aves e outros alimentos para Cortés, os seus soldados e os cavalos. Cena do _Lienzo de Tlaxcala_.', a: 'Lienzo de Tlaxcala, século XVI · domínio público, via Wikimedia Commons' }],
   cam: [-98.85, 19.25, 40],
   zones: [{ poly: [[-99.17, 19.48], [-99.1, 19.6], [-99.02, 19.62], [-98.95, 19.57], [-98.9, 19.5], [-98.95, 19.42], [-99.02, 19.36], [-99.08, 19.33], [-99.13, 19.36], [-99.18, 19.4]], k: 'w', n: 'Lago de Texcoco', lab: [-98.98, 19.48] }, { poly: [[-99.15, 19.3], [-99.05, 19.33], [-98.95, 19.3], [-98.85, 19.27], [-98.87, 19.22], [-98.98, 19.24], [-99.1, 19.25], [-99.16, 19.27]], k: 'w' }, { c: [-99.133, 19.434], r: .022, town: 1, n: '' }],
   lines: [{ k: 's', v: 'tropa', at: .5, out: 1, p: [[-98.3, 19.06], [-98.63, 19.1], [-98.8, 19.22], [-98.95, 19.29], [-99.1, 19.355], [-99.13, 19.36], [-99.133, 19.415]] }],
@@ -3663,7 +3664,7 @@ window.STORIES = [
    { t: 'Os povos da América nunca tinham tido contato com ela e não tinham nenhuma defesa. Um relato mexica, recolhido anos depois, conta que os doentes ficavam deitados, cobertos de feridas, sem conseguir se mexer, e que muitos morreram de fome porque não havia quem cuidasse deles.', at: [-99.133, 19.434], s: 'r', img: { i: 0 } },
    { np: 1, t: 'Quem mais sofreu foram as pessoas comuns, que não tinham decidido nada. Uma parte enorme da população de Tenochtitlan morreu, entre ela o novo governante, Cuitláhuac, irmão de Moctezuma. Quem assumiu foi o seu primo Cuauhtémoc, ainda jovem.', at: [-99.133, 19.434], s: 'r' }
   ],
-  img: [{ f: 'img/tenochtitlan/variola.jpg', fr: 'manuscrito', tl: 'A varíola', c: 'Doentes de varíola no _Códice Florentino_, livro feito por volta de 1577 com relatos mexicas reunidos pelo frade Bernardino de Sahagún.', a: 'Códice Florentino, c. 1577 · Biblioteca Medicea Laurenziana, Florença · domínio público, via Wikimedia Commons' }],
+  img: [{ f: 'img/tenochtitlan/variola.jpg', fr: 'doc', tl: 'A varíola', c: 'Doentes de varíola no _Códice Florentino_, livro feito por volta de 1577 com relatos mexicas reunidos pelo frade Bernardino de Sahagún.', a: 'Códice Florentino, c. 1577 · Biblioteca Medicea Laurenziana, Florença · domínio público, via Wikimedia Commons' }],
   cam: [-98.7, 19.35, 30],
   zones: [{ poly: [[-99.17, 19.48], [-99.1, 19.6], [-99.02, 19.62], [-98.95, 19.57], [-98.9, 19.5], [-98.95, 19.42], [-99.02, 19.36], [-99.08, 19.33], [-99.13, 19.36], [-99.18, 19.4]], k: 'w' }, { poly: [[-99.15, 19.3], [-99.05, 19.33], [-98.95, 19.3], [-98.85, 19.27], [-98.87, 19.22], [-98.98, 19.24], [-99.1, 19.25], [-99.16, 19.27]], k: 'w' }, { c: [-99.0, 19.42], r: .35, k: 's', n: 'A epidemia', b: 1 }],
   marks: [{ p: [-98.24, 19.32], n: 'Tlaxcala', k: 'city', at: 'r' }, { p: [-99.133, 19.434], n: 'Tenochtitlan', k: 'cap', at: 'l', b: 1 }]
@@ -3675,7 +3676,7 @@ window.STORIES = [
    { t: 'Em maio de 1521, começou o cerco. Os bergantins dominaram o lago, e os exércitos atacaram pelas três estradas. Do lado de Cortés lutavam talvez dezenas de milhares de guerreiros indígenas, de Tlaxcala, de Texcoco e de outras cidades: eram a maior parte do exército.', cam: [-99.08, 19.43, 160], at: [-99.04, 19.46], s: 'r', img: { i: 0 } },
    { np: 1, t: 'Os sitiantes cortaram o aqueduto que trazia água doce do morro de Chapultepec. Dentro da cidade, faltavam comida e água potável, e a doença continuava.', at: [-99.19, 19.42], s: 'r', img: { off: 1 } }
   ],
-  img: [{ f: 'img/tenochtitlan/conquista.jpg', fr: 'pintura', tl: 'O cerco da cidade', c: 'O ataque a Tenochtitlan, com bergantins no lago e soldados nas estradas, num quadro pintado no México na segunda metade do século XVII.', a: 'Artista desconhecido, século XVII · Biblioteca do Congresso dos EUA (coleção Kislak) · domínio público, via Wikimedia Commons' }],
+  img: [{ f: 'img/tenochtitlan/conquista.jpg', fr: 'quadro', tl: 'O cerco da cidade', c: 'O ataque a Tenochtitlan, com bergantins no lago e soldados nas estradas, num quadro pintado no México na segunda metade do século XVII.', a: 'Artista desconhecido, século XVII · Biblioteca do Congresso dos EUA (coleção Kislak) · domínio público, via Wikimedia Commons' }],
   cam: [-98.75, 19.42, 32],
   zones: [{ poly: [[-99.17, 19.48], [-99.1, 19.6], [-99.02, 19.62], [-98.95, 19.57], [-98.9, 19.5], [-98.95, 19.42], [-99.02, 19.36], [-99.08, 19.33], [-99.13, 19.36], [-99.18, 19.4]], k: 'w', n: 'Lago de Texcoco', lab: [-98.98, 19.56] }, { poly: [[-99.15, 19.3], [-99.05, 19.33], [-98.95, 19.3], [-98.85, 19.27], [-98.87, 19.22], [-98.98, 19.24], [-99.1, 19.25], [-99.16, 19.27]], k: 'w' }, { c: [-99.133, 19.434], r: .022, town: 1, n: '' }],
   lines: [{ k: 's', n: 'Bergantins em pedaços', v: 'pe', at: .25, out: 1, p: [[-98.24, 19.32], [-98.45, 19.45], [-98.7, 19.5], [-98.88, 19.51]] }, { k: 's', n: 'Bergantins', v: 'nau', at: .5, b: 1, p: [[-98.9, 19.5], [-98.98, 19.47], [-99.06, 19.45], [-99.12, 19.437]] }, { k: 's', v: 'tropa', b: 1, p: [[-99.19, 19.455], [-99.145, 19.438]] }, { k: 's', v: 'tropa', b: 1, p: [[-99.1, 19.355], [-99.13, 19.36], [-99.133, 19.42]] }],
@@ -3704,7 +3705,7 @@ window.STORIES = [
    { np: 1, t: 'Os espanhóis não estavam sozinhos: a maior parte do exército era de povos indígenas que odiavam o domínio dos mexicas, como os tlaxcaltecas. Sem Malintzin, nem conseguiriam conversar com eles.', at: [-98.24, 19.32], cam: [-98.75, 19.4, 28], s: 'r', img: { off: 1 } },
    { t: 'A varíola matou uma parte enorme da cidade, e até o seu governante. E os bergantins e o cerco cortaram a comida e a água. As armas de aço, os cavalos e os canhões ajudaram, mas não teriam bastado.', at: [-99.133, 19.434], s: 'r' }
   ],
-  img: [{ f: 'img/tenochtitlan/templo3.jpg', fr: 'foto', tl: 'O Templo Maior e a catedral', c: 'As ruínas do Templo Maior, com a catedral da Cidade do México ao fundo, em 2007.', a: 'Simon Burchell, 2007 · CC BY-SA 4.0, via Wikimedia Commons' }, { f: 'img/tenochtitlan/biombo.jpg', fr: 'pintura', tl: 'A cidade nova', c: 'A Cidade do México no século XVII, ainda cortada por canais, num biombo (painel dobrável) pintado na época.', a: 'Artista desconhecido, século XVII · coleção particular · foto CC BY-SA 4.0, via Wikimedia Commons' }],
+  img: [{ f: 'img/tenochtitlan/templo3.jpg', fr: 'foto', tl: 'O Templo Maior e a catedral', c: 'As ruínas do Templo Maior, com a catedral da Cidade do México ao fundo, em 2007.', a: 'Simon Burchell, 2007 · CC BY-SA 4.0, via Wikimedia Commons' }, { f: 'img/tenochtitlan/biombo.jpg', fr: 'quadro', tl: 'A cidade nova', c: 'A Cidade do México no século XVII, ainda cortada por canais, num biombo (painel dobrável) pintado na época.', a: 'Artista desconhecido, século XVII · coleção particular · foto CC BY-SA 4.0, via Wikimedia Commons' }],
   quiz: [
    { q: 'Por que tantos povos indígenas lutaram ao lado dos espanhóis?', o: ['Porque os espanhóis os pagavam em ouro', 'Porque eram dominados pelos mexicas, ou eram seus inimigos, e queriam se livrar deles', 'Porque já eram cristãos'], a: 1, e: 'Os povos dominados pagavam tributos e entregavam prisioneiros para os sacrifícios. Tlaxcala lutava contra os mexicas havia décadas.' },
    { q: 'Por que a varíola foi tão mortal em Tenochtitlan?', o: ['Porque os povos da América nunca tinham tido contato com ela e não tinham defesa', 'Porque os espanhóis a espalharam de propósito com flechas', 'Porque a cidade era suja'], a: 0, e: 'A doença veio da Europa. Sem defesas no corpo, uma parte enorme da população morreu, até o governante Cuitláhuac.' },
@@ -3770,7 +3771,7 @@ window.STORIES = [
    { t: 'Ela tinha 146 metros de altura, como um prédio de quase 50 andares, e é feita de uns 2,3 milhões de blocos de pedra, que pesam em média mais de duas toneladas cada. A base é quase um quadrado perfeito.', at: [31.134, 29.979], s: 'r' },
    { np: 1, t: 'Curiosamente, a única estátua inteira conhecida de Quéops é uma figurinha de marfim com menos de 8 centímetros. O filho dele, Quéfren, e o neto, Miquerinos, construíram as outras duas grandes pirâmides de Gizé e a Esfinge.', at: [31.134, 29.979], s: 'r', img: { i: 0 } }
   ],
-  img: [{ f: 'img/piramides/queops.jpg', fr: 'escultura', tl: 'O pequeno Quéops', c: 'Estatueta de marfim de Quéops, com 7,5 centímetros, achada em Abidos, no sul do Egito. Está no Museu Egípcio do Cairo.', a: 'Olaf Tausch, 2019 · CC BY 3.0, via Wikimedia Commons' }],
+  img: [{ f: 'img/piramides/queops.jpg', fr: 'foto', tl: 'O pequeno Quéops', c: 'Estatueta de marfim de Quéops, com 7,5 centímetros, achada em Abidos, no sul do Egito. Está no Museu Egípcio do Cairo.', a: 'Olaf Tausch, 2019 · CC BY 3.0, via Wikimedia Commons' }],
   cam: [31.2, 29.97, 700],
   marks: [{ p: [31.134, 29.979], n: 'Grande Pirâmide', k: 'town', at: 'r' }]
  },
@@ -3781,7 +3782,7 @@ window.STORIES = [
    { t: 'Séculos mais tarde, livros e filmes espalharam a imagem de multidões de escravos chicoteados. Alguns imaginaram até que os construtores eram os hebreus da Bíblia, que não menciona as pirâmides.', at: [31.134, 29.979], s: 'r', img: { i: 0 } },
    { np: 1, t: 'Em 1990, um cavalo de turista tropeçou num muro de tijolos ao sul das pirâmides. Era um cemitério dos trabalhadores, com centenas de túmulos, enterrados com pão e cerveja para a outra vida, perto do túmulo do rei. Escravos dificilmente teriam essa honra.', cam: [31.2, 29.97, 700], at: [31.137, 29.97], s: 'r', img: { off: 1 } }
   ],
-  img: [{ f: 'img/piramides/roberts.jpg', fr: 'pintura', tl: 'O olhar dos viajantes', c: 'A Esfinge e as pirâmides, desenhadas pelo pintor escocês David Roberts em 1839, quando a Esfinge ainda estava meio enterrada na areia.', a: 'David Roberts, 1839 · domínio público, via Wikimedia Commons' }],
+  img: [{ f: 'img/piramides/roberts.jpg', fr: 'quadro', tl: 'O olhar dos viajantes', c: 'A Esfinge e as pirâmides, desenhadas pelo pintor escocês David Roberts em 1839, quando a Esfinge ainda estava meio enterrada na areia.', a: 'David Roberts, 1839 · domínio público, via Wikimedia Commons' }],
   cam: [27, 33, 4],
   marks: [{ p: [23.7, 37.98], n: 'Grécia de Heródoto', k: 'city', at: 'r', out: 2 }, { p: [31.134, 29.979], n: 'Gizé', k: 'town', at: 'r', out: 2 }, { p: [31.137, 29.97], n: 'Cemitério dos trabalhadores', k: 'church', at: 'r', b: 2 }]
  },
@@ -3816,7 +3817,7 @@ window.STORIES = [
    { t: 'Em terra, as pedras eram arrastadas em trenós de madeira. Uma pintura de um túmulo egípcio mostra um homem jogando água na areia na frente de um trenó com uma estátua enorme. Em 2014, físicos mostraram que a areia molhada reduz o esforço à metade.', cam: [31.2, 29.97, 700], at: [31.134, 29.979], s: 'r', img: { i: 0 } },
    { np: 1, t: 'Como os blocos subiam até o alto, ninguém sabe ao certo. A explicação mais aceita são rampas de terra e entulho, mas há várias hipóteses sobre o formato delas.', at: [31.134, 29.979], s: 'r', img: { off: 1 } }
   ],
-  img: [{ f: 'img/piramides/treno.jpg', fr: 'desenho', tl: 'Uma estátua num trenó', c: 'Cópia de uma pintura do túmulo de Djehutihotep, feita uns 600 anos depois de Quéops: dezenas de homens puxam uma estátua gigante num trenó, e um homem na frente joga água na areia.', a: 'Desenho de Percy E. Newberry, 1895 · domínio público, via Wikimedia Commons' }],
+  img: [{ f: 'img/piramides/treno.jpg', fr: 'doc', tl: 'Uma estátua num trenó', c: 'Cópia de uma pintura do túmulo de Djehutihotep, feita uns 600 anos depois de Quéops: dezenas de homens puxam uma estátua gigante num trenó, e um homem na frente joga água na areia.', a: 'Desenho de Percy E. Newberry, 1895 · domínio público, via Wikimedia Commons' }],
   cam: [31.8, 27, 5.5],
   lines: [{ k: 's', n: 'Granito de Assuã', v: 'canoa', at: .45, out: 1, p: [[32.9, 24.09], [32.6, 25.7], [32.7, 26.0], [31.9, 26.4], [31.2, 27.2], [30.8, 28.1], [31.1, 29.0], [31.2, 29.7], [31.134, 29.979]] }],
   marks: [{ p: [32.9, 24.09], n: 'Assuã', k: 'city', at: 'r', out: 1 }, { p: [31.134, 29.979], n: 'Gizé', k: 'town', at: 'r' }]
@@ -4027,7 +4028,7 @@ window.STORIES = [
    { t: 'Toda essa riqueza vinha do trabalho de pessoas escravizadas nos engenhos de açúcar e nas fazendas de café. Em 1789, eram cerca de 500 mil escravizados, para uns 30 mil brancos e uns 28 mil negros e mulatos livres.', at: [-72.27, 19.68], s: 'r', img: { i: 0 } },
    { np: 1, t: 'Os brancos ricos tinham terras e escravos; os brancos pobres, pouco. Os negros e mulatos livres, mesmo os ricos, não tinham os mesmos direitos dos brancos. E os escravizados não tinham direito nenhum.', at: [-72.2, 19.76], s: 'r', img: { off: 1 } }
   ],
-  img: [{ f: 'img/haiti/engenho.jpg', fr: 'gravura', tl: 'Um engenho no Caribe', c: 'Pessoas escravizadas trabalham num engenho de açúcar movido a vento na ilha britânica de Antígua, no Caribe, em 1823. Os engenhos de Saint-Domingue funcionavam de modo parecido.', a: 'William Clark, 1823 · domínio público (CC0), via Wikimedia Commons (Biblioteca Britânica)' }],
+  img: [{ f: 'img/haiti/engenho.jpg', fr: 'doc', tl: 'Um engenho no Caribe', c: 'Pessoas escravizadas trabalham num engenho de açúcar movido a vento na ilha britânica de Antígua, no Caribe, em 1823. Os engenhos de Saint-Domingue funcionavam de modo parecido.', a: 'William Clark, 1823 · domínio público (CC0), via Wikimedia Commons (Biblioteca Britânica)' }],
   cam: [-72.6, 19, 26],
   hl: [{ id: 'HTI', k: 's' }],
   zones: [{ c: [-72.27, 19.62], r: .12, k: 's', n: '' }, { c: [-72.3, 19.35], r: .0001, ol: 0, n: 'Planície do Norte: engenhos' }],
@@ -4040,7 +4041,7 @@ window.STORIES = [
    { t: 'Para repor os mortos, navios traziam cada vez mais gente da África. No fim da década de 1780, chegavam dezenas de milhares de africanos por ano. Por isso, em 1791, a maioria dos escravizados da colônia tinha nascido na África.', at: [5, 2], s: 'r', img: { i: 0 } },
    { np: 1, t: 'Muitos fugiam para as montanhas, onde formavam grupos livres, os marrons. E falavam uma língua nova, nascida da mistura do francês com línguas africanas: o crioulo haitiano, hoje a língua do país.', cam: [-72.6, 19, 26], at: [-72.6, 19.2], s: 'r', img: { off: 1 } }
   ],
-  img: [{ f: 'img/haiti/navio.jpg', fr: 'gravura', tl: 'Um navio negreiro', c: 'Desenho do navio negreiro britânico Brookes, publicado em 1787 por quem lutava contra a escravidão, para mostrar como os africanos eram amontoados na travessia.', a: 'James Phillips, Londres, 1787 · domínio público, via Wikimedia Commons (Biblioteca Britânica)' }],
+  img: [{ f: 'img/haiti/navio.jpg', fr: 'doc', tl: 'Um navio negreiro', c: 'Desenho do navio negreiro britânico Brookes, publicado em 1787 por quem lutava contra a escravidão, para mostrar como os africanos eram amontoados na travessia.', a: 'James Phillips, Londres, 1787 · domínio público, via Wikimedia Commons (Biblioteca Britânica)' }],
   cam: [-30, 8, 1.6],
   lines: [{ k: 's', n: 'Tráfico de escravizados', v: 'nau', at: .5, b: 1, out: 2, p: [[2.1, 6.3], [-10, 5], [-30, 8], [-50, 13], [-65, 17], [-72.2, 19.76]] }, { k: 's', v: 'nau', b: 1, out: 2, p: [[12.3, -6], [0, -4], [-25, 2], [-50, 12], [-72.2, 19.6]] }],
   zones: [{ c: [-72.4, 18.85], r: .0001, ol: 0, n: 'montanhas: refúgio dos marrons', b: 2 }],
@@ -4053,7 +4054,7 @@ window.STORIES = [
    { t: 'Na noite de 22 de agosto de 1791, milhares de escravizados da Planície do Norte se levantaram ao mesmo tempo. Dias antes, segundo relatos tardios, houve uma reunião religiosa secreta num lugar chamado Bois Caïman. Os detalhes são incertos.', cam: [-72.3, 19.6, 90], at: [-72.27, 19.68], s: 'r', img: { i: 0 } },
    { np: 1, t: 'Os revoltosos incendiaram centenas de engenhos e mataram senhores e capatazes. Os brancos responderam com massacres. Em poucas semanas, a planície mais rica do mundo estava em chamas.', at: [-72.27, 19.68], s: 'r', img: { off: 1 } }
   ],
-  img: [{ f: 'img/haiti/revolta.jpg', fr: 'gravura', tl: 'A planície em chamas', c: 'O incêndio da Planície do Norte, numa gravura francesa de 1833. O título original fala só no massacre de brancos pelos negros: mostra o ponto de vista dos colonos.', a: 'Aaron Martinet e Alphonse-Charles Masson, 1833 · domínio público, via Wikimedia Commons' }],
+  img: [{ f: 'img/haiti/revolta.jpg', fr: 'doc', tl: 'A planície em chamas', c: 'O incêndio da Planície do Norte, numa gravura francesa de 1833. O título original fala só no massacre de brancos pelos negros: mostra o ponto de vista dos colonos.', a: 'Aaron Martinet e Alphonse-Charles Masson, 1833 · domínio público, via Wikimedia Commons' }],
   cam: [-72.6, 19, 26],
   zones: [{ c: [-72.27, 19.65], r: .1, town: 2, n: '', b: 1 }, { c: [-72.5, 19.55], r: .0001, ol: 0, n: 'Planície do Norte', b: 1 }],
   marks: [{ p: [-72.2, 19.76], n: 'Cap-Français', k: 'city', at: 'r' }, { p: [-72.25, 19.7], n: 'Bois Caïman (local incerto)', k: 'star', at: 'l', b: 1 }]
@@ -4065,7 +4066,7 @@ window.STORIES = [
    { t: 'A França, em guerra com a Espanha e com a Grã-Bretanha, precisava dos ex-escravizados para defender a colônia. Em 1793, os enviados franceses aboliram a escravidão em Saint-Domingue, e em 1794 a França a aboliu em todas as suas colônias.', cam: [-30, 30, 1.6], at: [2.35, 48.86], s: 'l', img: { off: 1 } },
    { np: 1, t: 'Toussaint, que tinha lutado do lado espanhol, passou para o lado francês. Nos anos seguintes, derrotou os espanhóis e expulsou os britânicos, que tinham invadido a ilha e perderam milhares de soldados para a febre amarela.', cam: [-72.6, 19, 26], at: [-72.34, 18.54], s: 'r' }
   ],
-  img: [{ f: 'img/haiti/toussaint.jpg', fr: 'gravura', tl: 'Toussaint Louverture', c: 'Toussaint Louverture numa gravura alemã de 1806, feita para uma história do Haiti. Não se conhece nenhum retrato dele feito ao vivo.', a: 'Gravura de 1806 · digitalização de Regge & Meineck, CC BY-SA 4.0, via Wikimedia Commons' }],
+  img: [{ f: 'img/haiti/toussaint.jpg', fr: 'doc', tl: 'Toussaint Louverture', c: 'Toussaint Louverture numa gravura alemã de 1806, feita para uma história do Haiti. Não se conhece nenhum retrato dele feito ao vivo.', a: 'Gravura de 1806 · digitalização de Regge & Meineck, CC BY-SA 4.0, via Wikimedia Commons' }],
   cam: [-72.6, 19, 26],
   hl: [{ id: 'HTI', k: 'r' }, { id: 'FRA', k: 's', b: 1, out: 2 }],
   marks: [{ p: [-72.2, 19.76], n: 'Cap-Français', k: 'city', at: 'r' }, { p: [2.35, 48.86], n: 'Paris', k: 'cap', at: 'r', b: 1, out: 2 }, { p: [-72.34, 18.54], n: 'Port-au-Prince', k: 'city', at: 'r', b: 2 }, { p: [-77.3, 18.1], n: 'Jamaica (britânica)', k: 'city', at: 'b', b: 2 }]
@@ -4077,7 +4078,7 @@ window.STORIES = [
    { t: 'Para salvar a economia, ele obrigou os ex-escravizados a continuar trabalhando nas fazendas, agora em troca de parte da colheita. Eram livres, mas não podiam sair de onde estavam. Muitos se revoltaram contra isso.', at: [-72.3, 19.4], s: 'r', img: { off: 1 } },
    { np: 1, t: 'Do outro lado do oceano, porém, o novo governante da França, Napoleão Bonaparte, não aceitava perder o controle da colônia mais rica do mundo.', cam: [-30, 30, 1.6], at: [2.35, 48.86], s: 'l' }
   ],
-  img: [{ f: 'img/haiti/toussaint2.jpg', fr: 'gravura', tl: 'O general Toussaint', c: 'Retrato de Toussaint Louverture com uniforme de general, gravura feita entre 1802 e 1810.', a: 'Anônimo, c. 1802–1810 · domínio público (CC0), via Wikimedia Commons (Rijksmuseum)' }],
+  img: [{ f: 'img/haiti/toussaint2.jpg', fr: 'doc', tl: 'O general Toussaint', c: 'Retrato de Toussaint Louverture com uniforme de general, gravura feita entre 1802 e 1810.', a: 'Anônimo, c. 1802–1810 · domínio público (CC0), via Wikimedia Commons (Rijksmuseum)' }],
   cam: [-71, 19, 20],
   hl: [{ id: 'HTI', k: 'r' }, { id: 'DOM', k: 'r' }],
   marks: [{ p: [-69.9, 18.48], n: 'Santo Domingo', k: 'city', at: 'r' }, { p: [2.35, 48.86], n: 'Paris: Napoleão', k: 'cap', at: 'r', b: 2 }]
@@ -4089,7 +4090,7 @@ window.STORIES = [
    { t: 'Houve batalhas duríssimas, como a do forte de Crête-à-Pierrot, onde poucos defensores resistiram durante semanas a milhares de franceses. Em maio, Toussaint aceitou um acordo de paz.', cam: [-72.6, 19, 26], at: [-72.48, 19.13], s: 'r', img: { i: 0 } },
    { np: 1, t: 'Em junho, ele foi chamado para uma reunião, preso à traição e mandado para a França. Morreu em abril de 1803 numa cela gelada do forte de Joux, nas montanhas perto da Suíça.', cam: [-30, 30, 1.6], at: [6.39, 46.87], s: 'l', img: { i: 1 } }
   ],
-  img: [{ f: 'img/haiti/crete.jpg', fr: 'gravura', tl: 'Crête-à-Pierrot', c: 'Combate no forte de Crête-à-Pierrot, em março de 1802, numa gravura francesa de 1839.', a: 'Auguste Raffet e Ernest Hébert, 1839 · domínio público, via Wikimedia Commons' }, { f: 'img/haiti/joux.jpg', fr: 'foto', tl: 'A cela de Toussaint', c: 'Busto de Toussaint Louverture na cela onde ele morreu, no forte de Joux, na França, em 2011.', a: 'Christophe Finot, 2011 · CC BY-SA 3.0, via Wikimedia Commons' }],
+  img: [{ f: 'img/haiti/crete.jpg', fr: 'doc', tl: 'Crête-à-Pierrot', c: 'Combate no forte de Crête-à-Pierrot, em março de 1802, numa gravura francesa de 1839.', a: 'Auguste Raffet e Ernest Hébert, 1839 · domínio público, via Wikimedia Commons' }, { f: 'img/haiti/joux.jpg', fr: 'foto', tl: 'A cela de Toussaint', c: 'Busto de Toussaint Louverture na cela onde ele morreu, no forte de Joux, na França, em 2011.', a: 'Christophe Finot, 2011 · CC BY-SA 3.0, via Wikimedia Commons' }],
   cam: [-50, 30, 1.8],
   lines: [{ k: 's', n: 'Frota de Leclerc', v: 'nau', at: .4, out: 1, p: [[-4.5, 48.4], [-20, 40], [-45, 28], [-65, 21], [-72.2, 19.76]] }, { k: 'd', n: 'Toussaint, preso', v: 'nau', at: .5, b: 2, p: [[-72.6, 19.4], [-60, 30], [-30, 42], [-4.5, 48.4], [6.39, 46.87]] }],
   marks: [{ p: [-72.2, 19.76], n: 'Cap-Français', k: 'city', at: 'r', out: 1 }, { p: [-72.48, 19.13], n: 'Crête-à-Pierrot', k: 'battle', at: 'r', b: 1, out: 2 }, { p: [6.39, 46.87], n: 'Forte de Joux', k: 'church', at: 'r', b: 2 }]
@@ -4101,7 +4102,7 @@ window.STORIES = [
    { t: 'Os soldados franceses, recém-chegados da Europa, morriam aos milhares de febre amarela, uma doença transmitida por mosquitos. O próprio Leclerc morreu dela em novembro de 1802.', cam: [-72.6, 19, 26], at: [-72.2, 19.76], s: 'r', img: { off: 1 } },
    { np: 1, t: 'O general que o substituiu, Rochambeau, travou uma guerra de terror: afogamentos em massa, execuções e cães de caça trazidos de Cuba para atacar prisioneiros. Os dois lados cometeram atrocidades, e quem mais sofreu foi a gente comum da colônia.', cam: [-75.5, 20, 12], at: [-72.2, 19.76], s: 'r', img: { i: 0 } }
   ],
-  img: [{ f: 'img/haiti/caes.jpg', fr: 'gravura', tl: 'Cães de guerra', c: 'Gravura de um livro britânico de 1805 sobre a guerra, mostrando o treino dos cães de caça usados pelas tropas francesas contra os revoltosos.', a: 'Marcus Rainsford, 1805 · domínio público, via Wikimedia Commons' }],
+  img: [{ f: 'img/haiti/caes.jpg', fr: 'doc', tl: 'Cães de guerra', c: 'Gravura de um livro britânico de 1805 sobre a guerra, mostrando o treino dos cães de caça usados pelas tropas francesas contra os revoltosos.', a: 'Marcus Rainsford, 1805 · domínio público, via Wikimedia Commons' }],
   cam: [-66, 18, 9],
   marks: [{ p: [-61.55, 16.25], n: 'Guadalupe', k: 'city', at: 'r', out: 1 }, { p: [-72.2, 19.76], n: 'Cap-Français', k: 'city', at: 'r', b: 1 }, { p: [-79.5, 21.8], n: 'Cuba (espanhola)', k: 'city', at: 'l', b: 2 }]
  },
@@ -4112,7 +4113,7 @@ window.STORIES = [
    { t: 'Em 1.º de janeiro de 1804, na cidade de Gonaïves, Dessalines proclamou a independência. O país recebeu o nome de Haiti, como os povos indígenas taínos chamavam a ilha antes da chegada dos europeus.', cam: [-72.6, 19, 26], at: [-72.69, 19.45], s: 'r', img: { i: 0 } },
    { np: 1, t: 'Nos meses seguintes, Dessalines mandou matar a maioria dos franceses que tinham ficado no país, alguns milhares de pessoas, entre elas mulheres e crianças. Foi uma vingança terrível, e os inimigos do Haiti a usaram durante muito tempo contra ele.', at: [-72.34, 18.54], s: 'r' }
   ],
-  img: [{ f: 'img/haiti/ato.jpg', fr: 'documento', tl: '“Liberdade ou morte”', c: 'Primeira página do Ato de Independência do Haiti, impresso em 1804. No alto, o lema “Liberdade ou morte” e “Exército indígena”, como se chamava o exército de Dessalines.', a: 'Impresso em Port-au-Prince, 1804 · domínio público, via Wikimedia Commons' }],
+  img: [{ f: 'img/haiti/ato.jpg', fr: 'doc', tl: '“Liberdade ou morte”', c: 'Primeira página do Ato de Independência do Haiti, impresso em 1804. No alto, o lema “Liberdade ou morte” e “Exército indígena”, como se chamava o exército de Dessalines.', a: 'Impresso em Port-au-Prince, 1804 · domínio público, via Wikimedia Commons' }],
   cam: [-72.4, 19.5, 60],
   hl: [{ id: 'HTI', k: 'r' }],
   marks: [{ p: [-72.21, 19.73], n: 'Vertières', k: 'battle', at: 'r' }, { p: [-72.69, 19.45], n: 'Gonaïves', k: 'star', at: 'l', b: 1 }, { p: [-72.34, 18.54], n: 'Port-au-Prince', k: 'city', at: 'r', b: 2 }]
@@ -4171,7 +4172,7 @@ window.STORIES = [
    { t: 'Era leve, macia, brilhante e cara. Vestia os ricos, servia de presente para reis estrangeiros e, na China, chegou a ser usada como dinheiro, para pagar impostos e soldados.', at: [108.94, 34.34], s: 'r', img: { off: 1 } },
    { np: 1, t: 'O segredo saiu da China aos poucos. Segundo o historiador bizantino Procópio, no século 6 dois monges levaram ovos de bicho-da-seda escondidos até Constantinopla.', cam: [68, 38, 2.4], at: [28.98, 41.01], s: 'r' }
   ],
-  img: [{ f: 'img/seda/bichos.jpg', fr: 'pintura', tl: 'Criando bichos-da-seda', c: 'Mulheres põem bichos-da-seda em bandejas com folhas de amoreira, num rolo chinês do século 13 que mostra cada etapa da fabricação da seda.', a: 'Atribuído a Liang Kai, século 13 · domínio público, via Wikimedia Commons' }],
+  img: [{ f: 'img/seda/bichos.jpg', fr: 'quadro', tl: 'Criando bichos-da-seda', c: 'Mulheres põem bichos-da-seda em bandejas com folhas de amoreira, num rolo chinês do século 13 que mostra cada etapa da fabricação da seda.', a: 'Atribuído a Liang Kai, século 13 · domínio público, via Wikimedia Commons' }],
   cam: [108, 33, 6],
   marks: [{ p: [108.94, 34.34], n: 'Chang’an', k: 'cap', at: 'r' }, { p: [28.98, 41.01], n: 'Constantinopla', k: 'city', at: 'l', b: 2 }]
  },
@@ -4182,7 +4183,7 @@ window.STORIES = [
    { t: 'Zhang Qian foi capturado pelos xiongnu e ficou preso uns dez anos. Fugiu, continuou a viagem e só voltou por volta de 125 a.C. Não conseguiu aliados, mas contou sobre reinos ricos e cavalos fortes no vale de Fergana.', at: [71.8, 40.4], s: 'l', img: { off: 1 } },
    { np: 1, t: 'A partir daí, a China passou a mandar soldados, enviados e caravanas para o oeste, e as trocas pelo caminho cresceram.', at: [94.66, 40.14], s: 'r' }
   ],
-  img: [{ f: 'img/seda/zhang.jpg', fr: 'pintura', tl: 'A partida de Zhang Qian', c: 'Zhang Qian se despede do imperador Wu antes da viagem, numa pintura feita uns 900 anos depois na parede de uma gruta de Mogao, perto de Dunhuang.', a: 'Gruta 323 de Mogao, dinastia Tang, c. século 8 · domínio público, via Wikimedia Commons' }],
+  img: [{ f: 'img/seda/zhang.jpg', fr: 'quadro', tl: 'A partida de Zhang Qian', c: 'Zhang Qian se despede do imperador Wu antes da viagem, numa pintura feita uns 900 anos depois na parede de uma gruta de Mogao, perto de Dunhuang.', a: 'Gruta 323 de Mogao, dinastia Tang, c. século 8 · domínio público, via Wikimedia Commons' }],
   cam: [92, 38, 3.6],
   lines: [{ k: 'd', n: 'Viagem de Zhang Qian', v: 'pe', at: .5, p: [[108.94, 34.34], [103.8, 36.06], [94.66, 40.14], [89.19, 42.95], [82.9, 41.7], [75.99, 39.47], [71.8, 40.4]] }],
   marks: [{ p: [108.94, 34.34], n: 'Chang’an', k: 'cap', at: 'r' }, { p: [71.8, 40.4], n: 'Fergana', k: 'city', at: 'l', b: 1 }]
@@ -4204,7 +4205,7 @@ window.STORIES = [
    { t: 'Os camelos de duas corcovas aguentavam o frio, o calor e dias sem beber. Para o oeste iam seda e, mais tarde, porcelana e papel; para o leste, cavalos, vidro, prata, lã e especiarias da Índia.', at: [94.66, 40.14], s: 'r', img: { i: 0 } },
    { np: 1, t: 'Quase ninguém fazia a viagem inteira: as mercadorias trocavam de dono várias vezes, de cidade em cidade. Nas paradas, os viajantes dormiam em caravançarais, grandes pousadas com um pátio onde cabiam pessoas, animais e cargas.', at: [75.99, 39.47], s: 'l', img: { i: 1 } }
   ],
-  img: [{ f: 'img/seda/camelo.jpg', fr: 'escultura', tl: 'Um camelo de cerâmica', c: 'Camelo de duas corcovas com o seu condutor, em cerâmica colorida, feito na China por volta do ano 723 e achado em Xi’an, a antiga Chang’an.', a: 'Museu Nacional da China · foto de Gary Todd, 2011 · CC0, via Wikimedia Commons' }, { f: 'img/seda/caravancarai.jpg', fr: 'foto', tl: 'Um caravançarai', c: 'O pátio de um caravançarai em Kerman, no Irã, construído séculos depois do auge da rota, mas com o mesmo formato das pousadas mais antigas. Foto de 2016.', a: 'Bernard Gagnon, 2016 · CC BY-SA 4.0, via Wikimedia Commons' }],
+  img: [{ f: 'img/seda/camelo.jpg', fr: 'foto', tl: 'Um camelo de cerâmica', c: 'Camelo de duas corcovas com o seu condutor, em cerâmica colorida, feito na China por volta do ano 723 e achado em Xi’an, a antiga Chang’an.', a: 'Museu Nacional da China · foto de Gary Todd, 2011 · CC0, via Wikimedia Commons' }, { f: 'img/seda/caravancarai.jpg', fr: 'foto', tl: 'Um caravançarai', c: 'O pátio de um caravançarai em Kerman, no Irã, construído séculos depois do auge da rota, mas com o mesmo formato das pousadas mais antigas. Foto de 2016.', a: 'Bernard Gagnon, 2016 · CC BY-SA 4.0, via Wikimedia Commons' }],
   cam: [86, 39, 6.5],
   lines: [{ k: 's', n: 'Rota do norte', v: 'pe', at: .5, p: [[94.66, 40.14], [89.19, 42.95], [82.9, 41.7], [79.3, 41.2], [75.99, 39.47]] }, { k: 's', n: 'Rota do sul', v: 'pe', at: .5, p: [[94.66, 40.14], [88.2, 39.0], [82.7, 37.1], [79.9, 37.1], [77.3, 38.4], [75.99, 39.47]] }],
   zones: [{ c: [83, 38.9], r: .0001, ol: 0, n: 'Deserto de Taklamakan' }],
@@ -4217,7 +4218,7 @@ window.STORIES = [
    { t: 'Em 1907, o explorador Aurel Stein achou, perto de Dunhuang, um saco de cartas de comerciantes sogdianos do começo do século 4. Numa delas, uma mulher abandonada pelo marido em Dunhuang reclama que não tem dinheiro para voltar para casa.', at: [94.66, 40.14], s: 'r', img: { off: 1 } },
    { np: 1, t: 'As cartas nunca chegaram: parecem ter sido perdidas ou apreendidas no caminho. Elas mostram que a rota também era feita de famílias separadas por milhares de quilômetros.', at: [94.66, 40.14], s: 'r' }
   ],
-  img: [{ f: 'img/seda/sogdianos.jpg', fr: 'pintura', tl: 'Mercadores sogdianos', c: 'Homens que os estudiosos identificam como mercadores sogdianos, numa pintura do século 9 nas grutas budistas de Bezeklik, perto de Turfan.', a: 'Grutas de Bezeklik, século 9 · domínio público, via Wikimedia Commons' }],
+  img: [{ f: 'img/seda/sogdianos.jpg', fr: 'quadro', tl: 'Mercadores sogdianos', c: 'Homens que os estudiosos identificam como mercadores sogdianos, numa pintura do século 9 nas grutas budistas de Bezeklik, perto de Turfan.', a: 'Grutas de Bezeklik, século 9 · domínio público, via Wikimedia Commons' }],
   cam: [80, 39, 3.6],
   zones: [{ c: [65.5, 39.6], r: 1.6, k: 's', n: '' }, { c: [65.6, 37.6], r: .0001, ol: 0, n: 'SOGDIANA' }],
   marks: [{ p: [66.97, 39.65], n: 'Samarcanda', k: 'city', at: 'r' }, { p: [64.42, 39.77], n: 'Bucara', k: 'city', at: 'l' }, { p: [94.66, 40.14], n: 'Dunhuang', k: 'city', at: 'r', b: 1 }]
@@ -4229,7 +4230,7 @@ window.STORIES = [
    { t: 'Uma delas foi fechada por volta do ano 1000 e só foi reaberta em 1900. Lá dentro havia milhares de manuscritos e o livro impresso mais antigo com data que se conhece: o Sutra do Diamante, de 868.', at: [94.8, 40.04], s: 'r', img: { i: 0 } },
    { np: 1, t: 'O papel, inventado na China, fez o caminho para o oeste: no século 8 já era fabricado em Samarcanda, e dali chegou ao mundo árabe e à Europa. O cristianismo e o islã, por sua vez, viajaram para o leste.', cam: [68, 38, 2.4], at: [66.97, 39.65], s: 'r', img: { off: 1 } }
   ],
-  img: [{ f: 'img/seda/sutra.jpg', fr: 'livro', tl: 'O Sutra do Diamante', c: 'O começo do Sutra do Diamante, um texto budista impresso com blocos de madeira em 868, achado numa gruta de Mogao. Está na Biblioteca Britânica.', a: 'China, 868 · Biblioteca Britânica · domínio público (CC0), via Wikimedia Commons' }],
+  img: [{ f: 'img/seda/sutra.jpg', fr: 'doc', tl: 'O Sutra do Diamante', c: 'O começo do Sutra do Diamante, um texto budista impresso com blocos de madeira em 868, achado numa gruta de Mogao. Está na Biblioteca Britânica.', a: 'China, 868 · Biblioteca Britânica · domínio público (CC0), via Wikimedia Commons' }],
   cam: [88, 33, 3.6],
   lines: [{ k: 's', n: 'Caminho do budismo', v: 'pe', at: .5, p: [[82.9, 25.3], [73.0, 33.7], [75.99, 39.47], [82.9, 41.7], [94.8, 40.04], [108.94, 34.34]] }, { k: 's', n: 'Caminho do papel', v: 'pe', at: .78, b: 2, p: [[108.94, 34.34], [94.66, 40.14], [75.99, 39.47], [66.97, 39.65], [44.36, 33.31], [36.3, 33.5]] }],
   marks: [{ p: [82.9, 25.3], n: 'Índia', k: 'city', at: 'r' }, { p: [94.8, 40.04], n: 'Grutas de Mogao', k: 'church', at: 'r' }, { p: [66.97, 39.65], n: 'Samarcanda', k: 'city', at: 'b', b: 2 }, { p: [44.36, 33.31], n: 'Bagdá', k: 'city', at: 'b', b: 2 }]
@@ -4253,7 +4254,7 @@ window.STORIES = [
    { t: 'E os caminhos que levavam mercadorias levavam doenças. Pesquisas recentes indicam que a peste negra começou na Ásia Central, perto do lago Issyk-Kul, por volta de 1338, e seguiu as rotas de comércio para o oeste.', at: [77.3, 42.4], s: 'r', img: { off: 1 } },
    { np: 1, t: 'Em 1346, a doença chegou ao porto de Caffa, na Crimeia, e de lá navios a levaram ao Mediterrâneo. Entre 1347 e 1351, matou de um terço à metade dos europeus.', cam: [40, 45, 2.6], at: [35.38, 45.03], s: 'r', img: { i: 0 } }
   ],
-  img: [{ f: 'img/peste/tournai.jpg', fr: 'pintura', tl: 'Os enterros de Tournai', c: 'Moradores de Tournai, na atual Bélgica, enterram os mortos da peste, numa pintura da crônica do abade Gilles Li Muisis, que viveu a epidemia.', a: 'Autor desconhecido, c. 1350 · domínio público, via Wikimedia Commons' }],
+  img: [{ f: 'img/peste/tournai.jpg', fr: 'quadro', tl: 'Os enterros de Tournai', c: 'Moradores de Tournai, na atual Bélgica, enterram os mortos da peste, numa pintura da crônica do abade Gilles Li Muisis, que viveu a epidemia.', a: 'Autor desconhecido, c. 1350 · domínio público, via Wikimedia Commons' }],
   cam: [75, 42, 2.4],
   lines: [{ k: 's', n: 'Caminho da peste', v: 'pe', at: .5, b: 1, p: [[77.3, 42.4], [70, 43], [60, 45], [51.4, 46.5], [47.5, 46.3], [40, 46], [35.38, 45.03]] }, { k: 's', v: 'nau', b: 2, p: [[35.38, 45.03], [29, 41.1], [26, 38], [15.1, 37.5], [5.37, 43.3]] }],
   marks: [{ p: [89.19, 42.95], n: 'Turfan', k: 'city', at: 'r' }, { p: [77.3, 42.4], n: 'Lago Issyk-Kul', k: 'star', at: 'b', b: 1 }, { p: [35.38, 45.03], n: 'Caffa', k: 'city', at: 'r', b: 2 }]
@@ -4323,7 +4324,7 @@ window.STORIES = [
    { t: 'A mesma carta dizia que os direitos das comunidades não judaicas deviam ser respeitados. Mas os árabes da Palestina, que eram a maioria, não foram consultados.', at: [35.23, 31.78], s: 'r', img: { off: 1 } },
    { np: 1, t: 'Com o governo britânico, a imigração judaica cresceu, principalmente depois que os nazistas subiram ao poder na Alemanha, em 1933. Entre 1936 e 1939, os árabes palestinos se revoltaram contra os britânicos e a imigração, e foram duramente reprimidos.', at: [35, 32.2], s: 'r' }
   ],
-  img: [{ f: 'img/israel/balfour.jpg', fr: 'documento', tl: 'A Declaração Balfour', c: 'A carta de 2 de novembro de 1917 em que o ministro britânico Arthur Balfour prometeu apoio a um “lar nacional para o povo judeu” na Palestina.', a: 'Governo do Reino Unido, 1917 · domínio público, via Wikimedia Commons' }],
+  img: [{ f: 'img/israel/balfour.jpg', fr: 'doc', tl: 'A Declaração Balfour', c: 'A carta de 2 de novembro de 1917 em que o ministro britânico Arthur Balfour prometeu apoio a um “lar nacional para o povo judeu” na Palestina.', a: 'Governo do Reino Unido, 1917 · domínio público, via Wikimedia Commons' }],
   cam: [35, 31.6, 40],
   marks: [{ p: [35.23, 31.78], n: 'Jerusalém', k: 'city', at: 'r' }]
  },
@@ -4456,7 +4457,7 @@ window.STORIES = [
    { t: 'Em 1624, a Companhia Holandesa das Índias Orientais construiu o forte Zeelândia, no sudoeste, e passou a trazer lavradores chineses da província de Fujian, do outro lado do estreito.', cam: [120.2, 23.6, 30], at: [120.16, 23.0], s: 'r', img: { i: 1 } },
    { np: 1, t: 'Em 1662, Zheng Chenggong, conhecido como Koxinga, um chefe chinês fiel à antiga dinastia Ming, expulsou os holandeses. Em 1683, a nova dinastia da China, a Qing, tomou a ilha. Os imigrantes chineses viraram a maioria.', cam: [119.6, 24.0, 18], at: [118.09, 24.48], s: 'l', img: { i: 2 } }
   ],
-  img: [{ f: 'img/taiwan/bunun.jpg', fr: 'foto', tl: 'Os bunun', c: 'Homens do povo bunun, um dos povos indígenas de Taiwan, no começo do século 20.', a: 'autor desconhecido, início do século 20 (restauração de ralph repo) · CC BY 2.0, via Wikimedia Commons' }, { f: 'img/taiwan/zeelandia.jpg', fr: 'foto', tl: 'O forte Zeelândia', c: 'O que restou do forte Zeelândia, construído pelos holandeses, em Anping, na cidade de Tainan, em 2015. A torre é de uma reforma posterior.', a: 'Uwe Aranas (CEphoto), 2015 · CC BY-SA 3.0, via Wikimedia Commons' }, { f: 'img/taiwan/koxinga.jpg', fr: 'pintura', tl: 'Koxinga', c: 'Retrato de Zheng Chenggong, o Koxinga, pintado em meados do século 17.', a: 'autor desconhecido, c. 1650 · domínio público, via Wikimedia Commons' }],
+  img: [{ f: 'img/taiwan/bunun.jpg', fr: 'foto', tl: 'Os bunun', c: 'Homens do povo bunun, um dos povos indígenas de Taiwan, no começo do século 20.', a: 'autor desconhecido, início do século 20 (restauração de ralph repo) · CC BY 2.0, via Wikimedia Commons' }, { f: 'img/taiwan/zeelandia.jpg', fr: 'foto', tl: 'O forte Zeelândia', c: 'O que restou do forte Zeelândia, construído pelos holandeses, em Anping, na cidade de Tainan, em 2015. A torre é de uma reforma posterior.', a: 'Uwe Aranas (CEphoto), 2015 · CC BY-SA 3.0, via Wikimedia Commons' }, { f: 'img/taiwan/koxinga.jpg', fr: 'quadro', tl: 'Koxinga', c: 'Retrato de Zheng Chenggong, o Koxinga, pintado em meados do século 17.', a: 'autor desconhecido, c. 1650 · domínio público, via Wikimedia Commons' }],
   cam: [120.9, 23.7, 30],
   lines: [{ k: 's', n: 'Koxinga, 1661', v: 'nau', at: .5, b: 2, p: [[118.09, 24.48], [119.0, 23.9], [119.6, 23.5], [120.1, 23.05]] }],
   marks: [{ p: [120.16, 23.0], n: 'Forte Zeelândia', k: 'church', at: 'l', b: 1 }, { p: [118.09, 24.48], n: 'Xiamen, Fujian', k: 'city', at: 'l', b: 2 }]
@@ -4468,7 +4469,7 @@ window.STORIES = [
    { t: 'Durante cinquenta anos, Taiwan foi uma colônia do Japão. Os japoneses reprimiram revoltas com violência, mas também construíram ferrovias, portos e escolas, e a ilha passou a exportar arroz e açúcar.', cam: [120.9, 23.7, 30], at: [120.9, 23.7], s: 'r', img: { off: 1 } },
    { np: 1, t: 'Em 1945, o Japão perdeu a Segunda Guerra Mundial e teve de devolver a ilha. Quem a recebeu foi o governo da República da China, chefiado pelo general Chiang Kai-shek e pelo seu partido, o Kuomintang, os nacionalistas.', at: [121.56, 25.04], s: 'r' }
   ],
-  img: [{ f: 'img/taiwan/shimonoseki.jpg', fr: 'gravura', tl: 'O tratado de Shimonoseki', c: 'Gravura japonesa da época que mostra os enviados da China e do Japão na assinatura do tratado de Shimonoseki, em 1895.', a: 'gravura japonesa, c. 1895 · domínio público, via Wikimedia Commons' }],
+  img: [{ f: 'img/taiwan/shimonoseki.jpg', fr: 'doc', tl: 'O tratado de Shimonoseki', c: 'Gravura japonesa da época que mostra os enviados da China e do Japão na assinatura do tratado de Shimonoseki, em 1895.', a: 'gravura japonesa, c. 1895 · domínio público, via Wikimedia Commons' }],
   cam: [125, 29, 7],
   marks: [{ p: [130.94, 33.95], n: 'Shimonoseki', k: 'city', at: 'r', out: 1 }, { p: [121.56, 25.04], n: 'Taipé', k: 'city', at: 'r', b: 1 }]
  },
@@ -4516,7 +4517,7 @@ window.STORIES = [
    { t: 'Em 1996, os taiwaneses elegeram o presidente pelo voto direto pela primeira vez. Antes da votação, a China lançou mísseis no mar perto da ilha, e os Estados Unidos mandaram dois grupos de porta-aviões para a região.', cam: [120.3, 24, 18], at: [120.3, 23.9], s: 'r', img: { off: 1 } },
    { np: 1, t: 'Em 2000, a oposição, o Partido Democrático Progressista, ganhou a presidência pela primeira vez. Esse partido defende que Taiwan já é um país à parte. Desde então, o poder passa de um partido a outro pelo voto.', cam: [120.9, 23.7, 30], at: [121.56, 25.04], s: 'r' }
   ],
-  img: [{ f: 'img/taiwan/leimarcial.jpg', fr: 'televisão', tl: 'O fim da lei marcial', c: 'Aviso da televisão taiwanesa CTV, de 14 de julho de 1987: o presidente anuncia o fim da lei marcial à meia-noite do dia seguinte.', a: 'China Television (CTV), 1987 · domínio público, via Wikimedia Commons' }],
+  img: [{ f: 'img/taiwan/leimarcial.jpg', fr: 'foto', tl: 'O fim da lei marcial', c: 'Aviso da televisão taiwanesa CTV, de 14 de julho de 1987: o presidente anuncia o fim da lei marcial à meia-noite do dia seguinte.', a: 'China Television (CTV), 1987 · domínio público, via Wikimedia Commons' }],
   cam: [120.9, 23.7, 30],
   hl: [{ id: 'TWN', k: 'r' }],
   zones: [{ c: [121.95, 25.25], r: .2, k: 'o', n: 'Mísseis, 1996', b: 1, out: 2 }, { c: [120.0, 22.4], r: .2, k: 'o', n: 'Mísseis, 1996', b: 1, out: 2 }],
@@ -4788,7 +4789,7 @@ window.STORIES = [
    { t: 'Na manhã de 28 de abril, na usina sueca de Forsmark, a mais de mil quilômetros, os alarmes de radiação dispararam nas roupas dos funcionários. A Suécia descobriu que a radiação vinha da União Soviética, e o governo soviético teve de admitir o acidente naquela noite.', at: [18.17, 60.4], s: 'r', img: { i: 0 } },
    { np: 1, t: 'Depois, com a mudança do vento, a poeira caiu também sobre a Polônia, a Alemanha, a Áustria, a Itália e outros países. Em vários deles, foi proibido vender leite, verduras e carne de certas regiões.', cam: [20, 50, 3.4], at: [16.37, 48.2], s: 'r', img: { off: 1 } }
   ],
-  img: [{ f: 'img/chernobyl/satelite.jpg', fr: 'satélite', tl: 'Visto do espaço', c: 'A primeira imagem pública do acidente, feita pelo satélite francês SPOT-1 em 1º de maio de 1986: a usina fica à direita, ao lado do lago de resfriamento.', a: 'CNES, satélite SPOT-1, 1986 · Licence Ouverte, via Wikimedia Commons' }],
+  img: [{ f: 'img/chernobyl/satelite.jpg', fr: 'foto', tl: 'Visto do espaço', c: 'A primeira imagem pública do acidente, feita pelo satélite francês SPOT-1 em 1º de maio de 1986: a usina fica à direita, ao lado do lago de resfriamento.', a: 'CNES, satélite SPOT-1, 1986 · Licence Ouverte, via Wikimedia Commons' }],
   cam: [25, 56, 4.5],
   hl: [{ id: 'BLR', k: 's' }, { id: 'POL', k: 's', b: 2 }, { id: 'DEU', k: 's', b: 2 }, { id: 'AUT', k: 's', b: 2 }, { id: 'ITA', k: 's', b: 2 }],
   lines: [{ k: 'd', n: 'Primeira nuvem (aproximada)', at: .55, p: [[30.1, 51.39], [28.5, 53.5], [25, 56.5], [21, 59], [18.17, 60.4]] }, { k: 'd', n: 'Nuvens seguintes', at: .5, b: 2, p: [[30.1, 51.39], [24, 50.5], [18, 49.5], [13, 47.8], [11, 45]] }],
@@ -4872,7 +4873,7 @@ window.STORIES = [
    { t: 'A conspiração tinha nascido em Vila Rica, hoje Ouro Preto, a cidade mais rica da capitania de Minas Gerais por causa do ouro. Os portugueses a chamaram de Inconfidência, palavra que quer dizer traição ao rei.', at: [-43.504, -20.386], s: 'r', img: { off: 1 } },
    { ask: 1 }
   ],
-  img: [{ f: 'img/inconfidencia/tiradentes.jpg', fr: 'pintura', tl: 'Tiradentes imaginado', c: 'Tiradentes pintado por Oscar Pereira da Silva em 1922, com a corda no pescoço. Não existe nenhum retrato feito em vida: a barba e o cabelo longos são invenção dos pintores do século 19.', a: 'Oscar Pereira da Silva, 1922 · Museu Paulista da USP, domínio público, via Wikimedia Commons' }],
+  img: [{ f: 'img/inconfidencia/tiradentes.jpg', fr: 'quadro', tl: 'Tiradentes imaginado', c: 'Tiradentes pintado por Oscar Pereira da Silva em 1922, com a corda no pescoço. Não existe nenhum retrato feito em vida: a barba e o cabelo longos são invenção dos pintores do século 19.', a: 'Oscar Pereira da Silva, 1922 · Museu Paulista da USP, domínio público, via Wikimedia Commons' }],
   cam: [-44, -21.5, 22],
   hl: [{ id: 'MG', k: 'r', b: 1 }],
   marks: [{ p: [-43.18, -22.905], n: 'Rio de Janeiro', k: 'cap', at: 'r' }, { p: [-43.504, -20.386], n: 'Vila Rica (Ouro Preto)', k: 'city', at: 'r', b: 1 }]
@@ -4884,7 +4885,7 @@ window.STORIES = [
    { t: 'Quem fazia o trabalho pesado eram africanos escravizados, trazidos à força pelo Rio de Janeiro. Eles passavam o dia com água pela cintura, lavando o cascalho dos rios em busca de pepitas. Em 1786, quase metade dos moradores de Minas era de escravizados.', at: [-43.416, -20.378], s: 'r', img: { i: 0 } },
    { np: 1, t: 'O ouro de Minas fez de Portugal, por algumas décadas, um dos reinos mais ricos da Europa. Ele também mudou o centro do Brasil: em 1763, a capital da colônia passou de Salvador para o Rio, o porto por onde o ouro saía.', cam: [-25, 6, 2.0], at: [-9.14, 38.72], s: 'r', img: { off: 1 } }
   ],
-  img: [{ f: 'img/inconfidencia/lavagem.jpg', fr: 'gravura', tl: 'Lavando ouro', c: 'Escravizados lavam cascalho em busca de ouro perto do pico do Itacolomi, ao lado de Vila Rica, numa gravura de Rugendas feita por volta de 1820.', a: 'Johann Moritz Rugendas, c. 1820–1825 · domínio público, via Wikimedia Commons' }],
+  img: [{ f: 'img/inconfidencia/lavagem.jpg', fr: 'doc', tl: 'Lavando ouro', c: 'Escravizados lavam cascalho em busca de ouro perto do pico do Itacolomi, ao lado de Vila Rica, numa gravura de Rugendas feita por volta de 1820.', a: 'Johann Moritz Rugendas, c. 1820–1825 · domínio público, via Wikimedia Commons' }],
   cam: [-43.9, -20.6, 60],
   hl: [{ id: 'MG', k: 'r' }],
   lines: [{ k: 's', n: 'O ouro para Lisboa', v: 'nau', at: .5, b: 2, p: [[-43.504, -20.386], [-43.18, -22.905], [-35, -18], [-28, 5], [-20, 25], [-9.14, 38.72]] }],
@@ -4897,7 +4898,7 @@ window.STORIES = [
    { t: 'Mas o ouro fácil dos rios foi acabando, e as entregas ficaram abaixo da meta. A dívida chegou a centenas de arrobas. Para cobrá-la, a lei previa a derrama: o governo podia dividir o que faltava entre todos os moradores e tomar seus bens.', at: [-43.504, -20.386], s: 'r', img: { off: 1 } },
    { np: 1, t: 'Em 1788, chegou um novo governador, o visconde de Barbacena, com ordens da rainha Maria I de Portugal para cobrar a dívida. Os mais ricos da capitania, que deviam impostos e empréstimos à Coroa, seriam os mais atingidos.', at: [-43.504, -20.386], s: 'r', img: { i: 1 } }
   ],
-  img: [{ f: 'img/inconfidencia/vilarica.jpg', fr: 'gravura', tl: 'Vila Rica', c: 'Vila Rica, a capital de Minas Gerais, entre os morros, numa gravura de Rugendas de cerca de 1820.', a: 'Johann Moritz Rugendas, c. 1820–1825 · domínio público, via Wikimedia Commons' }, { f: 'img/inconfidencia/maria1.jpg', fr: 'pintura', tl: 'A rainha Maria I', c: 'Maria I, rainha de Portugal de 1777 a 1816, num retrato de 1783 atribuído a Giuseppe Troni.', a: 'Giuseppe Troni (atribuído), 1783 · domínio público, via Wikimedia Commons' }],
+  img: [{ f: 'img/inconfidencia/vilarica.jpg', fr: 'doc', tl: 'Vila Rica', c: 'Vila Rica, a capital de Minas Gerais, entre os morros, numa gravura de Rugendas de cerca de 1820.', a: 'Johann Moritz Rugendas, c. 1820–1825 · domínio público, via Wikimedia Commons' }, { f: 'img/inconfidencia/maria1.jpg', fr: 'quadro', tl: 'A rainha Maria I', c: 'Maria I, rainha de Portugal de 1777 a 1816, num retrato de 1783 atribuído a Giuseppe Troni.', a: 'Giuseppe Troni (atribuído), 1783 · domínio público, via Wikimedia Commons' }],
   cam: [-43.6, -20.5, 120],
   marks: [{ p: [-43.504, -20.386], n: 'Vila Rica', k: 'city', at: 'r' }]
  },
@@ -4920,7 +4921,7 @@ window.STORIES = [
    { t: 'O mais ativo era o alferes, um posto baixo de oficial, Joaquim José da Silva Xavier. Nascido perto de São João del-Rei, ele também arrancava e tratava dentes; por isso, o apelido Tiradentes. Era o único sem fortuna, e viajava espalhando a ideia de revolta.', at: [-44.18, -21.11], s: 'l' },
    { np: 1, t: 'Pelos depoimentos, o plano era se levantar no dia da derrama e criar uma república, com capital em São João del-Rei e uma universidade em Vila Rica. A bandeira teria o lema em latim “Libertas quae sera tamen”, “liberdade ainda que tardia”. Falou-se em libertar só os escravizados nascidos no Brasil, mas não houve acordo.', at: [-44.262, -21.136], s: 'l', img: { i: 1 } }
   ],
-  img: [{ f: 'img/inconfidencia/gonzaga.jpg', fr: 'gravura', tl: 'Tomás Antônio Gonzaga', c: 'O poeta e juiz Tomás Antônio Gonzaga, numa gravura do século 19.', a: 'autor desconhecido, século 19 · domínio público, via Wikimedia Commons' }, { f: 'img/inconfidencia/marilia.jpg', fr: 'livro', tl: 'Marília de Dirceu', c: 'Capa de uma edição de 1824 de “Marília de Dirceu”, os poemas de amor de Gonzaga, um dos livros mais lidos da língua portuguesa no século 19.', a: 'Tomás Antônio Gonzaga, edição de Lisboa, 1824 · domínio público, via Wikimedia Commons' }],
+  img: [{ f: 'img/inconfidencia/gonzaga.jpg', fr: 'doc', tl: 'Tomás Antônio Gonzaga', c: 'O poeta e juiz Tomás Antônio Gonzaga, numa gravura do século 19.', a: 'autor desconhecido, século 19 · domínio público, via Wikimedia Commons' }, { f: 'img/inconfidencia/marilia.jpg', fr: 'doc', tl: 'Marília de Dirceu', c: 'Capa de uma edição de 1824 de “Marília de Dirceu”, os poemas de amor de Gonzaga, um dos livros mais lidos da língua portuguesa no século 19.', a: 'Tomás Antônio Gonzaga, edição de Lisboa, 1824 · domínio público, via Wikimedia Commons' }],
   cam: [-43.8, -20.9, 70],
   marks: [{ p: [-43.504, -20.386], n: 'Vila Rica', k: 'city', at: 'r' }, { p: [-44.18, -21.11], n: 'Pombal, onde nasceu Tiradentes', k: 'town', at: 'l', b: 1, out: 2 }, { p: [-44.262, -21.136], n: 'São João del-Rei, a capital planejada', k: 'star', at: 'b', b: 2 }]
  },
@@ -4943,7 +4944,7 @@ window.STORIES = [
    { t: 'Em abril de 1792, a sentença foi lida: onze réus condenados à morte. Logo depois, leu-se uma carta da rainha Maria I que trocava a pena de todos, menos a de Tiradentes, por exílio perpétuo na África.', at: [-43.18, -22.905], s: 'r', img: { off: 1 } },
    { np: 1, t: 'Gonzaga foi mandado para Moçambique, onde se casou e viveu até morrer. Alvarenga Peixoto morreu pouco depois em Angola. Os padres foram presos em Lisboa.', cam: [-8, 2, 1.25], at: [40.74, -15.03], s: 'l' }
   ],
-  img: [{ f: 'img/inconfidencia/sentenca.jpg', fr: 'pintura', tl: 'A leitura da sentença', c: 'A leitura da sentença dos inconfidentes, numa pintura de Eduardo de Sá. Tiradentes aparece de pé, no centro.', a: 'Eduardo de Sá (atribuída), sem data · Museu Histórico Nacional, domínio público, via Wikimedia Commons' }],
+  img: [{ f: 'img/inconfidencia/sentenca.jpg', fr: 'quadro', tl: 'A leitura da sentença', c: 'A leitura da sentença dos inconfidentes, numa pintura de Eduardo de Sá. Tiradentes aparece de pé, no centro.', a: 'Eduardo de Sá (atribuída), sem data · Museu Histórico Nacional, domínio público, via Wikimedia Commons' }],
   cam: [-43.18, -22.9, 300],
   lines: [{ k: 's', n: 'Exílio na África', v: 'nau', at: .4, b: 2, p: [[-43.18, -22.905], [-25, -20], [0, -14], [13.23, -8.84]] }, { k: 's', v: 'nau', b: 2, p: [[-43.18, -22.905], [-10, -30], [18.4, -36], [33, -30], [40.74, -15.03]] }, { k: 's', v: 'nau', b: 2, p: [[-43.18, -22.905], [-30, 5], [-15, 30], [-9.14, 38.72]] }],
   marks: [{ p: [-43.18, -22.905], n: 'Rio de Janeiro', k: 'cap', at: 'r' }, { p: [13.23, -8.84], n: 'Angola', k: 'town', at: 'r', b: 2 }, { p: [40.74, -15.03], n: 'Moçambique', k: 'town', at: 'r', b: 2 }, { p: [-9.14, 38.72], n: 'Lisboa', k: 'town', at: 'r', b: 2 }]
@@ -4955,7 +4956,7 @@ window.STORIES = [
    { t: 'Para servir de exemplo, o corpo foi cortado em pedaços, que foram pendurados em postes ao longo do caminho para Minas. A cabeça foi exposta numa praça de Vila Rica. A casa dele foi derrubada, e o chão, salgado para que nada nascesse ali.', cam: [-43.6, -21.6, 30], at: [-43.77, -21.22], s: 'l', img: { off: 1 } },
    { np: 1, t: 'A sentença declarou infames, isto é, desonrados, os seus filhos e netos. A mensagem da Coroa era clara: quem tramasse contra a rainha teria o mesmo fim.', at: [-43.504, -20.386], s: 'r' }
   ],
-  img: [{ f: 'img/inconfidencia/martirio.jpg', fr: 'pintura', tl: 'O martírio de Tiradentes', c: 'O martírio de Tiradentes, de Aurélio de Figueiredo (1893): Tiradentes no cadafalso, ao lado de um frade e do carrasco.', a: 'Aurélio de Figueiredo, 1893 · Museu Histórico Nacional, domínio público, via Wikimedia Commons' }],
+  img: [{ f: 'img/inconfidencia/martirio.jpg', fr: 'quadro', tl: 'O martírio de Tiradentes', c: 'O martírio de Tiradentes, de Aurélio de Figueiredo (1893): Tiradentes no cadafalso, ao lado de um frade e do carrasco.', a: 'Aurélio de Figueiredo, 1893 · Museu Histórico Nacional, domínio público, via Wikimedia Commons' }],
   cam: [-43.18, -22.9, 300],
   lines: [{ k: 's', n: 'O caminho dos restos', v: 'tropa', at: .55, b: 1, p: [[-43.18, -22.905], [-43.29, -22.16], [-43.35, -21.76], [-43.77, -21.22], [-43.79, -20.66], [-43.504, -20.386]] }],
   marks: [{ p: [-43.183, -22.907], n: 'Campo da Lampadosa', k: 'battle', at: 'r', out: 1 }, { p: [-43.29, -22.16], n: '', k: 'town', b: 1 }, { p: [-43.35, -21.76], n: '', k: 'town', b: 1 }, { p: [-43.77, -21.22], n: 'Postes no caminho', k: 'town', at: 'l', b: 1 }, { p: [-43.504, -20.386], n: 'Vila Rica: a cabeça', k: 'town', at: 'r', b: 1 }]
@@ -4967,7 +4968,7 @@ window.STORIES = [
    { t: 'Com a República, proclamada em 1889, tudo mudou. Os republicanos precisavam de um herói, e em 1890 o 21 de abril virou feriado. Os pintores passaram a mostrá-lo parecido com Jesus Cristo, como neste quadro de Pedro Américo, de 1893.', at: [-43.18, -22.905], s: 'r', img: { i: 0 } },
    { np: 1, t: 'Em Vila Rica, que voltou a se chamar Ouro Preto, a antiga Câmara e cadeia virou o Museu da Inconfidência. Nos anos 1930, os restos de inconfidentes que morreram na África foram trazidos para lá.', cam: [-43.6, -20.5, 120], at: [-43.504, -20.386], s: 'r', img: { i: 1 } }
   ],
-  img: [{ f: 'img/inconfidencia/esquartejado.jpg', fr: 'pintura', tl: 'Tiradentes esquartejado', c: 'Tiradentes esquartejado, de Pedro Américo (1893): os pedaços do corpo sobre o cadafalso, numa composição que lembra a de Cristo descido da cruz.', a: 'Pedro Américo, 1893 · Museu Mariano Procópio, domínio público, via Wikimedia Commons' }, { f: 'img/inconfidencia/museu.jpg', fr: 'foto', tl: 'O Museu da Inconfidência', c: 'O Museu da Inconfidência, na antiga Casa de Câmara e Cadeia de Ouro Preto.', a: 'Ministério da Cultura, 2006 · CC BY 2.0, via Wikimedia Commons' }],
+  img: [{ f: 'img/inconfidencia/esquartejado.jpg', fr: 'quadro', tl: 'Tiradentes esquartejado', c: 'Tiradentes esquartejado, de Pedro Américo (1893): os pedaços do corpo sobre o cadafalso, numa composição que lembra a de Cristo descido da cruz.', a: 'Pedro Américo, 1893 · Museu Mariano Procópio, domínio público, via Wikimedia Commons' }, { f: 'img/inconfidencia/museu.jpg', fr: 'foto', tl: 'O Museu da Inconfidência', c: 'O Museu da Inconfidência, na antiga Casa de Câmara e Cadeia de Ouro Preto.', a: 'Ministério da Cultura, 2006 · CC BY 2.0, via Wikimedia Commons' }],
   cam: [-44, -21.5, 22],
   marks: [{ p: [-43.18, -22.905], n: 'Rio de Janeiro', k: 'cap', at: 'r', out: 2 }, { p: [-43.504, -20.386], n: 'Museu da Inconfidência', k: 'church', at: 'r', b: 2 }]
  },
@@ -5061,7 +5062,7 @@ window.STORIES = [
    { t: 'Em 20 de junho de 1776, foi lançada a pedra fundamental. O forte recebeu o nome de Príncipe da Beira, título do herdeiro do trono de Portugal.', at: [-64.418, -12.426], s: 'r', img: { off: 1 } },
    { np: 1, t: 'O projeto seguia o estilo das fortalezas europeias da época: um quadrado com quatro baluartes, pontas de onde os canhões cobriam todos os lados das muralhas. O perímetro tem quase um quilômetro.', cam: [-64.418, -12.426, 1400], at: [-64.418, -12.426], s: 'r', img: { i: 1 } }
   ],
-  img: [{ f: 'img/forte/caceres.jpg', fr: 'pintura', tl: 'O governador Cáceres', c: 'Luís de Albuquerque de Melo Pereira e Cáceres, governador de Mato Grosso de 1772 a 1789, num retrato de cerca de 1770.', a: 'pintor não identificado, c. 1770 · domínio público, via Wikimedia Commons' }, { f: 'img/forte/baluartes.jpg', fr: 'foto', tl: 'Os baluartes', c: 'O forte visto de cima: as muralhas, o fosso e as pontas dos baluartes, em 2021.', a: 'Israelvalejr, 2021 · CC BY-SA 4.0, via Wikimedia Commons' }],
+  img: [{ f: 'img/forte/caceres.jpg', fr: 'quadro', tl: 'O governador Cáceres', c: 'Luís de Albuquerque de Melo Pereira e Cáceres, governador de Mato Grosso de 1772 a 1789, num retrato de cerca de 1770.', a: 'pintor não identificado, c. 1770 · domínio público, via Wikimedia Commons' }, { f: 'img/forte/baluartes.jpg', fr: 'foto', tl: 'Os baluartes', c: 'O forte visto de cima: as muralhas, o fosso e as pontas dos baluartes, em 2021.', a: 'Israelvalejr, 2021 · CC BY-SA 4.0, via Wikimedia Commons' }],
   cam: [-64.4, -12.45, 120],
   marks: [{ p: [-64.418, -12.426], n: 'Forte Príncipe da Beira', k: 'star', at: 't' }, { p: [-64.33, -12.47], n: 'Forte de Bragança', k: 'town', at: 'r', out: 2 }]
  },
@@ -5140,7 +5141,7 @@ window.STORIES = [
    { t: 'Manaus e Belém ficaram ricas: Manaus ganhou luz elétrica, bondes e um teatro de ópera, inaugurado em 1896. Fugindo da grande seca de 1877, milhares de nordestinos foram para os seringais, muitos no Acre, que era boliviano e passou ao Brasil em 1903.', at: [-60.02, -3.1], s: 'r', img: { i: 1 } },
    { np: 1, t: 'Mas em 1876 o inglês Henry Wickham levou cerca de 70 mil sementes de seringueira para Londres. As mudas foram plantadas em fileiras no Sudeste da Ásia. Por volta de 1912, as plantações asiáticas já produziam mais e mais barato, e a borracha amazônica quebrou.', cam: [45, 18, 1.2], at: [101.7, 3.15], s: 'l', img: { off: 1 } }
   ],
-  img: [{ f: 'img/borracha/hevea.jpg', fr: 'gravura', tl: 'A seringueira', c: 'A seringueira, _Hevea brasiliensis_, numa ilustração botânica de 1897: folhas, flores e frutos com as sementes.', a: 'Franz Eugen Köhler, _Köhler’s Medizinal-Pflanzen_, 1897 · domínio público, via Wikimedia Commons' }, { f: 'img/borracha/teatro.jpg', fr: 'foto', tl: 'O Teatro Amazonas', c: 'O Teatro Amazonas, em Manaus, construído com o dinheiro da borracha e inaugurado em 1896. Foto de 2024.', a: 'Ridiculopathy, 2024 · CC0, via Wikimedia Commons' }],
+  img: [{ f: 'img/borracha/hevea.jpg', fr: 'doc', tl: 'A seringueira', c: 'A seringueira, _Hevea brasiliensis_, numa ilustração botânica de 1897: folhas, flores e frutos com as sementes.', a: 'Franz Eugen Köhler, _Köhler’s Medizinal-Pflanzen_, 1897 · domínio público, via Wikimedia Commons' }, { f: 'img/borracha/teatro.jpg', fr: 'foto', tl: 'O Teatro Amazonas', c: 'O Teatro Amazonas, em Manaus, construído com o dinheiro da borracha e inaugurado em 1896. Foto de 2024.', a: 'Ridiculopathy, 2024 · CC0, via Wikimedia Commons' }],
   cam: [-60, -5, 4.5],
   hl: [{ id: 'AC', k: 'r', b: 1 }],
   lines: [{ k: 'r', n: 'Sementes de Wickham, 1876', v: 'nau', at: .3, b: 2, p: [[-54.7, -2.43], [-48.5, -1.45], [-30, 15], [-10, 45], [-0.3, 51.48]] }, { k: 'r', v: 'vapor', b: 2, p: [[-0.3, 51.48], [-5.6, 36], [32.5, 31.3], [43.4, 12.6], [79.86, 6.93]] }, { k: 'r', v: 'vapor', b: 2, p: [[79.86, 6.93], [95, 5.5], [103.8, 1.29]] }],
@@ -5270,7 +5271,7 @@ window.STORIES = [
    { t: 'Para se proteger, formaram dois blocos. De um lado, a Alemanha e a Áustria-Hungria, chamados depois de Impérios Centrais. Do outro, a França, a Rússia e o Reino Unido, a Entente. Um ataque a um país poderia arrastar todos os aliados.', at: [13.4, 52.52], s: 'r', img: { off: 1 } },
    { np: 1, t: 'Nos Bálcãs, povos como os sérvios queriam se livrar do domínio estrangeiro. Em 1908, a Áustria-Hungria tinha tomado a Bósnia, onde viviam muitos sérvios. A Sérvia, independente e apoiada pela Rússia, via isso como uma afronta.', cam: [19, 44.5, 9], at: [18.41, 43.86], s: 'r' }
   ],
-  img: [{ f: 'img/ww1/kitchener.jpg', fr: 'cartaz', tl: '“Seu país precisa de você”', c: 'Cartaz britânico de 1914 com o ministro da Guerra, lorde Kitchener, chamando voluntários para o exército.', a: 'Alfred Leete, 1914 · domínio público, via Wikimedia Commons' }],
+  img: [{ f: 'img/ww1/kitchener.jpg', fr: 'doc', tl: '“Seu país precisa de você”', c: 'Cartaz britânico de 1914 com o ministro da Guerra, lorde Kitchener, chamando voluntários para o exército.', a: 'Alfred Leete, 1914 · domínio público, via Wikimedia Commons' }],
   cam: [18, 50, 3.2],
   hl: [{ id: 'DEU', k: 's', b: 1 }, { id: 'AUT', k: 's', b: 1 }, { id: 'HUN', k: 's', b: 1 }, { id: 'FRA', k: 'r', b: 1 }, { id: 'GBR', k: 'r', b: 1 }, { id: 'RUS', k: 'r', b: 1 }, { id: 'SRB', k: 'r', b: 2 }],
   marks: [{ p: [13.4, 52.52], n: 'Berlim', k: 'cap', at: 'r' }, { p: [16.37, 48.21], n: 'Viena', k: 'cap', at: 'r' }, { p: [2.35, 48.86], n: 'Paris', k: 'cap', at: 'l' }, { p: [-0.13, 51.5], n: 'Londres', k: 'cap', at: 'l' }, { p: [30.3, 59.94], n: 'São Petersburgo', k: 'cap', at: 'r' }, { p: [20.46, 44.82], n: 'Belgrado', k: 'cap', at: 'r', b: 2 }, { p: [18.41, 43.86], n: 'Sarajevo', k: 'city', at: 'l', b: 2 }]
@@ -5282,7 +5283,7 @@ window.STORIES = [
    { t: 'Princip fazia parte de um grupo que queria unir a Bósnia à Sérvia, e tinha recebido armas de oficiais sérvios. A Áustria-Hungria culpou a Sérvia e, em 28 de julho, declarou-lhe guerra.', at: [18.41, 43.86], s: 'r', img: { i: 1 } },
    { np: 1, t: 'Então as alianças funcionaram como dominós. A Rússia mobilizou seu exército para defender a Sérvia; a Alemanha declarou guerra à Rússia e à França; para atacar a França, invadiu a Bélgica, e o Reino Unido entrou na guerra. Em uma semana, a Europa inteira estava em guerra.', cam: [14, 50, 3.4], at: [13.4, 52.52], s: 'r', img: { off: 1 } }
   ],
-  img: [{ f: 'img/ww1/arquiduque.jpg', fr: 'foto', tl: 'O arquiduque em Sarajevo', c: 'Francisco Ferdinando e Sofia saem da prefeitura de Sarajevo e entram no carro, em 28 de junho de 1914, minutos antes de serem mortos.', a: 'autor desconhecido, 1914 · Imperial War Museums, domínio público, via Wikimedia Commons' }, { f: 'img/ww1/petitjournal.jpg', fr: 'jornal', tl: 'O atentado no jornal', c: 'O atentado desenhado na capa do suplemento do jornal francês _Le Petit Journal_, em 12 de julho de 1914.', a: '_Le Petit Journal_, 1914 · domínio público, via Wikimedia Commons' }],
+  img: [{ f: 'img/ww1/arquiduque.jpg', fr: 'foto', tl: 'O arquiduque em Sarajevo', c: 'Francisco Ferdinando e Sofia saem da prefeitura de Sarajevo e entram no carro, em 28 de junho de 1914, minutos antes de serem mortos.', a: 'autor desconhecido, 1914 · Imperial War Museums, domínio público, via Wikimedia Commons' }, { f: 'img/ww1/petitjournal.jpg', fr: 'doc', tl: 'O atentado no jornal', c: 'O atentado desenhado na capa do suplemento do jornal francês _Le Petit Journal_, em 12 de julho de 1914.', a: '_Le Petit Journal_, 1914 · domínio público, via Wikimedia Commons' }],
   cam: [18.41, 44.5, 18],
   hl: [{ id: 'DEU', k: 's', b: 2 }, { id: 'AUT', k: 's', b: 2 }, { id: 'HUN', k: 's', b: 2 }, { id: 'FRA', k: 'r', b: 2 }, { id: 'GBR', k: 'r', b: 2 }, { id: 'RUS', k: 'r', b: 2 }, { id: 'SRB', k: 'r', b: 2 }, { id: 'BEL', k: 'r', b: 2 }],
   lines: [{ k: 's', n: 'Invasão da Bélgica', v: 'tropa', at: .5, b: 2, p: [[6.6, 50.9], [5.6, 50.63], [4.35, 50.85], [3.7, 50.3]] }],
@@ -5358,7 +5359,7 @@ window.STORIES = [
    { hist: 1920, t: 'Em 28 de junho de 1919, cinco anos depois de Sarajevo, foi assinado o Tratado de Versalhes. A Alemanha perdeu territórios, teve de reduzir o exército e foi obrigada a aceitar a culpa pela guerra e a pagar enormes indenizações.', cam: [14, 50, 3.2], at: [2.12, 48.8], s: 'l', img: { i: 1 } },
    { np: 1, t: 'Os impérios Austro-Húngaro, Russo e Otomano se desfizeram. Surgiram ou renasceram países como a Polônia, a Tchecoslováquia, a Iugoslávia, a Finlândia e os países bálticos. Ao mesmo tempo, a gripe espanhola de 1918 matou mais gente do que a própria guerra.', cam: [20, 50, 2.8], at: [21, 52.2], s: 'r', img: { off: 1 } }
   ],
-  img: [{ f: 'img/ww1/vagao.jpg', fr: 'foto', tl: 'O vagão do armistício', c: 'O marechal francês Ferdinand Foch (ao centro) e outros oficiais aliados diante do vagão onde o armistício foi assinado, em Compiègne, em 11 de novembro de 1918.', a: 'autor desconhecido, 1918 · domínio público, via Wikimedia Commons' }, { f: 'img/ww1/versalhes.jpg', fr: 'pintura', tl: 'A paz de Versalhes', c: 'A assinatura do tratado de paz no Salão dos Espelhos do palácio de Versalhes, em 28 de junho de 1919, pintada por William Orpen.', a: 'William Orpen, 1919 · Imperial War Museums, domínio público, via Wikimedia Commons' }],
+  img: [{ f: 'img/ww1/vagao.jpg', fr: 'foto', tl: 'O vagão do armistício', c: 'O marechal francês Ferdinand Foch (ao centro) e outros oficiais aliados diante do vagão onde o armistício foi assinado, em Compiègne, em 11 de novembro de 1918.', a: 'autor desconhecido, 1918 · domínio público, via Wikimedia Commons' }, { f: 'img/ww1/versalhes.jpg', fr: 'quadro', tl: 'A paz de Versalhes', c: 'A assinatura do tratado de paz no Salão dos Espelhos do palácio de Versalhes, em 28 de junho de 1919, pintada por William Orpen.', a: 'William Orpen, 1919 · Imperial War Museums, domínio público, via Wikimedia Commons' }],
   cam: [2.9, 49.42, 60],
   hl: [{ id: 'POL', k: 'r', b: 2 }, { id: 'CZE', k: 'r', b: 2 }, { id: 'SVK', k: 'r', b: 2 }, { id: 'FIN', k: 'r', b: 2 }, { id: 'EST', k: 'r', b: 2 }, { id: 'LVA', k: 'r', b: 2 }, { id: 'LTU', k: 'r', b: 2 }],
   marks: [{ p: [2.9, 49.42], n: 'Compiègne', k: 'star', at: 'r', out: 1 }, { p: [2.12, 48.8], n: 'Versalhes', k: 'star', at: 'l', b: 1, out: 2 }]
@@ -5401,7 +5402,7 @@ window.STORIES = [
    { t: 'Foi o começo da Revolução Francesa. Em dez anos, ela acabou com a monarquia absoluta, proclamou que os homens nascem livres e iguais em direitos, executou um rei e espalhou ideias que mudaram o mundo, inclusive o Brasil.', cam: [2, 47, 8], at: [2.35, 48.86], s: 'r', img: { off: 1 } },
    { ask: 1 }
   ],
-  img: [{ f: 'img/revfrancesa/bastilha.jpg', fr: 'pintura', tl: 'A tomada da Bastilha', c: 'A tomada da Bastilha, em 14 de julho de 1789, pintada no mesmo ano por Jean-Pierre Houël. No centro, a prisão do governador da fortaleza.', a: 'Jean-Pierre Houël, 1789 · Biblioteca Nacional da França, domínio público, via Wikimedia Commons' }],
+  img: [{ f: 'img/revfrancesa/bastilha.jpg', fr: 'quadro', tl: 'A tomada da Bastilha', c: 'A tomada da Bastilha, em 14 de julho de 1789, pintada no mesmo ano por Jean-Pierre Houël. No centro, a prisão do governador da fortaleza.', a: 'Jean-Pierre Houël, 1789 · Biblioteca Nacional da França, domínio público, via Wikimedia Commons' }],
   cam: [2.35, 48.86, 500],
   hl: [{ id: 'FRA', k: 'r', b: 1 }],
   marks: [{ p: [2.369, 48.853], n: 'A Bastilha', k: 'battle', at: 'r', out: 1 }, { p: [2.35, 48.86], n: 'Paris', k: 'cap', at: 'r', b: 1 }]
@@ -5413,7 +5414,7 @@ window.STORIES = [
    { t: 'A sociedade era dividida em três ordens, ou estados: o clero, a nobreza e o Terceiro Estado, todo o resto, mais de 95% da população. Clero e nobreza tinham privilégios e quase não pagavam impostos; os camponeses pagavam ao rei, à Igreja e aos senhores.', at: [2.35, 48.86], s: 'r', img: { i: 1 } },
    { np: 1, t: 'O reino estava falido, endividado pelas guerras, inclusive a ajuda à independência dos Estados Unidos. Em 1788, uma colheita ruim fez o preço do pão disparar, e muitas famílias gastavam mais da metade do que ganhavam só com pão.', at: [2.35, 48.86], s: 'r', img: { off: 1 } }
   ],
-  img: [{ f: 'img/revfrancesa/luis16.jpg', fr: 'pintura', tl: 'Luís XVI', c: 'Luís XVI, rei da França, com o manto da coroação, num retrato de Antoine-François Callet de 1779.', a: 'Antoine-François Callet, 1779 · domínio público, via Wikimedia Commons' }, { f: 'img/revfrancesa/ordens.jpg', fr: 'gravura', tl: 'O peso dos privilégios', c: 'Caricatura de 1789: um camponês velho, o Terceiro Estado, carrega nas costas um padre e um nobre. A legenda diz, num francês de roça, que é preciso esperar que esse jogo acabe logo.', a: 'autor anônimo, 1789 · Museu Carnavalet, CC0, via Wikimedia Commons' }],
+  img: [{ f: 'img/revfrancesa/luis16.jpg', fr: 'quadro', tl: 'Luís XVI', c: 'Luís XVI, rei da França, com o manto da coroação, num retrato de Antoine-François Callet de 1779.', a: 'Antoine-François Callet, 1779 · domínio público, via Wikimedia Commons' }, { f: 'img/revfrancesa/ordens.jpg', fr: 'doc', tl: 'O peso dos privilégios', c: 'Caricatura de 1789: um camponês velho, o Terceiro Estado, carrega nas costas um padre e um nobre. A legenda diz, num francês de roça, que é preciso esperar que esse jogo acabe logo.', a: 'autor anônimo, 1789 · Museu Carnavalet, CC0, via Wikimedia Commons' }],
   cam: [2, 47, 8],
   hl: [{ id: 'FRA', k: 'r' }],
   marks: [{ p: [2.12, 48.8], n: 'Versalhes', k: 'star', at: 'l' }, { p: [2.35, 48.86], n: 'Paris', k: 'cap', at: 'r', b: 1 }]
@@ -5425,7 +5426,7 @@ window.STORIES = [
    { t: 'Cada estado tinha um voto, e o clero e a nobreza sempre podiam vencer o Terceiro Estado por dois a um. Os deputados do Terceiro Estado se recusaram a aceitar isso e, em 17 de junho, declararam-se Assembleia Nacional, representante de toda a nação.', at: [2.12, 48.8], s: 'l' },
    { np: 1, t: 'Em 20 de junho, encontraram a sala trancada e se reuniram numa quadra de jogo da pela, um antepassado do tênis. Ali juraram não se separar até dar à França uma Constituição, uma lei acima do próprio rei.', at: [2.123, 48.802], s: 'l', img: { i: 0 } }
   ],
-  img: [{ f: 'img/revfrancesa/jeudepaume.jpg', fr: 'pintura', tl: 'O juramento', c: 'O juramento do Jogo da Pela, em 20 de junho de 1789, pintado por Jacques-Louis David. Os deputados erguem o braço; no centro, de pé, o presidente da assembleia lê o juramento.', a: 'Jacques-Louis David, década de 1790 · domínio público, via Wikimedia Commons' }],
+  img: [{ f: 'img/revfrancesa/jeudepaume.jpg', fr: 'quadro', tl: 'O juramento', c: 'O juramento do Jogo da Pela, em 20 de junho de 1789, pintado por Jacques-Louis David. Os deputados erguem o braço; no centro, de pé, o presidente da assembleia lê o juramento.', a: 'Jacques-Louis David, década de 1790 · domínio público, via Wikimedia Commons' }],
   cam: [2.25, 48.83, 500],
   marks: [{ p: [2.12, 48.8], n: 'Palácio de Versalhes', k: 'star', at: 'l', out: 2 }, { p: [2.123, 48.802], n: 'Sala do Jogo da Pela', k: 'town', at: 'l', b: 2 }, { p: [2.35, 48.86], n: 'Paris', k: 'cap', at: 'r' }]
  },
@@ -5436,7 +5437,7 @@ window.STORIES = [
    { t: 'No campo, espalhou-se o Grande Medo: boatos de bandidos levaram camponeses a atacar castelos e queimar os papéis de suas dívidas com os senhores. Na noite de 4 de agosto, a Assembleia aboliu os privilégios da nobreza e do clero.', cam: [2, 47, 8], at: [3.5, 47], s: 'r' },
    { np: 1, t: 'Em 26 de agosto, aprovou a Declaração dos Direitos do Homem e do Cidadão. O primeiro artigo diz que os homens nascem e permanecem livres e iguais em direitos. As mulheres e os escravizados das colônias, porém, ficaram de fora.', at: [2.35, 48.86], s: 'r', img: { i: 0 } }
   ],
-  img: [{ f: 'img/revfrancesa/declaracao.jpg', fr: 'pintura', tl: 'A Declaração', c: 'A Declaração dos Direitos do Homem e do Cidadão, pintada como se fosse uma lei gravada em pedra, por Jean-Jacques Le Barbier, em 1789.', a: 'Jean-Jacques Le Barbier, 1789 · Museu Carnavalet, domínio público, via Wikimedia Commons' }],
+  img: [{ f: 'img/revfrancesa/declaracao.jpg', fr: 'quadro', tl: 'A Declaração', c: 'A Declaração dos Direitos do Homem e do Cidadão, pintada como se fosse uma lei gravada em pedra, por Jean-Jacques Le Barbier, em 1789.', a: 'Jean-Jacques Le Barbier, 1789 · Museu Carnavalet, domínio público, via Wikimedia Commons' }],
   cam: [2.35, 48.86, 500],
   hl: [{ id: 'FRA', k: 'r', b: 1 }],
   zones: [{ c: [3.5, 46.5], r: 2.2, k: 'o', n: 'O Grande Medo no campo', b: 1, out: 2 }],
@@ -5449,7 +5450,7 @@ window.STORIES = [
    { t: 'Em junho de 1791, a família real fugiu disfarçada, rumo à fronteira, onde esperava a ajuda de tropas fiéis e da Áustria, terra da rainha Maria Antonieta. Foi reconhecida e presa na cidadezinha de Varennes.', cam: [3.6, 49.0, 30], at: [5.03, 49.23], s: 'r', img: { off: 1 } },
    { np: 1, t: 'Desde então, muitos franceses deixaram de confiar no rei. Em setembro, ele jurou a primeira Constituição, que fazia da França uma monarquia com o poder do rei limitado.', at: [2.35, 48.86], s: 'r' }
   ],
-  img: [{ f: 'img/revfrancesa/mulheres.jpg', fr: 'pintura', tl: 'A marcha das mulheres', c: 'A marcha das mulheres a Versalhes, imaginada pelo pintor inglês Valentine Prinsep, por volta de 1895.', a: 'Valentine Cameron Prinsep, c. 1895 · Museus de Sheffield, domínio público, via Wikimedia Commons' }],
+  img: [{ f: 'img/revfrancesa/mulheres.jpg', fr: 'quadro', tl: 'A marcha das mulheres', c: 'A marcha das mulheres a Versalhes, imaginada pelo pintor inglês Valentine Prinsep, por volta de 1895.', a: 'Valentine Cameron Prinsep, c. 1895 · Museus de Sheffield, domínio público, via Wikimedia Commons' }],
   cam: [2.25, 48.83, 500],
   lines: [{ k: 'o', n: 'Marcha das mulheres', v: 'pe', at: .5, out: 1, p: [[2.33, 48.857], [2.25, 48.83], [2.17, 48.81], [2.12, 48.8]] }, { k: 's', n: 'A fuga do rei', v: 'tropa', at: .5, b: 1, out: 2, p: [[2.33, 48.86], [3.1, 48.9], [3.9, 48.97], [4.5, 49.0], [5.03, 49.23]] }],
   marks: [{ p: [2.12, 48.8], n: 'Versalhes', k: 'star', at: 'l', out: 1 }, { p: [2.33, 48.862], n: 'Tulherias', k: 'town', at: 'r', out: 1 }, { p: [5.03, 49.23], n: 'Varennes', k: 'battle', at: 'r', b: 1, out: 2 }, { p: [2.35, 48.86], n: 'Paris', k: 'cap', at: 'l', b: 1 }]
@@ -5461,7 +5462,7 @@ window.STORIES = [
    { t: 'Em agosto, acusando o rei de trair o país em favor do inimigo, o povo de Paris invadiu as Tulherias. Em 20 de setembro, o exército francês deteve os prussianos em Valmy. No dia seguinte, a monarquia foi abolida e proclamou-se a República.', at: [4.77, 49.08], s: 'r' },
    { np: 1, t: 'Luís XVI foi julgado por traição e condenado à morte. Em 21 de janeiro de 1793, foi guilhotinado numa praça de Paris, a atual praça da Concórdia, diante de uma multidão.', cam: [2.35, 48.86, 500], at: [2.321, 48.866], s: 'r', img: { i: 0 } }
   ],
-  img: [{ f: 'img/revfrancesa/execucao.jpg', fr: 'gravura', tl: 'A execução do rei', c: 'A execução de Luís XVI, em 21 de janeiro de 1793, cercada pela tropa, numa gravura de 1794.', a: 'Isidore Stanislas Helman, segundo Charles Monnet, 1794 · domínio público, via Wikimedia Commons' }],
+  img: [{ f: 'img/revfrancesa/execucao.jpg', fr: 'doc', tl: 'A execução do rei', c: 'A execução de Luís XVI, em 21 de janeiro de 1793, cercada pela tropa, numa gravura de 1794.', a: 'Isidore Stanislas Helman, segundo Charles Monnet, 1794 · domínio público, via Wikimedia Commons' }],
   cam: [6, 48, 4],
   hl: [{ id: 'AUT', k: 's', out: 2 }, { id: 'DEU', k: 's', out: 2 }],
   lines: [{ k: 'o', n: 'Os voluntários de Marselha', v: 'pe', at: .5, out: 1, p: [[5.37, 43.3], [4.83, 45.76], [4.3, 47.0], [3.5, 48.2], [2.35, 48.86]] }, { k: 's', n: 'Invasão prussiana', v: 'tropa', at: .4, b: 1, out: 2, p: [[6.6, 49.8], [5.8, 49.5], [4.77, 49.08]] }],
@@ -5474,7 +5475,7 @@ window.STORIES = [
    { t: 'Começou o Terror. Bastava uma suspeita para ir à guilhotina. Cerca de 17 mil pessoas foram condenadas à morte por tribunais, e muitas outras morreram nas prisões. A rainha Maria Antonieta e Olympe de Gouges, que escrevera uma declaração dos direitos da mulher, estavam entre elas.', at: [2.35, 48.86], s: 'r', img: { off: 1 } },
    { np: 1, t: 'Na Vendeia, no oeste, camponeses católicos se revoltaram contra a república. A repressão matou mais de 100 mil pessoas, muitas delas civis; em Nantes, presos foram afogados no rio Loire. Em julho de 1794, o próprio Robespierre foi derrubado e guilhotinado.', at: [-1.2, 46.7], s: 'r' }
   ],
-  img: [{ f: 'img/revfrancesa/robespierre.jpg', fr: 'pintura', tl: 'Robespierre', c: 'Maximilien Robespierre, num retrato anônimo de cerca de 1790.', a: 'pintor anônimo, c. 1790 · Museu Carnavalet, CC0, via Wikimedia Commons' }],
+  img: [{ f: 'img/revfrancesa/robespierre.jpg', fr: 'quadro', tl: 'Robespierre', c: 'Maximilien Robespierre, num retrato anônimo de cerca de 1790.', a: 'pintor anônimo, c. 1790 · Museu Carnavalet, CC0, via Wikimedia Commons' }],
   cam: [1.5, 47, 7],
   zones: [{ c: [-1.0, 46.8], r: .9, k: 's', n: 'Guerra da Vendeia', b: 2 }],
   marks: [{ p: [2.35, 48.86], n: 'Paris', k: 'cap', at: 'r' }, { p: [4.83, 45.76], n: 'Lyon', k: 'battle', at: 'r', b: 1 }, { p: [-1.55, 47.22], n: 'Nantes', k: 'battle', at: 'l', b: 2 }]
@@ -5486,7 +5487,7 @@ window.STORIES = [
    { t: 'O mais famoso era Napoleão Bonaparte, um oficial da Córsega. Em 1796 e 1797, ele derrotou os austríacos no norte da Itália; em 1798, levou um exército ao Egito.', cam: [15, 38, 2.2], at: [9.19, 45.46], s: 'r' },
    { np: 1, t: 'Em novembro de 1799, de volta à França, Napoleão deu um golpe de Estado com apoio da tropa. A Revolução terminava com um general no poder. Em 1804, ele se coroou imperador.', cam: [2.25, 48.83, 500], at: [2.22, 48.84], s: 'l', img: { i: 0 } }
   ],
-  img: [{ f: 'img/revfrancesa/brumario.jpg', fr: 'pintura', tl: 'O golpe de Napoleão', c: 'Napoleão, de uniforme, cercado pelos deputados do Conselho dos Quinhentos em Saint-Cloud, durante o golpe de 1799, numa pintura de François Bouchot de 1840.', a: 'François Bouchot, 1840 · Palácio de Versalhes, domínio público, via Wikimedia Commons' }],
+  img: [{ f: 'img/revfrancesa/brumario.jpg', fr: 'quadro', tl: 'O golpe de Napoleão', c: 'Napoleão, de uniforme, cercado pelos deputados do Conselho dos Quinhentos em Saint-Cloud, durante o golpe de 1799, numa pintura de François Bouchot de 1840.', a: 'François Bouchot, 1840 · Palácio de Versalhes, domínio público, via Wikimedia Commons' }],
   cam: [6, 46, 3.2],
   lines: [{ k: 's', n: 'Campanhas de Napoleão', v: 'tropa', at: .5, b: 1, out: 2, p: [[7.26, 43.7], [8.4, 44.4], [9.19, 45.46], [11.0, 45.44]] }, { k: 's', v: 'nau', b: 1, out: 2, p: [[5.93, 43.12], [9.5, 41], [14.5, 36], [24, 33.6], [29.92, 31.2]] }],
   marks: [{ p: [2.35, 48.86], n: 'Paris', k: 'cap', at: 'r', out: 1 }, { p: [9.19, 45.46], n: 'Milão', k: 'city', at: 'r', b: 1, out: 2 }, { p: [29.92, 31.2], n: 'Egito', k: 'town', at: 'r', b: 1, out: 2 }, { p: [2.22, 48.84], n: 'Saint-Cloud', k: 'star', at: 'l', b: 2 }]
@@ -5555,7 +5556,7 @@ window.STORIES = [
    { t: 'No começo, a escrita servia para contas: quantos sacos de cevada, quantas ovelhas, quanto cada trabalhador recebia. Com o tempo, os sinais viraram cunhas e passaram a anotar sons e palavras. É a escrita cuneiforme, de cunha.', at: [45.64, 31.32], s: 'r', img: { off: 1 } },
    { np: 1, t: 'Com ela, escreveram-se leis, cartas, orações e histórias. Por quase 3 mil anos, povos diferentes da região, como babilônios e assírios, usaram a escrita cuneiforme.', cam: [43, 34, 5], at: [44.42, 32.54], s: 'r' }
   ],
-  img: [{ f: 'img/gilgamesh/conta.jpg', fr: 'objeto', tl: 'Uma conta de cevada', c: 'Uma tabuinha suméria de cerca de 3100 a.C. com a conta da distribuição de cevada e trigo. Os buracos redondos são números.', a: 'Museu Metropolitano de Arte de Nova York · CC0, via Wikimedia Commons' }],
+  img: [{ f: 'img/gilgamesh/conta.jpg', fr: 'foto', tl: 'Uma conta de cevada', c: 'Uma tabuinha suméria de cerca de 3100 a.C. com a conta da distribuição de cevada e trigo. Os buracos redondos são números.', a: 'Museu Metropolitano de Arte de Nova York · CC0, via Wikimedia Commons' }],
   cam: [45.64, 31.32, 60],
   marks: [{ p: [45.64, 31.32], n: 'Uruk', k: 'city', at: 'r' }, { p: [44.42, 32.54], n: 'Babilônia', k: 'city', at: 'l', b: 2 }, { p: [43.15, 36.36], n: 'Assíria (Nínive)', k: 'city', at: 'r', b: 2 }]
  },
@@ -5566,7 +5567,7 @@ window.STORIES = [
    { t: 'No poema, Gilgamesh é forte, mas tirano: obriga os homens de Uruk a trabalhar sem descanso e não respeita as famílias. O povo se queixa aos deuses, que criam um rival para ele: Enkidu, um homem selvagem que vivia com os animais.', at: [45.64, 31.32], s: 'r' },
    { np: 1, t: 'Os dois lutam, empatam e viram amigos inseparáveis. Juntos, viajam até a Floresta de Cedros, no oeste, onde hoje fica o Líbano, e matam seu guardião, o monstro Humbaba, para levar a madeira preciosa para Uruk.', cam: [40, 33.5, 5], at: [35.9, 34.25], s: 'r', img: { i: 1 } }
   ],
-  img: [{ f: 'img/gilgamesh/heroi.jpg', fr: 'escultura', tl: 'Um herói com um leão', c: 'Um herói segura um leão num relevo do palácio do rei assírio Sargão II, de cerca de 710 a.C. Muitas vezes ele é identificado com Gilgamesh, mas não há certeza.', a: 'artista assírio, c. 710 a.C. · Museu do Louvre, domínio público, via Wikimedia Commons' }, { f: 'img/gilgamesh/humbaba.jpg', fr: 'objeto', tl: 'Humbaba', c: 'Uma máscara de barro do monstro Humbaba, achada em Ur, de cerca de 2000 a 1700 a.C.', a: 'Superraptor123, 2026 · CC BY-SA 4.0, via Wikimedia Commons' }],
+  img: [{ f: 'img/gilgamesh/heroi.jpg', fr: 'foto', tl: 'Um herói com um leão', c: 'Um herói segura um leão num relevo do palácio do rei assírio Sargão II, de cerca de 710 a.C. Muitas vezes ele é identificado com Gilgamesh, mas não há certeza.', a: 'artista assírio, c. 710 a.C. · Museu do Louvre, domínio público, via Wikimedia Commons' }, { f: 'img/gilgamesh/humbaba.jpg', fr: 'foto', tl: 'Humbaba', c: 'Uma máscara de barro do monstro Humbaba, achada em Ur, de cerca de 2000 a 1700 a.C.', a: 'Superraptor123, 2026 · CC BY-SA 4.0, via Wikimedia Commons' }],
   cam: [45, 32, 10],
   lines: [{ k: 'o', n: 'A viagem à Floresta de Cedros', v: 'pe', at: .5, b: 2, p: [[45.64, 31.32], [44.42, 32.54], [42.0, 34.5], [40.1, 35.3], [38.0, 35.2], [36.8, 34.7], [35.9, 34.25]] }],
   marks: [{ p: [45.64, 31.32], n: 'Uruk', k: 'city', at: 'r' }, { p: [35.9, 34.25], n: 'Floresta de Cedros', k: 'battle', at: 'l', b: 2 }]
@@ -5589,7 +5590,7 @@ window.STORIES = [
    { t: 'Choveu durante seis dias e sete noites. O barco parou no alto de uma montanha, Nimush. Utnapishtim soltou uma pomba, uma andorinha e um corvo; quando o corvo não voltou, ele soube que havia terra seca. Na Bíblia, Noé também solta um corvo e uma pomba.', cam: [45, 34.5, 10], at: [45.2, 35.7], s: 'r', img: { off: 1 } },
    { np: 1, t: 'No fim, Gilgamesh ganha uma planta que devolve a juventude. Mas, enquanto ele se banha, uma cobra a come e troca de pele. Ele volta a Uruk sem a vida eterna e mostra as muralhas da cidade: é o que ficará dele.', cam: [45.64, 31.32, 60], at: [45.64, 31.32], s: 'r' }
   ],
-  img: [{ f: 'img/gilgamesh/diluvio.jpg', fr: 'objeto', tl: 'A Tabuinha do Dilúvio', c: 'A “Tabuinha do Dilúvio”, a 11.ª placa da epopeia de Gilgamesh, encontrada em Nínive e feita no século 7 a.C. Foi a que George Smith decifrou em 1872.', a: 'Osama Shukir Muhammed Amin, 2016 · Museu Britânico, CC BY-SA 4.0, via Wikimedia Commons' }],
+  img: [{ f: 'img/gilgamesh/diluvio.jpg', fr: 'foto', tl: 'A Tabuinha do Dilúvio', c: 'A “Tabuinha do Dilúvio”, a 11.ª placa da epopeia de Gilgamesh, encontrada em Nínive e feita no século 7 a.C. Foi a que George Smith decifrou em 1872.', a: 'Osama Shukir Muhammed Amin, 2016 · Museu Britânico, CC BY-SA 4.0, via Wikimedia Commons' }],
   cam: [45, 33, 9],
   zones: [{ c: [45.6, 32.4], r: 1.6, k: 'w', n: 'O dilúvio, na lenda', out: 1 }],
   marks: [{ p: [45.2, 35.7], n: 'Monte Nimush (local provável)', k: 'star', at: 'r', b: 1, out: 2 }, { p: [45.64, 31.32], n: 'As muralhas de Uruk', k: 'city', at: 'r', b: 2 }]
@@ -5616,7 +5617,7 @@ window.STORIES = [
    { np: 1, t: 'Ela chegou até nós porque foi escrita em barro, copiada por séculos, e porque o incêndio de Nínive cozinhou as tabuinhas e as enterrou até os arqueólogos do século 19.', cam: [43.5, 35, 8], at: [43.15, 36.36], s: 'r', img: { off: 1 } },
    { t: 'E ela lembra Noé porque as duas histórias vêm da mesma região, onde as cheias dos rios eram uma ameaça real. A história mesopotâmica do dilúvio é mais antiga, e muitos estudiosos pensam que a da Bíblia recebeu sua influência.', cam: [44, 33, 7], at: [45.64, 31.32], s: 'r' }
   ],
-  img: [{ f: 'img/gilgamesh/sonho.jpg', fr: 'objeto', tl: 'A tabuinha devolvida', c: 'A “Tabuinha do Sonho de Gilgamesh”, de cerca de 1700 a 1460 a.C., no Museu do Iraque, em Bagdá, depois de devolvida pelos Estados Unidos em 2021.', a: 'Osama Shukir Muhammed Amin, 2023 · CC BY-SA 4.0, via Wikimedia Commons' }],
+  img: [{ f: 'img/gilgamesh/sonho.jpg', fr: 'foto', tl: 'A tabuinha devolvida', c: 'A “Tabuinha do Sonho de Gilgamesh”, de cerca de 1700 a 1460 a.C., no Museu do Iraque, em Bagdá, depois de devolvida pelos Estados Unidos em 2021.', a: 'Osama Shukir Muhammed Amin, 2023 · CC BY-SA 4.0, via Wikimedia Commons' }],
   quiz: [
    { q: 'Por que as primeiras cidades surgiram no sul da Mesopotâmia?', o: ['Porque os canais de irrigação dos rios Tigre e Eufrates davam colheitas grandes o bastante para alimentar muita gente', 'Porque chovia muito o ano inteiro', 'Porque havia ouro no deserto'], a: 0, e: 'A cevada irrigada sustentava sacerdotes, artesãos e soldados que não plantavam, e assim nasceram as cidades.' },
    { q: 'Para que foi inventada a escrita em Uruk?', o: ['Para escrever poemas de amor', 'Para controlar contas, como sacos de cevada e ovelhas, nos templos', 'Para mandar cartas a outros continentes'], a: 1, e: 'As tabuinhas mais antigas são quase todas contas; as histórias, como a de Gilgamesh, vieram depois.' },
@@ -5671,7 +5672,7 @@ window.STORIES = [
    { t: 'O jovem rei Joaquin foi levado para a Babilônia com a família, os nobres, os soldados e os artesãos. A estratégia era comum na época: levar a elite de um povo vencido para que ele não tivesse líderes para se revoltar.', cam: [40, 33, 5], at: [44.42, 32.54], s: 'r' },
    { np: 1, t: 'As tabuinhas de ração encontradas na Babilônia mostram Joaquin e seus filhos recebendo óleo do palácio por volta de 592 a.C. Ele estava vivo, preso, mas tratado como rei.', at: [44.42, 32.54], s: 'r', img: { i: 0 } }
   ],
-  img: [{ f: 'img/babilonia/racao.jpg', fr: 'objeto', tl: 'A tabuinha de ração', c: 'Uma tabuinha da Babilônia, de cerca de 592 a.C., que registra o óleo dado a Joaquin, “rei da terra de Judá”, e a seus cinco filhos. Museu Pergamon, Berlim.', a: 'Scallaham, 2011 · CC BY-SA 4.0, via Wikimedia Commons' }],
+  img: [{ f: 'img/babilonia/racao.jpg', fr: 'foto', tl: 'A tabuinha de ração', c: 'Uma tabuinha da Babilônia, de cerca de 592 a.C., que registra o óleo dado a Joaquin, “rei da terra de Judá”, e a seus cinco filhos. Museu Pergamon, Berlim.', a: 'Scallaham, 2011 · CC BY-SA 4.0, via Wikimedia Commons' }],
   cam: [35.6, 32.2, 30],
   lines: [{ k: 's', n: 'Os primeiros deportados', v: 'pe', at: .5, b: 1, p: [[35.23, 31.78], [36.29, 33.51], [36.7, 34.7], [37.9, 36.0], [40.1, 35.3], [42.5, 34.4], [44.42, 32.54]] }],
   marks: [{ p: [35.23, 31.78], n: 'Jerusalém, 597 a.C.', k: 'battle', at: 'r', out: 1 }, { p: [44.42, 32.54], n: 'Babilônia', k: 'cap', at: 'r', b: 1 }]
@@ -5683,7 +5684,7 @@ window.STORIES = [
    { t: 'Dentro das muralhas, faltou comida. Em 587 ou 586 a.C., os babilônios abriram uma brecha e entraram. Queimaram o Templo, o palácio e as casas e derrubaram as muralhas. Sedecias fugiu, foi capturado e levado a Ribla, onde, segundo a Bíblia, mataram seus filhos e o cegaram.', cam: [35.6, 32.8, 18], at: [35.23, 31.78], s: 'r', img: { i: 0 } },
    { np: 1, t: 'Milhares de pessoas foram levadas a pé até a Babilônia, cerca de 1.500 quilômetros pelo Crescente Fértil, evitando o deserto. Muitos pobres ficaram em Judá para cuidar das vinhas e dos campos; outros fugiram para o Egito.', cam: [40, 33, 5], at: [40.1, 35.3], s: 'r', img: { off: 1 } }
   ],
-  img: [{ f: 'img/babilonia/fuga.jpg', fr: 'pintura', tl: 'A marcha dos prisioneiros', c: 'Os prisioneiros deixam Jerusalém em chamas, numa pintura de James Tissot feita por volta de 1900. É uma cena imaginada, a partir do relato da Bíblia.', a: 'James Tissot, c. 1896–1902 · Museu Judaico de Nova York, domínio público, via Wikimedia Commons' }],
+  img: [{ f: 'img/babilonia/fuga.jpg', fr: 'quadro', tl: 'A marcha dos prisioneiros', c: 'Os prisioneiros deixam Jerusalém em chamas, numa pintura de James Tissot feita por volta de 1900. É uma cena imaginada, a partir do relato da Bíblia.', a: 'James Tissot, c. 1896–1902 · Museu Judaico de Nova York, domínio público, via Wikimedia Commons' }],
   cam: [35.1, 31.7, 60],
   lines: [{ k: 's', n: 'O caminho do exílio', v: 'pe', at: .45, b: 2, p: [[35.23, 31.78], [36.29, 33.51], [36.55, 34.45], [37.9, 36.0], [40.1, 35.3], [42.5, 34.4], [44.42, 32.54]] }, { k: 'o', n: 'Fuga para o Egito', v: 'pe', at: .5, b: 2, p: [[35.23, 31.78], [34.4, 31.3], [32.6, 30.9], [31.25, 29.85]] }],
   marks: [{ p: [34.85, 31.56], n: 'Laquis', k: 'battle', at: 'l', out: 1 }, { p: [35.23, 31.78], n: 'Jerusalém', k: 'battle', at: 'r' }, { p: [36.55, 34.45], n: 'Ribla', k: 'town', at: 'r', b: 1 }, { p: [44.42, 32.54], n: 'Babilônia', k: 'cap', at: 'r', b: 2 }]
@@ -5707,7 +5708,7 @@ window.STORIES = [
    { t: 'Num cilindro de barro, Ciro mandou escrever que devolveu as estátuas dos deuses a seus templos e deixou os povos deportados voltarem para casa. O cilindro não cita Judá, mas a Bíblia diz que, em 538 a.C., Ciro autorizou os judeus a reconstruir o Templo.', at: [44.42, 32.54], s: 'r', img: { i: 0 } },
    { np: 1, t: 'Parte dos exilados voltou a Jerusalém. O Segundo Templo foi terminado por volta de 515 a.C. Mas muitos preferiram ficar na Babilônia, onde já tinham casas, terras e negócios.', cam: [40, 32.5, 5], at: [35.23, 31.78], s: 'l', img: { off: 1 } }
   ],
-  img: [{ f: 'img/babilonia/ciro.jpg', fr: 'objeto', tl: 'O Cilindro de Ciro', c: 'O Cilindro de Ciro, escrito em babilônio por volta de 539 a.C., que conta a conquista da Babilônia pelos persas. Museu Britânico, Londres.', a: 'Mike Peel, 2010 · CC BY-SA 4.0, via Wikimedia Commons' }],
+  img: [{ f: 'img/babilonia/ciro.jpg', fr: 'foto', tl: 'O Cilindro de Ciro', c: 'O Cilindro de Ciro, escrito em babilônio por volta de 539 a.C., que conta a conquista da Babilônia pelos persas. Museu Britânico, Londres.', a: 'Mike Peel, 2010 · CC BY-SA 4.0, via Wikimedia Commons' }],
   cam: [46, 32, 3],
   lines: [{ k: 's', n: 'Ciro conquista a Babilônia', v: 'tropa', at: .5, out: 1, p: [[53.17, 30.2], [50.0, 32.0], [47.3, 33.2], [44.25, 33.4], [44.42, 32.54]] }, { k: 'o', n: 'A volta', v: 'pe', at: .5, b: 2, p: [[44.42, 32.54], [42.5, 34.4], [40.1, 35.3], [37.9, 36.0], [36.7, 34.7], [36.29, 33.51], [35.23, 31.78]] }],
   marks: [{ p: [53.17, 30.2], n: 'Pasárgada, capital de Ciro', k: 'cap', at: 'r', out: 1 }, { p: [44.25, 33.4], n: 'Ópis', k: 'battle', at: 'r', out: 1 }, { p: [44.42, 32.54], n: 'Babilônia', k: 'city', at: 'r' }, { p: [35.23, 31.78], n: 'Jerusalém', k: 'city', at: 'l', b: 2 }]
@@ -5764,7 +5765,7 @@ window.STORIES = [
    { t: 'O Egito ficou com o general Ptolomeu. Ele virou rei e fez de Alexandria sua capital. Seus descendentes, os Ptolomeus, governaram o Egito por quase 300 anos. Eram gregos e falavam grego, mas se apresentavam aos egípcios como faraós.', cam: [29.91, 31.2, 300], at: [29.91, 31.205], s: 'r', hist: 0, img: { i: 0 } },
    { np: 1, t: 'Na entrada do porto, numa ilha chamada Faros, os Ptolomeus ergueram um farol de talvez mais de 100 metros, uma das Sete Maravilhas do Mundo Antigo. E, perto do palácio, criaram o Museu, casa das Musas, onde sábios viviam pagos pelo rei. Junto dele ficava a biblioteca.', at: [29.885, 31.214], s: 'r', img: { i: 1 } }
   ],
-  img: [{ f: 'img/alexandria/ptolomeu.jpg', fr: 'escultura', tl: 'Ptolomeu I', c: 'Busto de Ptolomeu I, general de Alexandre e primeiro rei grego do Egito, feito no século 3 a.C.', a: 'escultor desconhecido · Museu do Louvre, foto de Marie-Lan Nguyen, domínio público, via Wikimedia Commons' }, { f: 'img/alexandria/farol.jpg', fr: 'desenho', tl: 'O Farol de Alexandria', c: 'O Farol de Alexandria, desenhado em 1909 pelo arqueólogo alemão Hermann Thiersch a partir de descrições e moedas antigas. É uma reconstrução imaginada.', a: 'Hermann Thiersch, 1909 · domínio público, via Wikimedia Commons' }],
+  img: [{ f: 'img/alexandria/ptolomeu.jpg', fr: 'foto', tl: 'Ptolomeu I', c: 'Busto de Ptolomeu I, general de Alexandre e primeiro rei grego do Egito, feito no século 3 a.C.', a: 'escultor desconhecido · Museu do Louvre, foto de Marie-Lan Nguyen, domínio público, via Wikimedia Commons' }, { f: 'img/alexandria/farol.jpg', fr: 'doc', tl: 'O Farol de Alexandria', c: 'O Farol de Alexandria, desenhado em 1909 pelo arqueólogo alemão Hermann Thiersch a partir de descrições e moedas antigas. É uma reconstrução imaginada.', a: 'Hermann Thiersch, 1909 · domínio público, via Wikimedia Commons' }],
   cam: [29, 35, 3.6],
   lines: [{ k: 'r', n: 'Alexandre chega ao Egito', v: 'tropa', at: .45, out: 1, p: [[22.52, 40.76], [26.4, 40.2], [30.5, 39.6], [34.6, 37.2], [36.2, 36.84], [35.2, 33.27], [34.45, 31.5], [32.3, 31.03], [29.92, 31.2]] }],
   marks: [{ p: [22.52, 40.76], n: 'Macedônia', k: 'cap', at: 'l', out: 1 }, { p: [29.92, 31.2], n: 'Alexandria', k: 'city', at: 'r' }, { p: [29.885, 31.214], n: 'Farol, na ilha de Faros', k: 'star', at: 't', b: 2 }, { p: [29.91, 31.205], n: 'Palácio, Museu e Biblioteca', k: 'cap', at: 'r', b: 2 }]
@@ -5787,7 +5788,7 @@ window.STORIES = [
    { t: 'Por volta de 240 a.C., o chefe da biblioteca era Eratóstenes. Ele soube que, em Siene, no sul do Egito, ao meio-dia do dia mais longo do ano, o Sol iluminava o fundo dos poços: estava bem no alto. Em Alexandria, no mesmo momento, as sombras mostravam que o Sol estava inclinado cerca de 7 graus.', cam: [31, 27.6, 4.2], at: [32.9, 24.09], s: 'r', img: { off: 1 } },
    { np: 1, t: 'Sete graus é 1/50 de um círculo. Então a distância de Alexandria a Siene, que ele calculou em 5 mil estádios, seria 1/50 da volta da Terra: 250 mil estádios. Não sabemos o tamanho exato do estádio que ele usou, mas o resultado fica perto dos 40 mil quilômetros reais.', at: [31.4, 27.6], s: 'r' }
   ],
-  img: [{ f: 'img/alexandria/euclides.jpg', fr: 'objeto', tl: 'Os Elementos de Euclides', c: 'Um pedaço de papiro com um trecho dos Elementos de Euclides, copiado por volta do ano 100 e achado em Oxirrinco, no Egito.', a: 'Universidade da Pensilvânia · domínio público, via Wikimedia Commons' }],
+  img: [{ f: 'img/alexandria/euclides.jpg', fr: 'foto', tl: 'Os Elementos de Euclides', c: 'Um pedaço de papiro com um trecho dos Elementos de Euclides, copiado por volta do ano 100 e achado em Oxirrinco, no Egito.', a: 'Universidade da Pensilvânia · domínio público, via Wikimedia Commons' }],
   cam: [29.91, 31.2, 300],
   lines: [{ k: 'd', n: '5 mil estádios', arrow: false, at: .5, b: 1, p: [[29.92, 31.2], [32.9, 24.09]] }],
   marks: [{ p: [29.92, 31.2], n: 'Alexandria: sombra de 7°', k: 'city', at: 'r' }, { p: [32.9, 24.09], n: 'Siene (Assuã): sem sombra', k: 'star', at: 'r', b: 1 }]
@@ -5995,7 +5996,7 @@ window.STORIES = [
    { t: 'As obras começaram em 1859. Nos primeiros anos, dezenas de milhares de camponeses egípcios foram obrigados a trabalhar, por turnos, cavando com as mãos e cestos, no calor, com pouca água. Muitos morreram de doenças, mas não se sabe quantos. Em 1864, o trabalho forçado foi proibido, e máquinas a vapor passaram a cavar.', at: [32.28, 30.6], s: 'r' },
    { np: 1, t: 'Em 17 de novembro de 1869, o canal foi inaugurado com uma grande festa em Porto Said. Com 164 quilômetros, ele encurtou em cerca de 8 mil quilômetros a viagem entre Londres e a Índia.', cam: [32.4, 30.6, 60], at: [32.3, 31.26], s: 'r', img: { i: 0 } }
   ],
-  img: [{ f: 'img/marvermelho/suez1869.jpg', fr: 'pintura', tl: 'A inauguração do canal', c: 'A festa de inauguração do canal de Suez em Porto Said, em 17 de novembro de 1869, pintada por Édouard Riou para o álbum da imperatriz francesa Eugênia.', a: 'Édouard Riou, 1869 · domínio público, via Wikimedia Commons' }],
+  img: [{ f: 'img/marvermelho/suez1869.jpg', fr: 'quadro', tl: 'A inauguração do canal', c: 'A festa de inauguração do canal de Suez em Porto Said, em 17 de novembro de 1869, pintada por Édouard Riou para o álbum da imperatriz francesa Eugênia.', a: 'Édouard Riou, 1869 · domínio público, via Wikimedia Commons' }],
   cam: [32.4, 30.5, 40],
   lines: [{ k: 'r', n: 'O canal', arrow: false, b: 1, p: [[32.3, 31.26], [32.3, 30.85], [32.28, 30.6], [32.38, 30.33], [32.55, 29.97]] }],
   marks: [{ p: [32.3, 31.26], n: 'Porto Said', k: 'city', at: 'r' }, { p: [32.28, 30.6], n: 'Ismailia', k: 'town', at: 'l', b: 1 }, { p: [32.55, 29.97], n: 'Suez', k: 'city', at: 'r', b: 1 }]
@@ -6205,7 +6206,7 @@ window.STORIES = [
    { t: 'Começava a Revolução Farroupilha, ou Guerra dos Farrapos. O nome vem de “farrapos”, trapos: era como os inimigos chamavam os rebeldes, para debochar. Eles adotaram o apelido com orgulho. A guerra durou dez anos, a mais longa revolta do Brasil.', at: [-53.5, -30.5], s: 'r', img: { off: 1 } },
    { ask: 1 }
   ],
-  img: [{ f: 'img/farroupilha/carga.jpg', fr: 'pintura', tl: 'Uma carga farroupilha', c: 'Uma carga de cavalaria farroupilha imaginada pelo pintor Guilherme Litran em 1893, quase 50 anos depois da guerra.', a: 'Guilherme Litran, 1893 · Museu Júlio de Castilhos, domínio público, via Wikimedia Commons' }],
+  img: [{ f: 'img/farroupilha/carga.jpg', fr: 'quadro', tl: 'Uma carga farroupilha', c: 'Uma carga de cavalaria farroupilha imaginada pelo pintor Guilherme Litran em 1893, quase 50 anos depois da guerra.', a: 'Guilherme Litran, 1893 · Museu Júlio de Castilhos, domínio público, via Wikimedia Commons' }],
   cam: [-53, -30.5, 26],
   hl: [{ id: 'RS', k: 'r', b: 1 }],
   marks: [{ p: [-51.23, -30.03], n: 'Porto Alegre', k: 'cap', at: 'r' }]
@@ -6217,7 +6218,7 @@ window.STORIES = [
    { t: 'O charque era vendido para outras províncias, onde alimentava sobretudo pessoas escravizadas. Mas o charque do Uruguai e da Argentina entrava no Brasil pagando pouco imposto e era mais barato. Os gaúchos reclamavam que o governo cobrava caro deles e protegia os concorrentes.', cam: [-52, -31, 10], at: [-56.19, -34.9], s: 'r' },
    { np: 1, t: 'Havia ainda outra queixa: o presidente da província era escolhido no Rio de Janeiro. E o Brasil vivia a Regência, um governo provisório enquanto o imperador Pedro II era criança, com revoltas em várias províncias.', cam: [-48, -27, 5], at: [-43.2, -22.9], s: 'r' }
   ],
-  img: [{ f: 'img/farroupilha/charqueada.jpg', fr: 'desenho', tl: 'Uma charqueada', c: 'Uma charqueada gaúcha desenhada por Jean-Baptiste Debret por volta de 1820: a carne fica estendida em varais para secar ao sol.', a: 'Jean-Baptiste Debret, c. 1820 · domínio público, via Wikimedia Commons' }],
+  img: [{ f: 'img/farroupilha/charqueada.jpg', fr: 'doc', tl: 'Uma charqueada', c: 'Uma charqueada gaúcha desenhada por Jean-Baptiste Debret por volta de 1820: a carne fica estendida em varais para secar ao sol.', a: 'Jean-Baptiste Debret, c. 1820 · domínio público, via Wikimedia Commons' }],
   cam: [-52.5, -31.2, 30],
   lines: [{ k: 'o', n: 'Charque para o resto do Brasil', v: 'nau', at: .5, b: 1, p: [[-52.1, -32.03], [-50.5, -31.5], [-48, -28], [-46, -24.8], [-43.2, -22.9]] }, { k: 's', n: 'Charque do rio da Prata', v: 'nau', at: .5, b: 1, p: [[-56.19, -34.9], [-54, -34.8], [-52, -33.5], [-50.5, -31.5]] }],
   marks: [{ p: [-52.34, -31.77], n: 'Pelotas, as charqueadas', k: 'town', at: 'r' }, { p: [-56.19, -34.9], n: 'Montevidéu', k: 'cap', at: 'l', b: 1 }, { p: [-43.2, -22.9], n: 'Rio de Janeiro, capital', k: 'cap', at: 'r', b: 2 }]
@@ -6229,7 +6230,7 @@ window.STORIES = [
    { t: 'Mas, em junho de 1836, as tropas do Império retomaram Porto Alegre. A cidade nunca mais caiu nas mãos dos rebeldes, mesmo cercada por anos. Os farrapos dominavam o campo, mas não tinham portos.', at: [-51.23, -30.03], s: 'r' },
    { np: 1, t: 'Em outubro de 1836, Bento foi capturado na ilha do Fanfa, no rio Jacuí, e levado preso para o Rio de Janeiro e depois para Salvador. Em 1837, fugiu do Forte do Mar nadando, segundo a tradição, e voltou ao sul.', cam: [-46, -24, 3.2], at: [-38.5, -12.97], s: 'r' }
   ],
-  img: [{ f: 'img/farroupilha/bento.jpg', fr: 'pintura', tl: 'Bento Gonçalves', c: 'Bento Gonçalves da Silva (1788–1847), líder dos farrapos e presidente da República Rio-Grandense, pintado por Guilherme Litran no século 19.', a: 'Guilherme Litran · Museu Júlio de Castilhos, foto de Ricardo André Frantz, domínio público, via Wikimedia Commons' }],
+  img: [{ f: 'img/farroupilha/bento.jpg', fr: 'quadro', tl: 'Bento Gonçalves', c: 'Bento Gonçalves da Silva (1788–1847), líder dos farrapos e presidente da República Rio-Grandense, pintado por Guilherme Litran no século 19.', a: 'Guilherme Litran · Museu Júlio de Castilhos, foto de Ricardo André Frantz, domínio público, via Wikimedia Commons' }],
   cam: [-52.5, -30.3, 30],
   lines: [{ k: 'o', n: 'Bento preso', v: 'nau', at: .5, b: 2, p: [[-51.6, -29.95], [-51.23, -30.03], [-51.1, -31], [-52.1, -32.03], [-50, -31], [-47.5, -27], [-43.2, -22.9], [-40, -20], [-38.5, -12.97]] }, { k: 'r', n: 'A fuga', v: 'nau', at: .5, b: 2, p: [[-38.5, -12.97], [-37, -16], [-39, -21], [-43, -24], [-47, -27.5], [-49.5, -29.5], [-51.23, -30.03]] }],
   marks: [{ p: [-51.23, -30.03], n: 'Porto Alegre, retomada em 1836', k: 'battle', at: 'r', b: 1 }, { p: [-51.6, -29.95], n: 'Ilha do Fanfa', k: 'battle', at: 'l', b: 2 }, { p: [-38.5, -12.97], n: 'Forte do Mar, Salvador', k: 'star', at: 'r', b: 2 }]
@@ -6241,7 +6242,7 @@ window.STORIES = [
    { t: 'A capital foi primeiro a pequena vila de Piratini, depois Caçapava e Alegrete, conforme a guerra. Bento Gonçalves, mesmo preso, foi eleito presidente. A república tinha bandeira, ministros e jornal, mas quase nenhum dinheiro e nenhum país a reconheceu.', at: [-53.1, -31.45], s: 'r', img: { i: 0 } },
    { np: 1, t: 'As cores da bandeira, verde, vermelho e amarelo, são as mesmas da bandeira atual do Rio Grande do Sul, que nasceu dela.', at: [-53.1, -31.45], s: 'r', img: { off: 1 } }
   ],
-  img: [{ f: 'img/farroupilha/bandeira.jpg', fr: 'bandeira', tl: 'A bandeira farroupilha', c: 'A bandeira da República Rio-Grandense, com as faixas verde, vermelha e amarela. Uma versão dela, com o brasão, é hoje a bandeira do Rio Grande do Sul.', a: 'reconstrução de Nathan.rpk · CC0, via Wikimedia Commons' }],
+  img: [{ f: 'img/farroupilha/bandeira.jpg', fr: 'figurinha', tl: 'A bandeira farroupilha', c: 'A bandeira da República Rio-Grandense, com as faixas verde, vermelha e amarela. Uma versão dela, com o brasão, é hoje a bandeira do Rio Grande do Sul.', a: 'reconstrução de Nathan.rpk · CC0, via Wikimedia Commons' }],
   cam: [-53.5, -31, 34],
   marks: [{ p: [-53.75, -31.4], n: 'Seival, 10/9/1836', k: 'battle', at: 'l' }, { p: [-53.1, -31.45], n: 'Piratini, a capital', k: 'cap', at: 'r', b: 1 }, { p: [-53.49, -30.51], n: 'Caçapava', k: 'town', at: 'r', b: 1 }, { p: [-55.79, -29.78], n: 'Alegrete', k: 'town', at: 'r', b: 1 }]
  },
@@ -6252,7 +6253,7 @@ window.STORIES = [
    { t: 'Um dos barcos naufragou numa tempestade. Com o outro, os farrapos atacaram Laguna, em Santa Catarina, em julho de 1839, e proclamaram ali a República Juliana. Ela durou só quatro meses.', cam: [-49.8, -29.2, 30], at: [-48.78, -28.48], s: 'r' },
    { np: 1, t: 'Em Laguna, Garibaldi conheceu Ana Maria de Jesus Ribeiro, que entrou para a história como Anita Garibaldi. Ela lutou ao lado dele no Brasil, no Uruguai e depois na Itália, onde morreu em 1849, durante uma fuga.', at: [-48.78, -28.48], s: 'r', img: { i: 0 } }
   ],
-  img: [{ f: 'img/farroupilha/anita.jpg', fr: 'pintura', tl: 'Anita Garibaldi', c: 'Anita Garibaldi pintada por Gaetano Gallino em Montevidéu, em 1845. É o único retrato dela feito ao vivo.', a: 'Gaetano Gallino, 1845 · domínio público, via Wikimedia Commons' }],
+  img: [{ f: 'img/farroupilha/anita.jpg', fr: 'quadro', tl: 'Anita Garibaldi', c: 'Anita Garibaldi pintada por Gaetano Gallino em Montevidéu, em 1845. É o único retrato dela feito ao vivo.', a: 'Gaetano Gallino, 1845 · domínio público, via Wikimedia Commons' }],
   cam: [-50.5, -30, 40],
   hl: [{ id: 'SC', k: 'r', b: 1 }],
   lines: [{ k: 'r', n: 'Barcos levados por terra', v: 'tropa', at: .5, p: [[-50.52, -30.14], [-50.35, -30.05], [-50.13, -29.98]] }, { k: 'r', n: 'Ataque a Laguna', v: 'nau', at: .5, b: 1, p: [[-50.13, -29.98], [-49.6, -29.4], [-49.1, -28.9], [-48.78, -28.48]] }],
@@ -6276,7 +6277,7 @@ window.STORIES = [
    { t: 'Em 1.º de março de 1845, em Ponche Verde, perto de Dom Pedrito, a guerra acabou com um acordo: perdão para os rebeldes, os oficiais farrapos entrariam para o exército do Império, as dívidas da república seriam pagas, e o charque estrangeiro passaria a pagar um imposto maior.', cam: [-54.6, -30.9, 40], at: [-54.67, -30.98], s: 'r', img: { i: 1 } },
    { np: 1, t: 'O acordo dizia que os escravizados que lutaram seriam livres. Mas, segundo vários historiadores, muitos lanceiros foram entregues ao Império e levados para o Rio de Janeiro, e não se sabe quantos realmente ganharam a liberdade.', cam: [-48, -27, 5], at: [-43.2, -22.9], s: 'r', img: { off: 1 } }
   ],
-  img: [{ f: 'img/farroupilha/caxias.jpg', fr: 'pintura', tl: 'Caxias', c: 'Luís Alves de Lima e Silva, depois duque de Caxias, num detalhe de uma pintura de Victor Meirelles de 1875, já idoso.', a: 'Victor Meirelles, 1875 · domínio público, via Wikimedia Commons' }, { f: 'img/farroupilha/paz.jpg', fr: 'documento', tl: 'O anúncio da paz', c: 'A proclamação de Caxias aos rio-grandenses anunciando o fim da guerra, em 1.º de março de 1845.', a: 'Luís Alves de Lima e Silva, 1845 · Arquivo Nacional, domínio público, via Wikimedia Commons' }],
+  img: [{ f: 'img/farroupilha/caxias.jpg', fr: 'quadro', tl: 'Caxias', c: 'Luís Alves de Lima e Silva, depois duque de Caxias, num detalhe de uma pintura de Victor Meirelles de 1875, já idoso.', a: 'Victor Meirelles, 1875 · domínio público, via Wikimedia Commons' }, { f: 'img/farroupilha/paz.jpg', fr: 'doc', tl: 'O anúncio da paz', c: 'A proclamação de Caxias aos rio-grandenses anunciando o fim da guerra, em 1.º de março de 1845.', a: 'Luís Alves de Lima e Silva, 1845 · Arquivo Nacional, domínio público, via Wikimedia Commons' }],
   cam: [-54, -30.5, 30],
   lines: [{ k: 'o', n: 'Lanceiros levados ao Rio', v: 'nau', at: .5, b: 2, p: [[-52.1, -32.03], [-50, -31], [-47.5, -27], [-45, -24.2], [-43.2, -22.9]] }],
   marks: [{ p: [-51.23, -30.03], n: 'Porto Alegre', k: 'cap', at: 'r', out: 1 }, { p: [-54.67, -30.98], n: 'Ponche Verde, 1/3/1845', k: 'star', at: 'r', b: 1 }, { p: [-43.2, -22.9], n: 'Rio de Janeiro', k: 'cap', at: 'r', b: 2 }]

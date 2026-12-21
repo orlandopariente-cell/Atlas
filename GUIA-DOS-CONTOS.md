@@ -128,6 +128,8 @@ Exemplo, antes: "Com a República, os municípios da Bahia passaram a cobrar nov
 
 ## Lista de verificação
 
+**Antes de tudo:** `node tests/validar.js <conto>` precisa dizer 0 erro. Ele confere lados das janelas, climas, veículos, molduras, países e estados, imagens, trechos `b`/`out` e o quiz.
+
 **Leitor leigo**
 - [ ] Todo personagem é apresentado na primeira vez que aparece.
 - [ ] Toda palavra de época ou técnica é explicada no texto ou no glossário de toque.

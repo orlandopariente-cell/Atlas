@@ -87,6 +87,7 @@ O dono do projeto não programa. O Claude faz o trabalho criativo e técnico; o 
 ```bash
 python -m http.server 8765          # na pasta do projeto; abra http://localhost:8765
 npm i -D playwright && npx playwright install chromium   # uma vez
+node tests/validar.js [conto...]    # confere os campos dos contos sem navegador (rode antes de tudo)
 node tests/fluxo.js                 # fluxo do modo filme (tocar, voz, fim, quiz, teclado)
 node tests/filme.js tordesilhas todos D   # captura cada trecho no computador (M = celular)
 python tests/folha.py "tests/out/tordesilhas_D_3_*.png" folha.png 3   # junta as capturas numa folha

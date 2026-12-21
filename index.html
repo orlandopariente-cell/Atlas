@@ -1234,7 +1234,7 @@ function drawDemo(){
 const ST={s:null,i:0,t0:Infinity,e:1,prev:null,prevT:0,keep:new Set()};
 const CIN={on:false,play:false,k:0,c:0,u:null,tm:0,wd:0,bt:[],last:0,cam:null,img:null,side:{},ta:null,ts:null,center:false,done:false,mute:false,resume:false,lead:''};
 const HLC={s:'#ff5a36',r:'#1f3b57',o:'#8a4fb0'},ZC={s:['rgba(255,90,54,.15)','#ff5a36'],r:['rgba(31,59,87,.17)','#1f3b57'],o:['rgba(138,79,176,.2)','#8a4fb0'],w:['','rgba(255,255,255,.55)']};
-const LCOL={s:'#ff5a36',r:'#1f3b57',w:'#2a7fc4',m:'#ffffff',d:'#d62f1f',t:'#7b4a1e'};
+const LCOL={s:'#ff5a36',r:'#1f3b57',o:'#8a4fb0',w:'#2a7fc4',m:'#ffffff',d:'#d62f1f',t:'#7b4a1e'};
 // linha de telégrafo (k: 't'): postes com travessa a cada 24 px ao longo do traço
 function telePoles(pts,col){let acc=12,prev=null;ctx.save();ctx.strokeStyle=col;ctx.lineWidth=2;ctx.lineCap='round';ctx.beginPath();
  for(const p of pts){if(!visible(p)){prev=null;continue}const q=pr(p);if(!q)continue;
@@ -2331,7 +2331,7 @@ const IC_CHEV='<svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
  IC_GLOBE='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>',
  IC_TARGET='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>';
 // a janela inicial é um menu
-const APP_VER='64',APP_DATE='dezembro de 2026';
+const APP_VER='65',APP_DATE='dezembro de 2026';
 const IC_RULER='<svg class="i" viewBox="0 0 24 24"><path d="M3 16.5 16.5 3 21 7.5 7.5 21z"/><path d="m7 12.5 2 2M9.8 9.7l2.6 2.6M12.6 6.9l2 2"/></svg>',
  IC_BR='<svg class="i" viewBox="0 0 24 24"><path d="M4 9.5 9 4l6 1.5 5 4.5-2 6-6.5 4.5L6 17z"/><path d="M9 4.2 11 11l-5 6M11 11l7.8-1M11 11l1.5 9.4"/></svg>',
  IC_PAL='<svg class="i" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.1" fill="currentColor"/><circle cx="10" cy="7.5" r="1.1" fill="currentColor"/><circle cx="14.6" cy="7.5" r="1.1" fill="currentColor"/></svg>';
