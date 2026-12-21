@@ -544,7 +544,7 @@ body.cine.cpaused .track .ln i,body.cine.cpaused .track button.done i,body.cine.
  <div id="lb" role="dialog" aria-label="Foto ampliada"><img alt=""><p></p></div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
-<script src="stories.js?v=68"></script><!-- mude o v junto com APP_VER, para o navegador baixar os contos novos -->
+<script src="stories.js?v=69"></script><!-- mude o v junto com APP_VER, para o navegador baixar os contos novos -->
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -930,7 +930,7 @@ const GSTR=[
  {n:'Canal do Panamá',p:[-79.7,9.1],v:2.0,v0:2.2,t:'Aberto em 1914, liga o Atlântico ao Pacífico pela América Central; os navios sobem e descem por eclusas. Em 2023 e 2024, uma seca baixou a água do lago que abastece as eclusas, e o canal limitou a passagem de navios. Os números do Panamá são por ano fiscal (outubro a setembro).'}];
 const GDSP=[
  {k:'kash',n:'Caxemira',p:[76.4,34.6],w:'Índia, Paquistão e China',t:'Quando a Índia britânica se dividiu, em 1947, a Caxemira foi disputada pela Índia e pelo Paquistão, que já lutaram por ela em mais de uma guerra. Hoje a Índia administra a maior parte; o Paquistão, o noroeste; e a China, a região de Aksai Chin, a leste, que a Índia reivindica.',cam:4},
- {k:'crim',n:'Crimeia',p:[34.3,45.2],w:'Ucrânia e Rússia',t:'Península no mar Negro que fazia parte da Ucrânia. Em 2014, a Rússia a ocupou e a anexou depois de um referendo que a Assembleia Geral da ONU declarou sem validade. Desde 2022, com a invasão russa da Ucrânia, outras áreas do leste e do sul do país também estão ocupadas; essas linhas mudam com a guerra e não estão desenhadas aqui.',cam:5},
+ {k:'crim',n:'Crimeia',p:[34.3,45.2],w:'Ucrânia e Rússia',t:'Península no mar Negro que pertence à Ucrânia; neste atlas, como nos mapas da ONU, ela aparece com a Ucrânia. Em 2014, a Rússia a ocupou e a anexou depois de um referendo que a Assembleia Geral da ONU declarou sem validade. Desde 2022, com a invasão russa da Ucrânia, outras áreas do leste e do sul do país também estão ocupadas; essas linhas mudam com a guerra e não estão desenhadas aqui.',cam:5},
  {k:'PSE',n:'Palestina',p:[35.25,31.9],w:'Palestinos e Israel',t:'A Cisjordânia e a Faixa de Gaza foram ocupadas por Israel na Guerra dos Seis Dias, em 1967. Os palestinos reivindicam esses territórios, com Jerusalém Oriental, para o seu Estado. A maioria dos países da ONU, inclusive o Brasil (desde 2010), reconhece o Estado da Palestina, que não é membro pleno da ONU. Desde outubro de 2023, Gaza é palco de uma guerra entre Israel e o grupo Hamas.',cam:14},
  {k:'gola',n:'Colinas de Golã',p:[35.78,33.0],w:'Síria e Israel',t:'Planalto sírio ocupado por Israel na Guerra dos Seis Dias, em 1967, e anexado em 1981. O Conselho de Segurança da ONU declarou a anexação nula, e quase todos os países consideram o Golã território sírio ocupado. Os Estados Unidos reconheceram a anexação em 2019.',cam:14},
  {k:'N. Cyprus',n:'Chipre do Norte',p:[33.6,35.25],w:'Chipre e Turquia',t:'Em 1974, depois de um golpe que queria unir Chipre à Grécia, a Turquia invadiu o norte da ilha. Em 1983, os cipriotas turcos proclamaram ali uma república que só a Turquia reconhece. Uma faixa vigiada pela ONU separa as duas partes.',cam:12},
@@ -1634,6 +1634,7 @@ function showTip(f,x,y){
  if(!f||Q.on){tip.style.display='none';return}
  const p=f.properties;let dz='';if(B.key==='azi'&&resting()){const ll=unproj(x,y);if(ll)dz=`<small>A ${nf.format(km(center(),ll))} km de ${esc(aziName())}</small>`}
  if(S.mode==='geo'&&GEO.tab==='map'){const v=geoVal(p.kind?'BRA':p.id);dz=`<small>${GIND[GEO.ind].n}: ${v?GIND[GEO.ind].f(v[0])+' ('+v[1]+')':'sem dado'}</small>`}
+ if(p.id==='UKR'){const ll=unproj(x,y);if(ll&&ll[1]<46.05&&ll[0]>32.4&&ll[0]<36.7)dz+='<small>Crimeia: ocupada e anexada pela Rússia em 2014; a ONU não reconhece a anexação</small>'}
  tip.innerHTML=`${flagHTML(p.id,20)}${esc(p.pt)}<small>${p.cap?'Capital: '+esc(p.cap):esc(p.sub)}</small>${dz}`;
  tip.style.display='block';tip.style.left=Math.min(x,W-270)+'px';tip.style.top=y+'px';
 }
@@ -2388,7 +2389,7 @@ const IC_CHEV='<svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
  IC_GLOBE='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>',
  IC_TARGET='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>';
 // a janela inicial é um menu
-const APP_VER='68',APP_DATE='dezembro de 2026';
+const APP_VER='69',APP_DATE='dezembro de 2026';
 const IC_CMP='<svg class="i" viewBox="0 0 24 24"><path d="M4 7.5 9 4l5 2.5V13l-5 3-5-2.5z"/><path d="M11 12.5 16 9l4.5 2.5V18L16 21l-5-2.5z" fill="currentColor" fill-opacity=".35"/></svg>',IC_RULER='<svg class="i" viewBox="0 0 24 24"><path d="M3 16.5 16.5 3 21 7.5 7.5 21z"/><path d="m7 12.5 2 2M9.8 9.7l2.6 2.6M12.6 6.9l2 2"/></svg>',
  IC_BR='<svg class="i" viewBox="0 0 24 24"><path d="M4 9.5 9 4l6 1.5 5 4.5-2 6-6.5 4.5L6 17z"/><path d="M9 4.2 11 11l-5 6M11 11l7.8-1M11 11l1.5 9.4"/></svg>',
  IC_PAL='<svg class="i" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.1" fill="currentColor"/><circle cx="10" cy="7.5" r="1.1" fill="currentColor"/><circle cx="14.6" cy="7.5" r="1.1" fill="currentColor"/></svg>';

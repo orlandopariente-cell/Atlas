@@ -61,6 +61,8 @@ node flags_states.js <pasta>  # bandeiras dos estados (pasta flags/uf do pacote 
 ## Créditos
 
 - Contornos: [Natural Earth](https://www.naturalearthdata.com/) via [world-atlas](https://github.com/topojson/world-atlas) (domínio público)
+- Contorno do Chifre de Ouro (Istambul): © colaboradores do [OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL)
+- Fronteiras históricas: [historical-basemaps](https://github.com/aourednik/historical-basemaps), de André Ourednik (GPL-3.0)
 - Dados dos países: [mledoze/countries](https://github.com/mledoze/countries) (ODbL)
 - Estados do Brasil: [click_that_hood](https://github.com/codeforgermany/click_that_hood)
 - Bandeiras dos países: [flag-icons](https://github.com/lipis/flag-icons) (MIT)

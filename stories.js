@@ -3312,7 +3312,7 @@ window.STORIES = [
    { ask: 1 }
   ],
   cam: [28.97, 41.02, 900],
-  lines: [{ k: 'w', n: 'Chifre de Ouro', arrow: false, at: .6, p: [[28.982, 41.019], [28.972, 41.022], [28.961, 41.028], [28.95, 41.034], [28.942, 41.041], [28.934, 41.047]] }, { k: 'r', n: 'Muralhas de terra', arrow: false, at: .5, b: 1, p: [[28.9405, 41.0365], [28.932, 41.026], [28.925, 41.012], [28.921, 40.996]] }],
+  lines: [{ k: 'w', n: 'Chifre de Ouro', arrow: false, at: .6, p: [[28.983, 41.02], [28.973, 41.0207], [28.966, 41.023], [28.9632, 41.0265], [28.9596, 41.03], [28.9554, 41.0335], [28.9492, 41.037], [28.947, 41.0405], [28.9419, 41.044], [28.9387, 41.0475], [28.9373, 41.051], [28.9387, 41.0545]] }, { k: 'r', n: 'Muralhas de terra', arrow: false, at: .5, b: 1, p: [[28.9405, 41.0365], [28.932, 41.026], [28.925, 41.012], [28.921, 40.996]] }],
   marks: [{ p: [28.98, 41.008], n: 'Constantinopla', k: 'cap', at: 'r' }]
  },
  {
@@ -3358,7 +3358,7 @@ window.STORIES = [
   ],
   img: [{ f: 'img/constantinopla/muralha.jpg', fr: 'foto', tl: 'As muralhas de Teodósio', c: 'Um trecho das muralhas de terra de Constantinopla, em Istambul, em 2017.', a: 'Carole Raddato, 2017 · CC BY-SA 2.0, via Wikimedia Commons' }, { f: 'img/constantinopla/canhao.jpg', fr: 'foto', tl: 'Um canhão como o de Urbano', c: 'O Grande Canhão dos Dardanelos, fundido para os otomanos em 1464, onze anos depois do cerco, no mesmo estilo dos canhões de Urbano. Hoje está na Inglaterra.', a: 'The Land, 2007 · domínio público, via Wikimedia Commons' }],
   cam: [28.95, 41.02, 900],
-  lines: [{ k: 'w', arrow: false, p: [[28.982, 41.019], [28.972, 41.022], [28.961, 41.028], [28.95, 41.034], [28.942, 41.041], [28.934, 41.047]] }, { k: 'r', n: 'Muralhas de Teodósio', arrow: false, at: .5, p: [[28.9405, 41.0365], [28.932, 41.026], [28.925, 41.012], [28.921, 40.996]] }, { k: 's', n: 'O canhão gigante', v: 'tropa', at: .5, b: 1, out: 2, p: [[26.555, 41.677], [27.2, 41.4], [27.9, 41.15], [28.5, 41.05], [28.92, 41.016]] }],
+  lines: [{ k: 'w', arrow: false, p: [[28.983, 41.02], [28.973, 41.0207], [28.966, 41.023], [28.9632, 41.0265], [28.9596, 41.03], [28.9554, 41.0335], [28.9492, 41.037], [28.947, 41.0405], [28.9419, 41.044], [28.9387, 41.0475], [28.9373, 41.051], [28.9387, 41.0545]] }, { k: 'r', n: 'Muralhas de Teodósio', arrow: false, at: .5, p: [[28.9405, 41.0365], [28.932, 41.026], [28.925, 41.012], [28.921, 40.996]] }, { k: 's', n: 'O canhão gigante', v: 'tropa', at: .5, b: 1, out: 2, p: [[26.555, 41.677], [27.2, 41.4], [27.9, 41.15], [28.5, 41.05], [28.92, 41.016]] }],
   marks: [{ p: [26.555, 41.677], n: 'Edirne', k: 'cap', at: 'r', b: 1, out: 2 }, { p: [28.925, 41.012], n: 'Porta de São Romano', k: 'battle', at: 'l', b: 2 }]
  },
  {
@@ -3371,7 +3371,7 @@ window.STORIES = [
   img: [{ f: 'img/constantinopla/constantino.jpg', fr: 'doc', tl: 'Constantino XI', c: 'Constantino XI, o último imperador bizantino, num manuscrito do século XV.', a: 'Artista bizantino desconhecido, século XV · Biblioteca Estense, Módena · domínio público, via Wikimedia Commons' }, { f: 'img/constantinopla/corrente.jpg', fr: 'foto', tl: 'A corrente do Chifre de Ouro', c: 'Elos de uma corrente exposta no Museu Militar de Istambul como a que fechava o Chifre de Ouro em 1453. Não se sabe ao certo se é a mesma.', a: 'Dosseman, 2016 · CC BY-SA 4.0, via Wikimedia Commons' }],
   cam: [28.95, 41.02, 900],
   zones: [{ c: [28.905, 41.018], r: .012, k: 's', n: 'Exército otomano' }],
-  lines: [{ k: 'w', b: 2, arrow: false, p: [[28.982, 41.019], [28.972, 41.022], [28.961, 41.028], [28.95, 41.034], [28.942, 41.041], [28.934, 41.047]] }, { k: 'r', arrow: false, p: [[28.9405, 41.0365], [28.932, 41.026], [28.925, 41.012], [28.921, 40.996]] }, { k: 'r', n: 'Corrente', arrow: false, at: .5, b: 2, p: [[28.981, 41.0165], [28.976, 41.0225]] }],
+  lines: [{ k: 'w', b: 2, arrow: false, p: [[28.983, 41.02], [28.973, 41.0207], [28.966, 41.023], [28.9632, 41.0265], [28.9596, 41.03], [28.9554, 41.0335], [28.9492, 41.037], [28.947, 41.0405], [28.9419, 41.044], [28.9387, 41.0475], [28.9373, 41.051], [28.9387, 41.0545]] }, { k: 'r', arrow: false, p: [[28.9405, 41.0365], [28.932, 41.026], [28.925, 41.012], [28.921, 40.996]] }, { k: 'r', n: 'Corrente', arrow: false, at: .5, b: 2, p: [[28.981, 41.0165], [28.976, 41.0225]] }],
   marks: [{ p: [28.98, 41.008], n: 'Constantinopla', k: 'cap', at: 'r', b: 1 }, { p: [28.98, 41.0195], n: 'Entrada do porto', k: 'city', at: 'l', b: 2 }]
  },
  {
@@ -3383,7 +3383,7 @@ window.STORIES = [
   ],
   img: [{ f: 'img/constantinopla/tavernier.jpg', fr: 'doc', tl: 'O cerco numa pintura de 1455', c: 'O cerco de Constantinopla pintado por Jean Le Tavernier pouco depois de 1455. Do lado esquerdo, aparecem navios sendo levados por terra.', a: 'Jean Le Tavernier, depois de 1455 · Biblioteca Nacional da França · domínio público, via Wikimedia Commons' }],
   cam: [28.97, 41.03, 1100],
-  lines: [{ k: 'w', n: 'Chifre de Ouro', arrow: false, at: .6, p: [[28.982, 41.019], [28.972, 41.022], [28.961, 41.028], [28.95, 41.034], [28.942, 41.041], [28.934, 41.047]] }, { k: 'r', arrow: false, p: [[28.981, 41.0165], [28.976, 41.0225]] }, { k: 's', n: 'Navios por terra', v: 'nau', at: .5, b: 1, p: [[29.0, 41.038], [28.99, 41.046], [28.978, 41.046], [28.966, 41.039], [28.96, 41.031]] }],
+  lines: [{ k: 'w', n: 'Chifre de Ouro', arrow: false, at: .6, p: [[28.983, 41.02], [28.973, 41.0207], [28.966, 41.023], [28.9632, 41.0265], [28.9596, 41.03], [28.9554, 41.0335], [28.9492, 41.037], [28.947, 41.0405], [28.9419, 41.044], [28.9387, 41.0475], [28.9373, 41.051], [28.9387, 41.0545]] }, { k: 'r', arrow: false, p: [[28.981, 41.0165], [28.976, 41.0225]] }, { k: 's', n: 'Navios por terra', v: 'nau', at: .5, b: 1, p: [[29.0, 41.038], [28.99, 41.046], [28.978, 41.046], [28.966, 41.039], [28.96, 41.031]] }],
   marks: [{ p: [28.974, 41.026], n: 'Gálata', k: 'city', at: 'r' }]
  },
  {
@@ -3395,7 +3395,7 @@ window.STORIES = [
   ],
   img: [{ f: 'img/constantinopla/muralha2.jpg', fr: 'foto', tl: 'A muralha restaurada', c: 'Um trecho restaurado das muralhas de Teodósio, em 2019, com o fosso e as duas linhas de muros.', a: 'Middle East Minorities, 2019 · CC BY 4.0, via Wikimedia Commons' }],
   cam: [28.95, 41.02, 900],
-  lines: [{ k: 'w', arrow: false, p: [[28.982, 41.019], [28.972, 41.022], [28.961, 41.028], [28.95, 41.034], [28.942, 41.041], [28.934, 41.047]] }, { k: 'r', arrow: false, p: [[28.9405, 41.0365], [28.932, 41.026], [28.925, 41.012], [28.921, 40.996]] }, { k: 's', n: 'Ataque final', v: 'tropa', at: .3, b: 1, p: [[28.905, 41.016], [28.918, 41.013], [28.935, 41.012], [28.955, 41.011]] }],
+  lines: [{ k: 'w', arrow: false, p: [[28.983, 41.02], [28.973, 41.0207], [28.966, 41.023], [28.9632, 41.0265], [28.9596, 41.03], [28.9554, 41.0335], [28.9492, 41.037], [28.947, 41.0405], [28.9419, 41.044], [28.9387, 41.0475], [28.9373, 41.051], [28.9387, 41.0545]] }, { k: 'r', arrow: false, p: [[28.9405, 41.0365], [28.932, 41.026], [28.925, 41.012], [28.921, 40.996]] }, { k: 's', n: 'Ataque final', v: 'tropa', at: .3, b: 1, p: [[28.905, 41.016], [28.918, 41.013], [28.935, 41.012], [28.955, 41.011]] }],
   marks: [{ p: [28.925, 41.012], n: 'Porta de São Romano', k: 'battle', at: 'l' }]
  },
  {
@@ -3407,7 +3407,7 @@ window.STORIES = [
   ],
   img: [{ f: 'img/constantinopla/deesis.jpg', fr: 'foto', tl: 'Um mosaico da Santa Sofia', c: 'Mosaico do século XIII na galeria da Santa Sofia, com Jesus no centro. Depois de 1453, os mosaicos foram cobertos; muitos foram redescobertos no século XX.', a: 'Osama Shukir Muhammed Amin, 2018 · CC BY-SA 4.0, via Wikimedia Commons' }],
   cam: [28.96, 41.015, 1100],
-  lines: [{ k: 'w', n: 'Chifre de Ouro', arrow: false, at: .6, p: [[28.982, 41.019], [28.972, 41.022], [28.961, 41.028], [28.95, 41.034], [28.942, 41.041], [28.934, 41.047]] }],
+  lines: [{ k: 'w', n: 'Chifre de Ouro', arrow: false, at: .6, p: [[28.983, 41.02], [28.973, 41.0207], [28.966, 41.023], [28.9632, 41.0265], [28.9596, 41.03], [28.9554, 41.0335], [28.9492, 41.037], [28.947, 41.0405], [28.9419, 41.044], [28.9387, 41.0475], [28.9373, 41.051], [28.9387, 41.0545]] }],
   marks: [{ p: [28.98, 41.008], n: 'Santa Sofia', k: 'church', at: 'r' }]
  },
  {
@@ -3427,7 +3427,7 @@ window.STORIES = [
    { q: 'Por que levar navios por terra até o Chifre de Ouro ajudou os otomanos?', o: ['Porque assim os navios ficavam mais leves', 'Porque Gálata se rendeu', 'Porque os defensores, que já eram poucos, tiveram de se espalhar também pelas muralhas do porto'], a: 2, e: 'A corrente protegia o porto. Com os navios lá dentro, os bizantinos precisaram vigiar mais muralhas com o mesmo número de homens.' }
   ],
   cam: [28.97, 41.02, 300],
-  lines: [{ k: 'r', n: 'Muralhas', arrow: false, at: .5, b: 5, p: [[28.9405, 41.0365], [28.932, 41.026], [28.925, 41.012], [28.921, 40.996]] }, { k: 'w', arrow: false, p: [[28.982, 41.019], [28.972, 41.022], [28.961, 41.028], [28.95, 41.034], [28.942, 41.041], [28.934, 41.047]] }],
+  lines: [{ k: 'r', n: 'Muralhas', arrow: false, at: .5, b: 5, p: [[28.9405, 41.0365], [28.932, 41.026], [28.925, 41.012], [28.921, 40.996]] }, { k: 'w', arrow: false, p: [[28.983, 41.02], [28.973, 41.0207], [28.966, 41.023], [28.9632, 41.0265], [28.9596, 41.03], [28.9554, 41.0335], [28.9492, 41.037], [28.947, 41.0405], [28.9419, 41.044], [28.9387, 41.0475], [28.9373, 41.051], [28.9387, 41.0545]] }],
   marks: [{ p: [28.98, 41.008], n: 'Istambul', k: 'cap', at: 'r' }]
  }
  ]
