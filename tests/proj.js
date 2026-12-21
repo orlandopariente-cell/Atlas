@@ -13,7 +13,7 @@ const {chromium,open,OUT}=require('./_base');
   await pg.click('[data-proj="mercator"]');await pg.waitForTimeout(4500);
   console.log(tag,'key',await pg.evaluate(()=>__atlas.key));
   await pg.click('#menuBtn');await pg.waitForTimeout(500);
-  await pg.click('[data-menu="demo"]');await pg.waitForTimeout(1500);
+  await pg.evaluate(()=>setMode('demo'));await pg.waitForTimeout(1500);
   await pg.click('[data-dj="4"]');await pg.waitForTimeout(4500);
   await pg.screenshot({path:`${OUT}/proj_${tag}_drag1.png`});
   const a=await pg.evaluate(()=>{const f=__atlas.byId.GRL;return __atlas.xy(f.lp)}),cv=await pg.$('#cv'),bb=await cv.boundingBox();

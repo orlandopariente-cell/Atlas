@@ -136,6 +136,27 @@ dt{color:var(--muted)}dd{margin:0}
 .mtl .i{width:26px;height:26px;color:var(--accent)}
 .mtl small{font:500 11.5px Inter,sans-serif;color:var(--muted)}
 .mtl.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--panel))}.mtl.on small{color:var(--accent);font-weight:700}
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:0 0 4px}
+.door{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;border:0;border-radius:18px;padding:13px 12px 13px;min-height:118px;color:#fff;cursor:pointer;text-align:left;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.door:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.22)}.door:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.door.ler{background:linear-gradient(150deg,#e0532f,#a8321a)}.door.exp{background:linear-gradient(150deg,#2578ba,#154a7c)}.door.jog{background:linear-gradient(150deg,#25834b,#13562e)}
+.door .i{width:30px;height:30px;margin-bottom:auto}.door b{font:600 19px/1.15 Outfit,Inter,sans-serif;margin-top:8px}.door small{font:500 12.5px/1.3 Inter,sans-serif;color:rgba(255,255,255,.92)}
+.today{display:grid;gap:10px}.tday{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--panel)}
+.tday .ph{position:relative;height:150px;background:#0e1a28 center 30%/cover;display:block}.tday .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(6,14,24,.82))}
+.tday .ph span{position:absolute;z-index:1;left:14px;right:14px;bottom:10px;color:#fff;font:600 19px/1.2 Outfit,Inter,sans-serif}
+.tday .bd{padding:12px 14px 14px}.tday p{margin:0 0 11px;font-size:14.5px;line-height:1.5}.tday small.k,.cuh small.k{display:block;font:700 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.tday h4{margin:0 0 6px;font:600 17px/1.25 Outfit,Inter,sans-serif}.tday .row,.cuh .row{display:flex;flex-wrap:wrap;gap:8px}.tday .btn,.cuh .btn{margin:0}
+.trl{display:grid;gap:10px;margin:12px 0}.tri{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--ink);padding:13px 14px;cursor:pointer;font:inherit;transition:border-color .15s}
+.tri:hover{border-color:var(--accent)}.tri b{display:block;font:600 17px/1.25 Outfit,Inter,sans-serif}.tri em{display:block;font:400 14px/1.45 Inter,sans-serif;font-style:normal;color:var(--muted);margin:3px 0 10px}
+.tri .ths{display:flex;gap:5px}.tri .ths>*{flex:1 1 0;min-width:0;height:44px;border-radius:8px;object-fit:cover;background-color:var(--soft)}.tri .ths .nv{opacity:.55}.tri .pg{display:block;margin-top:8px;font:600 12px Inter,sans-serif;color:var(--muted)}
+.trs{list-style:none;margin:14px 0;padding:0;position:relative}.trs li{position:relative;padding:0 0 12px 40px}.trs li:before{content:"";position:absolute;left:14px;top:28px;bottom:-4px;border-left:2px dashed var(--line)}.trs li:last-child:before{display:none}
+.trs .no{position:absolute;left:0;top:4px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;font:700 14px Inter,sans-serif}.trs .no.d{background:#2f8f6b}
+.trs button{display:flex;gap:12px;align-items:center;width:100%;padding:9px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);cursor:pointer;text-align:left;font:inherit}.trs button:hover{border-color:var(--accent)}
+.trs img,.trs .thsp{flex:none;width:74px;height:54px;object-fit:cover;border-radius:9px}.trs b{display:block;font:600 15px/1.25 Inter,sans-serif}.trs em{display:block;font:400 13.5px/1.4 Inter,sans-serif;font-style:normal;color:var(--muted);margin-top:2px}
+.trf{border:1px solid var(--line);border-radius:14px;padding:11px 14px;background:var(--soft);margin:4px 0 14px}.trf summary{cursor:pointer;font:600 14.5px Inter,sans-serif}.trf p{margin:9px 0 2px;font-size:15px;line-height:1.55}
+.cuh{border:1px solid var(--line);border-radius:18px;background:var(--soft);padding:15px 16px;margin:10px 0 16px}.cuh h3{margin:0 0 8px;font:600 22px/1.2 Outfit,Inter,sans-serif}.cuh p{font-size:15.5px;line-height:1.58;margin:0 0 11px}.cuh .src{font-size:12.5px;margin:10px 0 0;color:var(--muted)}
+.cul{display:grid;gap:4px;margin:0 0 12px}.cul button{display:block;width:100%;text-align:left;border:0;background:none;color:var(--ink);border-radius:10px;padding:8px 10px;font:500 14.5px/1.35 Inter,sans-serif;cursor:pointer}.cul button:hover{background:var(--soft)}.cul button.on{background:color-mix(in srgb,var(--accent) 14%,var(--panel));font-weight:700}
+.nxt .trk{display:block;font:600 12px Inter,sans-serif;color:var(--accent);margin-bottom:1px}
 .mfoot{margin:22px 0 2px;padding-top:12px;border-top:1px solid var(--line);text-align:center;font-size:12px;color:var(--muted);line-height:1.6}
 .mfoot b{color:var(--ink);font-weight:600}.mfoot .ver{display:inline-block;font:700 11px Inter,sans-serif;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:1px 9px;margin-right:4px;color:var(--ink)}
 .lk.back{display:inline-flex;align-items:center;gap:2px;text-decoration:none;min-height:34px;margin:-6px 0 2px -4px;font-weight:600;color:var(--muted)}.lk.back:hover{color:var(--accent)}.lk.back .i{width:18px;height:18px}
@@ -533,6 +554,7 @@ body.cine.cpaused .track .ln i,body.cine.cpaused .track button.done i,body.cine.
   <h3>Mostrar no mapa</h3>
   <label class="sw">Estados do Brasil<input type="checkbox" id="tStates"></label>
   <label class="sw">Nomes<input type="checkbox" id="tLabels"></label>
+  <label class="sw">Nomes dos mares<input type="checkbox" id="tSeas"></label>
   <label class="sw">Bandeiras<input type="checkbox" id="tFlags"></label>
   <label class="sw"><span>Linhas notáveis<small>Equador, trópicos, círculos polares, Greenwich</small></span><input type="checkbox" id="tLines"></label>
   <label class="sw"><span>Distorção<small>Círculos de mesmo tamanho real</small></span><input type="checkbox" id="tTissot"></label>
@@ -550,7 +572,8 @@ body.cine.cpaused .track .ln i,body.cine.cpaused .track button.done i,body.cine.
  <div id="lb" role="dialog" aria-label="Foto ampliada"><img alt=""><p></p></div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
-<script src="stories.js?v=71"></script><!-- mude o v junto com APP_VER, para o navegador baixar os contos novos -->
+<script src="extras.js?v=72"></script>
+<script src="stories.js?v=72"></script><!-- mude o v junto com APP_VER, para o navegador baixar os contos novos -->
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -616,7 +639,7 @@ const STYLES={
 };
 // When a country is shown split into states (today: Brazil), Atlas mode spends its colours on the states
 // and paints every other country in one soft family of sand tones, so the subdivided country stands out.
-const sty=()=>ST.s?'minimal':S.style;
+const sty=()=>ST.s||S.mode==='curio'?'minimal':S.style;
 const SPLIT=new Set(['BRA']),SAND=['#ece4cf','#e5dcc3','#f0e9d7','#e2d7bb','#e9e0c9'];
 const SHADE=[-.09,.05,-.03,.09,-.06];let shadeC={};const shadeC_reset=()=>{shadeC={}};
 const landOf=(f,st)=>{
@@ -630,11 +653,11 @@ const landOf=(f,st)=>{
 };
 
 /* ---------- state ---------- */
-let S={view:'globe',proj:'natural',lon:45,tilt:8,k:1,my:0,mode:'explore',pts:[],labels:true,states:true,flags:false,lines:false,tissot:false,bloc:'',style:'atlas',story:null,pf:null,sel:null,panel:true};
+let S={view:'globe',proj:'natural',lon:45,tilt:8,k:1,my:0,mode:'explore',pts:[],labels:true,seas:true,states:true,flags:false,lines:false,tissot:false,bloc:'',style:'atlas',story:null,pf:null,sel:null,panel:true};
 try{Object.assign(S,JSON.parse(localStorage.getItem('atlas-v1')||'{}'))}catch(e){}
 const hot=window.claude?.hot?.data;if(hot&&hot.S)Object.assign(S,hot.S);
 S.sel=null;S.states=false;if(!STYLES[S.style])S.style='atlas'; // os estados do Brasil começam desligados
-const save=()=>{try{localStorage.setItem('atlas-v1',JSON.stringify({view:S.view,proj:S.proj,lon:S.lon,tilt:S.tilt,k:S.k,my:S.my,mode:S.mode,pts:S.pts,labels:S.labels,states:S.states,flags:S.flags,story:S.story,lines:S.lines,tissot:S.tissot,rios:S.rios,relevo:S.relevo,clima:S.clima,hy:S.hy,gtab:S.gtab,gind:S.gind,qtop:S.qtop,qdiff:Q.diff,bloc:S.bloc,style:S.style,pf:S.pf,ttsAuto:S.ttsAuto,ttsRate:S.ttsRate,ttsVoice:S.ttsVoice,mus:S.mus,musVol:S.musVol}))}catch(e){}};
+const save=()=>{try{localStorage.setItem('atlas-v1',JSON.stringify({view:S.view,proj:S.proj,lon:S.lon,tilt:S.tilt,k:S.k,my:S.my,mode:S.mode,pts:S.pts,labels:S.labels,seas:S.seas,states:S.states,flags:S.flags,story:S.story,lines:S.lines,tissot:S.tissot,rios:S.rios,relevo:S.relevo,clima:S.clima,hy:S.hy,gtab:S.gtab,gind:S.gind,qtop:S.qtop,qdiff:Q.diff,bloc:S.bloc,style:S.style,pf:S.pf,ttsAuto:S.ttsAuto,ttsRate:S.ttsRate,ttsVoice:S.ttsVoice,mus:S.mus,musVol:S.musVol}))}catch(e){}};
 window.claude?.hot?.snapshot?.(()=>({S:{...S,sel:null}}));
 
 let F=[],SF=[],byId={},hover=null,L50=null,spin=!reduce&&S.pts.length===0&&S.mode!=='story';
@@ -688,7 +711,8 @@ function setup(){
  RTW=(ROT(A.key)?1-T:0)+(ROT(B.key)?T:0);ZW=(A.key==='azi'?1-T:0)+(B.key==='azi'?T:0);
  const az=ZW>0;rA=A.key==='globe'&&az?orthoR:RAWS[A.key];rB=B.key==='globe'&&az?orthoR:RAWS[B.key];
  const my=(ROT(A.key)?0:myA)*(1-T)+(ROT(B.key)?0:myB)*T;
- pr.rotate([S.lon,S.tilt*RTW]).translate([CX,CY+my]).scale(S.k);
+ // com a câmera exatamente sobre o Equador, o polo cai na borda do globo e o recorte pinta o mar com a cor da Antártida
+ const tl=S.tilt*RTW;pr.rotate([S.lon,RTW>.5&&Math.abs(tl)<.02?.02:tl]).translate([CX,CY+my]).scale(S.k);
  pr.clipAngle(G>.999?90:az&&RTW>.999?90+ZW*89.9:null);
  pr.precision(.5).clipExtent([[-40,-40],[W+40,H+40]]);
 }
@@ -751,6 +775,7 @@ function draw(){
  if(S.mode==='geo'&&GEO.tab==='map'&&GEO.selC&&byId[GEO.selC]){ctx.beginPath();path(geo(byId[GEO.selC]));ctx.strokeStyle='#fff';ctx.lineWidth=4;ctx.stroke();ctx.strokeStyle='#1d2b3a';ctx.lineWidth=1.8;ctx.stroke()}
  pr.precision(.5);
  if(SL)drawStoryHist(st,SL);
+ if(S.mode!=='hist'&&S.mode!=='geo'&&!SL)drawBorders();
  if(layOn('clima'))drawClimate();
  if(layOn('relevo'))drawRelief();
  if(layOn('rios')){pr.precision(ZW>0?.5:0);drawRivers();if(S.states&&S.mode!=='hist')drawStateMesh();pr.precision(.5)}
@@ -761,12 +786,12 @@ function draw(){
  if(S.tissot){ctx.fillStyle='rgba(255,90,54,.45)';ctx.strokeStyle='#fff';ctx.lineWidth=1;for(const c of tissot){ctx.beginPath();path(c);ctx.fill();ctx.stroke()}}
  if(S.lines)drawLines();
  if(B.key==='azi'&&resting()&&S.mode!=='story')drawAzi();
- LBOX=[...uiBoxes()];spGroups();if(S.mode==='hist')histLabels(R);else if(SL&&SL.cur&&SL.e>.5)histLabels(R,SL.cur);else if(S.labels&&!Q.on&&!(S.mode==='geo'&&GEO.tab!=='map'))drawLabels(R);
- if(layOn('rios')&&!Q.on)drawRivLabels();
+ LBOX=[...uiBoxes()];spGroups();trailPos();if(S.mode==='hist')histLabels(R);else if(SL&&SL.cur&&SL.e>.5)histLabels(R,SL.cur);else if(S.labels&&!Q.on&&!(S.mode==='geo'&&GEO.tab!=='map'))drawLabels(R);
+ drawSeas(R);if(layOn('rios')&&!Q.on)drawRivLabels();
  legendUI();
  if(S.mode==='story')drawStory();
  if(S.mode==='geo')drawGeo(st);
- drawSP();
+ drawSP();drawTrail();drawCurio();
  if(S.mode==='time'&&TMK&&visible(TMK.p)){const q=pr(TMK.p);if(q){drawMark({k:'star',n:yrTxt(TMK.y)+' · '+TMK.n,at:'r'},q,1)}}
  if(S.mode==='demo')drawDemo();
  if(S.mode==='cmp')drawCmp();
@@ -893,13 +918,13 @@ function storyHistFrame(){
  return cur||prev?{cur,prev,e}:null}
 function drawStoryHist(st,H){
  const one=(L,a)=>{if(!L||a<=.01)return;ctx.globalAlpha=a;for(const f of L){if(!f.bb)continue;ctx.beginPath();path(f.g);ctx.fillStyle=histCol(f.k);ctx.fill()}
-  ctx.lineWidth=.8;ctx.strokeStyle=st.border;for(const f of L){ctx.beginPath();path(f.g);ctx.setLineDash(f.pr===1?[3,3]:[]);ctx.stroke()}ctx.setLineDash([]);ctx.globalAlpha=1};
+  const w=clamp(Math.sqrt(S.k)/1.9,1,2);for(const [c,lw] of [['rgba(255,255,255,.9)',2.6*w],['rgba(74,62,54,.78)',1.1*w]]){if(LOQ&&lw>2.5)continue;ctx.lineWidth=lw;ctx.strokeStyle=c;for(const f of L){if(!f.bb)continue;ctx.beginPath();path(f.g);ctx.setLineDash(f.pr===1&&lw<2.4?[3*w,3*w]:[]);ctx.stroke()}}ctx.setLineDash([]);ctx.globalAlpha=1};
  const ee=H.e*H.e*(3-2*H.e);HS.a=H.cur?(H.prev?1:ee):1-ee;
  if(H.prev)one(H.prev,.9*(1-ee));if(H.cur)one(H.cur,.9*ee);
  // as fronteiras de hoje ficam por cima, em traço fino
  const a=.6*(H.cur?(H.prev?1:ee):1-ee);if(a<=.02)return;
  ctx.globalAlpha=a;ctx.setLineDash([2,3]);ctx.lineWidth=1;ctx.strokeStyle=sty()==='noite'?'#cfe3f5':'#34414e';
- for(const f of F){if(!VIS(f))continue;ctx.beginPath();path(geo(f));ctx.stroke()}ctx.setLineDash([]);ctx.globalAlpha=1}
+ for(const g of cMesh()){if(!VIS(g))continue;ctx.beginPath();path(g);ctx.stroke()}ctx.setLineDash([]);ctx.globalAlpha=1}
 function drawHist(st){
  const one=(L,a)=>{if(!L||a<=0)return;ctx.globalAlpha=a;for(const f of L){ctx.beginPath();path(f.g);ctx.fillStyle=histCol(f.k);ctx.fill()}
   ctx.lineWidth=.7;ctx.strokeStyle=st.border;for(const f of L){ctx.beginPath();path(f.g);ctx.setLineDash(f.pr===1?[3,3]:[]);ctx.stroke()}ctx.setLineDash([]);ctx.globalAlpha=1};
@@ -1081,7 +1106,7 @@ function timeBox(){
 const PHY={ld:{}};let LBOX=[];
 function phyLoad(k,url,fn){if(PHY.ld[k])return;PHY.ld[k]=1;fetch(url).then(r=>r.json()).then(o=>{fn(o);req()}).catch(()=>{PHY.ld[k]=0})}
 // num conto, as camadas vêm do capítulo (lay) ou do conto; fora dele, das escolhas em Aparência
-const layOn=k=>S.mode==='story'?!!(ST.s&&((storyStep()||{}).lay||ST.s.lay||[]).includes(k)):!!S[k];
+const layOn=k=>S.mode==='curio'&&CUV&&(CUV.lay||[]).includes(k)?true:S.mode==='story'?!!(ST.s&&((storyStep()||{}).lay||ST.s.lay||[]).includes(k)):!!S[k];
 const fixWind=g=>{if(g.type==='MultiPolygon')g.coordinates=g.coordinates.map(p=>d3.geoArea({type:'Polygon',coordinates:p})>2*Math.PI?p.map(r=>r.slice().reverse()):p);return g};
 function rivPrep(o){
  const bnd=x=>{x.bc=d3.geoCentroid(x.g);let br=0;const w=a=>{if(typeof a[0]==='number'){const d=d3.geoDistance(x.bc,a);if(d>br)br=d}else a.forEach(w)};w(x.g.coordinates);x.br=br;return x};
@@ -1103,18 +1128,74 @@ function drawRivers(){
  if(cur>=0)ctx.stroke();ctx.restore();
 }
 // divisas entre estados (só as internas, sem o litoral), desenhadas por cima dos rios para não se perderem entre eles
-let SMESH=null;
-function stMesh(){
- if(SMESH)return SMESH;const cnt=new Map(),K=p=>p[0]+','+p[1];
- for(const f of SF){const g=f.geometry,ps=g.type==='Polygon'?[g.coordinates]:g.coordinates;
-  for(const pl of ps)for(const r of pl)for(let i=1;i<r.length;i++){const a=K(r[i-1]),b=K(r[i]),k=a<b?a+'|'+b:b+'|'+a,o=cnt.get(k);if(o)o.n++;else cnt.set(k,{n:1,a:r[i-1],b:r[i]})}}
+// meshOf devolve as linhas partidas por par de vizinhos, cada uma com o círculo que a envolve (bc, br), para pular as que estão fora da tela
+let SMESH=null;const CMESH={};
+function meshOf(L){
+ const cnt=new Map(),K=p=>p[0]+','+p[1];
+ L.forEach((g,fi)=>{const ps=g.type==='Polygon'?[g.coordinates]:g.coordinates;
+  for(const pl of ps)for(const r of pl)for(let i=1;i<r.length;i++){const a=K(r[i-1]),b=K(r[i]),k=a<b?a+'|'+b:b+'|'+a,o=cnt.get(k);if(o){if(o.f!==fi)o.o=fi}else cnt.set(k,{f:fi,a:r[i-1],b:r[i]})}});
  // junta os segmentos em linhas contínuas (o tracejado fica regular)
- const adj=new Map(),segs=[...cnt.values()].filter(v=>v.n>1),add=(k,s)=>{(adj.get(k)||adj.set(k,[]).get(k)).push(s)};
- segs.forEach(s=>{add(K(s.a),s);add(K(s.b),s)});const lines=[];
- for(const s0 of segs){if(s0.u)continue;s0.u=1;const L=[s0.a,s0.b];
-  for(const dir of [1,0])for(;;){const end=dir?L[L.length-1]:L[0],nx=(adj.get(K(end))||[]).find(s=>!s.u);if(!nx)break;nx.u=1;const p=K(nx.a)===K(end)?nx.b:nx.a;dir?L.push(p):L.unshift(p)}
-  lines.push(L)}
- return SMESH={type:'MultiLineString',coordinates:lines};
+ const by=new Map();for(const v of cnt.values())if(v.o!=null){const k=v.f+'/'+v.o;(by.get(k)||by.set(k,[]).get(k)).push(v)}
+ const out=[];
+ for(const segs of by.values()){const adj=new Map(),add=(k,s)=>{(adj.get(k)||adj.set(k,[]).get(k)).push(s)};segs.forEach(s=>{add(K(s.a),s);add(K(s.b),s)});const lines=[];
+  for(const s0 of segs){if(s0.u)continue;s0.u=1;const L=[s0.a,s0.b];
+   for(const dir of [1,0])for(;;){const end=dir?L[L.length-1]:L[0],nx=(adj.get(K(end))||[]).find(s=>!s.u);if(!nx)break;nx.u=1;const p=K(nx.a)===K(end)?nx.b:nx.a;dir?L.push(p):L.unshift(p)}
+   lines.push(L)}
+  const g={type:'MultiLineString',coordinates:lines};g.bc=d3.geoCentroid(g);g.br=0;for(const l of lines)for(const p of l)g.br=Math.max(g.br,d3.geoDistance(g.bc,p));out.push(g)}
+ return out;
+}
+const stMesh=()=>SMESH||(SMESH={type:'MultiLineString',coordinates:meshOf(SF.map(f=>f.geometry)).flatMap(g=>g.coordinates)});
+// fronteiras entre países no nível de detalhe do zoom: 0 = 110m, 1 = 50m, 2 = 50m com os países de 10m
+function cMesh(){const l=S.k>G10K&&L10&&F.some(f=>f.g10)?2:S.k>2.2&&F.some(f=>f.g50)?1:0;return CMESH[l]||(CMESH[l]=meshOf(F.map(f=>geo(f).geometry)))}
+// No estilo Minimal (o dos contos), terra e litoral são claros: a fronteira leva um traço escuro sobre um halo branco,
+// que engrossa com o zoom. Os estados ficam mais leves que os países, para não competir.
+function drawBorders(a=1){
+ if(sty()!=='minimal')return;const w=clamp(Math.sqrt(S.k)/1.9,1,2.1);
+ const go=(L,hl,hw,col,lw,dash)=>{const V=L.filter(VIS);if(!V.length)return;ctx.beginPath();for(const g of V)path(g);if(hl&&!LOQ){ctx.strokeStyle=hl;ctx.lineWidth=hw;ctx.stroke()}ctx.setLineDash(dash||[]);ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.stroke();ctx.setLineDash([])};
+ ctx.save();ctx.globalAlpha=a;ctx.lineJoin='round';ctx.lineCap='round';
+ if(S.states&&!layOn('rios')&&S.mode!=='hist')go([stMesh1()],'rgba(255,255,255,.7)',2.4*w,'rgba(112,104,98,.62)',.8*w);
+ go(cMesh(),'rgba(255,255,255,.85)',3.1*w,'#6d655e',1.25*w);
+ if(S.k>G10K&&L10){for(const f of F)if(f.g10&&VIS(f)){ctx.beginPath();path(f.g10);ctx.strokeStyle='rgba(109,101,94,.55)';ctx.lineWidth=.8*w;ctx.stroke()}}
+ ctx.restore();
+}
+const stMesh1=()=>{const g=stMesh();if(!g.bc){g.bc=[-53,-11];g.br=.5}return g};
+/* ---------- nomes dos mares ----------
+   [nome, lon, lat, raio em graus, inclinação na tela]. O raio diz o tamanho do lugar: o nome só aparece quando cabe nele na tela.
+   Os oceanos têm várias posições: aparece a mais perto do centro. */
+const SEAS=[
+ ['Oceano Atlântico Norte',-42,33,24],['Oceano Atlântico Sul',-16,-28,22],['Oceano Pacífico Norte',-155,28,30],['Oceano Pacífico Norte',170,34,24],['Oceano Pacífico Sul',-120,-28,30],['Oceano Pacífico Sul',-165,-32,22],['Oceano Índico',78,-22,24],['Oceano Ártico',-160,79,12],['Oceano Ártico',40,84,10],['Oceano Austral',-100,-63,16],['Oceano Austral',20,-61,16],['Oceano Austral',120,-61,16],
+ ['Mar do Caribe',-75.5,14.6,8.5],['Golfo do México',-91,25,7.5],['Mar Mediterrâneo',18.2,34.6,8],['Mar do Norte',3.2,56.4,4.6],['Mar Báltico',19.2,56.4,3.2,-55],['Mar Negro',34.2,43.2,5.2],['Mar Cáspio',50.6,41.6,4,70],['Mar Vermelho',38,20.2,7,58],['Golfo Pérsico',51.4,27,3.6,38],['Mar da Arábia',63.5,15,9],['Golfo de Bengala',88,14,7.5],['Golfo de Áden',48.2,12.5,3.6,-12],
+ ['Mar da Noruega',2,67.5,8],['Mar de Barents',38,74.3,8],['Mar de Kara',70,75.6,6.5],['Mar de Láptev',125,76.3,6.5],['Mar da Sibéria Oriental',163,73.4,6.5],['Mar da Groenlândia',-7,76.5,6],['Baía de Baffin',-67,74,6],['Baía de Hudson',-86,60,7.5],['Mar do Labrador',-54,58.5,6.5],['Golfo de São Lourenço',-62,48.2,2.6],
+ ['Golfo da Biscaia',-5,45.4,4.2],['Canal da Mancha',-2.7,50,2.4],['Mar da Irlanda',-5,53.7,1.4],['Mar Celta',-8.3,50.3,2.4],['Golfo de Bótnia',19.7,62.3,2.6,70],['Golfo da Finlândia',26.3,59.9,1.8],['Mar Adriático',15.6,43,3.2,42],['Mar Jônico',18.7,38,3],['Mar Tirreno',12.2,39.9,3],['Mar Egeu',25,38.7,2.6],['Mar de Mármara',28.1,40.72,.8],['Mar de Azov',36.6,46.1,1.6],['Mar Lígure',8.8,43.6,1.3],['Mar de Alborão',-3.6,36,1.5],['Golfo de Sidra',18.4,31.9,1.9],
+ ['Golfo da Guiné',2.6,1.8,6],['Canal de Moçambique',41,-19,5.5,-60],['Mar de Bering',-177,58,9],['Golfo do Alasca',-145,56.8,7],['Mar de Okhotsk',149.5,54.5,7],['Mar do Japão',134.8,40.2,5.5,-50],['Mar Amarelo',123.2,36,3.2],['Mar de Bohai',119.8,38.7,1.7],['Mar da China Oriental',125,29.6,4.6],['Mar do Sul da China',114.2,13.6,7.5],['Golfo da Tailândia',101.4,10,3.2],['Mar das Filipinas',132,19.5,9],['Mar de Celebes',122,3.3,3.6],['Mar de Sulu',120,8.4,2.8],['Mar de Java',111.4,-5.2,4.6],['Mar de Banda',126.6,-5.7,3.8],['Mar de Andamã',95.8,10.5,4.2],['Mar de Timor',127,-11.2,3.4],['Mar de Arafura',135.5,-9.4,4.2],['Mar de Coral',154,-17,8],['Mar da Tasmânia',160,-37,8.5],['Grande Baía Australiana',130.5,-34.5,6.5],['Golfo de Carpentária',139.2,-13.8,3.2],['Mar de Salomão',153.3,-8,3],['Mar de Bismarck',148.5,-3.9,3],
+ ['Mar de Weddell',-42,-71.5,8],['Mar de Ross',-176,-75.5,7],['Mar de Amundsen',-112,-72.3,5.5],['Mar de Bellingshausen',-82,-70.5,5.5],['Passagem de Drake',-64,-58.5,5],['Mar de Scotia',-47,-57.3,6],['Mar de Beaufort',-139,72.7,6.5],['Mar de Chukchi',-169,69.6,4.6],
+ ['Golfo da Califórnia',-111.4,27,3.6,58],['Golfo da Venezuela',-71,11.7,1.1],['Golfo do Panamá',-79.4,8.1,1.2],['Rio da Prata',-56.9,-35.2,1.5]
+].map(([n,x,y,r,a])=>({n,p:[x,y],r:r*RAD,a:(a||0)*RAD,v:0}));
+let SEAT=0;
+function drawSeas(R){
+ const now=performance.now(),dt=Math.min(80,now-SEAT);SEAT=now;const on=S.seas!==false&&!Q.on&&!(S.mode==='quiz')&&!S.tissot;
+ const dk=sty()==='minimal',col=dk?'#3f6d90':'rgba(226,241,255,.86)',halo=dk?'rgba(200,222,237,.75)':'rgba(8,34,62,.38)';
+ // nomes que o próprio conto já põe no mapa não se repetem
+ const mine=new Set();if(ST.s){const st=storyStep();for(const k of ['marks','zones','lines'])for(const m of st&&st[k]||[])if(m.n)mine.add(norm(m.n))}
+ const obs=ST.s?(CIN.obs||[]).filter(o=>!o.sea&&o.wt>=6):[],best={};
+ for(const s of SEAS)if(visible(s.p)){const q=pr(s.p);if(q){const d=Math.hypot(q[0]-CX,q[1]-CY);if(best[s.n]==null||d<best[s.n].d)best[s.n]={s,d}}}
+ ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';
+ for(const s of SEAS){
+  let show=on&&best[s.n]&&best[s.n].s===s&&![...mine].some(m=>m.includes(norm(s.n)));const q=show?pr(s.p):null,rp=s.r*R;
+  if(q&&isFinite(q[0])){
+   const big=s.n.startsWith('Oceano'),size=clamp(rp*(big?.075:.13),12,big?21:18),sp=big?size*.16:size*.06;
+   ctx.font=`italic 500 ${size.toFixed(1)}px Inter, system-ui, sans-serif`;if('letterSpacing' in ctx)ctx.letterSpacing=sp.toFixed(1)+'px';
+   const w1=ctx.measureText(s.n).width+6,wd=s.n.split(' '),two=w1>rp*1.7&&wd.length>1;let L=[s.n];
+   if(two){let c=1,bd=1e9;for(let i=1;i<wd.length;i++){const d=Math.abs(wd.slice(0,i).join(' ').length-wd.slice(i).join(' ').length);if(d<bd){bd=d;c=i}}L=[wd.slice(0,c).join(' '),wd.slice(c).join(' ')]}
+   const w=Math.max(...L.map(t=>ctx.measureText(t).width))+6,lh=size*1.22,h=lh*L.length+4,ang=s.a,bw=Math.abs(w*Math.cos(ang))+Math.abs(h*Math.sin(ang)),bh=Math.abs(w*Math.sin(ang))+Math.abs(h*Math.cos(ang));
+   const b=[q[0]-bw/2,q[1]-bh/2,q[0]+bw/2,q[1]+bh/2];
+   show=w<rp*2.05&&b[0]>CX-WU/2&&b[2]<W&&b[1]>0&&b[3]<H&&onDisc(b,R)&&!LBOX.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1])&&!obs.some(o=>b[0]<o.x+o.w&&b[2]>o.x&&b[1]<o.y+o.h&&b[3]>o.y);
+   s.v=clamp(s.v+(show?dt:-dt)/320,0,1);if(s.v>0&&s.v<1)req();
+   if(show)LBOX.push(b);
+   if(s.v>.02){if(CIN.on&&show)s.o=1;ctx.save();ctx.globalAlpha=s.v*(big?.95:.92);ctx.translate(q[0],q[1]);if(ang)ctx.rotate(ang);ctx.strokeStyle=halo;ctx.lineWidth=dk?2.6:2;ctx.fillStyle=col;L.forEach((t,i)=>{const y=(i-(L.length-1)/2)*lh;ctx.strokeText(t,sp/2,y);ctx.fillText(t,sp/2,y)});ctx.restore()}
+  }else s.v=0;
+ }
+ if('letterSpacing' in ctx)ctx.letterSpacing='0px';ctx.restore();
 }
 function drawStateMesh(){
  const dk=sty()==='noite'||sty()==='natural',w=clamp(Math.sqrt(S.k)/2.2,.8,1.6);
@@ -1377,6 +1458,7 @@ function pinShape(g,x,y,k,sc=1){
  g.restore();return {hy,r};
 }
 function drawMark(m,[x,y],e=1){
+ if(m.k==='txt'){text(m.n,x,y,15,700);return}
  const {hy,r}=pinShape(ctx,x,y,m.k||'city');if(CIN.rec)CIN.obs.push({x:x-r-4,y:hy-r-4,w:2*r+8,h:y-hy+r+8,wt:6});
  if(m.k==='star'&&e<1){const ga=ctx.globalAlpha;ctx.save();ctx.globalAlpha=ga*(1-e)*.8;ctx.beginPath();ctx.arc(x,hy,r+4+e*40,0,7);ctx.strokeStyle='#ff5a36';ctx.lineWidth=3;ctx.stroke();ctx.restore()}
  const at=m.at||'r';
@@ -1449,8 +1531,9 @@ function drawEl(el,e,a){
  if(el.t==='hl'){const f=byId[o];if(!f)return;const col=HLC[el.col]||HLC.s,fa=clamp((180-S.k)/120,0,1)*(el.col&&el.col!=='s'?.24:.2)*(SLA?1-.6*HS.a:1);
   ctx.beginPath();path(geo(f));if(fa>0){const c=d3.color(col);c.opacity=fa;ctx.fillStyle=c+'';ctx.fill()}ctx.strokeStyle=col;ctx.lineWidth=2.2;ctx.stroke();return}
  if(el.t==='z'){const z=o;
-  ctx.beginPath();path(z.poly?polyOf(z):d3.geoCircle().center(z.c).radius(z.r).precision(3)());ctx.fillStyle=z.k==='w'?STYLES[sty()].sea[0]:z.k?ZC[z.k][0]:z.poly?'rgba(214,47,31,.14)':z.town?'rgba(214,190,150,.45)':'rgba(255,90,54,.2)';ctx.fill();
-  if(z.ol!==0&&z.k!=='w'){ctx.setLineDash([7,6]);ctx.strokeStyle=z.k?ZC[z.k][1]:'#ff5a36';ctx.lineWidth=2.2;ctx.stroke();ctx.setLineDash([])}
+  ctx.beginPath();path(z.poly?polyOf(z):d3.geoCircle().center(z.c).radius(z.r).precision(3)());ctx.fillStyle=z.cor?z.cor:z.k==='w'?STYLES[sty()].sea[0]:z.k?ZC[z.k][0]:z.poly?'rgba(214,47,31,.14)':z.town?'rgba(214,190,150,.45)':'rgba(255,90,54,.2)';ctx.fill();
+  if(z.cor&&z.ol!==0){ctx.strokeStyle='#4a5a6a';ctx.lineWidth=1.3;ctx.stroke()}
+  else if(z.ol!==0&&z.k!=='w'){ctx.setLineDash([7,6]);ctx.strokeStyle=z.k?ZC[z.k][1]:'#ff5a36';ctx.lineWidth=2.2;ctx.stroke();ctx.setLineDash([])}
   if(z.town)drawTown(z,e);
   const top=z.poly?(z.lab||d3.geoCentroid(polyOf(z))):[z.c[0],z.c[1]+z.r];if(z.n&&visible(top)){const xy=pr(top);text(z.n,xy[0],xy[1]-14,14,600)}return}
  // hh: um território de um mapa de época (hist/<y>.json), pelo nome; vários, com b em sequência, mostram um império crescendo
@@ -1495,8 +1578,8 @@ function drawStory(){
    return [x,ee,fo2*(x.t==='m'?Math.min(1,ee*2.5):x.t==='l'?1:Math.min(1,ee*3))]}
   const a=kept?1:x.t==='m'?Math.min(1,e*2.5):x.t==='l'?1:Math.min(1,e*3);return [x,kept?1:e,a]})].filter(Boolean);
  all.sort((a,b)=>ORDER[a[0].t]-ORDER[b[0].t]);
- CIN.obs=[];CIN.rec=CIN.on;
- for(const [x,ee,a] of all)if(a>0.15)drawEl(x,ee,a);else if(a>0){CIN.rec=false;drawEl(x,ee,a);CIN.rec=CIN.on}
+ CIN.obs=[];CIN.rec=!!ST.s;
+ for(const [x,ee,a] of all)if(a>0.15)drawEl(x,ee,a);else if(a>0){CIN.rec=false;drawEl(x,ee,a);CIN.rec=!!ST.s}
  if(CIN.on){const b=cineList(st)[CIN.k];if(b&&b.mw&&b.mk&&visible(b.mk.p)){const q=pr(b.mk.p);if(q)drawMark({k:'star',n:b.mk.n,at:b.mk.at||'r'},q,1)}}
  CIN.rec=false;ctx.restore();
 }
@@ -1506,7 +1589,8 @@ const mini=$('#mini'),mctx=mini.getContext('2d'),mpr=d3.geoOrthographic().scale(
 let miniKey='';
 function drawMini(){
  const on=S.k>3&&F.length&&W>760;mini.style.display=on?'block':'none';if(!on)return;
- const c=viewCenter(),q=anim?1:.2,key=Math.round(c[0]/q)+','+Math.round(c[1]/q)+','+q+sty(); // no globinho de 96 px, 1 grau mal se vê: em movimento redesenha menosif(key===miniKey)return;miniKey=key;
+ const c=viewCenter(),q=anim?1:.2,key=Math.round(c[0]/q)+','+Math.round(c[1]/q)+','+q+sty(); // no globinho de 96 px, 1 grau mal se vê: em movimento redesenha menos
+ if(key===miniKey)return;miniKey=key;
  const st=STYLES[sty()];
  mini.width=96*DPR;mini.height=96*DPR;mctx.setTransform(DPR,0,0,DPR,0,0);mpr.rotate([-c[0],-c[1]]);
  mctx.clearRect(0,0,96,96);mctx.beginPath();mpath({type:'Sphere'});mctx.fillStyle=st.sea[0];mctx.fill();mctx.strokeStyle='rgba(160,210,255,.7)';mctx.lineWidth=1.5;mctx.stroke();
@@ -1514,6 +1598,7 @@ function drawMini(){
  mctx.beginPath();mctx.arc(48,48,4.5,0,7);mctx.fillStyle='#ff5a36';mctx.fill();mctx.strokeStyle='#fff';mctx.lineWidth=2;mctx.stroke();
 }
 function ocean([lon,lat]){
+ let m=null,md=9;for(const s of SEAS){if(s.n.startsWith('Oceano'))continue;const d=d3.geoDistance(s.p,[lon,lat])/s.r;if(d<1&&d<md){md=d;m=s.n}}if(m)return m;
  if(lat>66)return 'Oceano Ártico';if(lat<-60)return 'Oceano Austral';
  if(lat>30&&lat<46&&lon>-6&&lon<36)return 'Mar Mediterrâneo';
  if(lat>8&&lat<23&&lon>-89&&lon<-60)return 'Mar do Caribe';
@@ -1752,6 +1837,7 @@ function openStory(id,i=0){
  const s=STORIES.find(x=>x.id===id);if(!s)return;
  try{history.replaceState(null,'','#'+id)}catch(e){}
  if(S.mode!=='story'){S.mode='story';Q.on=false}
+ if(ST.tr&&!(trOf(ST.tr)||{s:[]}).s.some(x=>x[0]===id))ST.tr=null;
  ST.s=s;ST.qa={};ST.fresh=true;HS.k=HS.pk=null;ST.prev=null;ST.keep=new Set();ST.e=0;ST.t0=Infinity;shadeC_reset();miniKey='';if(ST.st0==null)ST.st0=S.states;S.states=true;ui();buildTrack();goStep(i);
 }
 function goStep(i){
@@ -1889,7 +1975,7 @@ function measureBox(){
 const QREG=[['','Mundo'],['África','África'],['Américas','Américas'],['Ásia','Ásia'],['Europa','Europa'],['Oceania','Oceania'],['BR','Estados do Brasil']];
 const IC_PIN='<svg class="i" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>',
  IC_FLAG='<svg class="i" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4.5h12.5l-2.5 4 2.5 4H5"/></svg>';
-const backBtn=()=>`<button class="lk back" data-menu="home"><svg class="i" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>Menu</button>`;
+const backBtn=()=>{const d=DOOR[S.mode];return `<button class="lk back" ${d?`data-door="${d}"`:'data-menu="home"'}><svg class="i" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>${d?DOORN[d]:'Menu'}</button>`};
 function quizBox(){
  const regN=(QREG.find(r=>r[0]===Q.scope)||QREG[0])[1],kindN=Q.kind==='flag'?'Pela bandeira':'Pelo nome';
  if(Q.rev)return revBox();
@@ -1999,7 +2085,7 @@ function storiesIn(f){
  return (SIN[f.properties.id]||[]).filter(x=>x.w>1).slice(0,4).map(x=>x.s)}
 const storiesInHTML=f=>{const L=storiesIn(f);return L.length?`<div class="nxt"><small>Contos ligados a este lugar</small>${L.map(s=>`<button data-cst="${esc(s.id)}">${thumbHTML(s)}<span><b>${esc(s.title)}</b><em>${esc(s.period)}</em></span></button>`).join('')}</div>`:''};
 const SOON=window.STORIES_SOON||[];
-const GROUPS=['Brasil','Rondônia','Mundo','Geopolítica hoje'];
+const GROUPS=['Brasil','Rondônia','Antiguidade','Impérios, guerras e revoluções','Viagens e descobertas','Ciência','Desastres','Geopolítica hoje'];
 function storyList(){
  const all=[...STORIES.map(x=>({...x,ok:true})),...SOON];
  const sel=all.find(x=>x.id===ST.pick)||all[0];
@@ -2449,8 +2535,10 @@ function lbClose(){lbx.style.display='none';
 lbx.onclick=lbClose;
 // "Continue por aqui": contos ligados a este (STORY_LINKS, em stories.js), com o motivo da ligação
 function linksOf(id){return ((window.STORY_LINKS||{})[id]||[]).map(([j,w])=>({s:STORIES.find(x=>x.id===j),w})).filter(x=>x.s&&x.s.steps&&x.s.steps.length)}
-function nextHTML(id,attr){const L=linksOf(id);if(!L.length)return '';
- return `<div class="nxt"><small>Continue por aqui</small>${L.map(({s,w})=>`<button ${attr(s)}>${thumbHTML(s)}<span><b>${esc(s.title)}</b><em>${esc(w)}</em></span></button>`).join('')}</div>`}
+function nextHTML(id,attr){let L=linksOf(id),tr='';const t=ST.tr&&trOf(ST.tr);
+ if(t){const T=trS(t),i=T.findIndex(x=>x.s.id===id),nx=T[i+1];L=L.filter(x=>!nx||x.s!==nx.s);
+  tr=nx?`<div class="nxt"><small>Trilha: ${esc(t.t)}</small><button ${attr(nx.s)}>${thumbHTML(nx.s)}<span><i class="trk">Conto ${i+2} de ${T.length}</i><b>${esc(nx.s.title)}</b><em>${esc(nx.w)}</em></span></button></div>`:`<div class="nxt"><small>Trilha: ${esc(t.t)}</small><p style="margin:0"><b>${esc(t.ask)}</b><br>${esc(t.fim)}</p></div>`;L=L.slice(0,2)}
+ return tr+(L.length?`<div class="nxt"><small>${tr?'Ou continue por aqui':'Continue por aqui'}</small>${L.map(({s,w})=>`<button ${attr(s)}>${thumbHTML(s)}<span><b>${esc(s.title)}</b><em>${esc(w)}</em></span></button>`).join('')}</div>`:'')}
 const updHTML=s=>s.upd?`<p class="upd">Conto atualizado em ${esc(s.upd)}. O que aconteceu depois disso ainda não está aqui.</p>`:'';
 function storyBox(){
  if(!ST.s)return storyList();
@@ -2479,9 +2567,12 @@ const IC_CHEV='<svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
  IC_TL='<svg class="i" viewBox="0 0 24 24"><path d="M3 12h18"/><circle cx="6" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="18" cy="12" r="2"/><path d="M6 10V6M12 14v4M18 10V6"/></svg>',
  IC_CLOCK='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>',
  IC_GLOBE='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>',
+ IC_TRAIL='<svg class="i" viewBox="0 0 24 24"><circle cx="5" cy="19" r="2.2"/><circle cx="19" cy="5" r="2.2"/><path d="M7.2 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7.8" stroke-dasharray="3 2.6"/></svg>',
+ IC_BULB='<svg class="i" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg>',
+ IC_FORK='<svg class="i" viewBox="0 0 24 24"><path d="M12 21v-7M12 14 5.5 7.5M12 14l6.5-6.5M5 12V7h5M19 12V7h-5"/></svg>',
  IC_TARGET='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>';
 // a janela inicial é um menu
-const APP_VER='71',APP_DATE='dezembro de 2026';
+const APP_VER='72',APP_DATE='dezembro de 2026';
 const IC_CMP='<svg class="i" viewBox="0 0 24 24"><path d="M4 7.5 9 4l5 2.5V13l-5 3-5-2.5z"/><path d="M11 12.5 16 9l4.5 2.5V18L16 21l-5-2.5z" fill="currentColor" fill-opacity=".35"/></svg>',IC_RULER='<svg class="i" viewBox="0 0 24 24"><path d="M3 16.5 16.5 3 21 7.5 7.5 21z"/><path d="m7 12.5 2 2M9.8 9.7l2.6 2.6M12.6 6.9l2 2"/></svg>',
  IC_BR='<svg class="i" viewBox="0 0 24 24"><path d="M4 9.5 9 4l6 1.5 5 4.5-2 6-6.5 4.5L6 17z"/><path d="M9 4.2 11 11l-5 6M11 11l7.8-1M11 11l1.5 9.4"/></svg>',
  IC_PAL='<svg class="i" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.1" fill="currentColor"/><circle cx="10" cy="7.5" r="1.1" fill="currentColor"/><circle cx="14.6" cy="7.5" r="1.1" fill="currentColor"/></svg>';
@@ -2490,30 +2581,94 @@ const LOGO=`<svg class="mlogo" viewBox="0 0 74 74" aria-hidden="true"><defs><rad
  <g class="spin" fill="none" stroke="#ff8a6b" stroke-width="2.2" stroke-linecap="round"><ellipse cx="37" cy="37" rx="35" ry="13" transform="rotate(-24 37 37)" stroke-dasharray="4 5"/></g>
  <circle cx="37" cy="37" r="30" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.2"/></svg>`;
 // a janela inicial é um menu
-function intro(){
- const n=STORIES.length;
- return `<div class="mhero">${LOGO}<h2 class="mtitle">Atlas <span>interativo</span></h2><p class="mtag">Geografia e história no globo</p>
- <div class="mhelp"><button type="button" aria-label="Como usar o atlas">?</button><div class="tipx" role="tooltip"><b>Como usar</b><ul>
- <li>Arraste para girar o globo.</li><li>Use a roda do mouse ou a pinça para aproximar.</li><li>Clique num país ou estado para ver a ficha; clique duas vezes para chegar perto.</li><li>Troque entre Globo e Mapa na barra de cima.</li><li>A tecla / abre a busca: países, capitais, contos, capítulos e anos.</li><li>Nos contos, as setas ← → do teclado mudam o capítulo e o espaço pausa.</li></ul></div></div></div>
- ${(()=>{const L=STORIES.filter(stGoing).sort((a,b)=>SPR[b.id].t-SPR[a.id].t);if(!L.length)return '';const s=L[0],i=stGoing(s);return `<div class="nxt" style="margin-top:14px"><small>Continue de onde parou</small><button data-story="${esc(s.id)}" data-cine="1" data-i="${i}">${thumbHTML(s)}<span><b>${esc(s.title)}</b><em>Capítulo ${i+1} de ${s.steps.length}: ${esc(s.steps[i].t)}</em></span></button></div>`})()}
- <div class="msec">Aprender</div>
- <nav class="menu" aria-label="Atividades">
- <button class="mi" data-menu="story"><span class="mic">${IC_BOOK}</span><span class="mt"><b>Contos históricos</b><small>Histórias reais narradas no mapa, com câmera, setas e imagens de época</small></span><span class="nbad" title="${n} contos prontos">${n}</span>${IC_CHEV}</button>
- <button class="mi" data-menu="time"><span class="mic t">${IC_TL}</span><span class="mt"><b>Linha do tempo</b><small>Os contos em ordem, e o que acontecia no mundo ao mesmo tempo</small></span>${IC_CHEV}</button>
- <button class="mi" data-menu="hist"><span class="mic h">${IC_CLOCK}</span><span class="mt"><b>Fronteiras na história</b><small>O mapa político de 500 a.C. até 1994, numa régua do tempo</small></span>${IC_CHEV}</button>
- <button class="mi" data-menu="geo"><span class="mic p">${IC_GEO}</span><span class="mt"><b>Geopolítica</b><small>O mundo em números, os estreitos do petróleo e as fronteiras em disputa</small></span>${IC_CHEV}</button>
- <button class="mi" data-menu="demo"><span class="mic b">${IC_GLOBE}</span><span class="mt"><b>Demonstração: a distorção do mapa</b><small>Por que o mapa plano estica a Terra, e o globo não</small></span>${IC_CHEV}</button>
- <button class="mi" data-menu="quiz"><span class="mic g">${IC_TARGET}</span><span class="mt"><b>Quiz: encontre o país</b><small>Pelo nome ou pela bandeira, no mundo ou no Brasil</small></span>${IC_CHEV}</button>
- </nav>
+// O menu tem três portas (HM): 'ler' (Histórias), 'exp' (Explorar) e 'jog' (Jogar). Na entrada, HM é ''.
+// O botão de voltar de cada modo leva à porta de onde ele saiu (DOOR).
+let HM='';
+const DOOR={story:'ler',time:'ler',trail:'ler',hist:'exp',geo:'exp',curio:'exp',demo:'exp',measure:'exp',cmp:'exp',quiz:'jog',dec:'jog'},DOORN={ler:'Histórias',exp:'Explorar',jog:'Jogar'};
+const TRI=()=>window.TRILHAS||[],CUR=()=>window.CURIO||[];
+const dayN=()=>{const d=new Date();return Math.floor((d-d.getTimezoneOffset()*6e4)/864e5)};
+const hash=t=>{let h=2166136261;for(const c of t)h=Math.imul(h^c.charCodeAt(0),16777619);h^=h>>>13;h=Math.imul(h,1274126177);return(h^h>>>16)>>>0};
+// conto e curiosidade do dia: mudam à meia-noite; o conto prefere os que a pessoa ainda não tinha visto até ontem
+function dayStory(){const n=dayN(),t0=new Date();t0.setHours(0,0,0,0);const L=STORIES.filter(s=>s.steps.length),nv=L.filter(s=>{const p=SPR[s.id];return !(p&&p.d&&p.t<+t0)});
+ return [...(nv.length?nv:L)].sort((a,b)=>hash(n+a.id)-hash(n+b.id))[0]}
+let dayOff=0;const dayCurio=()=>{const L=CUR();return L.length?L[(dayN()*7+dayOff)%L.length]:null};
+const miBtn=(m,ic,cl,t,d,n)=>`<button class="mi" data-menu="${m}"><span class="mic ${cl}">${ic}</span><span class="mt"><b>${t}</b><small>${d}</small></span>${n?`<span class="nbad">${n}</span>`:''}${IC_CHEV}</button>`;
+function doorBox(){
+ const back=`<button class="lk back" data-menu="home"><svg class="i" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>Menu</button>`;
+ if(HM==='ler')return `${back}<h2>Histórias</h2><p class="sub">Histórias reais contadas no mapa, com narração, câmera e imagens de época.</p><nav class="menu">
+ ${miBtn('story',IC_BOOK,'','Todos os contos','Por assunto, com filtro e o que você já viu',STORIES.length)}
+ ${miBtn('trail',IC_TRAIL,'h','Trilhas','Contos em sequência que respondem a uma pergunta maior',TRI().length)}
+ ${miBtn('time',IC_TL,'t','Linha do tempo','Os contos em ordem, e o que acontecia no mundo ao mesmo tempo')}</nav>`;
+ if(HM==='jog'){const nd=decAll().length,rv=revCards().length;return `${back}<h2>Jogar</h2><p class="sub">Teste o que você sabe do mapa e o que ficou das histórias.</p><nav class="menu">
+ ${miBtn('quiz',IC_TARGET,'g','Encontre o país','Pelo nome ou pela bandeira, no mundo ou no Brasil')}
+ ${nd?miBtn('dec',IC_FORK,'h','O que você faria?','Decisões reais: escolha antes de saber o que aconteceu',nd):''}
+ ${rv?`<button class="mi" data-act="rev"><span class="mic t">${IC_BOOK}</span><span class="mt"><b>Revisão dos contos</b><small>Perguntas dos contos que você já viu, na hora certa de lembrar</small></span><span class="nbad">${rv}</span>${IC_CHEV}</button>`:''}</nav>`}
+ return `${back}<h2>Explorar</h2><p class="sub">O mundo de hoje, o de ontem e o que o mapa esconde.</p><nav class="menu">
+ ${miBtn('curio',IC_BULB,'t','Curiosidades do mapa','Ilhas em dias diferentes, terras sem dono, cidades picotadas',CUR().length)}
+ ${miBtn('hist',IC_CLOCK,'h','Fronteiras na história','O mapa político de 500 a.C. até 1994, numa régua do tempo')}
+ ${miBtn('geo',IC_GEO,'p','Geopolítica','O mundo em números, os estreitos do petróleo e as fronteiras em disputa')}
+ ${miBtn('demo',IC_GLOBE,'b','A distorção do mapa','Por que o mapa plano estica a Terra, e o globo não')}</nav>
  <div class="msec">Ferramentas</div>
  <div class="mtools"><button class="mtl" data-menu="measure">${IC_RULER}Medir distâncias<small>Rotas e quilômetros</small></button>
  <button class="mtl" data-menu="cmp">${IC_CMP}Comparar tamanhos<small>Arraste um país</small></button>
  <button class="mtl${S.states?' on':''}" data-tog="states" aria-pressed="${S.states}">${IC_BR}Estados brasileiros<small>${S.states?'Ligados':'Desligados'}</small></button>
  <button class="mtl" data-open="layers">${IC_PAL}Aparência<small>Estilo, rios, relevo, clima</small></button></div>
- <div class="msec">Para começar, visite</div><div class="tags">${['UKR','TWN','UNK','PSE','KAZ','BA'].map(id=>byId[id]).filter(Boolean).map(chip).join('')}</div>
+ <div class="msec">Para começar, visite</div><div class="tags">${['UKR','TWN','UNK','PSE','KAZ','BA'].map(id=>byId[id]).filter(Boolean).map(chip).join('')}</div>`;
+}
+const doorHTML=(k,ic,t,d)=>`<button class="door ${k}" data-door="${k}">${ic}<b>${t}</b><small>${d}</small></button>`;
+function intro(){
+ if(HM)return doorBox();
+ const s=dayStory(),c=dayCurio(),film=s&&cineOK(s);
+ return `<div class="mhero">${LOGO}<h2 class="mtitle">Atlas <span>interativo</span></h2><p class="mtag">Geografia e história no globo</p>
+ <div class="mhelp"><button type="button" aria-label="Como usar o atlas">?</button><div class="tipx" role="tooltip"><b>Como usar</b><ul>
+ <li>Arraste para girar o globo.</li><li>Use a roda do mouse ou a pinça para aproximar.</li><li>Clique num país ou estado para ver a ficha; clique duas vezes para chegar perto.</li><li>Troque entre Globo e Mapa na barra de cima.</li><li>A tecla / abre a busca: países, capitais, contos, capítulos e anos.</li><li>Nos contos, as setas ← → do teclado mudam o capítulo e o espaço pausa.</li></ul></div></div></div>
+ <nav class="doors" aria-label="Atividades">${doorHTML('ler',IC_BOOK,'Histórias',`${STORIES.length} contos e ${TRI().length} trilhas`)}${doorHTML('exp',IC_GLOBE,'Explorar','Mapas, números e curiosidades')}${doorHTML('jog',IC_TARGET,'Jogar','Quiz e decisões')}</nav>
+ ${(()=>{const L=STORIES.filter(stGoing).sort((a,b)=>SPR[b.id].t-SPR[a.id].t);if(!L.length)return '';const s=L[0],i=stGoing(s);return `<div class="nxt" style="margin-top:14px"><small>Continue de onde parou</small><button data-story="${esc(s.id)}" data-cine="1" data-i="${i}">${thumbHTML(s)}<span><b>${esc(s.title)}</b><em>Capítulo ${i+1} de ${s.steps.length}: ${esc(s.steps[i].t)}</em></span></button></div>`})()}
+ <div class="msec">Hoje no atlas</div><div class="today">
+ ${s?`<article class="tday"><div class="ph" style="background-image:url('${esc(s.cover||mapThumb(s))}')"><span>${esc(s.title)}</span></div><div class="bd"><small class="k">Conto do dia · ${esc(s.period)}</small><p>${esc(s.ask||s.lead)}</p><div class="row">${film?`<button class="btn" data-story="${esc(s.id)}" data-cine="1">${IC_FILM}Assistir</button>`:''}<button class="btn alt" data-story="${esc(s.id)}">${IC_BOOK}Ler</button></div></div></article>`:''}
+ ${c?`<article class="tday"><div class="bd"><small class="k">Curiosidade do dia</small><h4>${esc(c.t)}</h4><p>${esc(c.p[0])}</p><div class="row"><button class="btn alt" data-cu="${esc(c.id)}">Ver no mapa</button><button class="btn alt" data-cuo="1">Outra</button></div></div></article>`:''}</div>
  ${S.tissot?`<p class="note">Círculos de Tissot: cada um tem raio de 5° (cerca de 556 km) na superfície real. No globo todos parecem iguais; no mapa, a projeção os estica.</p>`:''}
  <div class="mfoot"><span class="ver">versão ${APP_VER}</span>${APP_DATE}<br>Mapas, rios e lagos: Natural Earth · Relevo: Terrain Tiles (ETOPO1, GMTED2010) · Clima: Beck et al. 2023, CC BY 4.0 · Imagens: Wikimedia Commons</div>`;
 }
+const decAll=()=>[];function decBox(){return ''}
+/* ---------- trilhas: contos em sequência que respondem a uma pergunta maior (window.TRILHAS, em extras.js) ---------- */
+// TRV: trilha aberta no painel. ST.tr: trilha que a pessoa está seguindo; vale enquanto os contos abertos forem dela.
+let TRV=null,TRP=[];
+const trOf=id=>TRI().find(t=>t.id===id),trS=t=>t.s.map(([id,w])=>({s:STORIES.find(x=>x.id===id),w})).filter(x=>x.s);
+const seenS=s=>!!(SPR[s.id]&&SPR[s.id].d);
+function trailBox(){
+ const t=TRV;
+ if(!t)return `${backBtn()}<h2>Trilhas</h2><p class="sub">Alguns contos fazem mais sentido em sequência. Cada trilha começa com uma pergunta grande e termina com a resposta.</p><div class="trl">${TRI().map(t=>{const L=trS(t),n=L.filter(x=>seenS(x.s)).length;return `<button class="tri" data-tr="${t.id}"><b>${esc(t.t)}</b><em>${esc(t.ask)}</em><span class="ths">${L.map(x=>thumbHTML(x.s)).join('')}</span><span class="pg">${L.length} contos${n?n===L.length?' · trilha completa ✓':` · você já viu ${n}`:''}</span></button>`}).join('')}</div>`;
+ const L=trS(t),nx=L.find(x=>!seenS(x.s))||L[0],n=L.filter(x=>seenS(x.s)).length,go=stGoing(nx.s);
+ return `<button class="lk back" data-tr=""><svg class="i" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>Trilhas</button><h2>${esc(t.t)}</h2><div class="ask"><small>A pergunta desta trilha</small>${esc(t.ask)}</div><p>${esc(t.p)}</p>
+ <button class="btn big" data-story="${nx.s.id}" data-trs="${t.id}" data-cine="1"${go?` data-i="${go}"`:''}>${IC_FILM}${n===L.length?'Rever desde o começo':n||go?`Continuar: ${esc(nx.s.title.split(':')[0])}`:'Começar a trilha'}</button>
+ <ol class="trs">${L.map((x,i)=>`<li><span class="no${seenS(x.s)?' d':''}">${seenS(x.s)?'✓':i+1}</span><button data-story="${x.s.id}" data-trs="${t.id}" data-cine="1">${thumbHTML(x.s)}<span><b>${esc(x.s.title)}</b><em>${esc(x.w)}</em></span></button></li>`).join('')}</ol>
+ <details class="trf"${n===L.length?' open':''}><summary>${n===L.length?'A resposta, em poucas linhas':'Ver a resposta antes de terminar'}</summary><p>${esc(t.fim)}</p></details>`;
+}
+function trailGo(id){TRV=id?trOf(id):null;if(S.mode!=='trail')setMode('trail');else{panel();pc.scrollTop=0}
+ if(TRV&&resting()){spin=false;const P=trS(TRV).map(x=>spPos(x.s)),c=d3.geoCentroid({type:'MultiPoint',coordinates:P});let a=.03;for(const p of P)a=Math.max(a,d3.geoDistance(c,p));camTo(c[0],clamp(c[1],-60,60),clamp(.33*Math.min(WU,HU)/(Math.sin(Math.min(a,1.5))*sB),.9,14))}req()}
+// posições na tela dos contos da trilha; reservadas antes dos nomes dos países
+function trailPos(){TRP=[];if(S.mode!=='trail'||!TRV)return;ctx.font='600 14px Inter, system-ui, sans-serif';
+ trS(TRV).forEach((x,i)=>{const p=spPos(x.s);if(!visible(p))return;const q=pr(p);if(!q)return;let [px,py]=q;while(TRP.some(o=>Math.hypot(o.x-px,o.y-py)<34))px+=36;const n=x.s.title.split(':')[0],w=ctx.measureText(n).width+20;TRP.push({x:px,y:py,i,s:x.s,n,w,p})});
+ for(const o of TRP)LBOX.push([o.x-16,o.y-16,o.x+16,o.y+16]);
+ for(const o of TRP){const c=[[o.x+20,o.y-13],[o.x-20-o.w,o.y-13],[o.x-o.w/2,o.y+20],[o.x-o.w/2,o.y-46]].find(([x,y])=>x>CX-WU/2+4&&x+o.w<W-4&&!LBOX.some(b=>x<b[2]&&x+o.w>b[0]&&y<b[3]&&y+26>b[1]));if(c){o.l=c;LBOX.push([c[0],c[1],c[0]+o.w,c[1]+26])}}}
+function drawTrail(){
+ if(S.mode!=='trail'||!TRV)return;const P=trS(TRV).map(x=>spPos(x.s));ctx.save();ctx.lineCap='round';
+ for(let i=1;i<P.length;i++){ctx.beginPath();path({type:'LineString',coordinates:[P[i-1],P[i]]});ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=6;ctx.setLineDash([]);ctx.stroke();ctx.strokeStyle='#ff5a36';ctx.lineWidth=3;ctx.setLineDash([2,8]);ctx.stroke()}
+ ctx.setLineDash([]);ctx.textAlign='center';ctx.textBaseline='middle';
+ for(const o of TRP){const d=seenS(o.s);ctx.beginPath();ctx.arc(o.x,o.y,16,0,7);ctx.fillStyle='#fff';ctx.shadowColor='rgba(0,0,0,.45)';ctx.shadowBlur=6;ctx.fill();ctx.shadowColor='transparent';ctx.beginPath();ctx.arc(o.x,o.y,13,0,7);ctx.fillStyle=d?'#2f8f6b':'#ff5a36';ctx.fill();ctx.fillStyle='#fff';ctx.font='700 14px Inter, system-ui, sans-serif';ctx.fillText(o.i+1,o.x,o.y+.5);
+  if(o.l){ctx.fillStyle='rgba(12,24,38,.88)';ctx.beginPath();ctx.roundRect(o.l[0],o.l[1],o.w,26,13);ctx.fill();ctx.fillStyle='#fff';ctx.font='600 14px Inter, system-ui, sans-serif';ctx.fillText(o.n,o.l[0]+o.w/2,o.l[1]+13.5)}}
+ ctx.restore()}
+/* ---------- curiosidades do mapa (window.CURIO, em extras.js): usam os mesmos elementos de mapa dos contos ---------- */
+let CUV=null,CUT=Infinity;
+function curioGo(id){CUV=CUR().find(c=>c.id===id)||CUR()[0];if(S.mode!=='curio')setMode('curio');else{panel();pc.scrollTop=0}CUT=Infinity;spin=false;
+ if(resting())camTo(CUV.cam[0],CUV.cam[1],CUV.cam[2],()=>{CUT=performance.now();req()});else CUT=performance.now();req()}
+function curioBox(){const c=CUV||CUR()[0],L=CUR(),i=L.indexOf(c),gs=[...new Set(L.map(x=>x.g))],[sn,su]=c.src;
+ return `${backBtn()}<h2>Curiosidades do mapa</h2><article class="cuh"><small class="k">${esc(c.g)} · ${i+1} de ${L.length}</small><h3>${esc(c.t)}</h3>${c.p.map(x=>`<p>${rich(x)}</p>`).join('')}<div class="row"><button class="btn" data-cu="${L[(i+1)%L.length].id}">Próxima</button><button class="btn alt" data-cu="${c.id}">Ver no mapa</button><button class="btn alt" data-cur="1">Surpreenda-me</button></div>
+ <p class="src">Fonte: ${su?`<a href="${esc(su)}" target="_blank" rel="noopener">${esc(sn)}</a>`:esc(sn)}${c.ob?`<br>${esc(c.ob)}`:''}</p></article>
+ ${gs.map(g=>`<div class="msec">${esc(g)}</div><div class="cul">${L.filter(x=>x.g===g).map(x=>`<button data-cu="${x.id}" class="${x===c?'on':''}">${esc(x.t)}</button>`).join('')}</div>`).join('')}`}
+function drawCurio(){if(S.mode!=='curio'||!CUV)return;const e=clamp((performance.now()-CUT)/1700,0,1);if(!(e>0))return;if(e<1)req();
+ ctx.save();ctx.lineCap='round';ctx.lineJoin='round';for(const x of stepEls(CUV).sort((a,b)=>ORDER[a.t]-ORDER[b.t]))drawEl(x,e,Math.min(1,e*2.5));ctx.restore()}
 function panel(){
  if(F.length&&W)setup();
  {const pw=pwFor()+'px';if(wins.style.getPropertyValue('--pw')!==pw){wins.style.setProperty('--pw',pw);if(W)requestAnimationFrame(resize)}}
@@ -2528,6 +2683,9 @@ function panel(){
  else if(S.mode==='demo')h=demoBox();
  else if(S.mode==='hist')h=histBox();
  else if(S.mode==='time')h=timeBox();
+ else if(S.mode==='trail')h=trailBox();
+ else if(S.mode==='curio')h=curioBox();
+ else if(S.mode==='dec')h=decBox();
  else if(S.mode==='geo')h=geoBox();
  else if(S.sel)h=S.sel.properties.kind?stateCard(S.sel):card(S.sel);
  else h=intro();
@@ -2548,7 +2706,12 @@ pc.addEventListener('change',e=>{const t=e.target;if(t.matches&&t.matches('[data
 pc.addEventListener('input',e=>{if(e.target.id!=='sflt')return;ST.flt=e.target.value;const all=[...STORIES,...SOON];$('#sgr').innerHTML=storyGroups(all.find(x=>x.id===ST.pick)||all[0])});
 pc.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.menu){if(d.menu==='home')goMenu();else setMode(d.menu)}
+ if(d.menu){if(d.menu==='home')goMenu();else if(d.menu==='curio')curioGo((CUV||dayCurio()).id);else setMode(d.menu)}
+ else if(d.door)goMenu(d.door);
+ else if(d.tr!==undefined)trailGo(d.tr);
+ else if(d.cu)curioGo(d.cu);
+ else if(d.cur){const L=CUR().filter(c=>c!==CUV);curioGo(L[Math.floor(Math.random()*L.length)].id)}
+ else if(d.cuo){dayOff++;const y=pc.scrollTop;panel();pc.scrollTop=y}
  else if(d.tog==='states'){S.states=!S.states;save();ui();const y=pc.scrollTop;panel();pc.scrollTop=y;req()}
  else if(d.open==='layers'){lay.style.display='block';lb.setAttribute('aria-expanded','true')}
  else if(d.dm){demoGo(DM.i+(d.dm==='next'?1:-1))}
@@ -2571,7 +2734,7 @@ pc.addEventListener('click',e=>{
  else if(d.act==='clear'){S.pts=[];save();panel();req()}
  else if(d.act==='next'||d.act==='skip'){if(d.act==='skip'){Q.queue.push({f:Q.target,at:Q.n+4});srsMark(srsKey(Q.target),false)}quizNext()}
  else if(d.act==='prog'){Q.prog=!Q.prog;if(Q.prog&&Q.scope==='BR'&&!S.states){S.states=true;ui()}if(Q.prog&&resting()){const c=QCAM[Q.scope]||[-10,15,1];camTo(c[0],c[1],c[2])}const y=pc.scrollTop;panel();pc.scrollTop=y;req()}
- else if(d.act==='rev'){Q.rev=revCards();Q.ri=0;Q.ra=null;Q.rok=0;Q.prog=false;panel();pc.scrollTop=0;req()}
+ else if(d.act==='rev'){if(S.mode!=='quiz')setMode('quiz');Q.rev=revCards();Q.ri=0;Q.ra=null;Q.rok=0;Q.prog=false;panel();pc.scrollTop=0;req()}
  else if(d.rv!==undefined){const c=Q.rev&&Q.rev[Q.ri];if(d.rv==='next'){Q.ri++;Q.ra=null}else if(c&&Q.ra==null){Q.ra=+d.rv;const ok=Q.ra===c.qz.a;if(ok)Q.rok++;srsMark(c.k,ok)}panel();pc.scrollTop=0}
  else if(d.act==='hint'){const t=Q.target.properties;$('#qh').textContent=t.kind?`Fica na região ${t.reg} e faz divisa com ${t.nb.length} estado${t.nb.length>1?'s':''}.`:`Fica em ${t.sub||t.reg}${t.nb.length?`, faz fronteira com ${t.nb.length} país${t.nb.length>1?'es':''}`:', sem fronteiras terrestres'}.`}
  else if(d.scope!==undefined){Q.scope=d.scope;const y=pc.scrollTop;panel();pc.scrollTop=y}
@@ -2579,7 +2742,7 @@ pc.addEventListener('click',e=>{
  else if(d.qd){Q.diff=d.qd;save();const y=pc.scrollTop;panel();pc.scrollTop=y}
  else if(d.act==='start')quizStart();
  else if(d.act==='setup'){Q.rev=null;Q.started=false;Q.on=false;Q.over=false;Q.target=null;Q.bad=null;Q.state='ask';panel();pc.scrollTop=0;req()}
- else if(d.story){openStory(d.story,+d.i||0);pc.scrollTop=0;if(d.cine)cineStart()}
+ else if(d.story){if(d.trs)ST.tr=d.trs;openStory(d.story,+d.i||0);pc.scrollTop=0;if(d.cine)cineStart()}
  else if(d.cst){setMode('story');ST.pick=d.cst;listTo(d.cst)}
  else if(d.snew){ST.onlyNew=!ST.onlyNew;const y=pc.scrollTop;panel();pc.scrollTop=y}
  else if(d.cmpa){const id=d.cmpa;setMode('cmp');if(!CMP.list.some(g=>g.id===id))cmpAdd(id);panel()}
@@ -2607,7 +2770,7 @@ $('#hide').onclick=()=>{if(S.mode==='story'&&ST.s){closeStory();return}
 $('#bhide').onclick=()=>setBloc('');
 bc.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.bloc!==undefined)setBloc('');else if(b.dataset.go)select(byId[b.dataset.go])});
 // menu: abre e fecha; abrir sai do conto, do quiz ou da demonstração
-function goMenu(){if(S.mode!=='explore')setMode('explore');S.sel=null;S.panel=true;ui();panel();pc.scrollTop=0;resize();req();save()}
+function goMenu(d=''){HM=d;if(S.mode!=='explore')setMode('explore');S.sel=null;S.panel=true;ui();panel();pc.scrollTop=0;resize();req();save()}
 menuBtn.onclick=()=>{if(menuOpen()){S.panel=false;S.bloc='';ui();panel();resize();req();save()}else goMenu()};
 $('#show').onclick=()=>showPanel();
 // sem posição livre (S.pf), a janela é uma coluna à esquerda, de cima a baixo; arrastar pelo topo solta a janela
@@ -2638,7 +2801,7 @@ $('#styles').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.style
 $('#blocs').innerHTML=['',...Object.keys(BLOCS)].map(k=>`<button class="tag" data-bl="${k}">${k||'Nenhum'}</button>`).join('');
 $('#blocs').onclick=e=>{const b=e.target.closest('button');if(b)setBloc(b.dataset.bl)};
 function setBloc(k){S.bloc=k;save();ui();if(k&&(S.mode==='explore'||S.mode==='measure'))showPanel();else panel();req()}
-for(const [id,key,fn] of [['tStates','states'],['tLabels','labels'],['tFlags','flags'],['tLines','lines'],['tTissot','tissot',()=>panel()],['tRios','rios'],['tRelevo','relevo'],['tClima','clima']])
+for(const [id,key,fn] of [['tStates','states'],['tLabels','labels'],['tSeas','seas'],['tFlags','flags'],['tLines','lines'],['tTissot','tissot',()=>panel()],['tRios','rios'],['tRelevo','relevo'],['tClima','clima']])
  $('#'+id).onchange=e=>{S[key]=e.target.checked;save();fn&&fn();req()};
 
 /* ---------- modes & toolbar ---------- */
@@ -2648,6 +2811,8 @@ function leaveMode(){
  if(S.mode==='demo')demoEnd();
  if(S.mode==='hist'){HIST.sel=HIST.hover=null;setTimeout(hbarUI)}
  if(S.mode==='time')TMK=null;
+ if(S.mode==='trail')TRV=null;
+ if(S.mode==='curio'){CUT=Infinity;if(S.k>12&&resting()){const c=viewCenter();setTimeout(()=>{if(!ST.s&&S.k>12)camTo(c[0],c[1],3)})}}
  spHov=null;cv.style.cursor='';
  if(S.mode==='geo'){GEO.sel=null;GEO.selC=null}
  Q.on=false;Q.started=false;Q.target=null;Q.prog=false;Q.rev=null;cv.classList.remove('pick');
@@ -2677,7 +2842,7 @@ function ui(){
  $('#vGlobe').setAttribute('aria-pressed',S.view==='globe');$('#vMap').setAttribute('aria-pressed',S.view==='map');
  $('#projs').hidden=S.view!=='map';$('#projs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.proj===S.proj));
  for(const [id,m] of [['mExplore','explore'],['mMeasure','measure'],['mCmp','cmp']])$('#'+id).setAttribute('aria-pressed',S.mode===m);
- $('#tStates').checked=S.states;$('#tLabels').checked=S.labels;$('#tFlags').checked=S.flags;$('#tLines').checked=S.lines;$('#tTissot').checked=S.tissot;$('#tRios').checked=!!S.rios;$('#tRelevo').checked=!!S.relevo;$('#tClima').checked=!!S.clima;
+ $('#tStates').checked=S.states;$('#tLabels').checked=S.labels;$('#tSeas').checked=S.seas!==false;$('#tFlags').checked=S.flags;$('#tLines').checked=S.lines;$('#tTissot').checked=S.tissot;$('#tRios').checked=!!S.rios;$('#tRelevo').checked=!!S.relevo;$('#tClima').checked=!!S.clima;
  $('#styles').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.style===S.style));$('#styNote').style.display=ST.s?'block':'none';
  $('#blocs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.bl===S.bloc));
  if(S.mode==='measure'&&!anim&&F.length)panel();
@@ -2699,6 +2864,8 @@ function qIndex(){
  for(const f of SF){const p=f.properties;add('e',p.pt,(p.id==='DF'?'Distrito Federal':'Estado do Brasil')+' · capital: '+p.cap,flagHTML(p.id,26),1,()=>pickPlace(f),p.cap,p.id)}
  for(const s of STORIES){add('c',s.title,`Conto · ${s.period} · ${s.place}`,IC_BOOK,1,()=>{setMode('story');ST.pick=s.id;listTo(s.id)},s.place,s.period);
   s.steps.forEach((x,i)=>{if(!x.kind)add('k',x.t,`Capítulo ${i+1} de “${s.title}” · ${x.y}`,IC_BOOK,3,()=>openStory(s.id,i),...(x.marks||[]).map(m=>m.n))})}
+ for(const t of TRI())add('r',t.t,`Trilha · ${t.s.length} contos`,IC_TRAIL,1,()=>trailGo(t.id),t.ask);
+ for(const c of CUR())add('u',c.t,'Curiosidade do mapa',IC_BULB,2,()=>curioGo(c.id),...(c.marks||[]).map(m=>m.n));
  for(const e of WEV)add('t',e.n,`Acontecimento · ${yrTxt(e.y)}`,IC_TL,2,()=>{setMode('time');TMK=e;panel();const el=pc.querySelector('.tev.on');if(el)el.scrollIntoView({block:'center'});camTo(e.p[0],e.p[1],2.4)});
  HY.forEach((y,i)=>add('h','O mundo em '+hyLabel(y),'Fronteiras na história',IC_CLOCK,2,()=>{setMode('hist');histGo(i)},hyLabel(y)));
  for(const [tab,G,n] of [['str',GSTR,'Rota do petróleo'],['disp',GDSP,'Fronteira em disputa']])for(const o of G)add('g',o.n,n,IC_GEO,2,()=>{setMode('geo');GEO.tab=S.gtab=tab;panel();geoGo(o)});
@@ -2727,7 +2894,7 @@ const stage=$('#stage');
 const listWide=()=>S.mode==='story'&&!ST.s&&(W||1280)>=980;
 function pwFor(){const w=W||1280;if(listWide())return Math.round(Math.min(1060,w*.74));if(S.mode==='story')return Math.round(Math.min(680,Math.max(540,w*.49)));
  // telas largas (ultrawide): mais espaço para os modos de leitura e dados; o mapa continua com a maior parte
- if(w>=1500&&(S.mode==='geo'||S.mode==='time'||S.mode==='hist'))return Math.round(Math.min(620,Math.max(460,w*.24)));
+ if(w>=1500&&['geo','time','hist','trail','curio','dec'].includes(S.mode))return Math.round(Math.min(620,Math.max(460,w*.24)));
  return w>=1700?460:400}
 function resize(){
  const r=stage.getBoundingClientRect();
@@ -2771,7 +2938,7 @@ async function load(){
  const deep=STORIES.find(x=>x.id===location.hash.slice(1));
  if(deep){S.mode='story';S.story={id:deep.id,i:deep.id===S.story?.id?S.story.i:0}}
  const resume=S.mode==='story'&&S.story;
- if(S.mode==='quiz'||S.mode==='demo'||S.mode==='hist'||S.mode==='time'||S.mode==='geo')S.mode='explore';
+ if(S.mode==='quiz'||S.mode==='demo'||S.mode==='hist'||S.mode==='time'||S.mode==='geo'||S.mode==='trail'||S.mode==='curio'||S.mode==='dec')S.mode='explore';
  if(S.mode==='explore'&&!S.bloc)S.panel=true;
  Q.on=false;cv.classList.toggle('pick',S.mode==='measure'||S.mode==='cmp');ui();panel();resize();
  if(resume){spin=false;openStory(S.story.id,S.story.i)}

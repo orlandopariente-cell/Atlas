@@ -10,7 +10,7 @@ for(const s of window.STORIES){if(s.cover)solo.add(s.cover);for(const st of s.st
 if(window.THUMBS)solo.add(window.THUMBS.f);
 fs.rmSync(D,{recursive:true,force:true});
 const copy=f=>{fs.mkdirSync(path.dirname(path.join(D,f)),{recursive:true});fs.copyFileSync(at(f),path.join(D,f))};
-['countries.json','countries10.json','countries50.json','states.json','flags.json','flags.png','flagsg.json','flagsg.png','geo.json','rivers.json','relief.json','climate.json','stories.js'].forEach(copy);
+['countries.json','countries10.json','countries50.json','states.json','flags.json','flags.png','flagsg.json','flagsg.png','geo.json','rivers.json','relief.json','climate.json','extras.js','stories.js'].forEach(copy);
 fs.readdirSync(at('hist')).filter(f=>/^pacote-\d+\.json$/.test(f)).forEach(f=>copy('hist/'+f));
 copy('hist/LEIAME.md');
 solo.forEach(copy);
