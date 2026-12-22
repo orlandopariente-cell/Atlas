@@ -21,6 +21,7 @@
    pl (no capítulo): {d: 'soho', w: largura da rua em metros, b, out} desenha a planta de uma cidade (dados em plantas.js) e libera o zoom de rua (cam de 25000 a 60000).
    pts (no capítulo): [{d: 'soho', k: cor, b, out}] um ponto para cada caso da planta (no Soho, cada morte do mapa de John Snow); surgem do centro para fora, e a ordem não é a das datas.
    bat (no capítulo): batalha em movimento, tropas em pontos sobre o terreno, em escala real; os campos estão em drawBat, no index.html. Use cam com zoom de 1000 a 1900.
+   ceu (no capítulo): bússola de estrelas em volta de um ponto do mar, com as estrelas nascendo e se pondo; os campos estão em drawCeu, no index.html.
    cnt (no capítulo): contadores no alto do filme, [{n: nome, max: o total do conto, v: [[trecho, valor], ...], b: só aparece a partir deste trecho}]; só números que o texto ou a fonte dão.
    lado: 1 (num trecho com mapa de época): em telas largas, mostra a época e hoje lado a lado.
    Os cartões de personagem (rosto e papel) ficam em window.PESSOAS, no extras.js.
@@ -8470,6 +8471,164 @@ window.STORIES = [
    { q: 'Por que é difícil dizer se foi a bomba que fez o Japão se render?', o: ['Porque o Japão nunca explicou nada', 'Porque a rendição veio um ano depois', 'Porque, na mesma semana, a União Soviética também atacou, e o Japão perdeu a esperança de negociar'], a: 2, e: 'Foram dois choques em três dias. O imperador falou da bomba ao povo e dos soviéticos às tropas.' }
   ] }
  ]
+},
+{
+ id: 'polinesia', cover: 'img/capas/polinesia.jpg', thumb: 'img/capas/polinesia-p.jpg', group: 'Viagens e descobertas', y0: -1000,
+ som: ['mar', 'antigo', 'viagem', 'misterio', 'espaco', 'mar', 'mar', 'misterio', 'calmo', 'viagem', 'epico', 'mar'],
+ title: 'Polinésia: achar uma ilha no meio do nada', period: 'c. 1000 a.C.–hoje', place: 'No oceano Pacífico',
+ lead: 'O maior oceano do mundo tem ilhas do tamanho de um bairro, separadas por semanas de mar. Quando os europeus chegaram, já havia gente até nas mais distantes. Para saber como eles acharam o caminho, uma canoa partiu do Havaí em 1976 sem bússola nem mapa.',
+ ask: 'Como se acha uma ilha minúscula no maior oceano do mundo, sem bússola nem mapa?',
+ legend: { s: 'Viagens dos polinésios', r: 'Outros viajantes', o: 'Pistas no mar e no céu' },
+ sources: 'Christina Thompson, _Sea People: The Puzzle of Polynesia_ (2019); Ben Finney, _Voyaging into Polynesia\'s Past_ (1992), e os arquivos da Polynesian Voyaging Society, sobre a viagem de 1976 e as técnicas de navegação; diário de James Cook na Endeavour, 1769 (ed. Wharton); Lars Eckstein e Anja Schwarz, _The Making of Tupaia\'s Map_ (2019); David Sear e outros, PNAS (2020) e Universidade de Southampton (2026), sobre a seca; Janet Wilmshurst e outros, PNAS (2011), sobre as datas; Alexander Ioannidis e outros, Nature (2020), e Víctor Moreno-Mayar e outros, Nature (2024), sobre o contato com a América; Levison, Ward e Webb, _The Settlement of Polynesia: A Computer Simulation_ (1973). As datas de chegada a cada ilha ainda são discutidas, e as linhas no mapa são aproximadas.',
+ steps: [
+ { kind: 'intro', y: '1º maio 1976', t: 'Uma canoa contra o oceano',
+  cam: [-153, -2, 2.5],
+  marks: [{ p: [-156.64, 21.01], n: 'Havaí', k: 'star', at: 'l', b: 0 }, { p: [-149.57, -17.53], n: 'Taiti', k: 'star', at: 'r', b: 1 }],
+  lines: [{ k: 's', n: '4 mil quilômetros', at: .5, b: 1, p: [[-156.64, 20.5], [-149.6, -16.8]] }],
+  img: [{ f: 'img/polinesia/velas.jpg', fr: 'foto', tl: 'A canoa', c: 'A Hōkūleʻa, canoa de dois cascos feita no desenho das antigas, em Honolulu, no Havaí, em 2009.', a: 'HongKongHuey, 2009 · CC BY 2.0, via Wikimedia Commons' }],
+  beats: [
+   { t: '1º de maio de 1976. Uma canoa de dois cascos sai do Havaí, no oceano Pacífico. Leva uns 15 tripulantes, um porco, um cachorro e um casal de galinhas. Não leva bússola, mapa nem relógio.', at: [-156.64, 21.01], s: 'l', img: { i: 0, s: 'r' } },
+   { t: 'O destino é o Taiti, uma ilha a mais de 4 mil quilômetros. No caminho, quase só água. O homem que vai mostrar a direção nunca navegou por esse mar.', at: [-149.57, -17.53], s: 'l' },
+   { np: 1, t: 'A viagem era um teste. Durante séculos, estudiosos se perguntaram como um povo sem bússola tinha chegado às ilhas mais isoladas da Terra. Muitos achavam que tinha sido sorte.', at: [-149.57, -17.53], s: 'l', img: { off: 1 } },
+   { ask: 1 }
+  ] },
+ { tt: -1000, y: 'c. 1300–900 a.C.', t: 'Seguindo os cacos',
+  cam: [153, -3, 1.95],
+  marks: [{ p: [121, 23.7], n: 'Taiwan', k: 'town', at: 't', b: 0 }, { p: [150.5, -4.8], n: 'Arquipélago Bismarck', k: 'town', at: 't', b: 1 }, { p: [178, -17.8], n: 'Fiji', k: 'town', at: 'l', b: 1 }, { p: [-175.2, -21.2], n: 'Tonga', k: 'star', at: 'b', b: 2 }, { p: [-172, -13.8], n: 'Samoa', k: 'star', at: 't', b: 2 }],
+  lines: [{ k: 's', n: 'Os antepassados', at: .4, b: 0, p: [[121.5, 23], [122, 16], [127, 8], [138, 1], [149, -4]] }, { k: 's', v: 'canoa', n: 'Povo lapita', at: .4, b: 1, p: [[152, -5], [160, -9.5], [167.5, -16], [177.5, -17.6], [-175.6, -20.6]] }, { k: 's', n: '', b: 2, p: [[178.6, -17.4], [-172.8, -14]] }],
+  img: [{ f: 'img/polinesia/lapita.jpg', fr: 'foto', tl: 'O caco', c: 'Pedaço de uma vasilha lapita achado em Fiji, com desenhos marcados no barro.', a: 'Patrick Nunn, 2008 · CC BY-SA 4.0, via Wikimedia Commons' }],
+  beats: [
+   { t: 'O começo dessa história está do outro lado do Pacífico. Há mais de 5 mil anos, povos que plantavam e navegavam foram saindo de Taiwan, na Ásia, e se espalhando de ilha em ilha.', at: [121, 23.7], s: 'r' },
+   { t: 'Um desses grupos deixou um rastro fácil de seguir: vasilhas de barro, com desenhos feitos com um carimbo de dentinhos. Os arqueólogos o chamam de povo [[lapita|nome do lugar, na Nova Caledônia, onde essa cerâmica foi estudada em 1952]].', at: [167.5, -16], s: 'l', img: { i: 0, s: 'r' } },
+   { np: 1, t: 'Os cacos mostram para onde eles foram, e quando. Em poucos séculos, há uns 3 mil anos, estavam em Fiji, Tonga e Samoa. Para chegar lá, já era preciso perder a terra de vista por dias.', at: [-175.2, -21.2], s: 'l' },
+   { t: 'E ali eles pararam.', at: [-172, -13.8], s: 'b', img: { off: 1 } }
+  ] },
+ { tt: 1000, y: 'c. 900–1300', t: 'A grande parada e o grande salto',
+  cam: [-158, -15, 1.6],
+  marks: [{ p: [-172, -13.8], n: 'Samoa', k: 'star', at: 'l', b: 0 }, { p: [-151.44, -16.82], n: 'Raiatea e Taiti', k: 'star', at: 'l', b: 2 }, { p: [-139.5, -9.5], n: 'Marquesas', k: 'town', at: 'r', b: 2 }, { p: [-156.5, 20.8], n: 'Havaí', k: 'star', at: 't', b: 3 }, { p: [-109.35, -27.12], n: 'Rapa Nui (Ilha de Páscoa)', k: 'star', at: 't', b: 3 }, { p: [175, -38.5], n: 'Nova Zelândia', k: 'star', at: 'l', b: 3 }],
+  lines: [{ k: 's', v: 'canoa', n: '', b: 2, p: [[-171, -14.2], [-162, -19.5], [-154, -18.4]] }, { k: 's', n: '', b: 2, p: [[-150.5, -16.3], [-140.5, -9.8]] }, { k: 's', v: 'canoa', n: '', b: 3, p: [[-150.8, -15.8], [-149, 0], [-155.5, 19]] }, { k: 's', v: 'canoa', n: '', b: 3, p: [[-149.5, -17.8], [-135, -23], [-110.6, -27]] }, { k: 's', v: 'canoa', n: '', b: 3, p: [[-152, -17.5], [-160.5, -21.5], [176.5, -36.5]] }],
+  zones: [{ k: 's', poly: [[-156, 22], [-108.5, -27.5], [170, -46.5], [-156, 22]], b: 4 }],
+  img: [{ f: 'img/polinesia/moai.jpg', fr: 'foto', tl: 'Rapa Nui', c: 'As estátuas de pedra de Rapa Nui, a Ilha de Páscoa, foram feitas pelos descendentes desses navegadores.', a: 'Jean-Paul Corlin, 2009 · CC BY-SA 4.0, via Wikimedia Commons' }],
+  beats: [
+   { t: 'Por cerca de 1.700 anos, ninguém foi além de Samoa e Tonga. Dali para o leste, os vazios são muito maiores. Nesse tempo, nas ilhas, foram nascendo a língua e os costumes que hoje chamamos de polinésios.', at: [-172, -13.8], s: 't' },
+   { t: 'O que os fez partir de novo? A lama do fundo dos lagos dá uma pista: por volta do ano 900, uma seca longa castigou Samoa e Tonga. Mais a leste, as ilhas estavam ficando mais chuvosas. E vazias.', at: [-172, -13.8], s: 't' },
+   { t: 'Entre os anos 900 e 1100, chegaram às ilhas do centro, como Raiatea e Taiti. As datas exatas ainda são discutidas.', at: [-151.44, -16.82], s: 't' },
+   { np: 1, t: 'Depois veio o salto. Em menos de 300 anos, estavam no Havaí, em Rapa Nui e na Nova Zelândia. Iam para ficar: levavam mudas de plantas, porcos, cachorros e galinhas.', at: [-151.44, -16.82], s: 'l', img: { i: 0, s: 'r' } },
+   { t: 'O triângulo entre essas três pontas é a [[Polinésia|do grego, “muitas ilhas”]]. O Brasil cabe nele com muita folga. Quase tudo ali é água.', at: [-151.44, -16.82], s: 'l', img: { off: 1 } }
+  ], cmp: [{ id: 'BRA', to: [-141, -14], n: 'Brasil', b: 4 }] },
+ { tt: 1200, y: 'c. 1150–1230', t: 'A batata que não devia estar lá',
+  cam: [-115, -14, 2.1],
+  marks: [{ p: [-157.9, -21.9], n: 'Mangaia', k: 'town', at: 'b', b: 0 }, { p: [-139.5, -9.5], n: 'Marquesas', k: 'star', at: 't', b: 1 }, { p: [-76, 8.5], n: 'Povo zenu', k: 'town', at: 't', b: 1 }, { p: [-109.35, -27.12], n: 'Rapa Nui', k: 'town', at: 'b', b: 1 }],
+  hl: [{ id: 'COL', k: 'o' }],
+  lines: [{ k: 'o', n: 'Quem atravessou?', at: .5, b: 2, p: [[-139, -9.2], [-110, -5], [-81.5, -1.5]] }],
+  beats: [
+   { t: 'Na ilha de Mangaia, no Pacífico, arqueólogos acharam restos de batata-doce com quase mil anos. Mas a batata-doce é uma planta da América. O que ela fazia ali, séculos antes de Colombo?', at: [-157.9, -21.9], s: 'r' },
+   { t: 'O corpo das pessoas trouxe outra pista. Em 2020, cientistas leram o [[DNA|a receita química, herdada dos pais, que existe em cada célula]] de moradores de várias ilhas. Nas do leste, havia um pedacinho indígena da América, parecido com o do povo zenu, da Colômbia.', at: [-76, 8.5], s: 'l' },
+   { np: 1, t: 'O encontro foi por volta do ano 1200. Ninguém sabe onde. Talvez uma balsa de indígenas tenha chegado às ilhas. Ou talvez os polinésios, que já cruzavam distâncias assim, tenham ido até a América e voltado.', at: [-110, -5], s: 't' }
+  ] },
+ { tt: 1300, y: 'No mar, à noite', t: 'A bússola que cabe na cabeça',
+  cam: [-152, -1, 2.7],
+  marks: [{ p: [-156.5, 20.8], n: 'Havaí', k: 'star', at: 'l', b: 0, out: 2 }, { p: [-149.57, -17.53], n: 'Taiti', k: 'star', at: 'l', b: 0 }, { p: [-151.5, 2], n: 'Você está aqui', k: 'town', at: 'l', b: 0, out: 1 }],
+  ceu: [{ p: [-151.5, 2], d: -26.4, n: 'Antares', b: 1, out: 2 }, { p: [-156.3, 20.3], d: 19.3, n: 'Arcturo', uma: 1, b: 2, out: 3, c: 1 }, { p: [-151.5, 2], onda: 60, rumo: 165, b: 3, c: 1 }],
+  img: [{ f: 'img/polinesia/bussola.jpg', fr: 'foto', tl: 'A aula', c: 'A bússola de estrelas ensinada na ilha de Satawal, refeita com conchas na areia. Cada concha é o lugar onde uma estrela nasce ou se põe.', a: 'Newportm, 2010 · CC BY-SA 3.0, via Wikimedia Commons' }, { f: 'img/polinesia/varetas.jpg', fr: 'foto', tl: 'Um mapa de ondas', c: 'Nas ilhas Marshall, varetas mostravam o caminho das ondas e conchas marcavam as ilhas. Estudava-se em terra: o mapa não ia no barco.', a: 'Autor desconhecido, anos 1920 · Library of Congress · domínio público, via Wikimedia Commons' }],
+  beats: [
+   { t: 'Imagine-se à noite, no meio do Pacífico, numa canoa. Em volta, só um círculo de água. Para onde fica o Taiti?', at: [-151.5, 2], s: 'r' },
+   { t: 'Uma estrela nasce sempre no mesmo ponto do horizonte e se põe sempre no mesmo ponto. Quem decora esses pontos tem uma bússola. Basta apontar a canoa para uma estrela baixa. Quando ela sobe demais, passa-se para a próxima.', at: 'br', img: { i: 0, s: 'r' } },
+   { t: 'As estrelas também dizem o quanto você andou para o norte ou para o sul. Arcturo, em havaiano Hōkūleʻa, passa bem em cima do Havaí. Se ela cruza o céu acima da sua cabeça, você está na altura das ilhas.', cam: [-152, 14, 2.7], at: 'br', img: { off: 1 } },
+   { np: 1, t: 'E com nuvens? Usa-se a [[ondulação|ondas compridas e regulares, criadas por ventos distantes, que mantêm a direção por dias]]. O navegador guarda o ângulo em que ela bate na canoa. Alguns mestres sentem isso deitados no fundo do casco, de olhos fechados.', cam: [-152, -1, 2.7], at: 'br', img: { i: 1, s: 'r' } }
+  ] },
+ { tt: 1400, y: 'Perto do destino', t: 'Como aumentar uma ilha',
+  cam: [-149, -16.7, 13.5],
+  marks: [{ p: [-149.45, -17.65], n: 'Taiti', k: 'star', at: 'b', b: 0 }, { p: [-148.67, -14.88], n: 'Mataiva', k: 'town', at: 't', b: 1 }, { p: [-146.3, -15.1], n: 'Ilhas de coral', k: 'town', at: 'r', b: 1 }, { p: [-151.44, -16.82], n: 'Raiatea', k: 'town', at: 'l', b: 1 }],
+  zones: [{ k: 'o', c: [-149.45, -17.65], r: 1.7, b: 2 }, { k: 'o', c: [-148.67, -14.88], r: 1.7, b: 2 }, { k: 'o', c: [-147.65, -15.13], r: 1.7, b: 2 }, { k: 'o', c: [-145.95, -14.45], r: 1.7, b: 2 }, { k: 'o', c: [-151.2, -16.75], r: 1.7, b: 2 }, { k: 'o', c: [-152.25, -16.45], r: 1.7, b: 2 }],
+  img: [{ f: 'img/polinesia/grazina.jpg', fr: 'foto', tl: 'A pista branca', c: 'A grazina pesca no mar e volta à terra para dormir.', a: 'U.S. Fish and Wildlife Service, 2022 · domínio público, via Wikimedia Commons' }, { f: 'img/polinesia/mataiva.jpg', fr: 'foto', tl: 'Terra baixa', c: 'Mataiva, uma ilha de coral. A parte mais alta são os coqueiros.', a: 'Chrisvomdeich, 2018 · CC BY-SA 4.0, via Wikimedia Commons' }],
+  beats: [
+   { t: 'Acertar o Taiti em cheio, depois de um mês no mar, seria quase impossível. O segredo é outro: não mirar numa ilha só.', at: [-149.45, -17.65], s: 'r' },
+   { t: 'Em volta do Taiti há dezenas de ilhas, numa faixa de uns 600 quilômetros. Achando qualquer uma delas, o navegador sabe onde está. O problema é que as de coral são baixas: só aparecem a uns 15 quilômetros.', at: [-148.67, -14.88], s: 'l', img: { i: 1, s: 'r' } },
+   { t: 'Aí entram as aves. A grazina, uma ave branca, pesca até uns 190 quilômetros longe da terra e volta para dormir. No fim da tarde, é só seguir o voo dela. Cada ilha fica mais de dez vezes maior.', at: [-149.45, -17.65], s: 'r', img: { i: 0, s: 'l' } },
+   { np: 1, t: 'Há outros sinais. Nuvens param em cima das ilhas. A água clara de uma lagoa deixa a nuvem esverdeada por baixo. E a ondulação falha quando há terra na frente. Sinal por sinal, o vazio vira uma rede.', at: [-148.67, -14.88], s: 'l', img: { off: 1 } }
+  ] },
+ { tt: 1769, y: '1769–1770', t: 'O homem que desenhou o oceano',
+  cam: [-172, -27, 2.2],
+  q: { t: 'Esse povo navega por esses mares, de ilha em ilha, por várias centenas de léguas, com o Sol servindo de bússola durante o dia, e a Lua e as estrelas durante a noite.', a: 'James Cook, capitão inglês, em seu diário, 1769' },
+  marks: [{ p: [-151.44, -16.82], n: 'Raiatea', k: 'star', at: 'r', b: 0 }, { p: [178, -38.7], n: 'Nova Zelândia', k: 'star', at: 'r', b: 3 }],
+  lines: [{ k: 'r', v: 'nau', n: 'Cook e Tupaia', at: .4, b: 3, p: [[-151.6, -17.4], [-151, -23], [-150, -36], [-160, -39.5], [178.6, -38.8]] }],
+  img: [{ f: 'img/polinesia/canoas.jpg', fr: 'quadro', tl: 'Desenho de Tupaia', c: 'Canoas no Taiti, desenhadas pelo próprio Tupaia. A da direita tem velas, para viagens mais longas.', a: 'Tupaia, c. 1769 · British Library · domínio público, via Wikimedia Commons' }, { f: 'img/polinesia/mapa.jpg', fr: 'mapa', tl: 'O mapa de Tupaia', c: 'Cópia do mapa, feita na época. Cada desenho é uma ilha. No centro, as ilhas de Tupaia.', a: 'Tupaia e James Cook, c. 1769 · British Library · domínio público, via Wikimedia Commons' }, { f: 'img/polinesia/lagosta.jpg', fr: 'quadro', tl: 'Outro desenho dele', c: 'Um maori, morador da Nova Zelândia, troca uma lagosta por um pano com um inglês.', a: 'Tupaia, 1769 · British Library · domínio público, via Wikimedia Commons' }],
+  beats: [
+   { t: 'Em 1769, um navio inglês parou no Taiti. O capitão, James Cook, ganhou ali um passageiro: Tupaia, sacerdote e navegador, nascido na ilha vizinha de Raiatea.', at: [-151.44, -16.82], s: 'l', img: { i: 0, s: 'r' } },
+   { t: 'Tupaia sabia de cor o nome de mais de 70 ilhas, e para que lado ficava cada uma. Com os ingleses, ele as pôs no papel. Para alguns pesquisadores, o mapa vai de perto de Fiji até Rapa Nui: mais de 7 mil quilômetros de mar.', at: [-151.44, -16.82], s: 'l', img: { i: 1, s: 'r' } },
+   { q: 1, at: [-151.44, -16.82], s: 'l' },
+   { t: 'Na Nova Zelândia, a mais de 4 mil quilômetros, veio a surpresa. Tupaia falou com os moradores, os [[maoris|povo polinésio que vive na Nova Zelândia desde o século XIII]], e eles entenderam. Eram o mesmo povo, separado havia séculos.', at: [178, -38.7], s: 'l', img: { i: 2, s: 'r' } },
+   { np: 1, t: 'Cook imaginou que esse povo tinha vindo da Ásia, de ilha em ilha. Acertou. Tupaia morreu em 1770, doente, no caminho da Inglaterra. O mapa ficou. O que quase ninguém entendeu foi como lê-lo.', at: [-151.44, -16.82], s: 'l', img: { off: 1 } }
+  ] },
+ { tt: 1947, y: '1947–1973', t: 'Foi só sorte?',
+  cam: [-122, -7, 2.1],
+  marks: [{ p: [-77.15, -12.05], n: 'Peru', k: 'town', at: 'r', b: 0 }, { p: [-142.43, -16.05], n: 'Raroia', k: 'town', at: 'l', b: 0 }, { p: [-157.86, 21.3], n: 'Honolulu', k: 'star', at: 't', b: 3 }],
+  lines: [{ k: 'r', v: 'nau', n: 'Kon-Tiki, 101 dias', at: .5, b: 0, p: [[-77.5, -12], [-90, -7.5], [-110, -6], [-128, -10], [-142.2, -16]] }],
+  img: [{ f: 'img/polinesia/kontiki.jpg', fr: 'foto', tl: 'A balsa', c: 'A Kon-Tiki, feita de troncos de balsa, uma madeira muito leve. Hoje fica num museu em Oslo, na Noruega.', a: 'Wikipek, 2024 · CC0, via Wikimedia Commons' }],
+  beats: [
+   { t: 'Em 1947, o norueguês Thor Heyerdahl deixou uma balsa ser levada do Peru até a Polinésia. Queria provar que os primeiros moradores tinham vindo da América, empurrados pelo vento. A viagem deu certo. A ideia, não: a língua, os cacos e o DNA apontam para a Ásia.', at: [-142.43, -16.05], s: 't', img: { i: 0, s: 'r' } },
+   { t: 'Dez anos depois, o historiador Andrew Sharp disse que ninguém conseguia ir tão longe de propósito. Para ele, as ilhas tinham sido achadas por acaso, por canoas perdidas em tempestades.', at: [-142.43, -16.05], s: 't', img: { off: 1 } },
+   { t: 'Em 1973, um computador simulou mais de 100 mil viagens à deriva. Quase nenhuma explicava a ocupação da Polinésia. Mas isso ainda era conta no papel.', at: [-142.43, -16.05], s: 't' },
+   { np: 1, t: 'No mesmo ano, no Havaí, um grupo resolveu testar no mar: construir uma canoa como as antigas e ir ao Taiti sem instrumentos. Faltava uma coisa. Nenhum havaiano vivo sabia mais navegar assim.', cam: [-140, 2, 2.1], at: [-157.86, 21.3], s: 'r' }
+  ] },
+ { tt: 1975, y: '1973–1975', t: 'O último aprendiz',
+  cam: [172, 11, 2.6],
+  marks: [{ p: [147.03, 7.36], n: 'Satawal', k: 'star', at: 't', b: 0 }, { p: [-157.86, 21.3], n: 'Honolulu', k: 'star', at: 't', b: 2 }],
+  lines: [{ k: 's', n: 'Mau vai ao Havaí', at: .5, b: 2, p: [[147.5, 7.8], [175, 17], [-159, 21]] }],
+  img: [{ f: 'img/polinesia/mau.jpg', fr: 'foto', tl: 'Mau Piailug', c: 'Mau Piailug, mestre navegador da ilha de Satawal.', a: 'Maiden Voyage Productions · CC BY-SA 3.0, via Wikimedia Commons' }, { f: 'img/polinesia/satawal.jpg', fr: 'foto', tl: 'Satawal', c: 'Satawal inteira cabe nesta foto. Do barco, ela é só uma linha de árvores.', a: 'Angela K. Kepler · domínio público, via Wikimedia Commons' }],
+  dec: { b: 2, t: 'Ensinar o segredo?', quem: 'Mau Piailug, mestre navegador da ilha de Satawal, por volta de 1975', c: 'O saber dos navegadores é guardado: passa do mestre para poucos aprendizes. Os jovens da sua ilha estão na escola e não querem aprender. Agora, gente de longe pede que você leve uma canoa do Havaí ao Taiti, por um mar que você não conhece.',
+   o: [{ t: 'Recusar e guardar o segredo', r: 'Era a escolha mais comum. Só se conheciam seis mestres, e eles relutavam em abrir esse saber a gente de fora.' },
+    { t: 'Aceitar e ensinar aos de fora', r: 'O saber podia sobreviver em outro lugar. Mas era quebrar um costume antigo, e um erro no mar podia custar vidas.' },
+    { t: 'Esperar que os jovens da ilha mudem de ideia', r: 'Seguia o costume. Só que o tempo corria: sem aprendizes, tudo se perderia com ele.' }],
+   a: 1, w: 'Mau aceitou. Ele temia que a navegação morresse em Satawal como já tinha morrido no Havaí. Trinta anos depois, 16 pessoas viraram mestres na ilha dele, entre elas o próprio filho e cinco havaianos.', f: 'Polynesian Voyaging Society; Ben Finney, sobre a viagem de 1976' },
+  beats: [
+   { t: 'O homem estava a 6 mil quilômetros dali, em Satawal, uma ilhota da Micronésia, outra região do Pacífico. Chamava-se Mau Piailug, tinha uns 40 anos e era o mais novo dos seis mestres que se conheciam.', at: [147.03, 7.36], s: 'r', img: { i: 1, s: 'l' } },
+   { t: 'O avô o escolheu quando ele tinha 4 ou 5 anos. Antes disso, já o punham em poças na beira da praia, para sentir o puxão do mar. Aos 18, foi feito mestre. Depois dele, a cerimônia não aconteceu mais na ilha por meio século.', at: [147.03, 7.36], s: 'r', img: { i: 0, s: 'l' } },
+   { np: 1, t: 'Mau aceitou o convite. Só que ele nunca tinha cruzado o [[equador|a linha imaginária que divide a Terra em norte e sul]]. Do outro lado, o céu é outro: a estrela do norte some. Para se preparar, ele estudou as estrelas do sul num planetário de Honolulu.', at: [-157.86, 21.3], s: 'l', img: { off: 1 } }
+  ] },
+ { tt: 1976, y: 'maio–jun. 1976', t: 'Trinta e um dias sem terra',
+  cam: [-152, -1, 2.7],
+  marks: [{ p: [-156.64, 21.01], n: 'Havaí', k: 'star', at: 'l', b: 0 }, { p: [-147.2, 5], n: 'Calmarias', k: 'town', at: 'r', b: 2, out: 3 }, { p: [-148.67, -14.88], n: 'Mataiva', k: 'star', at: 'r', b: 4 }],
+  lines: [{ k: 's', arrow: false, n: 'Hōkūleʻa', at: .5, b: 0, p: [[-156.4, 20.6], [-151.5, 14], [-149.8, 11]] }, { k: 's', arrow: false, n: '', b: 1, p: [[-149.8, 11], [-148, 7], [-147.4, 5]] }, { k: 's', arrow: false, n: '', b: 3, p: [[-147.4, 5], [-147, 2], [-147, -4], [-147.4, -8]] }, { k: 's', v: 'canoa', n: '', b: 4, p: [[-147.4, -8], [-148, -11], [-148.6, -14.4]] }, { k: 'r', n: 'O vento empurra', at: .5, b: 1, out: 2, p: [[-136, 13], [-148, 9.5]] }],
+  img: [{ f: 'img/polinesia/conves.jpg', fr: 'foto', tl: 'A bordo', c: 'O convés da Hōkūleʻa, entre os dois cascos. A tripulação dorme embaixo da lona, à esquerda.', a: 'Tonitt, 2010 · CC BY-SA 3.0, via Wikimedia Commons' }],
+  beats: [
+   { t: 'Na partida, Mau avisou: deixem os problemas em terra. Depois, quase não dormiu mais. Passava os dias e as noites de pé na borda, olhando o mar, as velas e as estrelas.', at: [-156.64, 21.01], s: 'l', img: { i: 0, s: 'r' } },
+   { t: 'O maior perigo era o vento, que sopra do leste e empurra tudo para o oeste. Sem perceber, a canoa podia passar longe do Taiti. Um barco de apoio ia atrás e anotava a posição, para comparar depois.', at: [-148, 7], s: 'l', img: { off: 1 } },
+   { t: 'Perto do equador, o vento morreu. Foi uma semana parada, sob um sol forte, com a água lisa. A tripulação começou a brigar. Para uns, a viagem era uma experiência científica. Para outros, era a herança do seu povo.', at: [-147.2, 5], s: 'l' },
+   { np: 1, t: 'Vieram dias de céu fechado, sem sol e sem estrelas. Mau seguiu a ondulação e guardou na cabeça o lugar da canoa. No 30º dia, disse que veriam terra no dia seguinte.', at: [-147, -4], s: 'l' },
+   { t: 'Então apareceram pequenas aves brancas. A ondulação enfraqueceu: havia uma ilha no caminho dela. Em 1º de junho, eles viram os coqueiros de Mataiva.', at: [-148.67, -14.88], s: 'l' }
+  ] },
+ { tt: 1976, y: '4 jun. 1976', t: 'O porto cheio',
+  cam: [-149, -16.6, 13.5],
+  marks: [{ p: [-149.57, -17.53], n: 'Papeete, no Taiti', k: 'star', at: 'b', b: 0 }],
+  lines: [{ k: 's', v: 'canoa', n: '', b: 0, p: [[-148.7, -15], [-149, -16.2], [-149.5, -17.4]] }],
+  img: [{ f: 'img/polinesia/hokulea.jpg', fr: 'foto', tl: 'A volta', c: 'A Hōkūleʻa chega de volta a Honolulu, no Havaí, em 1976.', a: 'Phil Uhl, 1976 · CC BY-SA 3.0, via Wikimedia Commons' }],
+  beats: [
+   { t: '4 de junho, de manhã. Mais de 17 mil pessoas esperam no porto do Taiti: na praia, nos telhados, nas árvores. Quando a canoa toca a areia, sobem nela tantas crianças que a parte de trás afunda.', at: [-149.57, -17.53], s: 'r' },
+   { t: 'O teste tinha dado resposta. Uma canoa como as antigas, guiada só pelo céu e pelo mar, achava uma ilha a 4 mil quilômetros. Não prova como cada viagem foi feita. Mas ninguém mais podia dizer que era impossível.', at: [-149.57, -17.53], s: 'r' },
+   { np: 1, t: 'Mau não festejou. Irritado com as brigas a bordo, voltou de avião para casa. Deixou uma fita gravada: que não o procurassem. A canoa teve de voltar ao Havaí com bússola e mapas.', at: [-149.57, -17.53], s: 'r', img: { i: 0, s: 'r' } },
+   { mw: 1, t: 'Em 20 de julho, com a canoa a caminho de casa, uma sonda americana pousou em Marte. Seu nome era Viking, em honra de outros navegadores. Era comandada daqui, da Califórnia.', img: { off: 1 }, cam: [-125, 28, 5], at: [-118.17, 34.2], s: 'l', mk: { p: [-118.17, 34.2], n: 'Controle da Viking' } }
+  ] },
+ { kind: 'epi', y: 'Depois de 1976', t: 'O pássaro com o peixe no bico',
+  cam: [-152, -2, 2.6],
+  marks: [{ p: [-156.64, 21.01], n: 'Havaí', k: 'star', at: 'l', b: 0 }, { p: [-149.57, -17.53], n: 'Taiti', k: 'star', at: 'l', b: 0 }, { p: [147.03, 7.36], n: 'Satawal', k: 'star', at: 'b', b: 4 }, { p: [-109.35, -27.12], n: 'Rapa Nui', k: 'star', at: 'b', b: 5 }, { p: [174.76, -36.85], n: 'Nova Zelândia', k: 'star', at: 'l', b: 5 }],
+  lines: [{ k: 's', v: 'canoa', n: 'Nainoa, 1980', at: .4, b: 2, out: 4, p: [[-155.5, 19.5], [-149, 9], [-146.8, 0], [-148, -11], [-149.5, -17]] }, { k: 's', n: '', b: 5, p: [[-157, 20], [-149.6, -17], [-159.8, -21.2], [175.5, -35.6]] }, { k: 's', n: '', b: 5, p: [[-155, 19], [-140, -8.9], [-135, -23], [-110, -27]] }],
+  img: [{ f: 'img/polinesia/nome.jpg', fr: 'foto', tl: 'O lugar dele', c: 'O nome de Mau, gravado na borda da Hōkūleʻa, no lugar onde ele se sentava.', a: 'Matsujima, 2023 · CC BY-SA 4.0, via Wikimedia Commons' }, { f: 'img/polinesia/duas.jpg', fr: 'foto', tl: 'Ainda no mar', c: 'A Hōkūleʻa, ao fundo, e a canoa irmã Hikianalia em Rarotonga, nas ilhas Cook, em 2025.', a: 'Nurg, 2025 · CC BY-SA 4.0, via Wikimedia Commons' }],
+  beats: [
+   { ask: 1 },
+   { t: 'Decorando onde nasce cada estrela. Sentindo o lado de onde vem a onda. Mirando numa rede de ilhas, e não numa só. E prestando atenção nas aves. Não era magia nem sorte: era ciência, guardada na memória.', at: [-149.57, -17.53], s: 'r' },
+   { np: 1, t: 'Um jovem havaiano, Nainoa Thompson, quis aprender. Em 1978, a canoa virou numa tempestade, e o surfista Eddie Aikau morreu ao sair remando em busca de socorro. Nainoa foi pedir ajuda a Mau. Ele voltou.', at: [-156.64, 21.01], s: 'r' },
+   { t: 'Em 1980, Nainoa guiou a canoa ao Taiti. Mau ia junto, calado. Só o corrigiu uma vez. De manhã, uma ave voava para um lado, e Nainoa achou que ela vinha da terra. Mau mostrou o peixe no bico: ela estava levando comida ao filhote.', at: [-149.57, -17.53], s: 'r' },
+   { t: 'Em 2007, Mau fez de novo a cerimônia dos mestres em Satawal, depois de 56 anos. Nainoa estava entre os escolhidos. Mau morreu em 2010, na ilha onde nasceu.', cam: [172, 10, 2.6], at: [147.03, 7.36], s: 'r', img: { i: 0, s: 'l' } },
+   { t: 'A Hōkūleʻa já foi à Nova Zelândia e a Rapa Nui e deu a volta ao mundo. Em 2026, fez 50 anos da primeira viagem. Continua sem bússola a bordo.', cam: [-155, -14, 1.6], at: [-149.57, -17.53], s: 't', img: { i: 1, s: 'r' } }
+  ],
+  quiz: [
+   { q: 'Por que o navegador não mira direto numa ilha só?', o: ['Porque as ilhas mudam de lugar', 'Porque, achando qualquer ilha de um grupo, ele sabe onde está e corrige o caminho', 'Porque a ilha principal costuma estar vazia'], a: 1, e: 'Depois de semanas no mar, o erro é grande. Uma faixa de ilhas de 600 quilômetros é muito mais fácil de acertar.' },
+   { q: 'Por que a grazina ajuda a achar terra?', o: ['Porque pesca longe, no mar, e volta à terra para dormir', 'Porque pousa nas canoas', 'Porque só voa durante o dia de sol'], a: 0, e: 'No fim da tarde, o voo dela aponta para a ilha, quando a ilha ainda nem aparece.' },
+   { q: 'Por que a viagem de 1976 foi importante para a história?', o: ['Porque achou uma ilha desconhecida', 'Porque provou que os polinésios vieram da América', 'Porque mostrou que era possível cruzar o oceano de propósito, sem instrumentos'], a: 2, e: 'Muitos estudiosos diziam que as ilhas tinham sido achadas por acaso. A canoa mostrou que dava para planejar a viagem.' }
+  ] }
+ ]
 }
 ];
 
@@ -8485,6 +8644,7 @@ window.STORIES_SOON = [
 /* Contos ligados: no fim de cada conto, "Continue por aqui" sugere outros, com o motivo da ligação.
    Cada motivo é um fato curto e verdadeiro que liga as duas histórias. Ids que não existem são ignorados. */
 window.STORY_LINKS = {
+ polinesia: [['magalhaes', 'Em 1521, os espanhóis cruzam o mesmo oceano quase sem ver ilhas.'], ['vikings', 'Outro povo que atravessou o oceano sem bússola, na mesma época.'], ['shackleton', 'Achar uma ilha pequena no mar gelado, com uma chance só.']],
  hiroshima: [['coreias', 'A linha traçada na mesma semana em que o Japão se rendeu.'], ['cuba', 'Dezessete anos depois, o mundo quase repete Hiroshima, muitas vezes.'], ['chernobyl', 'A mesma radiação, agora vinda de uma usina.']],
  stalingrado: [['diad', 'Um ano e meio depois, o outro lado da Europa: o desembarque na França.'], ['napoleao', 'Outro conquistador que perdeu um exército na imensidão da Rússia.'], ['muro', 'O que os vencedores fizeram com Berlim.']],
  corte: [['napoleao', 'O que aconteceu com o homem de quem Dom João fugiu.'], ['inconfidencia', 'Vinte anos antes, a rainha Maria I mandou punir quem queria separar Minas.'], ['trafico', 'O Valongo e o comércio de gente que cresceu com a corte.']],
@@ -8543,4 +8703,4 @@ window.STORY_LINKS = {
 };
 
 // miniaturas (gerado por build/miniaturas.py)
-window.THUMBS = {"f": "img/capas/miniaturas.jpg", "c": 8, "r": 7, "i": ["img/capas/acre-p.jpg", "img/capas/africa-p.jpg", "img/capas/alexandre-p.jpg", "img/capas/alexandria-p.jpg", "img/capas/anibal-p.jpg", "img/capas/artico-p.jpg", "img/capas/babilonia-p.jpg", "img/capas/bandeirantes-p.jpg", "img/capas/borracha-p.jpg", "img/capas/br364-p.jpg", "img/capas/brasilia-p.jpg", "img/capas/cantino-p.jpg", "img/capas/canudos-p.jpg", "img/capas/chernobyl-p.jpg", "img/capas/colera-p.jpg", "img/capas/constantinopla-p.jpg", "img/capas/coreias-p.jpg", "img/capas/corte-p.jpg", "img/capas/cuba-p.jpg", "img/capas/diad-p.jpg", "img/capas/estado-p.jpg", "img/capas/farroupilha-p.jpg", "img/capas/forte-p.jpg", "img/capas/gilgamesh-p.jpg", "img/capas/haiti-p.jpg", "img/capas/hiroshima-p.jpg", "img/capas/inconfidencia-p.jpg", "img/capas/india-p.jpg", "img/capas/israel-p.jpg", "img/capas/lua-p.jpg", "img/capas/magalhaes-p.jpg", "img/capas/mamore-p.jpg", "img/capas/marsul-p.jpg", "img/capas/marvermelho-p.jpg", "img/capas/mongois-p.jpg", "img/capas/muro-p.jpg", "img/capas/napoleao-p.jpg", "img/capas/ormuz-p.jpg", "img/capas/paraguai-p.jpg", "img/capas/peste-p.jpg", "img/capas/piramides-p.jpg", "img/capas/pompeia-p.jpg", "img/capas/revfrancesa-p.jpg", "img/capas/rondon-p.jpg", "img/capas/seda-p.jpg", "img/capas/shackleton-p.jpg", "img/capas/stalingrado-p.jpg", "img/capas/taiwan-p.jpg", "img/capas/tambora-p.jpg", "img/capas/tenochtitlan-p.jpg", "img/capas/titanic-p.jpg", "img/capas/trafico-p.jpg", "img/capas/ucrania-p.jpg", "img/capas/vikings-p.jpg", "img/capas/ww1-p.jpg"]};
+window.THUMBS = {"f": "img/capas/miniaturas.jpg", "c": 8, "r": 7, "i": ["img/capas/acre-p.jpg", "img/capas/africa-p.jpg", "img/capas/alexandre-p.jpg", "img/capas/alexandria-p.jpg", "img/capas/anibal-p.jpg", "img/capas/artico-p.jpg", "img/capas/babilonia-p.jpg", "img/capas/bandeirantes-p.jpg", "img/capas/borracha-p.jpg", "img/capas/br364-p.jpg", "img/capas/brasilia-p.jpg", "img/capas/cantino-p.jpg", "img/capas/canudos-p.jpg", "img/capas/chernobyl-p.jpg", "img/capas/colera-p.jpg", "img/capas/constantinopla-p.jpg", "img/capas/coreias-p.jpg", "img/capas/corte-p.jpg", "img/capas/cuba-p.jpg", "img/capas/diad-p.jpg", "img/capas/estado-p.jpg", "img/capas/farroupilha-p.jpg", "img/capas/forte-p.jpg", "img/capas/gilgamesh-p.jpg", "img/capas/haiti-p.jpg", "img/capas/hiroshima-p.jpg", "img/capas/inconfidencia-p.jpg", "img/capas/india-p.jpg", "img/capas/israel-p.jpg", "img/capas/lua-p.jpg", "img/capas/magalhaes-p.jpg", "img/capas/mamore-p.jpg", "img/capas/marsul-p.jpg", "img/capas/marvermelho-p.jpg", "img/capas/mongois-p.jpg", "img/capas/muro-p.jpg", "img/capas/napoleao-p.jpg", "img/capas/ormuz-p.jpg", "img/capas/paraguai-p.jpg", "img/capas/peste-p.jpg", "img/capas/piramides-p.jpg", "img/capas/polinesia-p.jpg", "img/capas/pompeia-p.jpg", "img/capas/revfrancesa-p.jpg", "img/capas/rondon-p.jpg", "img/capas/seda-p.jpg", "img/capas/shackleton-p.jpg", "img/capas/stalingrado-p.jpg", "img/capas/taiwan-p.jpg", "img/capas/tambora-p.jpg", "img/capas/tenochtitlan-p.jpg", "img/capas/titanic-p.jpg", "img/capas/trafico-p.jpg", "img/capas/ucrania-p.jpg", "img/capas/vikings-p.jpg", "img/capas/ww1-p.jpg"]};

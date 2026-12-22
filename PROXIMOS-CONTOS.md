@@ -107,5 +107,5 @@ A mesma régua, e mais uma: o que falta no atlas. Não havia Antártida, nem o t
 | 46 ✅ | A corte portuguesa foge para o Brasil | Brasil | Uma cidade inteira de navios cruza o Atlântico. |
 | 47 ✅ | Stalingrado | Impérios, guerras e revoluções | A batalha que virou a guerra na Europa, casa por casa. |
 | 48 ✅ | Hiroshima | Impérios, guerras e revoluções | Uma cidade, uma bomba e a decisão que ainda se discute. |
-| 49 | Os navegadores da Polinésia | Viagens e descobertas | Milhares de ilhas achadas sem bússola nem mapa. |
+| 49 ✅ | Os navegadores da Polinésia | Viagens e descobertas | Milhares de ilhas achadas sem bússola nem mapa. |
 | 50 | Mansa Musa | Impérios, guerras e revoluções | O rei do Mali que atravessou o Saara com toneladas de ouro. |

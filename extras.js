@@ -12,8 +12,8 @@ window.TRILHAS = [
   s: [['gilgamesh', 'Um funcionário de museu lê uma história perdida em cacos de barro.'], ['piramides', 'O diário de um chefe de equipe mostra quem trabalhou na obra.'], ['vikings', 'Uma madeira cortada guarda o ano exato: 1021.'], ['colera', 'Um médico conta os mortos e chega a uma bomba de água.']],
   fim: 'Ninguém adivinhou. Cada um achou uma marca que os outros não tinham olhado direito, fez uma pergunta que ela podia responder e procurou o que desmentiria a resposta. É assim que se sabe de coisas que ninguém viu.' },
  { id: 'limite', t: 'Até onde dá para ir', ask: 'O que leva alguém a viajar para um lugar de onde talvez não volte?',
-  p: 'Quatro viagens para além do mapa: a América antes de Colombo, a volta ao mundo, o gelo da Antártida e a Lua.',
-  s: [['vikings', 'Barcos de madeira chegam à América quase quinhentos anos antes de Colombo.'], ['magalhaes', 'Cinco navios saem para dar a volta ao mundo; volta um.'], ['shackleton', 'Um navio é esmagado pelo gelo, e o plano passa a ser voltar vivo.'], ['lua', 'Três homens vão aonde ninguém poderia buscá-los.']],
+  p: 'Cinco viagens para além do mapa: as ilhas do Pacífico, a América antes de Colombo, a volta ao mundo, o gelo da Antártida e a Lua.',
+  s: [['polinesia', 'Um povo acha as ilhas mais distantes da Terra lendo estrelas, ondas e aves.'], ['vikings', 'Barcos de madeira chegam à América quase quinhentos anos antes de Colombo.'], ['magalhaes', 'Cinco navios saem para dar a volta ao mundo; volta um.'], ['shackleton', 'Um navio é esmagado pelo gelo, e o plano passa a ser voltar vivo.'], ['lua', 'Três homens vão aonde ninguém poderia buscá-los.']],
   fim: 'Os motivos mudam: terra e madeira, especiarias, fama, a disputa entre duas potências. O que se repete é o que faz voltar: navegar bem, mudar de plano na hora certa e contar com muita gente que ficou de fora da foto.' },
  { id: 'formato', t: 'Como o Brasil ganhou este formato', ask: 'Por que o Brasil é tão grande, se Portugal só tinha direito a uma faixa do litoral?',
   p: 'Pelo primeiro acordo, quase metade do Brasil de hoje seria espanhola. Siga a linha do mapa sendo empurrada para oeste, passo a passo.',
@@ -153,6 +153,8 @@ window.CURIO = [
    x: como o nome aparece no texto (expressão regular); f: img/rostos/<f>.jpg (python build/rostos.py); n: nome; r: quem é, sem contar o que vem depois;
    src: imagem de onde saiu o rosto (o crédito é o dela, no conto); o: aviso quando o retrato não foi feito em vida. */
 window.PESSOAS = {
+  polinesia: [
+    { x: 'Mau Piailug', f: 'mau', n: 'Mau Piailug', r: 'Mestre navegador de Satawal', src: 'img/polinesia/mau.jpg' }],
   hiroshima: [
     { x: 'Paul Tibbets', f: 'tibbets', n: 'Paul Tibbets', r: 'Piloto do Enola Gay', src: 'img/hiroshima/tibbets.jpg' },
     { x: 'Sadako', f: 'sadako', n: 'Sadako Sasaki', r: 'Sobrevivente, tinha 2 anos em 1945', src: 'img/hiroshima/sadako.jpg' }],

@@ -62,6 +62,7 @@ for (const s of window.STORIES) {
   if (!st.t) E(w0, 'sem título');
   cam(w0, st.cam); hist(w0, st.hist); lay(w0, st.lay); som(w0, st.som);
   if (st.cnt) for (const c of st.cnt) if (!c.n || !Array.isArray(c.v) || !c.v.length || c.v.some(q => q.length !== 2 || !q.every(Number.isFinite) || q[0] >= (st.beats || []).length)) E(w0, 'cnt inválido');
+  if (st.ceu) for (const o of st.ceu) if (!isLL(o.p) || (o.d == null && o.onda == null) || (o.uma && !o.n)) E(w0, 'ceu inválido');
   if (st.bat) { const n = (st.beats || []).length; if (!isLL(st.bat.p)) E(w0, 'bat sem p'); for (const u of st.bat.u || []) { if (!(u.q > 0) || !u.f || !Object.keys(u.f).length) E(w0, 'bat: tropa sem q ou f'); for (const k of [...Object.keys(u.f || {}), ...Object.keys(u.d || {})]) if (Math.floor(+k) >= n) E(w0, `bat: trecho ${k} não existe`) } }
   if (st.dec) { const d = st.dec; for (const k of ['t', 'quem', 'c', 'w', 'f']) if (!d[k]) E(w0, 'dec sem ' + k); if (!(d.b >= 0 && d.b < (st.beats || []).length)) E(w0, 'dec.b fora do roteiro'); if (!Array.isArray(d.o) || d.o.length < 2 || d.o.length > 4 || d.o.some(o => !o.t || !o.r)) E(w0, 'dec: de 2 a 4 opções, cada uma com t e r'); else if (!d.o[d.a]) E(w0, 'dec.a inválido') }
   if (film && !st.beats) E(w0, 'sem beats (o modo filme precisa deles em todos os capítulos)');

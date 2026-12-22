@@ -85,6 +85,7 @@ O dono do projeto não programa. O Claude faz o trabalho criativo e técnico; o 
   - batalhas em movimento (`bat`, `drawBat`): tropas em pontos, cada ponto uns mil homens, em posições por trecho (Canas, Zama e Gaugamela são os exemplos);
   - planta de cidade (`pl`) e um ponto por caso (`pts`): o mapa de John Snow, no conto da cólera, é o exemplo;
   - contadores (`cnt`, `cntUI`): navios, homens, dias; o número corre até o valor do trecho;
+  - bússola de estrelas (`ceu`, `drawCeu`): o céu em volta de um ponto do mar, com as estrelas nascendo e se pondo nos rumos certos para a latitude; `onda` mostra a ondulação com céu nublado (Polinésia, capítulo 5);
   - personagens (`PESSOAS`, `pesBeat`, `pesHTML`): o rosto aparece na janela do texto na primeira vez que o nome é citado e quando volta depois de um capítulo ausente. Os rostos saem de `python build/rostos.py -v` (tabela `R`; a folha para conferir fica em `tests/out/rostos.png`).
 - **Modo filme ("Assistir"):**
   - só para contos com `beats` em todos os capítulos;
@@ -141,7 +142,7 @@ Depois de mudar um roteiro (`beats`), rode a `auditoria.js` do conto em U, D e M
 - **GitHub:** https://github.com/orlandopariente-cell/Atlas. Todos os caminhos são relativos, então o site funciona no GitHub Pages. Para ligar, vá em Settings › Pages › Branch `main`, pasta `/ (root)`; o endereço fica https://orlandopariente-cell.github.io/Atlas/.
 - **Artifact no claude.ai:**
   - também existe uma versão como artifact: slug `e591ad65-5296-42d3-b6bd-5a4c307251bc`;
-  - o artifact aceita no máximo 512 arquivos. Por isso ele sai de `node build/artifact.js`, que monta a pasta `dist/` (fora do git) com as imagens de cada pasta juntas em `img/<pasta>.json` (base64) e avisa o app por `window.IMG_PACOTES`; no GitHub as imagens continuam soltas. Hoje são 138 arquivos (o pacote `img/rostos.json` junta os personagens), e um conto novo soma 2 (capa e pacote);
+  - o artifact aceita no máximo 512 arquivos. Por isso ele sai de `node build/artifact.js`, que monta a pasta `dist/` (fora do git) com as imagens de cada pasta juntas em `img/<pasta>.json` (base64) e avisa o app por `window.IMG_PACOTES`; no GitHub as imagens continuam soltas. Hoje são 140 arquivos (o pacote `img/rostos.json` junta os personagens), e um conto novo soma 2 (capa e pacote);
   - no app, todo `<img>` de conto passa por `imA(arquivo)`, que usa o arquivo solto ou o pacote (`imLoad`, URLs `blob:`). Não escreva `src` direto;
   - para atualizar: gere as miniaturas se mudou capa (`python -I build/miniaturas.py`, depois de `build/capas.py`; posições em `window.THUMBS`) e os pacotes se mudou `hist/` (`node build/hist_pacotes.js`; tabela `HPK`); rode `node build/artifact.js`; teste com `ATLAS_URL=http://localhost:8765/dist/index.html node tests/recursos.js`; chame `get_artifact` (para o `base_version`) e `list_files`; mande de `dist/` com `publish_files` só o que mudou (o `sha256` da lista ajuda; no máximo 64 MB por chamada).
 
