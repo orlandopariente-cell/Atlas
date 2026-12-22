@@ -15,7 +15,7 @@
    Nos elementos (hl, zones, lines, marks): b = beat em que aparece, out = beat em que sai, c: 1 = só no modo filme.
    hl aceita {id, k: 's'|'r'|'o'} (cor de Portugal, Castela ou outros); zones aceitam k (cor) e ol: 0 (sem contorno); img aceita fr (moldura: quadro para pinturas | foto para fotos, objetos e esculturas | doc para papel: gravura, desenho, jornal, cartaz | mapa | figurinha para bandeiras e selos) e tl (título curto).
    zones com k: 'w' são água (cor do mar do estilo, sem contorno): para lagos que não existem mais, como o de Texcoco.
-   lines aceitam v: veículo que acompanha a ponta da seta: 'nau' | 'vapor' | 'trem' | 'tropa' | 'pe' | 'canoa' | 'aviao' | 'foguete' | 'caminhao' | 'carroca'; e lw: largura em pixels (rio largo visto de perto, na cor do mar).
+   lines aceitam v: veículo que acompanha a ponta da seta: 'nau' | 'vapor' | 'trem' | 'tropa' | 'pe' | 'canoa' | 'aviao' | 'foguete' | 'caminhao' | 'carroca' | 'tanque'; e lw: largura em pixels (rio largo visto de perto, na cor do mar).
    dec (no capítulo): "O que você faria?", {b: trecho antes do qual o filme para, t: título, quem: quem decide e quando, c: a situação, o: [{t: opção, r: o que estava em jogo}], a: índice do que foi feito, w: o que aconteceu, f: fonte}.
      Só para decisões de verdade, com opções que as fontes registram. A situação (c) não pode contar o que veio depois.
    pl (no capítulo): {d: 'soho', w: largura da rua em metros, b, out} desenha a planta de uma cidade (dados em plantas.js) e libera o zoom de rua (cam de 25000 a 60000).
@@ -120,6 +120,14 @@ const TAMNE = [[-73.35, 45], [-71.5, 45], [-70.3, 46.2], [-69.2, 47.4], [-67.8, 
 const CORSAI = [[-9.3, 38.65], [-10.8, 39.6], [-12.6, 40.3], [-13.2, 39], [-13.6, 37], [-15.2, 35.9], [-16.6, 35.1]];
 const CORREI = [[-16.6, 35.1], [-18.4, 35], [-19.2, 33.2], [-19.4, 30.5], [-19.6, 27.6], [-20.2, 21], [-20.4, 15], [-20.6, 8], [-21.8, 3.4], [-24.5, .5], [-28.5, -3], [-32.4, -6.5], [-34, -9.2], [-36.4, -12.2], [-38.5, -13]];
 const CORDEM = [[-16.6, 35.1], [-17.8, 32.6], [-20.5, 25], [-23.5, 14.9], [-24.6, 9], [-24.4, 3.4], [-27, -2.5], [-31.5, -9], [-35.5, -17], [-39.6, -22.6], [-41.8, -23.25], [-43.15, -23]];
+
+// Stalingrado: frente de novembro de 1942 e bolsão do 6º Exército, aproximados a partir dos mapas de Ziemke (US Army, 1968)
+const STFRENTE = [[30.5, 59.9], [31.8, 58.3], [32.5, 57], [34, 56], [35, 55.2], [34.5, 54], [36.5, 53], [37.5, 52.4], [38.8, 51.7], [39.3, 51], [40.5, 50], [42.5, 49.6], [43.5, 49.3], [44.3, 48.95], [44.6, 48.8], [44.55, 48.5], [44.9, 47.5], [45.3, 46.3], [45, 44.8], [44.6, 43.7], [44, 43], [42.5, 43.3], [40.5, 43.9], [38.5, 44.2], [37.8, 44.7]];
+const STBOLSA = [[44.66, 48.86], [44.45, 48.9], [44.2, 48.93], [43.95, 48.9], [43.78, 48.82], [43.72, 48.7], [43.8, 48.62], [44.05, 48.57], [44.3, 48.56], [44.47, 48.62], [44.52, 48.69], [44.55, 48.735], [44.6, 48.79], [44.65, 48.83]];
+const STBOLSA2 = [[44.64, 48.85], [44.45, 48.87], [44.3, 48.84], [44.2, 48.78], [44.22, 48.7], [44.35, 48.64], [44.47, 48.65], [44.52, 48.69], [44.55, 48.735], [44.6, 48.79], [44.64, 48.83]];
+const STNORTE = [[44.625, 48.825], [44.595, 48.83], [44.57, 48.81], [44.575, 48.785], [44.59, 48.78], [44.612, 48.8]];
+const STSUL = [[44.528, 48.722], [44.505, 48.732], [44.485, 48.72], [44.488, 48.703], [44.505, 48.697], [44.52, 48.705]];
+const STALEMA = [[44.4, 48.83], [44.5, 48.85], [44.61, 48.835], [44.622, 48.82], [44.6, 48.8], [44.585, 48.783], [44.57, 48.772], [44.55, 48.755], [44.532, 48.74], [44.527, 48.722], [44.52, 48.705], [44.5, 48.692], [44.48, 48.68], [44.46, 48.655], [44.4, 48.64], [43.6, 48.6], [43.6, 48.86]];
 
 const PLVE = [[14.083, 40.785], [14.16, 40.775], [14.25, 40.79], [14.31, 40.79], [14.33, 40.775], [14.37, 40.745], [14.42, 40.72], [14.455, 40.706], [14.472, 40.703]];
 // Muro de Berlim: contorno aproximado de Berlim Ocidental (o muro tinha 155 km), no sentido horário a partir de Frohnau
@@ -8140,6 +8148,175 @@ window.STORIES = [
    { q: 'O que tornou tão difícil fazer o Brasil voltar a ser colônia em 1821?', o: ['O ouro que o rei deixou no Banco do Brasil', 'O exército francês, que apoiava Pedro', 'Treze anos com governo, comércio e tribunais próprios'], a: 2, e: 'A corte tinha montado no Rio tudo o que um país precisa para se governar. Quem vivia disso não quis devolver. O cofre do banco, aliás, ficou vazio.' }
   ] }
  ]
+},
+{
+ id: 'stalingrado', cover: 'img/capas/stalingrado.jpg', thumb: 'img/capas/stalingrado-p.jpg', group: 'Impérios, guerras e revoluções', y0: 1942,
+ som: ['tenso', 'guerra', 'tenso', 'triste', 'guerra', 'mar', 'epico', 'tenso', 'triste', 'tenso', 'calmo'],
+ title: 'Stalingrado: o cerco dentro do cerco', period: '1942–1943', place: 'Stalingrado, hoje Volgogrado, na Rússia',
+ lead: 'Um dos exércitos mais fortes de Hitler chega ao rio Volga e luta casa por casa por uma cidade. Três meses depois, ele tem quase todas as ruas e nenhuma saída.',
+ ask: 'Como o exército que atacava uma cidade acabou cercado dentro dela?',
+ legend: { s: 'União Soviética', r: 'Alemanha e aliados', o: 'Petróleo', d: 'Linha de frente' },
+ sources: 'Earl F. Ziemke, _Stalingrad to Berlin_ (Exército dos EUA, 1968), base dos números do cerco e dos aviões; Jochen Hellbeck, _Stalingrad: The City That Defeated the Third Reich_ (2015), e entrevista à _Los Angeles Review of Books_; Antony Beevor, _Stalingrado_ (1998); David Glantz e Jonathan House, sobre a batalha; G. F. Krivosheev, sobre as perdas soviéticas; Richard Overy, sobre os bombardeios; Ordem nº 227 (28 de julho de 1942); discurso de Hitler de 8 de novembro de 1942; cartas de Kurt Reuber. Vários números são discutidos, e o texto avisa. A frente, o bolsão e as setas são aproximados. O desenho do Volga vem do OpenStreetMap (ODbL); ao norte da cidade, onde hoje há uma represa, ele foi refeito de forma aproximada.',
+ steps: [
+ { kind: 'intro', y: '31 jan. 1943', t: 'Os russos estão na porta',
+  cam: [44.53, 48.72, 420], pl: { d: 'stalingrado' }, lay: ['rios'],
+  marks: [{ p: [44.515, 48.709], n: 'Loja de departamentos', k: 'star', at: 'b', b: 0, out: 2 }, { p: [44.51, 48.71], n: 'Stalingrado', k: 'star', at: 'l', b: 2 }],
+  zones: [{ k: 'r', poly: STSUL, b: 0, out: 2 }],
+  img: [{ f: 'img/stalingrado/univermag.jpg', fr: 'foto', tl: 'A loja em ruínas', c: 'O comando alemão ficava no porão deste prédio. A placa na árvore diz: “Maldição e morte aos invasores fascistas alemães”.', a: 'Sergey Strunnikov, 1943 · domínio público, via Wikimedia Commons' }, { f: 'img/stalingrado/paulus.jpg', fr: 'foto', tl: 'Friedrich Paulus', c: 'O comandante do 6º Exército em junho de 1942, quando a ofensiva ia começar.', a: 'Mittelstaedt, 1942 · Bundesarchiv, Bild 183-B24575 · CC BY-SA 3.0 de, via Wikimedia Commons' }],
+  beats: [
+   { t: '31 de janeiro de 1943, 6h15 da manhã. No porão de uma loja em ruínas, um operador de rádio alemão manda uma mensagem: “Os russos estão na porta. Vamos destruir o equipamento.”', at: [44.515, 48.709], s: 'l', img: { i: 0, s: 'r' } },
+   { t: 'No mesmo porão está Friedrich Paulus, o comandante. Na véspera, Hitler fez dele um marechal, o posto mais alto. Nunca um marechal alemão tinha sido preso pelo inimigo. Ele vai ser o primeiro.', at: [44.515, 48.709], s: 'l', img: { i: 1, s: 'r' } },
+   { np: 1, t: 'Cinco meses antes, o exército dele tinha chegado a este rio, o Volga, como vencedor. A cidade era Stalingrado, na União Soviética. Parecia questão de dias.', cam: [44.2, 48.75, 60], at: [44.53, 48.72], s: 'l', img: { off: 1 } },
+   { ask: 1 }
+  ] },
+ { tt: 1942, y: 'jun.–jul. 1942', t: 'Uma guerra com sede',
+  cam: [38, 48, 5.4], hist: 1938, lay: ['rios'],
+  marks: [{ p: [13.4, 52.5], n: 'Berlim', k: 'cap', at: 't', b: 0 }, { p: [37.62, 55.75], n: 'Moscou', k: 'cap', at: 't', b: 0 }, { p: [49.87, 40.41], n: 'Baku', k: 'star', at: 'r', b: 1 }, { p: [45.7, 43.32], n: 'Grozny', k: 'town', at: 'r', b: 1 }, { p: [40.1, 44.6], n: 'Maikop', k: 'town', at: 'l', b: 1 }, { p: [44.5, 48.71], n: 'Stalingrado', k: 'star', at: 'r', b: 2 }, { p: [30.52, 50.45], n: 'Kiev', k: 'cap', at: 'l', b: 4 }],
+  zones: [{ k: 'o', c: [49.7, 40.4], r: 1, b: 1 }, { k: 'o', c: [45.7, 43.3], r: .7, b: 1 }, { k: 'o', c: [40.1, 44.6], r: .6, b: 1 }],
+  lines: [{ k: 'r', v: 'tanque', n: 'Para o petróleo', at: .45, b: 1, p: [[37.5, 48.5], [39.5, 47], [41.5, 45.4], [44.5, 43.8]] }, { k: 'r', v: 'tanque', n: 'Para Stalingrado', at: .4, b: 2, p: [[36.5, 50], [39.5, 49.4], [42, 48.8], [44.2, 48.72]] }],
+  img: [{ f: 'img/stalingrado/tanque.jpg', fr: 'foto', tl: 'Uma semana antes', c: 'Um soldado observa da torre de um tanque alemão, no sul da União Soviética, em 21 de junho de 1942.', a: 'Thiede, 1942 · Bundesarchiv, Bild 101I-218-0528-30 · CC BY-SA 3.0 de, via Wikimedia Commons' }],
+  beats: [
+   { t: 'Em junho de 1941, Hitler invadiu a [[União Soviética|o país comunista, governado por Stalin, que reunia a Rússia e outras repúblicas]]. Esperava vencer em três meses. Um ano depois, a guerra continuava, e as reservas de petróleo da Alemanha estavam no fim.', at: [37.62, 55.75], s: 'l' },
+   { t: 'E onde havia petróleo? No Cáucaso, no sul. Só Baku produzia 80% do petróleo soviético. Em 28 de junho de 1942, os alemães partiram naquela direção.', hist: 0, at: [49.87, 40.41], s: 'l', img: { i: 0, s: 'l' } },
+   { t: 'No meio do caminho, Hitler mudou o plano. Em 23 de julho, dividiu as forças. Uma parte seguiria para o petróleo. O 6º Exército, de Paulus, ganhou outra ordem: tomar Stalingrado.', at: [44.5, 48.71], s: 'r', img: { off: 1 } },
+   { np: 1, t: 'Por que ela? A cidade fazia tanques. E ficava no Volga, o rio por onde o petróleo de Baku subia para o resto do país. Tinha também o nome de Stalin. Hitler jurou, num discurso, que isso era só coincidência.', at: [44.5, 48.71], s: 'r' },
+   { t: 'Este exército já trazia sangue de civis nas mãos. Em setembro de 1941, sob outro comandante, ajudou a planejar o massacre de Babi Yar, em Kiev: mais de 33 mil judeus fuzilados em dois dias.', at: [30.52, 50.45], s: 'b' }
+  ] },
+ { tt: 1942, y: 'jul.–ago. 1942', t: 'Nem um passo atrás',
+  cam: [43.4, 48.75, 46], lay: ['rios'],
+  q: { t: 'Nem um passo atrás! Este deve ser agora o nosso principal chamado.', a: 'Josef Stalin, Ordem nº 227, 28 de julho de 1942' },
+  marks: [{ p: [44.51, 48.71], n: 'Stalingrado', k: 'star', at: 'r', b: 0 }, { p: [43.53, 48.68], n: 'Kalach', k: 'town', at: 'b', b: 0 }],
+  lines: [{ k: 'r', v: 'tanque', n: '6º Exército', at: .4, b: 0, p: [[41.2, 48.9], [42.2, 48.85], [43.35, 48.72]] }],
+  img: [{ f: 'img/stalingrado/ordem.jpg', fr: 'doc', tl: 'A Ordem 227', c: 'A primeira das sete páginas. No alto, o aviso: “Sem publicação”. Ela era lida em voz alta para as tropas.', a: 'Comissariado de Defesa da URSS, 1942 · domínio público, via Wikimedia Commons' }, { f: 'img/stalingrado/civis.jpg', fr: 'foto', tl: 'Sem casa', c: 'Moradores fugidos de Stalingrado, num descampado, em 1942.', a: 'Ollig, 1942 · Bundesarchiv, Bild 101I-617-2574-03 · CC BY-SA 3.0 de, via Wikimedia Commons' }],
+  beats: [
+   { t: 'Os soldados soviéticos recuam pela [[estepe|planície seca, de capim, quase sem árvores]]. Em julho, os alemães chegam ao rio Don. Ali, o Don e o Volga quase se tocam: são uns 65 quilômetros até a cidade.', at: [43.53, 48.68], s: 't' },
+   { q: 1, at: [44.51, 48.71], s: 't' },
+   { np: 1, t: 'A ordem de Stalin punia quem recuasse sem permissão. Atrás da linha, tropas de bloqueio prendiam quem fugia. No setor de Stalingrado, até outubro, elas pararam 15 mil homens. Fuzilaram 278. Quase todos os outros voltaram para a luta.', at: [44.51, 48.71], s: 'r', img: { i: 0, s: 'l' } },
+   { t: 'E os moradores? O governo mandou tirar da cidade o gado e os cereais. Já as pessoas precisavam de licença para sair, e as fábricas não podiam parar. Em 23 de agosto, só umas 100 mil tinham partido. Centenas de milhares continuavam lá.', at: [44.51, 48.71], s: 'r', img: { i: 1, s: 'l' } }
+  ] },
+ { tt: 1942, y: '23 ago. 1942', t: 'O domingo em que a cidade pegou fogo',
+  cam: [44.35, 48.78, 120], pl: { d: 'stalingrado' }, lay: ['rios'],
+  marks: [{ p: [44.51, 48.71], n: 'Stalingrado', k: 'star', at: 'l', b: 0 }, { p: [44.605, 48.803], n: 'Fábrica de tratores', k: 'town', at: 'l', b: 1 }],
+  lines: [{ k: 'r', v: 'aviao', n: 'Mil toneladas de bombas', at: .3, b: 0, out: 1, p: [[43.7, 48.6], [44.1, 48.66], [44.48, 48.71]] }, { k: 'r', v: 'tanque', n: '60 km num dia', at: .45, b: 1, p: [[43.75, 49], [44.1, 48.93], [44.4, 48.89], [44.655, 48.86]] }],
+  img: [{ f: 'img/stalingrado/fonte.jpg', fr: 'foto', tl: 'A roda de crianças', c: 'A fonte da praça da estação depois do ataque. As crianças de pedra dançam em volta de um jacaré, personagem de um poema infantil.', a: 'Emmanuil Evzerikhin, 1942 · domínio público, via Wikimedia Commons' }, { f: 'img/stalingrado/aereo.jpg', fr: 'foto', tl: 'Visto do avião', c: 'Bombas sobre Stalingrado em agosto de 1942. Embaixo, o rio Volga.', a: 'Autor desconhecido, 1942 · Bundesarchiv, Bild 183-B22081 · CC BY-SA 3.0 de, via Wikimedia Commons' }],
+  beats: [
+   { t: 'Domingo, 23 de agosto. À tarde, os aviões alemães chegam em ondas. Fazem cerca de 1.600 voos e jogam mil toneladas de bombas. A maioria das casas era de madeira. O fogo levou quarteirões inteiros.', at: [44.51, 48.71], s: 'l', img: { i: 0, s: 'r' } },
+   { t: 'Ao norte, os tanques alemães atravessam a estepe e chegam ao Volga no mesmo dia. No caminho, atira neles uma defesa feita para derrubar aviões. Em parte dos canhões havia moças que mal tinham saído da escola. O regimento perdeu 35 canhões.', at: [44.605, 48.803], s: 'l', img: { off: 1 } },
+   { np: 1, t: 'Quantos moradores morreram? Muitos livros dizem 40 mil, às vezes num dia só. Um relatório da época contou 955 corpos em quatro dias, sem os que ficaram nos escombros. A conta certa se perdeu, e os historiadores discutem até hoje.', at: [44.51, 48.71], s: 'l', img: { i: 1, s: 'r' } },
+   { mw: 1, t: 'Na véspera, o Brasil tinha reconhecido que estava em guerra com a Alemanha e a Itália. Dias antes, um submarino alemão afundara cinco navios na costa de Sergipe e da Bahia. Morreram mais de 600 pessoas.', cam: [-38, -12.3, 12], at: [-37.03, -11.85], s: 'r', mk: { p: [-37.03, -11.85], n: 'Navios afundados' }, img: { off: 1 } }
+  ] },
+ { tt: 1942, y: 'set. 1942', t: 'A guerra dos ratos',
+  cam: [44.53, 48.722, 480], pl: { d: 'stalingrado' },
+  q: { t: 'Os animais fogem deste inferno. As pedras mais duras não aguentam muito tempo. Só os homens aguentam.', a: 'Tenente Weiner, da 24ª Divisão de tanques alemã, em seu diário' },
+  marks: [{ p: [44.537, 48.742], n: 'Colina de Mamai', k: 'battle', at: 't', b: 0 }, { p: [44.513, 48.713], n: 'Estação de trem', k: 'town', at: 'b', b: 0 }, { p: [44.48, 48.6875], n: 'Silo de cereais', k: 'battle', at: 'b', b: 3 }, { p: [44.531, 48.716], n: 'Casa de Pavlov', k: 'star', at: 'r', b: 5 }],
+  lines: [{ k: 'r', v: 'tropa', n: '', b: 0, p: [[44.42, 48.735], [44.46, 48.725], [44.498, 48.716]] }, { k: 'r', v: 'tanque', n: '', b: 0, p: [[44.4, 48.69], [44.43, 48.688], [44.464, 48.688]] }, { k: 'r', v: 'tropa', n: '', b: 0, p: [[44.44, 48.768], [44.48, 48.757], [44.521, 48.745]] }],
+  img: [{ f: 'img/stalingrado/chuikov.jpg', fr: 'foto', tl: 'Vassili Chuikov', c: 'O general, de cigarro na mão, com oficiais do 62º Exército. Ele comandou a defesa da cidade.', a: 'Autor soviético desconhecido, 1942 · domínio público, via Wikimedia Commons' }, { f: 'img/stalingrado/rua.jpg', fr: 'foto', tl: 'Luta por andar', c: 'Soldados soviéticos escalam as ruínas de um prédio.', a: 'Georgy Zelma, 1942 · RIA Novosti, nº 602770 · CC BY-SA 3.0, via Wikimedia Commons' }, { f: 'img/stalingrado/moinho.jpg', fr: 'foto', tl: 'O moinho', c: 'O moinho Gerhardt, vizinho da Casa de Pavlov, crivado de tiros. A ruína continua de pé até hoje.', a: 'Georgy Zelma, 1943 · RIA Novosti, nº 2227 · CC BY-SA 3.0, via Wikimedia Commons' }],
+  box: { t: 'A casa mais famosa da batalha', p: 'O sargento Pavlov e um punhado de homens tomaram um prédio de quatro andares, e a guarnição ficou nele por uns dois meses. A casa virou lenda: dizia-se que ali morreram mais alemães do que na tomada de Paris. Os arquivos contam menos. Quem comandava era o tenente Afanasiev, e os papéis alemães não falam de grandes ataques a ela.' },
+  beats: [
+   { t: 'Em meados de setembro, os alemães entram na cidade. Têm mais homens, mais tanques e o céu só para eles. Os soviéticos têm o rio nas costas.', at: [44.42, 48.715], s: 'l' },
+   { t: 'O novo comandante da defesa, Vassili Chuikov, achou uma saída. Antes de cada ataque, vinham os aviões. Mas eles não podiam bombardear os próprios soldados. Então Chuikov mandou ficar colado no inimigo: na mesma rua, no mesmo prédio.', at: [44.42, 48.715], s: 'l', img: { i: 0, s: 'r' } },
+   { np: 1, t: 'A luta passou a ser por andar, por escada, por parede. Pequenos grupos atacavam à noite, com granadas, facas e pás. Os alemães deram um nome a isso: Rattenkrieg, guerra de ratos.', at: [44.42, 48.715], s: 'l', img: { i: 1, s: 'r' } },
+   { t: 'A colina de Mamai, de onde se via a cidade toda, trocou de dono várias vezes. No silo de cereais, uns 50 homens isolados aguentaram dias, até acabar a água e a munição.', at: [44.4, 48.69], s: 'l', img: { off: 1 } },
+   { q: 1, at: [44.42, 48.745], s: 'l' },
+   { box: 1, at: [44.531, 48.716], s: 'l', img: { i: 2, s: 'r' } }
+  ] },
+ { tt: 1942, y: 'set.–nov. 1942', t: 'O rio que segurava a cidade',
+  cam: [44.57, 48.76, 380], pl: { d: 'stalingrado' },
+  marks: [{ p: [44.531, 48.713], n: 'Cais central', k: 'town', at: 'l', b: 0 }, { p: [44.603, 48.803], n: 'Fábrica de tratores', k: 'battle', at: 'r', b: 3 }, { p: [44.566, 48.763], n: 'Siderúrgica', k: 'battle', at: 'l', b: 3 }],
+  zones: [{ k: 'r', poly: STALEMA, b: 4 }],
+  lines: [{ k: 's', v: 'vapor', n: 'Soldados e munição', np: [44.625, 48.696], b: 0, p: [[44.61, 48.7], [44.575, 48.705], [44.54, 48.713]] }, { k: 'r', v: 'tanque', n: '14 de outubro', at: .3, b: 3, out: 4, p: [[44.5, 48.825], [44.55, 48.815], [44.594, 48.805]] }],
+  img: [{ f: 'img/stalingrado/marinheiro.jpg', fr: 'foto', tl: 'O fio do telefone', c: 'Um marinheiro soviético conserta a linha de comunicação durante a batalha.', a: 'Georgy Zelma, 1942 · RIA Novosti, nº 819 · CC BY-SA 3.0, via Wikimedia Commons' }, { f: 'img/stalingrado/refugiados.jpg', fr: 'foto', tl: 'O que sobrou', c: 'Uma família puxa a carroça com o que conseguiu salvar, perto de Stalingrado, em outubro de 1942. Ao fundo, um tanque.', a: 'Friedrich Gehrmann, 1942 · Bundesarchiv, Bild 183-J19568 · CC BY-SA 3.0 de, via Wikimedia Commons' }],
+  beats: [
+   { t: 'Por que a cidade não caía? A resposta estava do outro lado do Volga. Na margem leste, fora do alcance dos tanques, ficavam os canhões soviéticos e os reforços. Barcos levavam soldados e munição para as ruínas, debaixo de tiros.', at: [44.61, 48.7], s: 'r' },
+   { t: 'Quem cruzava sabia o risco. Uma divisão atravessou em setembro com 10 mil homens. Só 320 deles restavam no fim da batalha.', at: [44.49, 48.713], s: 'l', img: { i: 0, s: 'r' } },
+   { np: 1, t: 'Debaixo de tudo isso, ainda havia famílias. Mulheres e crianças viviam em porões e esgotos. Saíam para buscar água e catar cereal, no meio da batalha. Muita gente morreu nessas saídas.', at: [44.49, 48.713], s: 'l', img: { i: 1, s: 'r' } },
+   { t: 'Em 14 de outubro, veio o pior dia. Os alemães se jogaram sobre as grandes fábricas do norte. A de tratores continuou fazendo tanques até os inimigos entrarem nela.', at: [44.603, 48.803], s: 'l', img: { off: 1 } },
+   { t: 'Em novembro, os alemães tinham 90% da cidade, e pedaços de gelo no rio travavam os barcos. No dia 8, Hitler se gabou num discurso: Stalingrado era dele, faltavam “uns lugarzinhos”.', at: [44.566, 48.763], s: 'l' },
+   { np: 1, t: 'Mas o vencedor estava acabado. Em uma das divisões, cada batalhão tinha, em média, 62 homens, quando deveria ter centenas. O exército tinha posto quase tudo o que tinha dentro da cidade. E os lados?', at: [44.566, 48.763], s: 'l' }
+  ] },
+ { tt: 1942, y: '19–23 nov. 1942', t: 'O golpe pelos lados',
+  cam: [43.6, 48.7, 32], lay: ['rios'],
+  marks: [{ p: [44.51, 48.71], n: 'Stalingrado', k: 'star', at: 'r', b: 0 }, { p: [43.53, 48.68], n: 'Kalach', k: 'battle', at: 'l', b: 3 }],
+  zones: [{ k: 'r', poly: STBOLSA, b: 3 }],
+  lines: [{ k: 'd', n: '3º Exército romeno', at: .5, b: 0, out: 3, p: [[41.6, 49.65], [42.4, 49.45], [43.1, 49.25], [43.6, 49.2]] }, { k: 'd', n: '4º Exército romeno', at: .6, b: 0, out: 3, p: [[44.5, 48.45], [44.65, 48.1], [44.75, 47.6]] },
+   { k: 's', v: 'tanque', n: '19 de novembro', at: .35, b: 2, p: [[42.6, 49.65], [42.75, 49.2], [43.1, 48.85], [43.5, 48.7]] }, { k: 's', v: 'tanque', n: '20 de novembro', at: .4, b: 2, p: [[44.95, 48.05], [44.5, 48.15], [44, 48.4], [43.72, 48.61]] }],
+  cnt: [{ n: 'Soldados soviéticos', max: 1000000, v: [[0, 0], [1, 1000000]] }, { n: 'Tanques', max: 900, v: [[0, 0], [1, 900]] }],
+  img: [{ f: 'img/stalingrado/mapa.jpg', fr: 'foto', tl: 'O comando soviético', c: 'O general Ieremenko, à direita, estuda o mapa em dezembro de 1942. À esquerda, de pé, Nikita Kruschev, futuro líder do país.', a: 'Oleg Knorring, 1942 · RIA Novosti, nº 882837 · CC BY-SA 3.0, via Wikimedia Commons' }],
+  beats: [
+   { t: 'Dois generais soviéticos, Jukov e Vassilevski, olharam para o mapa inteiro. Os melhores soldados alemães estavam presos nas ruínas. Quem guardava os lados, na estepe aberta, eram exércitos da Romênia, com poucas armas capazes de parar um tanque.', at: [43.1, 49.25], s: 't' },
+   { t: 'Durante semanas, os soviéticos mandaram só o mínimo para a cidade e juntaram o grosso nas pontas: mais de um milhão de soldados e 900 tanques. Os alemães perceberam parte disso. Mas o serviço secreto deles achava que o golpe principal viria perto de Moscou.', at: [44.51, 48.71], s: 'r', img: { i: 0, s: 'l' } },
+   { np: 1, t: 'Em 19 de novembro, debaixo de neve, os canhões abrem fogo ao norte. No dia seguinte, ao sul. As linhas romenas se rompem em poucas horas, e os tanques passam pelo buraco.', at: [43.1, 48.95], s: 'l', img: { off: 1 } },
+   { t: 'Em 23 de novembro, as duas pontas se encontraram perto de Kalach, nas costas do exército alemão. Quem cercava estava cercado. No bolsão ficaram pelo menos 250 mil homens.', cam: [44, 48.7, 80], at: [44.51, 48.71], s: 'r' }
+  ] },
+ { tt: 1942, y: '22 nov.–dez. 1942', t: 'Um exército pendurado no céu',
+  cam: [43, 48.45, 34], lay: ['rios'],
+  marks: [{ p: [44.51, 48.71], n: 'Stalingrado', k: 'star', at: 'r', b: 0 }, { p: [41.27, 48.2], n: 'Tatsinskaia', k: 'town', at: 'b', b: 2 }],
+  zones: [{ k: 'r', poly: STBOLSA, b: 0 }],
+  lines: [{ k: 'r', v: 'aviao', n: 'A ponte aérea', at: .4, b: 2, p: [[41.35, 48.22], [42.7, 48.45], [44.15, 48.72]] }, { k: 's', v: 'tanque', n: '24 de dezembro', at: .35, b: 4, p: [[41.6, 49.6], [41.35, 49], [41.28, 48.3]] }],
+  cnt: [{ n: 'Toneladas prometidas por dia', max: 600, v: [[0, 0], [2, 600]] }, { n: 'Toneladas que chegavam, em dezembro', max: 600, v: [[0, 0], [3, 90]] }],
+  dec: { b: 1, t: 'Fugir agora ou esperar?', quem: 'O general Friedrich Paulus, na noite de 23 de novembro de 1942', c: 'O anel acaba de se fechar e ainda está frouxo. Os generais dele querem sair já, pelo sudoeste. Falta gasolina, e a comida não vai durar. Hitler mandou ficar parado. Paulus pediu liberdade para decidir e ainda não teve resposta clara.',
+   o: [{ t: 'Romper o cerco sem esperar ordem', r: 'Era a hora de menor resistência. Mas faltava gasolina, os feridos ficariam para trás, e desobedecer a Hitler podia custar a vida.' },
+    { t: 'Obedecer e esperar socorro', r: 'Mantinha o exército em posição, com abrigo na cidade. Só dava certo se a comida chegasse pelo ar e o socorro viesse por terra, no inverno.' },
+    { t: 'Negociar a rendição', r: 'Poupava vidas. Mas ninguém pensava nisso com um exército ainda inteiro, e os dois lados tratavam os prisioneiros com brutalidade.' }],
+   a: 1, w: 'Paulus obedeceu. No dia 24, Hitler respondeu: o exército ficaria em Stalingrado. Se a fuga teria dado certo, ninguém sabe. Os historiadores ainda discutem se havia gasolina e força para isso.', f: 'Earl F. Ziemke, _Stalingrad to Berlin_' },
+  beats: [
+   { t: 'Paulus entrou de avião no próprio cerco. Pelo rádio, avisou Hitler: estava rodeado, quase sem gasolina. Se não desse para segurar o lado sul, ele queria permissão para abandonar a cidade e abrir caminho.', at: [43.75, 48.75], s: 'l' },
+   { t: 'Hitler disse não. Em público, ele já tinha contado que a cidade era dele. E alguém acabava de lhe dar uma desculpa para ficar.', at: [43.75, 48.75], s: 'l' },
+   { np: 1, t: 'Era Hermann Göring, o chefe da aviação. Ele garantiu que levaria tudo de avião: 600 toneladas por dia. O exército precisava de pelo menos 300 só para não morrer aos poucos.', at: [41.27, 48.2], s: 't', img: { i: 0, s: 'r' } },
+   { t: 'Veio o inverno: neblina, neve, motores congelados, caças soviéticos. Em dezembro, chegaram em média 90 toneladas por dia. Só num único dia chegaram a 300. Quase 500 aviões se perderam.', at: [41.27, 48.2], s: 't', img: { off: 1 } },
+   { t: 'Na véspera do Natal, tanques soviéticos entraram no principal aeroporto dos aviões de carga e destruíram dezenas deles no chão.', at: [41.27, 48.2], s: 'l' }
+  ],
+  img: [{ f: 'img/stalingrado/ju52.jpg', fr: 'foto', tl: 'O avião de carga', c: 'Um Junkers Ju 52 chega à região de Stalingrado, no fim de 1942. Embaixo, soldados e um cavalo na neve.', a: 'Autor desconhecido, 1942 · domínio público, via Wikimedia Commons' }] },
+ { tt: 1942, y: 'dez. 1942', t: 'Natal no caldeirão',
+  cam: [43.7, 48.3, 40], lay: ['rios'],
+  q: { t: 'Lembrei-me das palavras de São João: luz, vida e amor. O que mais posso acrescentar?', a: 'Kurt Reuber, médico e pastor, em carta à família sobre o desenho' },
+  marks: [{ p: [44.51, 48.71], n: 'Stalingrado', k: 'star', at: 'r', b: 0 }, { p: [43.15, 47.63], n: 'Kotelnikovo', k: 'town', at: 'l', b: 0 }],
+  zones: [{ k: 'r', poly: STBOLSA, b: 0 }],
+  lines: [{ k: 'r', v: 'tanque', n: 'O socorro', at: .4, b: 0, p: [[43.15, 47.63], [43.35, 47.85], [43.65, 48.13]] }, { k: 'd', n: 'Faltavam 48 km', at: .5, b: 1, p: [[43.68, 48.16], [43.95, 48.55]] }],
+  img: [{ f: 'img/stalingrado/madona.jpg', fr: 'quadro', tl: 'A Madona de Stalingrado', c: 'Mãe e filho sob o mesmo manto. À esquerda: “Natal no caldeirão, 1942”. À direita: “Luz, vida, amor”. É a foto de uma cópia; o original está numa igreja de Berlim.', a: 'Kurt Reuber, 1942 · domínio público, via Wikimedia Commons' }],
+  beats: [
+   { t: 'Em 12 de dezembro, uma força de tanques partiu do sul para abrir uma passagem até o bolsão. Em uma semana, chegou a 48 quilômetros.', at: [43.6, 48.1], s: 'l' },
+   { t: 'E parou. Os tanques de Paulus só tinham gasolina para uns 30 quilômetros, e Hitler não deixou largar a cidade. Mais a oeste, outro ataque soviético esmagou o exército italiano. O socorro teve de voltar para não ser cercado também.', at: [43.68, 48.16], s: 'l' },
+   { np: 1, t: 'Os alemães chamam um exército cercado de Kessel, caldeirão. Ali dentro, num buraco de barro congelado, o médico Kurt Reuber desenhou uma mãe com um filho. Papel não havia. Ele usou as costas de um mapa russo.', cam: [44.1, 48.72, 90], at: [43.74, 48.75], s: 'l', img: { i: 0, s: 'r' } },
+   { q: 1, at: [43.74, 48.75], s: 'l' },
+   { t: 'No Natal, os homens entravam no abrigo e ficavam calados diante do desenho. No dia seguinte, fez 26 graus abaixo de zero. A comida era pão, sopa e, às vezes, carne dos cavalos. O desenho saiu num dos últimos aviões. Reuber ficou, e morreu prisioneiro em 1944.', at: [43.74, 48.75], s: 'l' }
+  ] },
+ { tt: 1943, y: 'jan.–fev. 1943', t: 'O marechal que não se matou',
+  cam: [44.2, 48.75, 105], pl: { d: 'stalingrado' }, lay: ['rios'],
+  q: { t: 'Comida no fim. Mais de 12 mil feridos sem cuidados no bolsão. Que ordens devo dar a tropas que não têm mais munição?', a: 'Paulus a Hitler, pelo rádio, em 22 de janeiro de 1943' },
+  marks: [{ p: [44.209, 48.734], n: 'Pitomnik', k: 'town', at: 'b', b: 0, out: 3 }, { p: [44.378, 48.778], n: 'Gumrak', k: 'town', at: 't', b: 0, out: 3 }, { p: [44.515, 48.709], n: 'Porão de Paulus', k: 'star', at: 'b', b: 3 }],
+  zones: [{ k: 'r', poly: STBOLSA, b: 0, out: 1 }, { k: 'r', poly: STBOLSA2, b: 1, out: 3 }, { k: 'r', poly: STNORTE, b: 3 }, { k: 'r', poly: STSUL, b: 3 }],
+  lines: [{ k: 's', v: 'tanque', n: '10 de janeiro', at: .3, b: 1, out: 3, p: [[43.55, 48.8], [43.85, 48.78], [44.17, 48.745]] }],
+  cnt: [{ n: 'Prisioneiros', max: 91000, v: [[0, 0], [5, 91000]] }],
+  img: [{ f: 'img/stalingrado/preso.jpg', fr: 'foto', tl: 'O marechal preso', c: 'Paulus, à frente, a caminho do interrogatório, em 31 de janeiro de 1943.', a: 'Provavelmente Georgy Lipskerov, 1943 · Bundesarchiv, Bild 183-F0316-0204-005 · CC BY-SA 3.0 de, via Wikimedia Commons' }, { f: 'img/stalingrado/coluna.jpg', fr: 'foto', tl: 'A coluna', c: 'Prisioneiros alemães deixam Stalingrado a pé, em fevereiro de 1943.', a: 'Autor desconhecido, 1943 · Bundesarchiv, Bild 183-E0406-0022-010 · CC BY-SA 3.0 de, via Wikimedia Commons' }],
+  beats: [
+   { t: 'Em 8 de janeiro, os soviéticos ofereceram a rendição. Paulus, seguindo as ordens de Hitler, recusou. No bolsão, os aviões ainda pousavam em duas pistas: Pitomnik e Gumrak.', at: [43.74, 48.7], s: 'l' },
+   { t: 'Dois dias depois, começou o ataque final, pelo oeste. Pitomnik caiu primeiro. Gumrak, na noite de 21 de janeiro. Sem pista, ninguém mais saía. A comida só podia ser jogada do alto.', at: [44.209, 48.68], s: 'b' },
+   { q: 1, at: [44.3, 48.65], s: 'b' },
+   { np: 1, t: 'Hitler respondeu: “A rendição está fora de questão”. Em 26 de janeiro, o bolsão se partiu em dois. No dia 28, o exército parou de dar comida aos feridos, para sobrar para quem ainda atirava.', cam: [44.54, 48.76, 360], at: [44.515, 48.709], s: 'l' },
+   { t: 'No dia 30, veio pelo rádio a promoção a marechal. O recado era claro: nenhum marechal alemão tinha se rendido, então ele devia morrer. Paulus não se matou. Na manhã seguinte, foi preso no porão.', at: [44.515, 48.709], s: 'l', img: { i: 0, s: 'r' } },
+   { t: 'O grupo do norte parou de lutar em 2 de fevereiro. Uns 91 mil homens, doentes e famintos, saíram das ruínas como prisioneiros. Outros milhares já não podiam sair.', at: [44.56, 48.815], s: 'l', img: { i: 1, s: 'r' } }
+  ] },
+ { kind: 'epi', y: '1943 e depois', t: 'Quem pagou a conta',
+  cam: [32, 50, 4.6], pl: { d: 'stalingrado', b: 5 },
+  marks: [{ p: [44.5, 48.71], n: 'Stalingrado', k: 'star', at: 'r', b: 0, out: 5 }, { p: [44.515, 48.71], n: 'Volgogrado', k: 'star', at: 'l', b: 5 }, { p: [13.4, 52.52], n: 'Berlim', k: 'cap', at: 'l', b: 0 }],
+  lines: [{ k: 'd', n: 'A frente em nov. de 1942', at: .3, b: 0, out: 4, p: STFRENTE }, { k: 's', v: 'tropa', n: 'De Chuikov a Berlim', at: .5, b: 4, out: 5, np: [38.5, 48.2], p: [[44.3, 48.7], [37.5, 48.8], [33.4, 47.9], [30, 47], [24, 51], [21.2, 51.9], [14, 52.5]] }],
+  img: [{ f: 'img/stalingrado/centro.jpg', fr: 'foto', tl: '2 de fevereiro de 1943', c: 'Soldados soviéticos atravessam o centro da cidade no dia em que a batalha terminou.', a: 'Georgy Zelma, 1943 · RIA Novosti, nº 602161 · CC BY-SA 3.0, via Wikimedia Commons' }, { f: 'img/stalingrado/fonte2.jpg', fr: 'foto', tl: 'Ainda dançando', c: 'A fonte das crianças depois da batalha, em 1943.', a: 'Sergey Strunnikov, 1943 · domínio público, via Wikimedia Commons' }],
+  cnt: [{ n: 'Prisioneiros alemães em Stalingrado', max: 91000, v: [[0, 0], [3, 91000]] }, { n: 'Voltaram para casa', max: 91000, v: [[0, 0], [3, 6000]] }],
+  beats: [
+   { ask: 1 },
+   { t: 'Os alemães puseram os melhores soldados dentro da cidade e deixaram os lados para aliados mal armados. Os soviéticos fizeram o contrário: seguraram as ruínas com pouco e juntaram a força longe delas. Depois que o anel fechou, Hitler proibiu a saída, contando com aviões que não davam conta.', at: [44.5, 48.71], s: 't', img: { i: 0, s: 'l' } },
+   { np: 1, t: 'A vitória custou caro. Os soviéticos perderam mais de 1,1 milhão de homens, entre mortos, desaparecidos, feridos e doentes. Quase 480 mil não voltaram. Dos moradores, uma contagem achou 1.515 pessoas vivas nas áreas mais destruídas; outra, perto de 10 mil.', at: [44.5, 48.71], s: 't', img: { i: 1, s: 'l' } },
+   { t: 'Dos 91 mil prisioneiros, só uns 6 mil voltaram à Alemanha, os últimos em 1955. Do outro lado foi igual ou pior: cerca de 3 milhões de soldados soviéticos morreram presos pelos alemães.', at: [44.5, 48.71], s: 't', img: { off: 1 } },
+   { np: 1, t: 'Foi aqui que a guerra virou? Há quem aponte Moscou, em 1941, ou Kursk, em 1943. Mas o petróleo de Baku nunca chegou a Hitler. E o exército de Chuikov seguiu para o oeste. Em 2 de maio de 1945, exatos 27 meses depois, ele recebeu a rendição de Berlim.', at: [13.4, 52.52], s: 'b' },
+   { t: 'Stalin morreu em 1953, e poucos anos depois o próprio governo soviético denunciou crimes dele. Em 1961, a cidade perdeu o nome. Hoje, no mapa, ela se chama Volgogrado: a cidade do Volga.', cam: [44.5, 48.74, 300], at: [44.44, 48.71], s: 'l' }
+  ],
+  quiz: [
+   { q: 'Por que Chuikov mandou os soldados ficarem tão perto dos alemães?', o: ['Porque assim os aviões alemães não podiam bombardear sem atingir os próprios homens', 'Porque faltavam casas do lado soviético', 'Porque queria convencer os inimigos a se render'], a: 0, e: 'A maior vantagem alemã vinha do céu. Na mesma rua, no mesmo prédio, ela deixava de valer.' },
+   { q: 'Por que o ataque soviético de novembro foi pelos lados, e não dentro da cidade?', o: ['Porque a cidade já tinha sido abandonada', 'Porque nos lados estavam tropas romenas mal armadas, com o melhor do exército alemão preso nas ruínas', 'Porque o rio Volga tinha secado'], a: 1, e: 'Rompendo os pontos fracos na estepe, os tanques chegaram às costas do 6º Exército em quatro dias.' },
+   { q: 'O que condenou o exército cercado?', o: ['A falta de soldados desde o primeiro dia', 'Um acordo entre Hitler e Stalin', 'A ordem de não sair, apoiada numa ponte aérea que entregava muito menos que o prometido'], a: 2, e: 'Göring prometeu 600 toneladas por dia. Em dezembro, chegaram em média 90. O exército precisava de pelo menos 300.' }
+  ] }
+ ]
 }
 ];
 
@@ -8155,6 +8332,7 @@ window.STORIES_SOON = [
 /* Contos ligados: no fim de cada conto, "Continue por aqui" sugere outros, com o motivo da ligação.
    Cada motivo é um fato curto e verdadeiro que liga as duas histórias. Ids que não existem são ignorados. */
 window.STORY_LINKS = {
+ stalingrado: [['diad', 'Um ano e meio depois, o outro lado da Europa: o desembarque na França.'], ['napoleao', 'Outro conquistador que perdeu um exército na imensidão da Rússia.'], ['muro', 'O que os vencedores fizeram com Berlim.']],
  corte: [['napoleao', 'O que aconteceu com o homem de quem Dom João fugiu.'], ['inconfidencia', 'Vinte anos antes, a rainha Maria I mandou punir quem queria separar Minas.'], ['trafico', 'O Valongo e o comércio de gente que cresceu com a corte.']],
  tambora: [['pompeia', 'Outro vulcão, outra noite e uma cidade guardada pela cinza.'], ['colera', 'A doença que saiu de Bengala em 1817 chega a Londres.'], ['chernobyl', 'Outra nuvem invisível que atravessou fronteiras.']],
  acre: [['mamore', 'A ferrovia que o Brasil prometeu à Bolívia neste tratado.'], ['borracha', 'Quarenta anos depois, outra leva de nordestinos sobe para os seringais.'], ['tordesilhas', 'A primeira linha reta que tentou dividir a América do Sul.']],
@@ -8211,4 +8389,4 @@ window.STORY_LINKS = {
 };
 
 // miniaturas (gerado por build/miniaturas.py)
-window.THUMBS = {"f": "img/capas/miniaturas.jpg", "c": 8, "r": 7, "i": ["img/capas/acre-p.jpg", "img/capas/africa-p.jpg", "img/capas/alexandre-p.jpg", "img/capas/alexandria-p.jpg", "img/capas/anibal-p.jpg", "img/capas/artico-p.jpg", "img/capas/babilonia-p.jpg", "img/capas/bandeirantes-p.jpg", "img/capas/borracha-p.jpg", "img/capas/br364-p.jpg", "img/capas/brasilia-p.jpg", "img/capas/cantino-p.jpg", "img/capas/canudos-p.jpg", "img/capas/chernobyl-p.jpg", "img/capas/colera-p.jpg", "img/capas/constantinopla-p.jpg", "img/capas/coreias-p.jpg", "img/capas/corte-p.jpg", "img/capas/cuba-p.jpg", "img/capas/diad-p.jpg", "img/capas/estado-p.jpg", "img/capas/farroupilha-p.jpg", "img/capas/forte-p.jpg", "img/capas/gilgamesh-p.jpg", "img/capas/haiti-p.jpg", "img/capas/inconfidencia-p.jpg", "img/capas/india-p.jpg", "img/capas/israel-p.jpg", "img/capas/lua-p.jpg", "img/capas/magalhaes-p.jpg", "img/capas/mamore-p.jpg", "img/capas/marsul-p.jpg", "img/capas/marvermelho-p.jpg", "img/capas/mongois-p.jpg", "img/capas/muro-p.jpg", "img/capas/napoleao-p.jpg", "img/capas/ormuz-p.jpg", "img/capas/paraguai-p.jpg", "img/capas/peste-p.jpg", "img/capas/piramides-p.jpg", "img/capas/pompeia-p.jpg", "img/capas/revfrancesa-p.jpg", "img/capas/rondon-p.jpg", "img/capas/seda-p.jpg", "img/capas/shackleton-p.jpg", "img/capas/taiwan-p.jpg", "img/capas/tambora-p.jpg", "img/capas/tenochtitlan-p.jpg", "img/capas/titanic-p.jpg", "img/capas/trafico-p.jpg", "img/capas/ucrania-p.jpg", "img/capas/vikings-p.jpg", "img/capas/ww1-p.jpg"]};
+window.THUMBS = {"f": "img/capas/miniaturas.jpg", "c": 8, "r": 7, "i": ["img/capas/acre-p.jpg", "img/capas/africa-p.jpg", "img/capas/alexandre-p.jpg", "img/capas/alexandria-p.jpg", "img/capas/anibal-p.jpg", "img/capas/artico-p.jpg", "img/capas/babilonia-p.jpg", "img/capas/bandeirantes-p.jpg", "img/capas/borracha-p.jpg", "img/capas/br364-p.jpg", "img/capas/brasilia-p.jpg", "img/capas/cantino-p.jpg", "img/capas/canudos-p.jpg", "img/capas/chernobyl-p.jpg", "img/capas/colera-p.jpg", "img/capas/constantinopla-p.jpg", "img/capas/coreias-p.jpg", "img/capas/corte-p.jpg", "img/capas/cuba-p.jpg", "img/capas/diad-p.jpg", "img/capas/estado-p.jpg", "img/capas/farroupilha-p.jpg", "img/capas/forte-p.jpg", "img/capas/gilgamesh-p.jpg", "img/capas/haiti-p.jpg", "img/capas/inconfidencia-p.jpg", "img/capas/india-p.jpg", "img/capas/israel-p.jpg", "img/capas/lua-p.jpg", "img/capas/magalhaes-p.jpg", "img/capas/mamore-p.jpg", "img/capas/marsul-p.jpg", "img/capas/marvermelho-p.jpg", "img/capas/mongois-p.jpg", "img/capas/muro-p.jpg", "img/capas/napoleao-p.jpg", "img/capas/ormuz-p.jpg", "img/capas/paraguai-p.jpg", "img/capas/peste-p.jpg", "img/capas/piramides-p.jpg", "img/capas/pompeia-p.jpg", "img/capas/revfrancesa-p.jpg", "img/capas/rondon-p.jpg", "img/capas/seda-p.jpg", "img/capas/shackleton-p.jpg", "img/capas/stalingrado-p.jpg", "img/capas/taiwan-p.jpg", "img/capas/tambora-p.jpg", "img/capas/tenochtitlan-p.jpg", "img/capas/titanic-p.jpg", "img/capas/trafico-p.jpg", "img/capas/ucrania-p.jpg", "img/capas/vikings-p.jpg", "img/capas/ww1-p.jpg"]};

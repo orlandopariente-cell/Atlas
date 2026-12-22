@@ -177,7 +177,7 @@ Exemplo, antes: "Com a República, os municípios da Bahia passaram a cobrar nov
 | `beats: [{t, np, cam, at, s, img}]` | capítulo | Roteiro do modo filme; `{q: 1}`, `{box: 1}` e `{ask: 1}` mostram a citação, a caixa e a pergunta |
 | `b`, `out`, `c: 1` | elementos do mapa | Beat em que aparece, beat em que sai, só no modo filme |
 | `img: [{f, c, a, fr, tl}]` | capítulo | `fr`: moldura (quadro, foto, doc, mapa, figurinha); `tl`: título curto |
-| `v` | linhas | Veículo na ponta da seta: `nau`, `vapor`, `trem`, `tropa`, `pe`, `canoa`, `aviao`, `foguete`, `caminhao`. Use em todo deslocamento |
+| `v` | linhas | Veículo na ponta da seta: `nau`, `vapor`, `trem`, `tropa`, `pe`, `canoa`, `aviao`, `foguete`, `caminhao`, `carroca`, `tanque`. Use em todo deslocamento |
 | `hist` | conto, capítulo ou beat | Fronteiras de época (um ano da pasta `hist/`). No beat, vale dali em diante; `hist: 0` volta às de hoje; num beat `mw`, só durante ele. A legenda ganha um botão para alternar |
 | `lay` | conto ou capítulo | Camadas: `rios`, `relevo`, `clima` |
 | `hh` | capítulo | Território de um mapa de época, pelo nome: `[{n, y, k, lab, at, fill, b, out}]`. Vários, com `b` em sequência e `out` no mesmo trecho, mostram um império crescendo em camadas. Confira o nome e o desenho no mapa do ano (o `validar.js` acusa nome inexistente); os mapas de origem têm erros, por exemplo na Ásia Central de 1200. |

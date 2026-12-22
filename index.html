@@ -586,9 +586,9 @@ body.cine.cpaused .track .ln i,body.cine.cpaused .track button.done i,body.cine.
  <div id="lb" role="dialog" aria-label="Foto ampliada"><img alt=""><p></p></div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
-<script src="extras.js?v=79"></script>
-<script src="plantas.js?v=79"></script>
-<script src="stories.js?v=79"></script><!-- mude o v junto com APP_VER, para o navegador baixar os contos novos -->
+<script src="extras.js?v=80"></script>
+<script src="plantas.js?v=80"></script>
+<script src="stories.js?v=80"></script><!-- mude o v junto com APP_VER, para o navegador baixar os contos novos -->
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -1168,11 +1168,13 @@ const rivMax=()=>S.k<1.6?3:S.k<3?5:S.k<6?6:S.k<12?7:8;
 function drawRivers(){
  if(!PHY.riv)return phyLoad('riv','rivers.json',rivPrep);
  const st=STYLES[sty()],col=RIVC[sty()],rm=rivMax()-(LOQ?1:0),zf=clamp(Math.sqrt(S.k)/1.3,.75,2.4);
+ // com o rio da planta na tela (D.w), a linha simplificada some de perto
+ const pw=S.mode==='story'&&ST.s&&(storyStep()||{}).pl,al=pw&&((window.PLANTAS||{})[pw.d]||{}).w?clamp((.018-plU())/.006,0,1):1;if(al<=0)return;ctx.save();ctx.globalAlpha*=al;
  ctx.beginPath();for(const x of PHY.lak)if(VIS(x))path(x.g);ctx.fillStyle=st.sea[0];ctx.fill();ctx.strokeStyle=col;ctx.lineWidth=.7;ctx.stroke();
  ctx.save();ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=col;
  // um traço por espessura (PHY.rg vem ordenado por r): bem menos chamadas ao canvas
  let cur=-1;for(const x of PHY.rg){if(x.r>rm||!VIS(x))continue;if(x.r!==cur){if(cur>=0)ctx.stroke();cur=x.r;ctx.beginPath();ctx.lineWidth=clamp((7.6-x.r)*.33,.55,2.3)*zf}path(x.g)}
- if(cur>=0)ctx.stroke();ctx.restore();
+ if(cur>=0)ctx.stroke();ctx.restore();ctx.restore();
 }
 // divisas entre estados (só as internas, sem o litoral), desenhadas por cima dos rios para não se perderem entre eles
 // meshOf devolve as linhas partidas por par de vizinhos, cada uma com o círculo que a envolve (bc, br), para pular as que estão fora da tela
@@ -1461,6 +1463,9 @@ const VEH={
  // caminhão de lado, de cabine para a direita
  caminhao:g=>{g.fillRect(-10,-5,12,8);g.beginPath();g.moveTo(3,-2);g.lineTo(7,-2);g.lineTo(10,1);g.lineTo(10,3);g.lineTo(3,3);g.closePath();g.fill();g.beginPath();g.arc(-6,5,2.4,0,7);g.arc(6,5,2.4,0,7);g.fill();
   g.fillStyle='#fff';g.beginPath();g.moveTo(4.5,-.8);g.lineTo(6.6,-.8);g.lineTo(8.2,1);g.lineTo(4.5,1);g.closePath();g.fill()},
+ // tanque de guerra de lado, de canhão para a direita
+ tanque:g=>{g.beginPath();g.moveTo(-9,1);g.lineTo(9,1);g.lineTo(7,6.5);g.lineTo(-7,6.5);g.closePath();g.fill();g.fillRect(-7.5,-2,14,2.4);g.beginPath();g.moveTo(-4.5,-2.4);g.lineTo(-3,-6.5);g.lineTo(2,-6.5);g.lineTo(3.5,-2.4);g.closePath();g.fill();g.fillRect(2,-5.4,8.5,1.7);
+  g.fillStyle='#fff';for(const x of [-5.4,-1.8,1.8,5.4]){g.beginPath();g.arc(x,4,1.1,0,7);g.fill()}},
  // canoa: casco comprido e um remador
  canoa:g=>{g.beginPath();g.moveTo(-10,1.5);g.quadraticCurveTo(0,8.5,10,1.5);g.lineTo(-10,1.5);g.closePath();g.fill();g.beginPath();g.arc(-1,-5.5,2.2,0,7);g.fill();
   g.beginPath();g.moveTo(-1,-3.2);g.lineTo(-1,1.5);g.moveTo(-1,-2);g.lineTo(3,-.5);g.moveTo(5.5,-6);g.lineTo(2,7);g.stroke()}
@@ -1619,7 +1624,10 @@ function cntUI(){const st=storyStep(),L=CIN.on&&st&&st.cnt;if(!L){if(!cCnt.hidde
 // Planta de uma cidade (campo pl do capítulo: {d: chave de window.PLANTAS, w: largura das ruas em metros}) e pontos marcados nela (pts: [{d, k, r}]).
 // Os pontos aparecem do centro para fora; a ordem não é a dos acontecimentos.
 const plU=()=>sB*S.k/6371000,plLL=(D,x,y)=>[D.o[0]+x*1e-5,D.o[1]+y*1e-5];
-function drawPlanta(o,a){const D=(window.PLANTAS||{})[o.d],u=plU();if(!D||u<.12)return;const al=a*clamp((u-.12)/.2,0,1),w=Math.max(1.6,(o.w||9)*u);ctx.save();ctx.globalAlpha=al;
+// D.w: água (anéis de polígono), desenhada já de longe, para um rio largo passar pela cidade (o Volga em Stalingrado).
+function drawPlanta(o,a){const D=(window.PLANTAS||{})[o.d],u=plU();if(!D)return;if(D.w&&u>.002){const c=STYLES[sty()].sea;ctx.save();ctx.globalAlpha=a*clamp((u-.002)/.002,0,1);ctx.beginPath();for(const p of D.w)for(const r of p)for(let i=0;i<r.length;i+=2){const q=pr(plLL(D,r[i],r[i+1]));if(q)ctx[i?'lineTo':'moveTo'](q[0],q[1])}
+  ctx.fillStyle=c[0];ctx.fill('evenodd');ctx.strokeStyle=c[1];ctx.lineWidth=.8;ctx.stroke();ctx.restore()}
+ if(!D.r||u<.12)return;const al=a*clamp((u-.12)/.2,0,1),w=Math.max(1.6,(o.w||9)*u);ctx.save();ctx.globalAlpha=al;
  ctx.beginPath();for(const r of D.r)for(let i=0;i<r.length;i+=2){const q=pr(plLL(D,r[i],r[i+1]));if(q)ctx[i?'lineTo':'moveTo'](q[0],q[1])}
  ctx.strokeStyle='rgba(94,82,64,.42)';ctx.lineWidth=w+2.4;ctx.stroke();ctx.strokeStyle='#fffdf8';ctx.lineWidth=w;ctx.stroke();
  const fs=clamp(w*.62,10.5,15);ctx.font=`600 ${fs}px Inter, system-ui, sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#6b6152';
@@ -1850,7 +1858,7 @@ cv.addEventListener('pointerleave',()=>{if(hover){hover=null;req()}tip.style.dis
 cv.addEventListener('wheel',e=>{e.preventDefault();spin=false;fling=null;zoomTo(S.k*Math.exp(-e.deltaY*(e.deltaMode===1?.04:.0015)),e.offsetX,e.offsetY);clearTimeout(cv._t);cv._t=setTimeout(save,300)},{passive:false});
 // com px, py: o lugar que está debaixo do cursor continua debaixo dele
 // zoom máximo: 2000 no mapa comum; nos capítulos com planta de cidade, até ver a rua
-const KMAX=()=>S.mode==='story'&&ST.s&&(storyStep()||{}).pl?1.2e5:2000;
+const KMAX=()=>{const p=S.mode==='story'&&ST.s&&(storyStep()||{}).pl;return p&&((window.PLANTAS||{})[p.d]||{}).r?1.2e5:2000};
 function zoomTo(k,px,py){if(!resting()||anim)return;k=clamp(k,.6,KMAX());const p0=px!=null&&S.k>=.9?unproj(px,py):null;
  if(p0&&!ROT(B.key))myB=clampMy((py-CY)-(py-CY-myB)*k/S.k,k);else myB=clampMy(myB*k/S.k,k);S.my=myB;S.k=k;
  if(p0)for(let i=0;i<3;i++){const p1=unproj(px,py);if(!p1)break;let dl=p1[0]-p0[0];while(dl>180)dl-=360;while(dl<-180)dl+=360;if(Math.abs(dl)>60)break;S.lon+=dl;if(ROT(B.key))S.tilt=clamp(S.tilt+(p1[1]-p0[1]),-89,89)}
@@ -2685,7 +2693,7 @@ const IC_CHEV='<svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
  IC_FORK='<svg class="i" viewBox="0 0 24 24"><path d="M12 21v-7M12 14 5.5 7.5M12 14l6.5-6.5M5 12V7h5M19 12V7h-5"/></svg>',
  IC_TARGET='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>';
 // a janela inicial é um menu
-const APP_VER='79',APP_DATE='dezembro de 2026';
+const APP_VER='80',APP_DATE='dezembro de 2026';
 const IC_CMP='<svg class="i" viewBox="0 0 24 24"><path d="M4 7.5 9 4l5 2.5V13l-5 3-5-2.5z"/><path d="M11 12.5 16 9l4.5 2.5V18L16 21l-5-2.5z" fill="currentColor" fill-opacity=".35"/></svg>',IC_RULER='<svg class="i" viewBox="0 0 24 24"><path d="M3 16.5 16.5 3 21 7.5 7.5 21z"/><path d="m7 12.5 2 2M9.8 9.7l2.6 2.6M12.6 6.9l2 2"/></svg>',
  IC_BR='<svg class="i" viewBox="0 0 24 24"><path d="M4 9.5 9 4l6 1.5 5 4.5-2 6-6.5 4.5L6 17z"/><path d="M9 4.2 11 11l-5 6M11 11l7.8-1M11 11l1.5 9.4"/></svg>',
  IC_PAL='<svg class="i" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.1" fill="currentColor"/><circle cx="10" cy="7.5" r="1.1" fill="currentColor"/><circle cx="14.6" cy="7.5" r="1.1" fill="currentColor"/></svg>';
