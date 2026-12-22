@@ -56,3 +56,4 @@ Recortes feitos com `build/capas.py` a partir de imagens do Wikimedia Commons.
 | O navio que ninguém podia ouvir | Negros no fundo do porão, c. 1830 (gravura) | Johann Moritz Rugendas | domínio público |
 | O país que nasceu três vezes | Navios a vapor no porto de Xapuri, rio Acre, c. 1913 | Coleção Oswaldo Cruz | CC BY-SA 4.0 |
 | O vulcão que roubou o verão | A cratera do Tambora vista da Estação Espacial, 2009 | NASA | Domínio público |
+| A capital que fugiu de navio | Embarque da família real para o Brasil, início do século XIX | Atribuído a Nicolas-Louis-Albert Delerive | Domínio público |

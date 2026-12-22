@@ -28,8 +28,8 @@ window.TRILHAS = [
   s: [['seda', 'Caravanas ligam a China ao Mediterrâneo.'], ['peste', 'Pelos mesmos caminhos viaja uma doença.'], ['constantinopla', 'A cidade que ficava no meio das rotas muda de dono.'], ['magalhaes', 'Navios dão a volta no planeta e provam que os mares se comunicam.'], ['tambora', 'Um vulcão na Indonésia estraga a colheita da Suíça.'], ['marvermelho', 'Hoje, boa parte desse comércio passa por um canal estreito.']],
   fim: 'O mundo está ligado há mais de dois mil anos. O que mudou foi a velocidade e a quantidade: a seda levava muitos meses no lombo de camelos; hoje um navio leva milhares de contêineres em semanas. E as ligações carregam tudo, inclusive doenças e guerras.' },
  { id: 'liberdade', t: 'Quando a liberdade virou perigo', ask: 'Por que, em poucas décadas, tanta gente se levantou contra reis e senhores?',
-  p: 'Minas, Paris, Haiti, Rio Grande do Sul e um navio no porto de Nova York. As mesmas palavras, liberdade e república, atravessam o oceano e significam coisas diferentes para cada um.',
-  s: [['inconfidencia', 'Em Minas, a elite endividada sonha com uma república.'], ['revfrancesa', 'No mesmo ano, o rei da França perde o poder.'], ['haiti', 'Na colônia mais rica da França, os escravizados levam a palavra liberdade a sério.'], ['farroupilha', 'Uma geração depois, o sul do Brasil proclama a sua república.'], ['trafico', 'E, no Brasil independente, um africano foge com uma só palavra em inglês: livre.']],
+  p: 'Minas, Paris, Haiti, Recife, Rio Grande do Sul e um navio no porto de Nova York. As mesmas palavras, liberdade e república, atravessam o oceano e significam coisas diferentes para cada um.',
+  s: [['inconfidencia', 'Em Minas, a elite endividada sonha com uma república.'], ['revfrancesa', 'No mesmo ano, o rei da França perde o poder.'], ['haiti', 'Na colônia mais rica da França, os escravizados levam a palavra liberdade a sério.'], ['corte', 'Um rei fugido de Napoleão abre os portos, e Pernambuco se revolta contra ele.'], ['farroupilha', 'Uma geração depois, o sul do Brasil proclama a sua república.'], ['trafico', 'E, no Brasil independente, um africano foge com uma só palavra em inglês: livre.']],
   fim: 'Quase todos falavam em liberdade, mas poucos falavam da liberdade de todos. Em Minas e no Sul, muitos dos rebeldes eram donos de escravizados. Foi no Haiti que os próprios escravizados venceram e acabaram com a escravidão. No Brasil, ela durou até 1888.' },
  { id: 'seculo', t: 'O século das duas guerras', ask: 'Como um tiro em Sarajevo levou, no fim das contas, à corrida para a Lua?',
   p: 'De 1914 a 1969: cada guerra deixou aberta a porta da seguinte, e a última foi travada também no espaço.',
@@ -153,6 +153,11 @@ window.CURIO = [
    x: como o nome aparece no texto (expressão regular); f: img/rostos/<f>.jpg (python build/rostos.py); n: nome; r: quem é, sem contar o que vem depois;
    src: imagem de onde saiu o rosto (o crédito é o dela, no conto); o: aviso quando o retrato não foi feito em vida. */
 window.PESSOAS = {
+  corte: [
+    { x: 'Dom João', f: 'joao6', n: 'Dom João', r: 'Príncipe regente, depois rei Dom João VI', src: 'img/corte/joao.jpg' },
+    { x: 'Junot', f: 'junot', n: 'Jean-Andoche Junot', r: 'General de Napoleão', src: 'img/corte/junot.jpg' },
+    { x: 'Carlota Joaquina|Carlota', f: 'carlota', n: 'Carlota Joaquina', r: 'Princesa espanhola, mulher de Dom João', src: 'img/corte/carlota.jpg' },
+    { x: 'Dona Maria I', f: 'maria1', n: 'Dona Maria I', r: 'Rainha de Portugal, mãe de Dom João', src: 'img/inconfidencia/maria1.jpg' }],
   tambora: [
     { x: 'Stamford Raffles|Raffles', f: 'raffles', n: 'Stamford Raffles', r: 'Governador britânico de Java', src: 'img/tambora/raffles.jpg' },
     { x: 'Mary Shelley|Mary', f: 'maryshelley', n: 'Mary Shelley', r: 'Escritora', src: 'img/tambora/mary.jpg' },

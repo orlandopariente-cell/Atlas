@@ -21,6 +21,7 @@ R = {
  'jinnah': ('india/jinnah', .35, .22, .26), 'nehru': ('india/gandhinehru', .39, .31, .26), 'gandhi': ('india/gandhinehru', .65, .32, .28),
  'bento': ('farroupilha/bento', .52, .27, .38), 'anita': ('farroupilha/anita', .46, .4, .6), 'caxias': ('farroupilha/caxias', .52, .12, .34),
  'shackleton': ('shackleton/retrato', .5, .21, .56), 'worsley': ('shackleton/worsley', .59, .25, .6), 'crean': ('shackleton/crean', .52, .14, .4), 'wild': ('shackleton/wild', .5, .33, .85),
+ 'joao6': ('corte/joao', .5, .33, .42), 'junot': ('corte/junot', .47, .3, .42), 'carlota': ('corte/carlota', .5, .27, .5),
  'raffles': ('tambora/raffles', .44, .33, .3), 'maryshelley': ('tambora/mary', .51, .25, .34), 'zollinger': ('tambora/zoll', .47, .3, .62),
  'galvez': ('acre/galvez', .5, .27, .62), 'pando': ('acre/pando', .53, .14, .5), 'placido': ('acre/placido2', .46, .28, .85), 'riobranco': ('acre/barao', .5, .17, .42),
  'baquaqua': ('trafico/livro', .435, .545, .27), 'eusebio': ('trafico/eusebio', .5, .22, .4),

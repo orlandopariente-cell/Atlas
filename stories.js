@@ -116,6 +116,11 @@ const TAMC = km => Array.from({ length: 73 }, (_, i) => { const a = -i * Math.PI
 const TAMELI = (x, y, a, b) => Array.from({ length: 49 }, (_, i) => [+(x + a * Math.cos(-i * Math.PI / 24)).toFixed(2), +(y + b * Math.sin(-i * Math.PI / 24)).toFixed(2)]);
 const TAMNE = [[-73.35, 45], [-71.5, 45], [-70.3, 46.2], [-69.2, 47.4], [-67.8, 47], [-67.8, 45.7], [-67, 44.8], [-69, 43.9], [-70.6, 43.1], [-70.7, 42.6], [-70, 41.7], [-71.4, 41.4], [-73.6, 41], [-73.3, 42.7]];
 
+// A corte: a viagem segundo os diários de bordo ingleses lidos por Kenneth Light (pontos entre as escalas são aproximados)
+const CORSAI = [[-9.3, 38.65], [-10.8, 39.6], [-12.6, 40.3], [-13.2, 39], [-13.6, 37], [-15.2, 35.9], [-16.6, 35.1]];
+const CORREI = [[-16.6, 35.1], [-18.4, 35], [-19.2, 33.2], [-19.4, 30.5], [-19.6, 27.6], [-20.2, 21], [-20.4, 15], [-20.6, 8], [-21.8, 3.4], [-24.5, .5], [-28.5, -3], [-32.4, -6.5], [-34, -9.2], [-36.4, -12.2], [-38.5, -13]];
+const CORDEM = [[-16.6, 35.1], [-17.8, 32.6], [-20.5, 25], [-23.5, 14.9], [-24.6, 9], [-24.4, 3.4], [-27, -2.5], [-31.5, -9], [-35.5, -17], [-39.6, -22.6], [-41.8, -23.25], [-43.15, -23]];
+
 const PLVE = [[14.083, 40.785], [14.16, 40.775], [14.25, 40.79], [14.31, 40.79], [14.33, 40.775], [14.37, 40.745], [14.42, 40.72], [14.455, 40.706], [14.472, 40.703]];
 // Muro de Berlim: contorno aproximado de Berlim Ocidental (o muro tinha 155 km), no sentido horário a partir de Frohnau
 const MURO = [[13.30, 52.675], [13.35, 52.66], [13.36, 52.63], [13.38, 52.60], [13.39, 52.575], [13.40, 52.556], [13.41, 52.545], [13.40, 52.537], [13.385, 52.532], [13.375, 52.527], [13.377, 52.516], [13.377, 52.509], [13.39, 52.507], [13.41, 52.506], [13.445, 52.502], [13.46, 52.49], [13.48, 52.475], [13.50, 52.455], [13.52, 52.43], [13.53, 52.40], [13.47, 52.39], [13.42, 52.37], [13.37, 52.385], [13.31, 52.40], [13.25, 52.405], [13.20, 52.39], [13.14, 52.39], [13.10, 52.42], [13.13, 52.46], [13.11, 52.50], [13.13, 52.54], [13.15, 52.575], [13.20, 52.59], [13.25, 52.62], [13.28, 52.65], [13.30, 52.675]];
@@ -7973,6 +7978,168 @@ window.STORIES = [
    { q: 'Como se confirmou, muito tempo depois, que houve uma erupção enorme em 1815?', o: ['Pelas camadas de ácido guardadas no gelo da Groenlândia e da Antártida', 'Por uma carta de Mary Shelley', 'Pelas fotografias tiradas de Java'], a: 0, e: 'A neve se acumula ano após ano. A faixa de ácido está na altura que corresponde aos anos logo depois da erupção.' }
   ] }
  ]
+},
+{
+ id: 'corte', cover: 'img/capas/corte.jpg', thumb: 'img/capas/corte-p.jpg', group: 'Brasil', y0: 1807,
+ som: ['tenso', 'misterio', 'tenso', 'triste', 'mar', 'viagem', 'calmo', 'calmo', 'epico', 'tenso', 'calmo'],
+ title: 'A capital que fugiu de navio', period: '1807–1822', place: 'De Lisboa ao Rio de Janeiro',
+ lead: 'Um exército de Napoleão corre para prender o príncipe de Portugal. Quando chega a Lisboa, o governo inteiro já está no mar: rainha, ministros, tesouro e milhares de pessoas, a caminho da própria colônia.',
+ ask: 'Como a fuga de um príncipe acabou criando um país?',
+ legend: { s: 'Dom João e a corte portuguesa', r: 'Napoleão e o exército francês', o: 'Reino Unido', m: 'O outro grupo de navios' },
+ sources: 'Kenneth Light, _The Journey of the Royal Family to Brazil_ e _A viagem marítima da família real_ (2008), com os diários de bordo dos navios ingleses; marquês da Fronteira, _Memórias_, citado por Vieira Junior e Barroso (2010); Joaquim Manuel de Macedo, _Memórias da rua do Ouvidor_ (1878), e outros cronistas, citados em tese da PUC-Rio; João José Reis, sobre a Bahia de 1808 (_Revista USP_); Lilia Schwarcz, _A longa viagem da biblioteca dos reis_ (2002); Cláudio Honorato, sobre o Valongo (UFF, 2008); estudo sobre o primeiro Banco do Brasil (_Revista Brasileira de História_, 2010); _Cartas de D. Pedro a seu pai_ (edição de 1916). O número de pessoas que vieram é muito discutido, e o texto avisa. As rotas no mapa são aproximadas entre um ponto e outro dos diários.',
+ steps: [
+ { kind: 'intro', y: '30 nov. 1807', t: 'Um dia atrasado',
+  cam: [-9.1, 38.8, 60],
+  marks: [{ p: [-9.14, 38.72], n: 'Lisboa', k: 'cap', at: 'r', b: 0 }, { p: [-43.17, -22.91], n: 'Rio de Janeiro', k: 'star', at: 'l', b: 2 }],
+  lines: [{ k: 'r', v: 'tropa', n: 'Junot', at: .3, b: 0, out: 2, p: [[-8.68, 39.23], [-8.8, 39.03], [-9.1, 38.8]] }, { k: 's', v: 'nau', n: 'A corte foge', at: .5, b: 1, p: [[-9.35, 38.64], [-16.6, 35.1], [-20.4, 15], [-24.5, .5], [-34, -9.2], [-38.5, -14], [-40.5, -22.8], [-43.1, -23]] }],
+  img: [{ f: 'img/corte/junot.jpg', fr: 'quadro', tl: 'Jean-Andoche Junot', c: 'O general quando ainda era um jovem sargento, em 1792. A pintura foi feita décadas depois.', a: 'Henri Félix Emmanuel Philippoteaux, século XIX · domínio público, via Wikimedia Commons' }],
+  beats: [
+   { t: '30 de novembro de 1807, nove da manhã. O general francês Junot entra em Lisboa com uns 1.500 homens exaustos. Ele tem uma missão: pegar a família real portuguesa.', at: [-9.14, 38.72], s: 'l', img: { i: 0, s: 'r' } },
+   { t: 'Mas o palácio está vazio. O príncipe, a rainha e os ministros tinham partido na véspera. Contam que ainda dava para ver as velas dos navios.', at: [-9.14, 38.72], s: 'l', img: { off: 1 } },
+   { np: 1, t: 'Eles iam para o Rio de Janeiro. Nunca um rei europeu tinha posto os pés na América. Agora, um reino inteiro seria governado de dentro da própria colônia.', cam: [-27, -1, 1.6], at: [-43.17, -22.91], s: 't' },
+   { ask: 1 }
+  ] },
+ { tt: [1806, 1807], y: '1806–out. 1807', t: 'Entre a baleia e o elefante',
+  cam: [-1, 46, 4.6], hist: 1800,
+  hl: [{ id: 'PRT', k: 's' }, { id: 'FRA', k: 'r', b: 0 }, { id: 'GBR', k: 'o', b: 1 }],
+  marks: [{ p: [2.35, 48.86], n: 'Paris', k: 'cap', at: 'r', b: 0 }, { p: [-.12, 51.5], n: 'Londres', k: 'cap', at: 't', b: 1 }, { p: [-9.14, 38.72], n: 'Lisboa', k: 'cap', at: 'l', b: 1 }],
+  lines: [{ k: 'o', n: 'Navios e comércio', at: .5, b: 1, p: [[-1.2, 50.6], [-5.5, 48.9], [-9.8, 44], [-10, 40.5], [-9.4, 38.7]] }],
+  img: [{ f: 'img/corte/joao.jpg', fr: 'quadro', tl: 'Dom João', c: 'O príncipe regente de Portugal em 1803. Em 1807, ele tinha 40 anos.', a: 'Nicolas-Louis-Albert Delerive, 1803 · foto de GualdimG, 2021 · CC BY-SA 4.0, via Wikimedia Commons' }],
+  beats: [
+   { t: 'Napoleão mandava em quase toda a Europa, mas não tinha navios para invadir a Inglaterra. Era a briga do elefante com a baleia: um mandava na terra, o outro, no mar. Então, em 1806, ele decidiu sufocar os ingleses pelo bolso: nenhum país do continente podia comprar ou vender aos ingleses. Era o [[Bloqueio Continental|a ordem de Napoleão para fechar os portos da Europa aos ingleses]].', at: [2.35, 48.86], s: 'r' },
+   { t: 'Portugal era o furo no bloqueio. Aliado antigo dos ingleses, vivia do comércio pelo mar. Se obedecesse a Napoleão, a marinha inglesa podia tomar o Brasil. Se não obedecesse, o exército francês viria por terra.', at: [-9.14, 38.72], s: 't' },
+   { np: 1, t: 'Quem tinha de resolver era Dom João. A rainha, Dona Maria I, sua mãe, estava doente da mente havia anos, e ele governava como [[príncipe regente|quem governa no lugar do rei ou da rainha]].', at: [-9.14, 38.72], s: 't', img: { i: 0, s: 'r' } },
+   { t: 'Ele fez o que pôde: enrolou os dois lados. Em 20 de outubro, anunciou que fechava os portos aos ingleses. Dois dias depois, seu enviado assinou em Londres um acordo secreto: se fosse preciso fugir, a marinha inglesa escoltaria a corte até o Brasil.', at: [-.12, 51.5], s: 'l', img: { off: 1 } },
+   { t: 'Só que Napoleão também tinha o seu segredo. Em 27 de outubro, ele e a Espanha combinaram repartir Portugal em três pedaços. E as tropas já estavam a caminho.', at: [2.35, 48.86], s: 'r' }
+  ] },
+ { tt: 1807, y: 'out.–nov. 1807', t: 'A corrida até Lisboa',
+  cam: [-5.6, 41, 11],
+  hl: [{ id: 'PRT', k: 's' }],
+  marks: [{ p: [-1.47, 43.49], n: 'Bayonne', k: 'town', at: 't', b: 0 }, { p: [-5.66, 40.97], n: 'Salamanca', k: 'city', at: 'r', b: 0 }, { p: [-6.88, 39.72], n: 'Alcântara', k: 'town', at: 'r', b: 1 }, { p: [-8.2, 39.46], n: 'Abrantes', k: 'town', at: 't', b: 1 }, { p: [-9.14, 38.72], n: 'Lisboa', k: 'cap', at: 'l', b: 0 }],
+  lines: [{ k: 'r', v: 'tropa', n: '25 dias', at: .5, b: 0, p: [[-1.47, 43.49], [-1.9, 43.2], [-3.7, 42.35], [-4.7, 41.65], [-5.66, 40.97]] }, { k: 'r', v: 'tropa', n: 'A marcha forçada', np: [-5.9, 40.3], b: 1, p: [[-5.66, 40.97], [-6.5, 40.5], [-6.88, 39.72], [-7.49, 39.82], [-8.2, 39.46]] }],
+  dec: { b: 3, t: 'O exército chega em poucos dias. E agora?', quem: 'O príncipe Dom João, na noite de 24 de novembro de 1807', c: 'Os franceses estão a cerca de 120 quilômetros de Lisboa. Um navio inglês acaba de trazer um jornal de Paris, em que Napoleão deixa claro o que fará com a sua família. Na boca do rio, uma esquadra inglesa espera, e não se sabe se vai ajudar ou atacar.',
+   o: [{ t: 'Receber os franceses em paz', r: 'Podia poupar Lisboa. Mas ele viraria prisioneiro, e os ingleses, sem motivo para ajudar, podiam ficar com a frota e com o Brasil.' },
+    { t: 'Resistir em Lisboa', r: 'Era o que se esperava de um rei. Só que o exército era pequeno e mal preparado, e os invasores somavam dezenas de milhares.' },
+    { t: 'Embarcar para o Brasil', r: 'Salvava a coroa e a colônia mais rica. O preço era deixar o povo sozinho com o invasor e atravessar um oceano no inverno.' }],
+   a: 2, w: 'O conselho decidiu pela partida na mesma noite. Não foi puro improviso: a ideia era antiga, e os navios vinham sendo preparados havia meses. No ano seguinte, a família real da Espanha, que era aliada de Napoleão, acabou presa na França.', f: 'Kenneth Light; Kirsten Schultz, sobre os planos anteriores' },
+  beats: [
+   { t: 'Em 18 de outubro, Junot cruzou a fronteira da Espanha com uns 25 mil homens. No começo, foi sem pressa: 25 dias até Salamanca. Ali chegou uma ordem de Napoleão: correr.', at: [-5.66, 40.97], s: 'r' },
+   { t: 'A pressa quase acabou com o exército. Ele pegou o caminho das serras, com chuva sem parar e nada para comer. Os canhões ficaram na lama. Metade da infantaria se espalhou, para saquear ou dormir. Não encontrou resistência nenhuma: Portugal não reagiu.', cam: [-7.4, 39.7, 24], at: [-7.49, 39.82], s: 't' },
+   { np: 1, t: 'Em 24 de novembro, com os franceses chegando a Abrantes, Dom João reuniu o conselho.', at: [-8.2, 39.46], s: 'b' },
+   { t: 'Ele escolheu o mar. Junot soube e mandou um enviado na frente, para atrasar o embarque. O enviado não conseguiu nem ver o príncipe. Então o general juntou os homens que ainda conseguiam andar e disparou para Lisboa.', at: [-9.14, 38.72], s: 'b' }
+  ] },
+ { tt: 1807, y: '27–29 nov. 1807', t: 'Três dias no cais de Belém',
+  cam: [-9.19, 38.69, 260],
+  q: { t: 'Nunca esquecerei as lágrimas que vi derramar, tanto ao povo como aos criados da Casa Real, e aos soldados que estavam no largo de Belém.', a: 'O marquês da Fronteira, que tinha cinco anos naquele dia, em suas memórias' },
+  marks: [{ p: [-9.14, 38.713], n: 'Lisboa', k: 'cap', at: 'r', b: 0 }, { p: [-9.205, 38.694], n: 'Cais de Belém', k: 'star', at: 't', b: 0 }],
+  lines: [{ k: 's', v: 'nau', n: 'A partida', at: .6, b: 4, p: [[-9.205, 38.686], [-9.25, 38.675], [-9.33, 38.655], [-9.42, 38.64]] }],
+  cnt: [{ n: 'Pessoas só no navio do príncipe', max: 1054, v: [[0, 0], [2, 1054]] }],
+  img: [{ f: 'img/corte/embarque.jpg', fr: 'quadro', tl: 'O embarque', c: 'Carruagens, soldados e famílias se apertam no cais de Belém, enquanto os navios esperam ao fundo.', a: 'Atribuído a Nicolas-Louis-Albert Delerive, início do século XIX · Museu Nacional dos Coches, Lisboa · domínio público, via Wikimedia Commons' }, { f: 'img/corte/carlota.jpg', fr: 'doc', tl: 'Carlota Joaquina', c: 'A princesa espanhola, mulher de Dom João, numa gravura de 1808.', a: 'A partir de Giuseppe Troni, 1808 · domínio público, via Wikimedia Commons' }],
+  beats: [
+   { t: 'Em Belém, na saída de Lisboa para o mar, a rua virou lama com a chuva da véspera. As bagagens da corte, largadas ao tempo, tomavam o caminho até o cais. As carruagens não passavam, de tanta gente.', at: [-9.205, 38.694], s: 'l', img: { i: 0, s: 'r' } },
+   { q: 1, at: [-9.205, 38.694], s: 'l' },
+   { np: 1, t: 'No navio Príncipe Real iam a rainha, Dom João e os filhos Pedro, de nove anos, e Miguel, de cinco. Iam também mais de mil pessoas, quase todas marinheiros. Se ele afundasse, a coroa ia junto. A mulher do príncipe, Carlota Joaquina, seguiu em outro navio, com as filhas.', at: [-9.205, 38.694], s: 'l', img: { i: 1, s: 'r' } },
+   { t: 'Quantos fugiram? Ninguém sabe ao certo. Repete-se muito o número de 15 mil, mas há contas de 4 a 7 mil, e outras de 10 ou 12 mil. Eram dezenas de navios. Mesmo assim, ficou coisa para trás: as caixas da Biblioteca Real foram esquecidas no cais, debaixo de sol e chuva.', at: [-9.205, 38.694], s: 'l', img: { off: 1 } },
+   { t: 'Com todos a bordo, faltou o vento. Durante o dia 28, ele soprava do mar e prendia os navios no rio. Junot se aproximava. Na madrugada do dia 29, o vento virou, e a frota saiu. A diferença foi de um dia.', cam: [-9.27, 38.68, 130], at: [-9.33, 38.655], s: 'b' }
+  ] },
+ { tt: [1807, 1808], y: 'nov. 1807–jan. 1808', t: 'Uma luz azul no meio do oceano',
+  cam: [-16, 36.6, 8],
+  marks: [{ p: [-9.14, 38.72], n: 'Lisboa', k: 'cap', at: 'r', b: 0 }, { p: [-16.92, 32.65], n: 'Ilha da Madeira', k: 'town', at: 'b', b: 1 }, { p: [-23.5, 14.93], n: 'Cabo Verde', k: 'town', at: 'l', b: 2 }, { p: [-22.9, 3.4], n: '2 jan. 1808', k: 'star', at: 'r', b: 3, out: 4 }, { p: [-38.5, -12.97], n: 'Salvador', k: 'star', at: 'l', b: 4 }, { p: [-43.17, -22.91], n: 'Rio de Janeiro', k: 'city', at: 'l', b: 3 }],
+  lines: [{ k: 's', v: 'nau', n: 'A frota', at: .3, b: 0, p: CORSAI }, { k: 's', v: 'nau', n: 'O navio de Dom João', at: .3, b: 1, p: CORREI }, { k: 'm', v: 'nau', n: 'O outro grupo', at: .28, b: 2, p: CORDEM }],
+  cnt: [{ n: 'Dias no mar', max: 54, v: [[0, 1], [1, 10], [2, 26], [3, 34], [4, 54]] }],
+  box: { t: 'Fome, sede e cabeças raspadas?', p: 'Muitos livros contam que faltou água e comida, e que os piolhos obrigaram as mulheres da corte a raspar a cabeça. Os diários ingleses dizem outra coisa sobre a água e a comida: não faltaram. Mas eles falam pouco de como se vivia dentro dos navios portugueses, lotados. Os piolhos são bem possíveis. As cabeças raspadas ficam na conta do “dizem que”.' },
+  img: [{ f: 'img/corte/gianni.jpg', fr: 'doc', tl: 'A frota no Tejo', c: 'Os navios esperam atrás da família real, em desenho feito cerca de 25 anos depois da partida.', a: 'Giuseppe Gianni, entre 1830 e 1840 · domínio público, via Wikimedia Commons' }],
+  beats: [
+   { t: 'Fora do rio, a esquadra inglesa estava pronta para o combate, com os canhões armados. Eram aliados ou inimigos? Os navios trocaram saudações e tiros de salva. Só o Príncipe Real não atirou, para não assustar a rainha.', at: [-9.3, 38.65], s: 'l', img: { i: 0, s: 'r' } },
+   { t: 'Uma tempestade empurrou todos para o noroeste, na direção errada. Dias depois, perto da ilha da Madeira, numa noite de chuva e pouca visão, o navio de Dom João seguiu viagem sem avisar. De manhã, os outros não o viam mais.', at: [-16.92, 32.65], s: 'r', img: { off: 1 } },
+   { np: 1, t: 'A frota estava partida em duas. Um grupo parou em Cabo Verde para pegar água. O príncipe passou direto, rumo ao Brasil.', cam: [-24, 14, 3.4], at: [-23.5, 14.93], s: 'l' },
+   { t: 'Na noite de 2 de janeiro, um navio do grupo de Dom João acendeu uma luz azul no alto do mastro. No outro grupo, alguém anotou no diário: luz azul no horizonte. Eles estavam perto, no meio do oceano, e não se reconheceram.', cam: [-26, 0, 3], at: [-22.9, 3.4], s: 'l' },
+   { t: 'Se tivessem se juntado, talvez fossem todos direto ao Rio. Mas o vento sumiu perto do equador, e o navio de Carlota era lento. Depois de sete semanas no mar, Dom João mudou de plano: iriam para Salvador.', cam: [-32, -8, 4], at: [-38.5, -12.97], s: 'b' },
+   { box: 1, at: [-38.5, -12.97], s: 'b' }
+  ] },
+ { tt: 1808, y: 'jan.–fev. 1808', t: 'A porta que não fechou mais',
+  cam: [-38.52, -12.93, 150],
+  marks: [{ p: [-38.51, -12.97], n: 'Salvador', k: 'star', at: 'l', b: 0 }, { p: [-.12, 51.5], n: 'Londres', k: 'city', at: 'r', b: 2 }, { p: [-9.14, 38.72], n: 'Lisboa', k: 'city', at: 'r', b: 1 }],
+  lines: [{ k: 's', n: 'Antes: só Lisboa', at: .72, b: 1, out: 3, p: [[-38.3, -13], [-31, 0], [-25, 18], [-15, 33], [-9.5, 38.6]] }, { k: 'o', v: 'nau', n: 'Agora: navios ingleses', at: .4, b: 2, out: 3, p: [[-2, 50.2], [-7, 48.5], [-19, 36], [-30, 18], [-34.5, 0], [-34, -8], [-38.2, -13.1]] }],
+  img: [{ f: 'img/corte/boney.jpg', fr: 'doc', tl: 'Napoleão furioso', c: 'Caricatura inglesa de 1º de janeiro de 1808. Napoleão agarra um auxiliar e reclama que ele não se apressou, enquanto a frota escapa ao fundo.', a: 'Isaac Cruikshank, 1808 · Bibliotecas Bodleian, Oxford · domínio público, via Wikimedia Commons' }],
+  beats: [
+   { t: 'Em 22 de janeiro de 1808, a cidade de Salvador viu entrar na baía o que nenhuma cidade da América tinha visto: um navio com uma rainha e um príncipe europeus a bordo.', at: [-38.51, -12.97], s: 'b' },
+   { t: 'Seis dias depois, Dom João assinou uma ordem curta. Por quase três séculos, com poucas exceções, o Brasil só podia comerciar com Portugal. Agora, os portos se abriam às “nações amigas”. Não havia muita escolha: Lisboa estava com os franceses, e o açúcar e o algodão não tinham para onde ir.', cam: [-24, 9, 1.75], at: [-38.51, -12.97], s: 'l' },
+   { np: 1, t: 'Na prática, a nação amiga era a Inglaterra. Em 1810, um tratado deu aos ingleses um imposto menor até que o dos próprios portugueses. Os navios chegaram cheios de tecidos, louças e ferramentas.', cam: [-22, 13, 1.65], at: [-.12, 51.5], s: 'l', img: { i: 0, s: 'r' } },
+   { t: 'Em Salvador, o governador punia com 150 chicotadas o escravizado que andasse à noite sem licença. Quando o príncipe chegou, os escravizados mandaram dizer ao governador, em versos: “Dono da terra chegou, cento e cinquenta acabou”. Quem conta é um viajante inglês. O historiador João José Reis não achou prova de que o castigo tenha mesmo acabado.', cam: [-38.52, -12.93, 150], at: [-38.51, -12.97], s: 'b', img: { off: 1 } }
+  ] },
+ { tt: 1808, y: 'mar. 1808', t: 'Ponha-se na rua',
+  cam: [-43.16, -22.9, 420],
+  q: { t: 'Não houve habitante da cidade do Rio de Janeiro que dormisse tranquilo na sua casa própria, e que acordasse com a certeza de anoitecer debaixo do mesmo teto.', a: 'O escritor Joaquim Manuel de Macedo, em 1878' },
+  marks: [{ p: [-43.175, -22.903], n: 'Rio de Janeiro', k: 'star', at: 'l', b: 0 }, { p: [-43.224, -22.906], n: 'São Cristóvão', k: 'town', at: 'b', b: 4 }],
+  lines: [{ k: 's', v: 'nau', n: 'A chegada', at: .35, b: 0, p: [[-43.12, -23.03], [-43.14, -22.96], [-43.15, -22.92], [-43.168, -22.903]] }],
+  img: [{ f: 'img/corte/paco.jpg', fr: 'doc', tl: 'O largo do Paço', c: 'A casa do vice-rei virou palácio, à esquerda. Ao fundo, o convento de onde saíram os frades. Vista de cerca de 1818. Hoje é a Praça XV.', a: 'Franz Josef Frühbeck, c. 1818 · domínio público, via Wikimedia Commons' }, { f: 'img/corte/beija.jpg', fr: 'doc', tl: 'O beija-mão', c: 'Súditos fazem fila para beijar a mão de Dom João, em desenho publicado em Londres em 1826.', a: 'A. P. D. G., 1826 · Biblioteca Nacional · domínio público, via Wikimedia Commons' }],
+  beats: [
+   { t: 'Um barco rápido tinha avisado em janeiro: a corte vem aí. O [[vice-rei|quem governava o Brasil em nome do rei]] teve menos de dois meses para arrumar a cidade. Tirou os frades do convento e os presos da cadeia, e ligou os prédios com passarelas. Em 8 de março de 1808, a família real desembarcou no Rio, em festa.', at: [-43.175, -22.903], s: 't', img: { i: 0, s: 'r' } },
+   { t: 'A cidade tinha uns 60 mil moradores. Onde pôr milhares de nobres e funcionários? Valia uma lei antiga: o nobre escolhia uma casa, e o dono tinha de sair. Na porta, escreviam P.R., de Príncipe Regente. O povo leu de outro jeito: Ponha-se na Rua.', at: [-43.175, -22.903], s: 't', img: { off: 1 } },
+   { q: 1, at: [-43.175, -22.903], s: 't' },
+   { np: 1, t: 'Houve quem desse um jeito. Dona Isabel Maria, de família grande, já tinha cedido duas casas. Quando aumentou a terceira, caprichou por dentro e deixou a frente sem reboco e sem vidros, para nenhum fidalgo querer. A lei durou dez anos.', at: [-43.175, -22.903], s: 't' },
+   { t: 'Dom João também mudou de casa. Um rico negociante, que lucrava com o tráfico de africanos, deu a ele a melhor chácara dos arredores, em São Cristóvão. Era o palácio que virou o Museu Nacional. No beija-mão, os súditos faziam fila para beijar a mão do príncipe e pedir um favor.', at: [-43.224, -22.906], s: 't', img: { i: 1, s: 'r' } }
+  ] },
+ { tt: [1808, 1814], y: '1808–1814', t: 'Uma capital, e quem a carregou',
+  cam: [-43.16, -22.9, 420],
+  marks: [{ p: [-43.175, -22.903], n: 'Rio de Janeiro', k: 'star', at: 'r', b: 0 }, { p: [-43.187, -22.896], n: 'Valongo', k: 'town', at: 'l', b: 2 }, { p: [-43.224, -22.967], n: 'Jardim Botânico', k: 'town', at: 'l', b: 0, out: 1 }],
+  lines: [{ k: 'm', v: 'nau', n: 'Os livros, 1810 e 1811', at: .55, b: 1, out: 2, p: [[-9.3, 38.6], [-17, 30], [-26, 10], [-33, -6], [-38.5, -19], [-43.1, -23]] }, { k: 'r', n: 'Mais de 20 mil pessoas por ano', at: .5, b: 2, out: 3, p: [[13.2, -8.8], [0, -13], [-20, -20], [-38, -23.6], [-43, -23]] }],
+  cnt: [{ n: 'Moradores do Rio (1799 e 1821)', max: 79321, v: [[0, 43376], [2, 79321]] }, { n: 'Escravizados entre eles (1821)', max: 79321, v: [[0, 0], [2, 36182]] }],
+  img: [{ f: 'img/corte/taunay.jpg', fr: 'quadro', tl: 'O passeio da corte', c: 'O cortejo real atravessa a ponte do Maracanã. No alto, à direita, o palácio de São Cristóvão.', a: 'Nicolas-Antoine Taunay, entre 1817 e 1820 · domínio público, via Wikimedia Commons' }, { f: 'img/corte/carroca.jpg', fr: 'doc', tl: 'O carro da alfândega', c: 'Homens negros puxam uma carroça da alfândega, onde entravam os produtos ingleses. Gravura dos anos 1830.', a: 'Frederico Guilherme Briggs, entre 1832 e 1836 · Biblioteca Nacional · domínio público, via Wikimedia Commons' }],
+  beats: [
+   { t: 'Um governo precisa de coisas que uma colônia não podia ter. Até ali, era proibido imprimir livros e jornais e fabricar quase todo tipo de tecido. Em poucos anos, o Rio ganhou imprensa, banco, escola de medicina, academia militar, teatro e um jardim botânico.', at: [-43.175, -22.903], s: 't', img: { i: 0, s: 'r' } },
+   { t: 'Até os livros esquecidos no cais vieram, em três viagens, entre 1810 e 1811. São a origem da Biblioteca Nacional. Mas imprimir continuou vigiado: só saía o que o governo deixasse.', cam: [-28, -2, 1.7], at: [-43.175, -22.903], s: 'l', img: { off: 1 } },
+   { np: 1, t: 'E quem construiu tudo isso, carregou a água e puxou as carroças? A capital cresceu importando gente à força. No tempo da corte, o porto do Rio recebeu, em média, mais de 20 mil africanos escravizados por ano. Em 1821, quase metade dos moradores da cidade era escravizada.', cam: [-18, -14, 2.6], at: [-43.175, -22.903], s: 'b', img: { i: 1, s: 'r' } },
+   { mw: 1, t: 'Em Portugal, o povo que ficou pagou a conta. Os franceses invadiram três vezes entre 1807 e 1811, e portugueses e ingleses os expulsaram. Entre mortos e fugidos, o país perdeu talvez um sexto da população.', cam: [-8, 39.6, 12], at: [-8.2, 39.6], s: 'r', mk: { p: [-9.05, 38.95], n: 'Linhas de defesa de Lisboa' }, img: { off: 1 } }
+  ] },
+ { tt: [1815, 1818], y: '1815–1818', t: 'O dia em que o Brasil virou reino',
+  cam: [-48, -10, 2.7],
+  hl: [{ id: 'BRA', k: 's' }],
+  cmp: [{ id: 'PRT', to: [-53, -11], n: 'Portugal', b: 1, out: 2 }],
+  marks: [{ p: [-43.17, -22.91], n: 'Rio de Janeiro', k: 'cap', at: 'b', b: 0 }, { p: [-34.88, -8.05], n: 'Recife', k: 'battle', at: 'r', b: 2 }],
+  lines: [{ k: 's', n: 'Impostos para a corte', at: .5, b: 2, p: [[-34.95, -8.2], [-36.2, -12.5], [-38.3, -18], [-40.6, -22.7], [-43, -23]] }],
+  img: [{ f: 'img/corte/bandeira.jpg', fr: 'doc', tl: 'A bandeira de 1817', c: 'Desenho da bandeira dos rebeldes, feito durante a revolução. Ela é, com poucas mudanças, a bandeira de Pernambuco de hoje.', a: 'Autor desconhecido, maio de 1817 · Biblioteca Nacional · domínio público, via Wikimedia Commons' }, { f: 'img/corte/aclama.jpg', fr: 'doc', tl: 'A aclamação de Dom João VI', c: 'O rei no trono, no Rio, em 6 de fevereiro de 1818.', a: 'Jean-Baptiste Debret, 1839 · Biblioteca Brasiliana Guita e José Mindlin · domínio público, via Wikimedia Commons' }],
+  beats: [
+   { t: 'Em 1815, Napoleão caiu de vez. O motivo da fuga tinha acabado, e era hora de voltar. Dom João não voltou. Em 16 de dezembro, ele fez outra coisa: elevou o Brasil a reino, no mesmo nível de Portugal.', at: [-43.17, -22.91], s: 'r' },
+   { t: 'O Brasil deixava de ser colônia, no papel. E, no mapa, era fácil ver qual dos dois pesava mais. Portugal cabe umas 90 vezes no Brasil de hoje.', at: [-53, -11], s: 'l' },
+   { np: 1, t: 'Mas nem todo o Brasil festejava. Pernambuco mandava dinheiro para pagar os luxos do Rio, com o preço do algodão em queda e uma seca nas costas. Em março de 1817, Recife expulsou o governador e proclamou uma [[república|governo sem rei]]. Ela durou pouco mais de dois meses.', at: [-34.88, -8.05], s: 't', img: { i: 0, s: 'l' } },
+   { t: 'A resposta foi dura, com líderes enforcados e fuzilados. Só depois, em fevereiro de 1818, Dom João foi aclamado rei numa grande festa no Rio. A mãe tinha morrido dois anos antes. Ele estava no auge. Do outro lado do mar, a paciência acabava.', at: [-43.17, -22.91], s: 'r', img: { i: 1, s: 'l' } }
+  ] },
+ { tt: [1820, 1821], y: '1820–abr. 1821', t: 'O rei que não queria voltar',
+  cam: [-26, 0, 1.6],
+  q: { t: 'Pedro, se o Brasil se separar, antes seja para ti, que me hás de respeitar, do que para algum desses aventureiros.', a: 'Dom João ao filho, dois dias antes de partir, segundo carta de Pedro ao pai, em junho de 1822' },
+  marks: [{ p: [-8.61, 41.15], n: 'Porto', k: 'star', at: 'r', b: 0 }, { p: [-9.14, 38.72], n: 'Lisboa', k: 'cap', at: 'r', b: 0 }, { p: [-43.17, -22.91], n: 'Rio de Janeiro', k: 'cap', at: 'l', b: 1 }],
+  lines: [{ k: 's', v: 'nau', n: 'A volta, 26 abr. a 3 jul. 1821', at: .5, b: 4, p: [[-43.1, -23], [-37, -21], [-31, -8], [-32, 8], [-35, 25], [-28, 36], [-15, 39], [-9.4, 38.65]] }],
+  cnt: [{ n: 'Anos no Brasil', max: 13, v: [[0, 12], [2, 13]] }],
+  img: [{ f: 'img/corte/partida.jpg', fr: 'doc', tl: 'A partida da rainha', c: 'Carlota Joaquina embarca no Rio, em abril de 1821. Ela reclamava do calor e dos mosquitos.', a: 'Jean-Baptiste Debret, 1839 · domínio público, via Wikimedia Commons' }, { f: 'img/corte/volta.jpg', fr: 'doc', tl: 'O desembarque em Lisboa', c: 'O rei chega em 4 de julho de 1821, recebido pelos deputados.', a: 'Gravura de Fontes, 1826 · domínio público, via Wikimedia Commons' }],
+  beats: [
+   { t: 'Para os portugueses, o mundo tinha virado do avesso. O rei morava na América, um general inglês mandava no exército, e os comerciantes tinham perdido a exclusividade do Brasil. Em 24 de agosto de 1820, a cidade do Porto se levantou.', cam: [-9, 40, 9], at: [-8.61, 41.15], s: 'l' },
+   { t: 'Os rebeldes queriam uma [[Constituição|a lei maior de um país, que limita o poder de quem governa]] e o rei de volta. Era a escolha de 1807 outra vez, ao contrário. Se ficasse, Dom João podia perder Portugal. Se fosse, podia perder o Brasil. Ele fez o de sempre: adiou.', cam: [-26, 0, 1.6], at: [-43.17, -22.91], s: 't' },
+   { np: 1, t: 'Em março de 1821, ele cedeu: voltaria, e o filho Pedro, de 22 anos, ficaria governando o Brasil. O Rio ferveu. Dias antes da partida, soldados dispersaram a tiros uma assembleia de eleitores na Praça do Comércio. Houve mortos, e até hoje se discute quantos.', cam: [-43.16, -22.9, 420], at: [-43.17, -22.91], s: 't', img: { i: 0, s: 'r' } },
+   { q: 1, at: [-43.17, -22.91], s: 't', img: { off: 1 } },
+   { t: 'Em 26 de abril, ele partiu com mais de 3 mil pessoas. Foi embora também o ouro guardado no Banco do Brasil, que acabaria fechando anos depois. O país herdava uma capital pronta e um cofre vazio.', cam: [-26, 0, 1.6], at: [-43.17, -22.91], s: 't', img: { i: 1, s: 'l' } }
+  ] },
+ { kind: 'epi', y: '1822 e depois', t: 'O que um navio pode levar',
+  cam: [-26, 0, 1.6],
+  hl: [{ id: 'BRA', k: 's', b: 1 }],
+  marks: [{ p: [-9.14, 38.72], n: 'Lisboa', k: 'cap', at: 'r', b: 0 }, { p: [-43.17, -22.91], n: 'Rio de Janeiro', k: 'cap', at: 'b', b: 0 }, { p: [-46.61, -23.59], n: 'Ipiranga', k: 'star', at: 'l', b: 1, out: 3 }],
+  lines: [{ k: 'r', n: 'A ordem: voltar a obedecer', at: .5, b: 0, out: 1, p: [[-9.5, 38.5], [-18, 28], [-26, 8], [-34, -9], [-43, -22.8]] }],
+  img: [{ f: 'img/corte/joao2.jpg', fr: 'doc', tl: 'Dom João VI', c: 'O rei em gravura do século XIX. Ele morreu em Lisboa em 1826.', a: 'Paul Tassaert, século XIX · domínio público, via Wikimedia Commons' }],
+  beats: [
+   { t: 'Em Lisboa, os deputados quiseram pôr o relógio para trás. Mandaram desmontar os órgãos do governo no Rio e chamaram Pedro de volta. Mas o Brasil já tinha tribunais, ministérios, jornais e gente acostumada a decidir ali mesmo.', at: [-43.17, -22.91], s: 'r' },
+   { np: 1, t: 'Em 9 de janeiro de 1822, Pedro avisou que ficava. Em 7 de setembro, perto de São Paulo, na margem do Ipiranga, rompeu com Portugal. O menino de nove anos do cais de Belém virou o primeiro imperador do Brasil. A guerra para expulsar as tropas portuguesas ainda durou até 1823.', cam: [-45, -20, 7], at: [-46.61, -23.59], s: 't' },
+   { ask: 1 },
+   { np: 1, t: 'Dom João fugiu para salvar a coroa. Só que uma corte não viaja sozinha: ela leva o governo. Para governar do Rio, abriu os portos, criou o banco, a imprensa e os tribunais, e fez da colônia um reino. Depois disso, não dava para mandar o Brasil voltar a ser colônia.', cam: [-26, 0, 1.6], at: [-43.17, -22.91], s: 'r', img: { i: 0, s: 'l' } },
+   { t: 'A fuga também ajuda a explicar outra coisa. As colônias espanholas, com o rei preso por Napoleão, viraram vários países. O Brasil ficou inteiro, com um imperador da mesma família. Quanto pesou a corte nisso, os historiadores ainda discutem.', cam: [-60, -14, 2.3], at: [-52, -11], s: 'r', img: { off: 1 } },
+   { t: 'O que não mudou foi a vida de quem carregava as pedras. O novo país nasceu com a escravidão intacta, e ela durou mais 66 anos.', at: [-43.17, -22.91], s: 'r' }
+  ],
+  quiz: [
+   { q: 'Por que Portugal não conseguiu ficar neutro entre Napoleão e os ingleses?', o: ['Porque Dom João era parente de Napoleão', 'Porque obedecer a um lado significava ser atacado pelo outro', 'Porque o Brasil já era independente'], a: 1, e: 'Por terra, o perigo era o exército francês. No mar, era a marinha inglesa, que podia tomar o Brasil. Dom João enrolou os dois até não dar mais.' },
+   { q: 'Por que os portos do Brasil foram abertos poucos dias depois da chegada?', o: ['Porque Lisboa estava ocupada, e os ingleses, que protegeram a fuga, queriam comerciar', 'Porque a população de Salvador fez uma revolta', 'Porque Napoleão exigiu num tratado'], a: 0, e: 'Sem Lisboa, a produção do Brasil não tinha para onde ir. E a proteção inglesa, combinada em Londres em 1807, tinha um preço.' },
+   { q: 'O que tornou tão difícil fazer o Brasil voltar a ser colônia em 1821?', o: ['O ouro que o rei deixou no Banco do Brasil', 'O exército francês, que apoiava Pedro', 'Treze anos com governo, comércio e tribunais próprios'], a: 2, e: 'A corte tinha montado no Rio tudo o que um país precisa para se governar. Quem vivia disso não quis devolver. O cofre do banco, aliás, ficou vazio.' }
+  ] }
+ ]
 }
 ];
 
@@ -7988,6 +8155,7 @@ window.STORIES_SOON = [
 /* Contos ligados: no fim de cada conto, "Continue por aqui" sugere outros, com o motivo da ligação.
    Cada motivo é um fato curto e verdadeiro que liga as duas histórias. Ids que não existem são ignorados. */
 window.STORY_LINKS = {
+ corte: [['napoleao', 'O que aconteceu com o homem de quem Dom João fugiu.'], ['inconfidencia', 'Vinte anos antes, a rainha Maria I mandou punir quem queria separar Minas.'], ['trafico', 'O Valongo e o comércio de gente que cresceu com a corte.']],
  tambora: [['pompeia', 'Outro vulcão, outra noite e uma cidade guardada pela cinza.'], ['colera', 'A doença que saiu de Bengala em 1817 chega a Londres.'], ['chernobyl', 'Outra nuvem invisível que atravessou fronteiras.']],
  acre: [['mamore', 'A ferrovia que o Brasil prometeu à Bolívia neste tratado.'], ['borracha', 'Quarenta anos depois, outra leva de nordestinos sobe para os seringais.'], ['tordesilhas', 'A primeira linha reta que tentou dividir a América do Sul.']],
  trafico: [['haiti', 'O país onde Baquaqua se refugiou, fundado por escravizados que venceram.'], ['africa', 'Depois do tráfico, a Europa repartiu a própria África.'], ['paraguai', 'Quinze anos depois, muitos escravizados foram mandados a essa guerra.']],
@@ -8043,4 +8211,4 @@ window.STORY_LINKS = {
 };
 
 // miniaturas (gerado por build/miniaturas.py)
-window.THUMBS = {"f": "img/capas/miniaturas.jpg", "c": 8, "r": 7, "i": ["img/capas/acre-p.jpg", "img/capas/africa-p.jpg", "img/capas/alexandre-p.jpg", "img/capas/alexandria-p.jpg", "img/capas/anibal-p.jpg", "img/capas/artico-p.jpg", "img/capas/babilonia-p.jpg", "img/capas/bandeirantes-p.jpg", "img/capas/borracha-p.jpg", "img/capas/br364-p.jpg", "img/capas/brasilia-p.jpg", "img/capas/cantino-p.jpg", "img/capas/canudos-p.jpg", "img/capas/chernobyl-p.jpg", "img/capas/colera-p.jpg", "img/capas/constantinopla-p.jpg", "img/capas/coreias-p.jpg", "img/capas/cuba-p.jpg", "img/capas/diad-p.jpg", "img/capas/estado-p.jpg", "img/capas/farroupilha-p.jpg", "img/capas/forte-p.jpg", "img/capas/gilgamesh-p.jpg", "img/capas/haiti-p.jpg", "img/capas/inconfidencia-p.jpg", "img/capas/india-p.jpg", "img/capas/israel-p.jpg", "img/capas/lua-p.jpg", "img/capas/magalhaes-p.jpg", "img/capas/mamore-p.jpg", "img/capas/marsul-p.jpg", "img/capas/marvermelho-p.jpg", "img/capas/mongois-p.jpg", "img/capas/muro-p.jpg", "img/capas/napoleao-p.jpg", "img/capas/ormuz-p.jpg", "img/capas/paraguai-p.jpg", "img/capas/peste-p.jpg", "img/capas/piramides-p.jpg", "img/capas/pompeia-p.jpg", "img/capas/revfrancesa-p.jpg", "img/capas/rondon-p.jpg", "img/capas/seda-p.jpg", "img/capas/shackleton-p.jpg", "img/capas/taiwan-p.jpg", "img/capas/tambora-p.jpg", "img/capas/tenochtitlan-p.jpg", "img/capas/titanic-p.jpg", "img/capas/trafico-p.jpg", "img/capas/ucrania-p.jpg", "img/capas/vikings-p.jpg", "img/capas/ww1-p.jpg"]};
+window.THUMBS = {"f": "img/capas/miniaturas.jpg", "c": 8, "r": 7, "i": ["img/capas/acre-p.jpg", "img/capas/africa-p.jpg", "img/capas/alexandre-p.jpg", "img/capas/alexandria-p.jpg", "img/capas/anibal-p.jpg", "img/capas/artico-p.jpg", "img/capas/babilonia-p.jpg", "img/capas/bandeirantes-p.jpg", "img/capas/borracha-p.jpg", "img/capas/br364-p.jpg", "img/capas/brasilia-p.jpg", "img/capas/cantino-p.jpg", "img/capas/canudos-p.jpg", "img/capas/chernobyl-p.jpg", "img/capas/colera-p.jpg", "img/capas/constantinopla-p.jpg", "img/capas/coreias-p.jpg", "img/capas/corte-p.jpg", "img/capas/cuba-p.jpg", "img/capas/diad-p.jpg", "img/capas/estado-p.jpg", "img/capas/farroupilha-p.jpg", "img/capas/forte-p.jpg", "img/capas/gilgamesh-p.jpg", "img/capas/haiti-p.jpg", "img/capas/inconfidencia-p.jpg", "img/capas/india-p.jpg", "img/capas/israel-p.jpg", "img/capas/lua-p.jpg", "img/capas/magalhaes-p.jpg", "img/capas/mamore-p.jpg", "img/capas/marsul-p.jpg", "img/capas/marvermelho-p.jpg", "img/capas/mongois-p.jpg", "img/capas/muro-p.jpg", "img/capas/napoleao-p.jpg", "img/capas/ormuz-p.jpg", "img/capas/paraguai-p.jpg", "img/capas/peste-p.jpg", "img/capas/piramides-p.jpg", "img/capas/pompeia-p.jpg", "img/capas/revfrancesa-p.jpg", "img/capas/rondon-p.jpg", "img/capas/seda-p.jpg", "img/capas/shackleton-p.jpg", "img/capas/taiwan-p.jpg", "img/capas/tambora-p.jpg", "img/capas/tenochtitlan-p.jpg", "img/capas/titanic-p.jpg", "img/capas/trafico-p.jpg", "img/capas/ucrania-p.jpg", "img/capas/vikings-p.jpg", "img/capas/ww1-p.jpg"]};
