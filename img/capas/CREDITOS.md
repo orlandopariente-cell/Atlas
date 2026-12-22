@@ -60,3 +60,4 @@ Recortes feitos com `build/capas.py` a partir de imagens do Wikimedia Commons.
 | Stalingrado: o cerco dentro do cerco | Fonte “Roda de crianças” na praça da estação, 23 de agosto de 1942 | Emmanuil Evzerikhin | Domínio público |
 | Hiroshima: a cidade guardada para a bomba | O prédio da cúpula na beira do rio, outubro de 1952 | Ray Olson, State Library of New South Wales | Domínio público |
 | Polinésia: achar uma ilha no meio do nada | A canoa Hōkūleʻa em Honolulu, 2009 | HongKongHuey | CC BY 2.0 |
+| Mansa Musa: o rei do ouro no mapa | O rei do Mali no Atlas Catalão, c. 1375 | Atribuído a Cresques Abraham | Domínio público |

@@ -8629,6 +8629,162 @@ window.STORIES = [
    { q: 'Por que a viagem de 1976 foi importante para a história?', o: ['Porque achou uma ilha desconhecida', 'Porque provou que os polinésios vieram da América', 'Porque mostrou que era possível cruzar o oceano de propósito, sem instrumentos'], a: 2, e: 'Muitos estudiosos diziam que as ilhas tinham sido achadas por acaso. A canoa mostrou que dava para planejar a viagem.' }
   ] }
  ]
+},
+{
+ id: 'musa', cover: 'img/capas/musa.jpg', thumb: 'img/capas/musa-p.jpg', group: 'Impérios, guerras e revoluções', y0: 1324,
+ som: ['misterio', 'antigo', 'viagem', 'mar', 'viagem', 'oriente', 'oriente', 'triste', 'antigo', 'misterio', 'viagem', 'epico'],
+ title: 'Mansa Musa: o rei do ouro no mapa', period: '1312–2025', place: 'No Mali e no Cairo',
+ lead: 'Em 1324, o rei do Mali atravessou o Saara com toneladas de ouro. No Cairo, deu tanto ouro de presente que o preço caiu. Cinquenta anos depois, ele apareceu num mapa feito na Europa, por gente que nunca o tinha visto.',
+ ask: 'Como um rei da África foi parar, com uma bola de ouro na mão, no mapa mais famoso da Europa medieval?',
+ legend: { s: 'Império do Mali e a viagem do rei', r: 'Europa', o: 'Ouro e sal' },
+ sources: 'Al-Umari, geógrafo que ouviu testemunhas no Cairo cerca de doze anos depois, e Ibn Battuta, que esteve no Mali em 1352 e 1353 (trad. Levtzion e Hopkins, _Corpus of Early Arabic Sources for West African History_, 1981; trad. Gibb, 1929); Hadrien Collet, _Échos d\'Arabie_, History in Africa (2019), sobre a peregrinação; Michael Gomez, _African Dominion_ (2018); Warren Schultz (2006), sobre o preço do ouro no Cairo; Block Museum, _Caravans of Gold, Fragments in Time_ (2019); British Library, sobre os reis africanos nos mapas; Atlas Catalão, Biblioteca Nacional da França, Ms. Espagnol 30; René Caillié, _Travels through Central Africa to Timbuctoo_ (1830); Unesco e Associated Press (2025), sobre os manuscritos. O traçado das caravanas e os limites do império são aproximados, e os números da viagem variam muito de um cronista para outro.',
+ steps: [
+ { kind: 'intro', y: 'c. 1375', t: 'O rei no canto do mapa',
+  cam: [-1, 26, 3],
+  marks: [{ p: [2.65, 39.57], n: 'Palma, em Maiorca', k: 'star', at: 't', b: 0 }, { p: [-3.01, 16.77], n: 'Timbuktu', k: 'star', at: 'r', b: 1 }],
+  img: [{ f: 'img/musa/folha.jpg', fr: 'mapa', tl: 'O atlas', c: 'Uma das seis folhas do Atlas Catalão. A Europa fica em cima. Embaixo, à direita, está o rei.', a: 'Atribuído a Cresques Abraham, c. 1375 · Biblioteca Nacional da França · domínio público, via Wikimedia Commons' }, { f: 'img/musa/atlas.jpg', fr: 'mapa', tl: 'O rei', c: 'O rei tem coroa, cetro e uma bola de ouro. Em volta, com letras vermelhas, estão cidades de verdade: Tagaza, Tenbuch (Timbuktu) e a “cidade de Melly”.', a: 'Atribuído a Cresques Abraham, c. 1375 · Biblioteca Nacional da França · domínio público, via Wikimedia Commons' }],
+  beats: [
+   { t: 'Por volta de 1375, em Maiorca, uma ilha perto da Espanha, um cartógrafo judeu pinta o mundo em seis folhas de [[pergaminho|pele de animal preparada para receber tinta]]. Seu nome é Cresques Abraham.', at: [2.65, 39.57], s: 'l', img: { i: 0, s: 'r' } },
+   { t: 'Embaixo do deserto do Saara, ele desenha um rei negro, de coroa, com uma bola de ouro na mão. Ao lado, escreve que é o senhor mais rico e mais nobre de toda essa região.', at: [-3.01, 16.77], s: 'l', img: { i: 1, s: 'r' } },
+   { np: 1, t: 'O rei existiu. Chamava-se Musa e governava o Mali, um império da África. Tinha morrido havia uns 40 anos. O cartógrafo nunca o viu.', at: [-3.01, 16.77], s: 'l', img: { off: 1 } },
+   { ask: 1 }
+  ] },
+ { tt: 1300, y: 'Séculos XIII e XIV', t: 'O império que ficava no meio',
+  cam: [-9, 19.5, 3.5],
+  hh: [{ n: 'Mali', y: 1300, k: 's', lab: 'Império do Mali', at: [-9, 14.2], b: 0 }],
+  marks: [{ p: [-8.38, 11.38], n: 'Niani', k: 'town', at: 'r', b: 1 }, { p: [-11.5, 13], n: 'Bambuk', k: 'city', at: 'l', b: 2 }, { p: [-9.6, 11.7], n: 'Buré', k: 'city', at: 'l', b: 2 }, { p: [-4.28, 31.28], n: 'Sijilmasa', k: 'town', at: 'l', b: 2 }],
+  lines: [{ k: 'o', n: 'Ouro', at: .5, b: 2, p: [[-10, 13], [-8.6, 18], [-6.8, 25], [-4.8, 30.6]] }, { k: 'o', n: 'Sal', at: .5, b: 2, p: [[-3.4, 30.6], [-3.2, 24], [-4, 18], [-6.6, 12.6]] }],
+  beats: [
+   { t: 'Mali era o nome de um império fundado no século XIII por Sundiata Keita. O rei tinha o título de [[mansa|“rei” ou “conquistador” na língua dos mandingas, o povo que fundou o império]].', at: [-17, 15], s: 'l' },
+   { t: 'Suas terras iam do Atlântico até o meio do rio Níger. A capital mudou de lugar ao longo do tempo, e os historiadores ainda discutem onde ficava. Niani é uma das possibilidades.', at: [-17, 14], s: 'l' },
+   { t: 'Ao sul havia ouro, em lugares como Bambuk e Buré. Ao norte, no deserto, havia sal. Faltava ouro aos povos do norte, e faltava sal aos do sul. O Mali ficava no meio e cobrava imposto de quem passava.', at: [-6, 24], s: 'l' },
+   { np: 1, t: 'Era um negócio enorme. Calcula-se que da África Ocidental saía perto da metade do ouro que circulava na Europa, no norte da África e na Ásia. O Mali tinha mais ou menos o tamanho do Pará.', at: [-17, 15], s: 'l' }
+  ], cmp: [{ id: 'PA', to: [9, 13], n: 'Pará (para comparar)', b: 3 }] },
+ { tt: 1352, y: '1352', t: 'A vila feita de sal',
+  cam: [-5, 18.8, 4.7],
+  marks: [{ p: [-4.28, 31.28], n: 'Sijilmasa', k: 'town', at: 'r', b: 0 }, { p: [-5, 23.6], n: 'Taghaza', k: 'star', at: 'r', b: 0 }, { p: [-7.03, 17.3], n: 'Walata', k: 'town', at: 'l', b: 2 }, { p: [-8.38, 11.38], n: 'Capital do Mali', k: 'town', at: 'r', b: 3 }],
+  lines: [{ k: 'o', n: '25 dias', at: .5, b: 0, p: [[-4.28, 30.8], [-4.4, 27], [-4.9, 24.2]] }, { k: 'o', n: 'Dez noites quase sem água', at: .45, b: 2, p: [[-5.2, 23], [-6.2, 20], [-6.9, 17.8]] }, { k: 'o', n: '', b: 3, p: [[-7.1, 16.8], [-7.8, 14], [-8.3, 11.9]] }],
+  cnt: [{ n: 'Uma carga de sal, em moedas de ouro', max: 40, v: [[0, 0], [2, 10], [3, 30]], u: '', b: 2 }],
+  img: [{ f: 'img/musa/sal.jpg', fr: 'foto', tl: 'Placas de sal', c: 'Placas de sal do Saara no porto de Mopti, no Mali. Hoje elas vêm de Taoudenni, a mina que substituiu Taghaza.', a: 'Taguelmoust, 2005 · CC BY-SA 3.0, via Wikimedia Commons' }],
+  beats: [
+   { t: 'Em 1352, o viajante marroquino Ibn Battuta cruzou o Saara com uma caravana. Depois de 25 dias, chegou a Taghaza. Ali não havia árvores, só areia. As casas e a mesquita eram feitas de blocos de sal, com telhado de couro de camelo.', at: [-5, 23.6], s: 'l', img: { i: 0, s: 'r' } },
+   { t: 'Só moravam ali pessoas escravizadas, que cavavam o sal. Comiam o que as caravanas traziam: tâmaras, carne de camelo e milheto, um cereal. A água era salobra, e havia moscas por toda parte.', at: [-5, 23.6], s: 'l' },
+   { t: 'Cada camelo levava duas placas. Em Walata, do outro lado do deserto, a carga valia de oito a dez [[mitcais|o mitcal era um peso de ouro, de uns 4 gramas, e também a moeda com esse peso]].', at: [-7.03, 17.3], s: 'r', img: { off: 1 } },
+   { np: 1, t: 'Na capital do Mali, valia de vinte a trinta, às vezes quarenta. Eram mais de 100 gramas de ouro por sal. Os moradores o cortavam em pedaços e o usavam como dinheiro.', at: [-8.38, 11.38], s: 'l' }
+  ] },
+ { tt: 1312, y: 'c. 1312', t: 'O rei que foi embora pelo mar',
+  cam: [-24, 10, 3.6],
+  marks: [{ p: [-8.38, 11.38], n: 'Mali', k: 'star', at: 'b', b: 0 }, { p: [-16.6, 13.5], n: 'Costa do Atlântico', k: 'town', at: 't', b: 0 }],
+  lines: [{ k: 's', v: 'canoa', n: '200 barcos', at: .5, b: 1, p: [[-17.4, 14], [-24, 16.5], [-32, 17]] }, { k: 's', v: 'canoa', n: '2 mil barcos', at: .5, b: 2, p: [[-17.4, 12.8], [-26, 11], [-38, 9]] }],
+  zones: [{ k: 'o', c: [-34, 16.5], r: 2.6, n: 'Um rio dentro do mar', lab: [-34, 21], b: 1 }],
+  beats: [
+   { t: 'Como Musa virou rei? Ele mesmo contou, no Cairo, a um governador que ficou seu amigo. O rei antes dele não acreditava que o oceano fosse impossível de atravessar.', at: [-16.6, 13.5], s: 'l' },
+   { t: 'Esse rei mandou 200 barcos cheios de homens, com ouro, água e comida para anos. Só um voltou. O capitão disse que os outros tinham sumido numa correnteza, um rio no meio do mar.', at: [-24, 16.5], s: 'b' },
+   { t: 'O rei não se convenceu. Preparou 2 mil barcos, deixou Musa no lugar dele e partiu. “Foi a última vez que o vimos”, contou Musa.', at: [-26, 11], s: 'b' },
+   { np: 1, t: 'É verdade? Ninguém sabe. A história só aparece nesse relato, e não há prova de que um barco do Mali tenha chegado à América. Alguns historiadores desconfiam que Musa contou uma versão bonita de uma disputa pelo trono.', at: [-8.38, 11.38], s: 'l' }
+  ] },
+ { tt: 1324, y: '1324', t: 'Uma cidade em marcha',
+  cam: [12, 20, 2.9],
+  marks: [{ p: [-8.38, 11.38], n: 'Mali', k: 'star', at: 'b', b: 0 }, { p: [-7.03, 17.3], n: 'Walata', k: 'town', at: 'l', b: 1 }, { p: [-5, 23.6], n: 'Taghaza', k: 'town', at: 'l', b: 1 }, { p: [-0.3, 27.9], n: 'Oásis de Tuat', k: 'town', at: 'l', b: 1 }, { p: [31.24, 30.05], n: 'Cairo', k: 'star', at: 't', b: 1 }, { p: [39.83, 21.42], n: 'Meca', k: 'star', at: 'r', b: 0 }],
+  lines: [{ k: 's', v: 'tropa', n: 'Mais de 4 mil quilômetros', at: .68, b: 1, p: [[-8.3, 11.9], [-7.1, 17], [-5.1, 23.3], [-0.5, 27.6], [9.5, 29.6], [20, 29.3], [30.4, 29.9]] }],
+  img: [{ f: 'img/musa/caravana.jpg', fr: 'foto', tl: 'Seis séculos depois', c: 'Uma caravana de sal chega a Timbuktu, no começo do século XX.', a: 'Edmond Fortier, início do século XX · domínio público, via Wikimedia Commons' }],
+  beats: [
+   { t: 'Musa era muçulmano. Todo muçulmano que tenha saúde e recursos deve ir uma vez na vida a [[Meca|cidade sagrada do islã, na Arábia, onde nasceu o profeta Maomé]]. Em 1324, já com uns doze anos de reinado, ele deixou o filho no governo e partiu.', at: [39.83, 21.42], s: 'l', img: { i: 0, s: 'r' } },
+   { t: 'O caminho passava por Walata, pelo sal de Taghaza e pelos oásis de Tuat. Dali, a caravana seguiu para o leste até o Egito. Foram meses de deserto.', at: [-0.3, 27.9], s: 't', img: { off: 1 } },
+   { np: 1, t: 'Quanta gente ia? Os cronistas falam de 8 mil a 60 mil pessoas. Um relato cita 12 mil escravizados. O ouro, em pó e em barras, teria passado de 10 toneladas. São números de quem ouviu contar, e ninguém pode conferir.', at: [10, 29.6], s: 't' },
+   { mw: 1, t: 'Em janeiro desse mesmo ano, morreu em Veneza o mercador Marco Polo. O livro dele sobre a Ásia e a fama de Musa iriam se encontrar, meio século depois, no mesmo atlas.', cam: [12.3, 42, 6], at: [12.34, 45.44], s: 'r', mk: { p: [12.34, 45.44], n: 'Veneza' } }
+  ] },
+ { tt: 1324, y: 'Julho de 1324', t: 'Diante do sultão',
+  cam: [31.3, 27.5, 9],
+  hl: [{ id: 'EGY', k: 'o' }],
+  marks: [{ p: [31.13, 29.98], n: 'Pirâmides de Gizé', k: 'town', at: 'l', b: 0 }, { p: [31.26, 30.05], n: 'Cairo', k: 'star', at: 'r', b: 0 }],
+  img: [{ f: 'img/musa/cairo.jpg', fr: 'foto', tl: 'A casa do sultão', c: 'A mesquita do sultão al-Nasir Muhammad, na Cidadela, a fortaleza do Cairo. Foi feita em 1318 e refeita em 1335.', a: 'Mariam Mohamed Kamal, 2014 · CC BY-SA 3.0, via Wikimedia Commons' }],
+  dec: { b: 3, t: 'Beijar o chão diante do sultão?', quem: 'Mansa Musa, no Cairo, em julho de 1324',
+   c: 'Você é o rei de um dos maiores impérios da África. O sultão do Egito quer recebê-lo, mas a regra da corte é igual para todos: quem entra beija o chão diante dele. Se você beijar, parece súdito dele, na frente dos seus homens. Se recusar, ofende o dono das terras por onde passa o caminho de Meca.',
+   o: [{ t: 'Beijar o chão e seguir viagem', r: 'Resolveria o problema na hora. Mas um rei que se curva a outro parece menor que ele, e a notícia chegaria ao Mali.' },
+    { t: 'Recusar e ir embora', r: 'Ele já tinha tentado fugir do encontro, dizendo que só tinha vindo para a peregrinação. Mas dependia do Egito para chegar a Meca e voltar.' },
+    { t: 'Curvar-se, mas dizer que é só para Deus', r: 'O corpo cumpre a regra e as palavras a mudam. O sultão pode aceitar sem perder a pose, e o rei também.' }],
+   a: 2, w: 'Alguém da comitiva cochichou algo a Musa. Ele disse que se curvava a Deus, que o tinha criado, e se abaixou. Ninguém ficou por baixo.', f: 'Al-Umari, que ouviu a história do funcionário que levou Musa ao sultão' },
+  beats: [
+   { t: 'Em julho, a caravana acampou três dias perto das pirâmides, que já tinham mais de 3.800 anos. Depois cruzou o rio Nilo e entrou no Cairo, uma das maiores cidades do mundo.', at: [31.2, 30.02], s: 'l' },
+   { t: 'Quem mandava ali era o sultão al-Nasir Muhammad, senhor do Egito, da Síria e das cidades sagradas da Arábia. Musa mandou ouro de presente, mas não queria ir ao palácio.', at: [31.26, 30.05], s: 'l', img: { i: 0, s: 'r' } },
+   { t: '“Vim para a peregrinação e nada mais”, dizia. O funcionário encarregado de levá-lo desconfiou do motivo: quem visitava o sultão tinha de beijar o chão. E um rei não queria se curvar a outro.', at: [31.26, 30.05], s: 'l' },
+   { t: 'No palácio, mandaram que ele beijasse o chão. Musa se recusou. Um homem da comitiva cochichou algo. Então ele disse: “Eu me curvo a Deus, que me criou”. E se abaixou.', at: [31.26, 30.05], s: 'l', img: { off: 1 } },
+   { np: 1, t: 'O sultão levantou um pouco do assento para recebê-lo e o fez sentar ao seu lado. Os dois conversaram por muito tempo.', at: [31.26, 30.05], s: 'l' }
+  ] },
+ { tt: 1324, y: 'Julho a outubro de 1324', t: 'Ouro demais',
+  cam: [31.3, 28.6, 12],
+  q: { t: 'Esse homem inundou o Cairo com a sua generosidade. Não houve na corte emir ou funcionário do sultão que não recebesse dele uma carga de ouro.', a: 'Relato ouvido por al-Umari no Cairo, cerca de 12 anos depois' },
+  marks: [{ p: [31.26, 30.05], n: 'Cairo', k: 'star', at: 'r', b: 0 }],
+  cnt: [{ n: 'Moedas de prata por um mitcal de ouro', max: 25, v: [[0, 25], [2, 22]], u: '', b: 1 }],
+  beats: [
+   { q: 1, at: [31.26, 30.05], s: 'l' },
+   { t: 'Musa ficou três meses. Dava ouro de presente e de esmola, e a comitiva fazia compras. Os comerciantes perceberam a chance: vendiam por cinco moedas uma roupa que valia uma.', at: [31.26, 30.05], s: 'l' },
+   { t: 'De repente, havia ouro demais na cidade. E o que sobra perde valor. Antes, um mitcal de ouro valia 25 moedas de prata ou mais. Depois, valia 22 ou menos.', at: [31.26, 30.05], s: 'l' },
+   { np: 1, t: 'Al-Umari diz que, doze anos mais tarde, o preço ainda estava baixo. Hoje se lê que Musa “quebrou o Egito”. É exagero: a queda foi de uns 12%, e um estudo mostra que o preço do ouro ali costumava variar assim.', at: [31.26, 30.05], s: 'l' }
+  ] },
+ { tt: 1325, y: '1324–1325', t: 'A volta sem ouro',
+  cam: [36, 23, 6],
+  marks: [{ p: [31.24, 30.05], n: 'Cairo', k: 'star', at: 'l', b: 0 }, { p: [39.83, 21.42], n: 'Meca', k: 'star', at: 'r', b: 0 }, { p: [32.55, 29.97], n: 'Suez', k: 'town', at: 't', b: 1 }],
+  lines: [{ k: 's', v: 'tropa', n: 'Ida', at: .5, b: 0, out: 1, p: [[31.6, 30], [34.9, 29.5], [35.8, 27], [38.4, 24.6], [39.7, 21.9]] }, { k: 's', v: 'tropa', n: 'Volta', at: .5, b: 1, p: [[39.5, 21.8], [37.9, 24.4], [35.3, 27], [34.6, 29.3], [32.8, 29.95]] }],
+  zones: [{ k: 'o', c: [33.6, 29.4], r: 1.3, b: 1, out: 2 }],
+  beats: [
+   { t: 'Em outubro, a comitiva partiu para Meca com os peregrinos do Egito. Cumpriu os ritos e foi ficando. Quando resolveu voltar, a grande caravana, com seus guias e guardas, já tinha ido.', at: [39.83, 21.42], s: 'l' },
+   { t: 'Viajando em separado, os homens de Musa sofreram com o frio, a fome e os assaltos. Ao chegar a Suez, muitos tinham morrido, e boa parte da bagagem estava perdida.', at: [32.55, 29.97], s: 'r' },
+   { t: 'No Cairo, o rei do ouro estava sem ouro. Teve de revender o que tinha comprado e pedir dinheiro emprestado aos mercadores, com juros muito altos.', at: [31.24, 30.05], s: 'r' },
+   { np: 1, t: 'O sultão mandou presentes para ajudar. Os mercadores tiveram menos sorte: dois cronistas dizem que nunca receberam tudo de volta, embora outros discordem. Mas agora todos sabiam onde ficava o Mali.', at: [31.24, 30.05], s: 'r' }
+  ] },
+ { tt: 1327, y: 'c. 1325–1337', t: 'Uma cidade de barro e livros',
+  cam: [-2, 14.6, 8],
+  marks: [{ p: [-0.05, 16.27], n: 'Gao', k: 'town', at: 'r', b: 0 }, { p: [-3.01, 16.77], n: 'Timbuktu', k: 'star', at: 't', b: 0 }],
+  lay: ['rios'],
+  img: [{ f: 'img/musa/mesquita.jpg', fr: 'foto', tl: 'Djinguereber', c: 'A torre da mesquita Djinguereber, em Timbuktu. As estacas de madeira servem de andaime para refazer o barro.', a: 'KaTeznik, 2005 · CC BY-SA 2.0 fr, via Wikimedia Commons' }, { f: 'img/musa/astros.jpg', fr: 'doc', tl: 'Livro de estrelas', c: 'Manuscrito de Timbuktu sobre os astros, copiado em 1733.', a: 'Nasir al-Din al-Ghalawi, cópia de 1733 · Biblioteca Mamma Haidara e Library of Congress · domínio público, via Wikimedia Commons' }],
+  beats: [
+   { t: 'No caminho de casa, Musa passou por duas cidades do rio Níger que agora faziam parte do império: Gao e Timbuktu.', at: [-1.5, 16.6], s: 't' },
+   { t: 'Em Timbuktu, mandou erguer uma grande mesquita, a [[Djinguereber|“grande mesquita” em songai, uma língua da região]]. É quase toda de terra, palha e madeira. Muito modificada, continua de pé e em uso, quase 700 anos depois.', at: [-3.01, 16.77], s: 'l', img: { i: 0, s: 'r' } },
+   { t: 'Conta-se que o arquiteto foi um poeta de Granada, na Espanha, que veio com o rei. O que está documentado é menos: ele fez um salão no palácio. A arte de construir com barro já era antiga na região.', at: [-3.01, 16.77], s: 'l' },
+   { np: 1, t: 'Com o tempo, Timbuktu atraiu professores e estudantes. Copiavam-se livros de religião, leis, matemática e astronomia, que as famílias passavam de pai para filho. Guarde esses livros: eles voltam no fim da história.', at: [-3.01, 16.77], s: 'l', img: { i: 1, s: 'r' } }
+  ] },
+ { tt: 1375, y: '1339–1375', t: 'O boato atravessa o mar',
+  cam: [10, 29, 2.9],
+  marks: [{ p: [31.24, 30.05], n: 'Cairo', k: 'star', at: 'r', b: 0 }, { p: [-4.28, 31.28], n: 'Sijilmasa', k: 'town', at: 'l', b: 0 }, { p: [2.65, 39.57], n: 'Palma, em Maiorca', k: 'star', at: 'l', b: 1 }, { p: [2.35, 48.86], n: 'Paris', k: 'town', at: 'l', b: 3 }],
+  lines: [{ k: 'r', v: 'nau', n: 'Notícias pelo mar', at: .5, b: 0, p: [[30.2, 31.5], [22, 34.2], [11.5, 37.7], [4, 39.2]] }, { k: 'r', n: '', b: 0, p: [[-4.2, 31.8], [-1, 35.4], [2.2, 39]] }, { k: 'r', n: '', b: 3, p: [[2.7, 40.1], [2.6, 44], [2.4, 48.3]] }],
+  img: [{ f: 'img/musa/dulcert.jpg', fr: 'mapa', tl: '1339', c: 'O “rei Melly” no mapa de Angelino Dulcert. O texto diz que ele tem minas de ouro em enorme abundância.', a: 'Angelino Dulcert, 1339 · Biblioteca Nacional da França · domínio público, via Wikimedia Commons' }, { f: 'img/musa/atlas.jpg', fr: 'mapa', tl: 'c. 1375', c: 'O mesmo rei, 36 anos depois, no Atlas Catalão.', a: 'Atribuído a Cresques Abraham, c. 1375 · Biblioteca Nacional da França · domínio público, via Wikimedia Commons' }],
+  beats: [
+   { t: 'Notícia de ouro viaja depressa. Do Cairo e do Marrocos, mercadores levavam histórias para os portos do Mediterrâneo. A Europa comprava muito desse ouro, mas não sabia direito de onde ele vinha.', at: [22, 34.2], s: 't' },
+   { t: 'Em 1339, poucos anos depois da morte de Musa, o rei do Mali já aparecia num mapa feito em Maiorca. A ilha vivia do comércio entre a Europa e a África, e seus cartógrafos eram dos melhores.', at: [2.65, 39.57], s: 'r', img: { i: 0, s: 'l' } },
+   { t: 'Repare: nesse mapa, ele tem a pele clara e usa turbante. No de 1375, é negro e usa coroa de rei europeu. Nenhum dos dois é um retrato. Cada um imaginou o rei a partir do que ouviu.', at: [2.65, 39.57], s: 'r', img: { i: 1, s: 'l' } },
+   { np: 1, t: 'Mas Taghaza e Timbuktu estavam lá, com nome e tudo. Em 1380, o atlas já era da biblioteca do rei da França.', at: [2.35, 48.86], s: 'r', img: { off: 1 } }
+  ] },
+ { tt: 1828, y: '1468–1828', t: 'A cidade de ouro que não existia',
+  cam: [-6, 25, 2.4],
+  marks: [{ p: [-3.01, 16.77], n: 'Timbuktu', k: 'star', at: 'b', b: 0 }, { p: [-0.05, 16.27], n: 'Gao', k: 'town', at: 'r', b: 0 }, { p: [2.35, 48.86], n: 'Paris', k: 'town', at: 'r', b: 1 }, { p: [-14.3, 10.94], n: 'Boké', k: 'town', at: 'l', b: 2 }],
+  lines: [{ k: 's', n: 'Songai', at: .5, b: 0, out: 1, p: [[-0.4, 16.7], [-1.6, 17.3], [-2.6, 16.95]] }, { k: 'd', n: 'Tropas do Marrocos, 1591', at: .5, b: 0, out: 1, arrow: true, p: [[-7.5, 31], [-5, 24.5], [-1.2, 17]] }, { k: 'r', v: 'pe', n: 'René Caillié', at: .3, b: 2, p: [[-14, 10.9], [-9.3, 10.4], [-6.6, 9.7], [-4.6, 13.9], [-3.1, 16.4]] }, { k: 'r', n: '', b: 3, p: [[-3.1, 17.2], [-4, 24], [-4.6, 31], [-5.6, 35.6]] }],
+  img: [{ f: 'img/musa/caillie.jpg', fr: 'quadro', tl: 'O viajante', c: 'René Caillié com as roupas que usou na viagem, num livro de 1830.', a: 'Autor desconhecido, 1830 · domínio público, via Wikimedia Commons' }],
+  beats: [
+   { t: 'O Mali foi perdendo força. Em 1468, Timbuktu passou para outro império africano, o Songai. Em 1591, um exército do Marrocos atravessou o deserto e tomou a cidade. Muitos sábios fugiram ou foram presos.', at: [-3.01, 16.77], s: 'l' },
+   { t: 'Na Europa, porém, a fama do ouro continuava. Em 1824, uma sociedade de geógrafos de Paris ofereceu um prêmio ao primeiro europeu que visse Timbuktu e voltasse para contar.', at: [2.35, 48.86], s: 'l' },
+   { t: 'O francês René Caillié aprendeu árabe, vestiu-se de muçulmano e partiu de Boké, perto da costa da atual Guiné. Passou meses doente numa aldeia do caminho. Em abril de 1828, viu a cidade.', at: [-4.6, 13.9], s: 'r', img: { i: 0, s: 'l' } },
+   { np: 1, t: 'Esperava riqueza e grandeza. Achou “um amontoado de casas de mau aspecto, feitas de terra”. Voltou e ganhou o prêmio. Mas havia ali outra riqueza, que não se via da rua: os livros guardados dentro das casas.', at: [-3.01, 16.77], s: 'l', img: { off: 1 } }
+  ] },
+ { kind: 'epi', y: '2012–2025', t: 'O ouro que ficou',
+  cam: [-3, 15.5, 5.2],
+  marks: [{ p: [-3.01, 16.77], n: 'Timbuktu', k: 'star', at: 't', b: 0 }, { p: [-8, 12.64], n: 'Bamako', k: 'town', at: 'l', b: 3 }],
+  lines: [{ k: 's', v: 'canoa', n: '2012', at: .5, b: 3, out: 4, p: [[-3.2, 16.4], [-4.1, 14.6], [-6, 13.4], [-7.7, 12.7]] }, { k: 's', v: 'aviao', n: '2025', at: .5, b: 4, p: [[-7.8, 13], [-6, 15.4], [-3.4, 16.8]] }],
+  img: [{ f: 'img/musa/queimado.jpg', fr: 'foto', tl: 'Janeiro de 2013', c: 'Um homem segura um manuscrito queimado no Instituto Ahmed Baba, em Timbuktu.', a: 'Unesco, 2013 · CC BY-SA 3.0 IGO, via Wikimedia Commons' }, { f: 'img/musa/livros.jpg', fr: 'foto', tl: 'Uma biblioteca', c: 'Uma das bibliotecas de manuscritos de Timbuktu, em 2016.', a: 'Cheic D, 2016 · CC BY-SA 4.0, via Wikimedia Commons' }],
+  beats: [
+   { ask: 1 },
+   { t: 'Porque o ouro do Mali movia o comércio do Mediterrâneo, e porque a viagem de 1324 deu um rosto a esse ouro. O que o Cairo viu, os mercadores contaram. E, em Maiorca, alguém desenhou.', at: [-3.01, 16.77], s: 'l' },
+   { np: 1, t: 'Hoje se diz que Musa foi o homem mais rico da história. Não dá para saber: ninguém contou o ouro dele. O Atlas Catalão foi mais cuidadoso e só o chamou de mais rico “desta região”.', at: [-3.01, 16.77], s: 'l' },
+   { t: 'Em 2012, radicais armados ocuparam Timbuktu e, antes de sair, queimaram ou levaram mais de 4 mil manuscritos. O resto já estava longe. Moradores tinham escondido os livros e os levaram para Bamako em sacos de arroz, carroças de burro e barcos.', at: [-8, 12.64], s: 'r', img: { i: 0, s: 'r' } },
+   { t: 'Em agosto de 2025, os primeiros caixotes voltaram para casa, de avião. A região continua perigosa. Mas em Timbuktu há de novo livros que contam essa história, escritos por gente da África.', at: [-3.01, 16.77], s: 'l', img: { i: 1, s: 'r' } }
+  ],
+  quiz: [
+   { q: 'Por que o Mali enriqueceu com o ouro e o sal?', o: ['Porque ficava entre as minas de sal do norte e as de ouro do sul, e cobrava imposto do comércio', 'Porque fabricava moedas para a Europa', 'Porque só ele tinha camelos'], a: 0, e: 'O norte queria ouro, o sul queria sal, e as caravanas passavam pelas terras do império.' },
+   { q: 'Por que o preço do ouro caiu no Cairo?', o: ['Porque o ouro do Mali era falso', 'Porque o sultão proibiu o ouro', 'Porque Musa e a comitiva puseram muito ouro na cidade de uma vez'], a: 2, e: 'Quando há muito de uma coisa, ela vale menos. A queda foi de uns 12%.' },
+   { q: 'Por que os mapas da Europa mostravam o rei do Mali?', o: ['Porque ele visitou Maiorca', 'Porque os mercadores levaram a fama do seu ouro até os portos do Mediterrâneo', 'Porque ele mandou o seu retrato'], a: 1, e: 'Os cartógrafos nunca o viram. Por isso, em cada mapa ele tem um rosto diferente.' }
+  ] }
+ ]
 }
 ];
 
@@ -8644,6 +8800,7 @@ window.STORIES_SOON = [
 /* Contos ligados: no fim de cada conto, "Continue por aqui" sugere outros, com o motivo da ligação.
    Cada motivo é um fato curto e verdadeiro que liga as duas histórias. Ids que não existem são ignorados. */
 window.STORY_LINKS = {
+ musa: [['mongois', 'O outro grande império da época, no caminho de Marco Polo.'], ['cantino', 'Outro mapa que mostra o que a Europa queria achar.'], ['trafico', 'Séculos depois, navios levam gente da África Ocidental à força.']],
  polinesia: [['magalhaes', 'Em 1521, os espanhóis cruzam o mesmo oceano quase sem ver ilhas.'], ['vikings', 'Outro povo que atravessou o oceano sem bússola, na mesma época.'], ['shackleton', 'Achar uma ilha pequena no mar gelado, com uma chance só.']],
  hiroshima: [['coreias', 'A linha traçada na mesma semana em que o Japão se rendeu.'], ['cuba', 'Dezessete anos depois, o mundo quase repete Hiroshima, muitas vezes.'], ['chernobyl', 'A mesma radiação, agora vinda de uma usina.']],
  stalingrado: [['diad', 'Um ano e meio depois, o outro lado da Europa: o desembarque na França.'], ['napoleao', 'Outro conquistador que perdeu um exército na imensidão da Rússia.'], ['muro', 'O que os vencedores fizeram com Berlim.']],
@@ -8703,4 +8860,4 @@ window.STORY_LINKS = {
 };
 
 // miniaturas (gerado por build/miniaturas.py)
-window.THUMBS = {"f": "img/capas/miniaturas.jpg", "c": 8, "r": 7, "i": ["img/capas/acre-p.jpg", "img/capas/africa-p.jpg", "img/capas/alexandre-p.jpg", "img/capas/alexandria-p.jpg", "img/capas/anibal-p.jpg", "img/capas/artico-p.jpg", "img/capas/babilonia-p.jpg", "img/capas/bandeirantes-p.jpg", "img/capas/borracha-p.jpg", "img/capas/br364-p.jpg", "img/capas/brasilia-p.jpg", "img/capas/cantino-p.jpg", "img/capas/canudos-p.jpg", "img/capas/chernobyl-p.jpg", "img/capas/colera-p.jpg", "img/capas/constantinopla-p.jpg", "img/capas/coreias-p.jpg", "img/capas/corte-p.jpg", "img/capas/cuba-p.jpg", "img/capas/diad-p.jpg", "img/capas/estado-p.jpg", "img/capas/farroupilha-p.jpg", "img/capas/forte-p.jpg", "img/capas/gilgamesh-p.jpg", "img/capas/haiti-p.jpg", "img/capas/hiroshima-p.jpg", "img/capas/inconfidencia-p.jpg", "img/capas/india-p.jpg", "img/capas/israel-p.jpg", "img/capas/lua-p.jpg", "img/capas/magalhaes-p.jpg", "img/capas/mamore-p.jpg", "img/capas/marsul-p.jpg", "img/capas/marvermelho-p.jpg", "img/capas/mongois-p.jpg", "img/capas/muro-p.jpg", "img/capas/napoleao-p.jpg", "img/capas/ormuz-p.jpg", "img/capas/paraguai-p.jpg", "img/capas/peste-p.jpg", "img/capas/piramides-p.jpg", "img/capas/polinesia-p.jpg", "img/capas/pompeia-p.jpg", "img/capas/revfrancesa-p.jpg", "img/capas/rondon-p.jpg", "img/capas/seda-p.jpg", "img/capas/shackleton-p.jpg", "img/capas/stalingrado-p.jpg", "img/capas/taiwan-p.jpg", "img/capas/tambora-p.jpg", "img/capas/tenochtitlan-p.jpg", "img/capas/titanic-p.jpg", "img/capas/trafico-p.jpg", "img/capas/ucrania-p.jpg", "img/capas/vikings-p.jpg", "img/capas/ww1-p.jpg"]};
+window.THUMBS = {"f": "img/capas/miniaturas.jpg", "c": 8, "r": 8, "i": ["img/capas/acre-p.jpg", "img/capas/africa-p.jpg", "img/capas/alexandre-p.jpg", "img/capas/alexandria-p.jpg", "img/capas/anibal-p.jpg", "img/capas/artico-p.jpg", "img/capas/babilonia-p.jpg", "img/capas/bandeirantes-p.jpg", "img/capas/borracha-p.jpg", "img/capas/br364-p.jpg", "img/capas/brasilia-p.jpg", "img/capas/cantino-p.jpg", "img/capas/canudos-p.jpg", "img/capas/chernobyl-p.jpg", "img/capas/colera-p.jpg", "img/capas/constantinopla-p.jpg", "img/capas/coreias-p.jpg", "img/capas/corte-p.jpg", "img/capas/cuba-p.jpg", "img/capas/diad-p.jpg", "img/capas/estado-p.jpg", "img/capas/farroupilha-p.jpg", "img/capas/forte-p.jpg", "img/capas/gilgamesh-p.jpg", "img/capas/haiti-p.jpg", "img/capas/hiroshima-p.jpg", "img/capas/inconfidencia-p.jpg", "img/capas/india-p.jpg", "img/capas/israel-p.jpg", "img/capas/lua-p.jpg", "img/capas/magalhaes-p.jpg", "img/capas/mamore-p.jpg", "img/capas/marsul-p.jpg", "img/capas/marvermelho-p.jpg", "img/capas/mongois-p.jpg", "img/capas/muro-p.jpg", "img/capas/musa-p.jpg", "img/capas/napoleao-p.jpg", "img/capas/ormuz-p.jpg", "img/capas/paraguai-p.jpg", "img/capas/peste-p.jpg", "img/capas/piramides-p.jpg", "img/capas/polinesia-p.jpg", "img/capas/pompeia-p.jpg", "img/capas/revfrancesa-p.jpg", "img/capas/rondon-p.jpg", "img/capas/seda-p.jpg", "img/capas/shackleton-p.jpg", "img/capas/stalingrado-p.jpg", "img/capas/taiwan-p.jpg", "img/capas/tambora-p.jpg", "img/capas/tenochtitlan-p.jpg", "img/capas/titanic-p.jpg", "img/capas/trafico-p.jpg", "img/capas/ucrania-p.jpg", "img/capas/vikings-p.jpg", "img/capas/ww1-p.jpg"]};

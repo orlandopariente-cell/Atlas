@@ -25,7 +25,7 @@ window.TRILHAS = [
   fim: 'Rondônia foi feita por caminhos: o rio, o trilho, o fio do telégrafo e a estrada. Cada um trouxe gente de fora por um motivo diferente, e cada um custou caro aos povos indígenas que já moravam ali.' },
  { id: 'ligado', t: 'Como o mundo ficou ligado', ask: 'Desde quando o que acontece na China muda a vida de quem mora na Europa?',
   p: 'Mercadorias, doenças e navios: a história das ligações entre os continentes, da caravana ao contêiner.',
-  s: [['seda', 'Caravanas ligam a China ao Mediterrâneo.'], ['peste', 'Pelos mesmos caminhos viaja uma doença.'], ['constantinopla', 'A cidade que ficava no meio das rotas muda de dono.'], ['magalhaes', 'Navios dão a volta no planeta e provam que os mares se comunicam.'], ['tambora', 'Um vulcão na Indonésia estraga a colheita da Suíça.'], ['marvermelho', 'Hoje, boa parte desse comércio passa por um canal estreito.']],
+  s: [['seda', 'Caravanas ligam a China ao Mediterrâneo.'], ['musa', 'O ouro do Mali cruza o Saara, e a fama dele chega aos mapas da Europa.'], ['peste', 'Pelas rotas da Ásia viaja uma doença.'], ['constantinopla', 'A cidade que ficava no meio das rotas muda de dono.'], ['magalhaes', 'Navios dão a volta no planeta e provam que os mares se comunicam.'], ['tambora', 'Um vulcão na Indonésia estraga a colheita da Suíça.'], ['marvermelho', 'Hoje, boa parte desse comércio passa por um canal estreito.']],
   fim: 'O mundo está ligado há mais de dois mil anos. O que mudou foi a velocidade e a quantidade: a seda levava muitos meses no lombo de camelos; hoje um navio leva milhares de contêineres em semanas. E as ligações carregam tudo, inclusive doenças e guerras.' },
  { id: 'liberdade', t: 'Quando a liberdade virou perigo', ask: 'Por que, em poucas décadas, tanta gente se levantou contra reis e senhores?',
   p: 'Minas, Paris, Haiti, Recife, Rio Grande do Sul e um navio no porto de Nova York. As mesmas palavras, liberdade e república, atravessam o oceano e significam coisas diferentes para cada um.',
@@ -153,6 +153,9 @@ window.CURIO = [
    x: como o nome aparece no texto (expressão regular); f: img/rostos/<f>.jpg (python build/rostos.py); n: nome; r: quem é, sem contar o que vem depois;
    src: imagem de onde saiu o rosto (o crédito é o dela, no conto); o: aviso quando o retrato não foi feito em vida. */
 window.PESSOAS = {
+  musa: [
+    { x: 'Musa', f: 'musa', n: 'Mansa Musa', r: 'Rei do Mali, como o imaginou um cartógrafo', src: 'img/musa/atlas.jpg' },
+    { x: 'René Caillié', f: 'caillie', n: 'René Caillié', r: 'Viajante francês', src: 'img/musa/caillie.jpg' }],
   polinesia: [
     { x: 'Mau Piailug', f: 'mau', n: 'Mau Piailug', r: 'Mestre navegador de Satawal', src: 'img/polinesia/mau.jpg' }],
   hiroshima: [

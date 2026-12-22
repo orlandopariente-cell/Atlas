@@ -25,6 +25,7 @@ R = {
  'paulus': ('stalingrado/paulus', .43, .22, .58), 'chuikov': ('stalingrado/chuikov', .68, .25, .27),
  'tibbets': ('hiroshima/tibbets', .44, .17, .19), 'sadako': ('hiroshima/sadako', .43, .235, .17),
  'mau': ('polinesia/mau', .52, .45, .42),
+ 'musa': ('musa/atlas', .557, .27, .2), 'caillie': ('musa/caillie', .49, .33, .3),
  'raffles': ('tambora/raffles', .44, .33, .3), 'maryshelley': ('tambora/mary', .51, .25, .34), 'zollinger': ('tambora/zoll', .47, .3, .62),
  'galvez': ('acre/galvez', .5, .27, .62), 'pando': ('acre/pando', .53, .14, .5), 'placido': ('acre/placido2', .46, .28, .85), 'riobranco': ('acre/barao', .5, .17, .42),
  'baquaqua': ('trafico/livro', .435, .545, .27), 'eusebio': ('trafico/eusebio', .5, .22, .4),
