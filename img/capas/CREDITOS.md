@@ -52,3 +52,4 @@ Recortes feitos com `build/capas.py` a partir de imagens do Wikimedia Commons.
 | A corrida pelo Ártico | O quebra-gelo nuclear 50 Let Pobedy no polo Norte, 2015 (foto) | Christopher Michel | CC BY 3.0 |
 | Shackleton: presos no gelo | O Endurance entre serras de gelo, 1915 (foto) | Frank Hurley | domínio público |
 | O mapa que achou a cólera | A Court for King Cholera (gravura da revista _Punch_, 1852) | John Leech; Wellcome Collection | CC BY 4.0 |
+| Treze dias à beira do fim | Avião P-2H Neptune sobre um cargueiro soviético, outubro de 1962 | Marinha dos Estados Unidos | domínio público |

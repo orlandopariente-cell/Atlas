@@ -33,7 +33,7 @@ window.TRILHAS = [
   fim: 'Quase todos falavam em liberdade, mas poucos falavam da liberdade de todos. Em Minas e no Sul, muitos dos rebeldes eram donos de escravizados. Foi no Haiti que os próprios escravizados venceram e acabaram com a escravidão.' },
  { id: 'seculo', t: 'O século das duas guerras', ask: 'Como um tiro em Sarajevo levou, no fim das contas, à corrida para a Lua?',
   p: 'De 1914 a 1969: cada guerra deixou aberta a porta da seguinte, e a última foi travada também no espaço.',
-  s: [['ww1', 'Alianças transformam um atentado numa guerra mundial.'], ['diad', 'Vinte e cinco anos depois da paz, a Europa está em guerra outra vez.'], ['coreias', 'Os vencedores se dividem, e a disputa explode na Ásia.'], ['muro', 'Em Berlim, a divisão do mundo vira concreto.'], ['lua', 'A rivalidade vai para o espaço, com os foguetes nascidos na guerra.']],
+  s: [['ww1', 'Alianças transformam um atentado numa guerra mundial.'], ['diad', 'Vinte e cinco anos depois da paz, a Europa está em guerra outra vez.'], ['coreias', 'Os vencedores se dividem, e a disputa explode na Ásia.'], ['muro', 'Em Berlim, a divisão do mundo vira concreto.'], ['cuba', 'Mísseis em Cuba levam as duas potências à beira da guerra nuclear.'], ['lua', 'A rivalidade vai para o espaço, com os foguetes nascidos na guerra.']],
   fim: 'A Primeira Guerra deixou impérios desfeitos e ressentimento; a Segunda deixou duas potências frente a frente. Como uma guerra direta entre elas podia destruir as duas, a disputa foi para outros países, para um muro e para a Lua.' },
  { id: 'fronteiras', t: 'Fronteiras feitas de longe', ask: 'Por que tantas guerras de hoje começam numa linha traçada por quem não morava ali?',
   p: 'Uma conferência em Berlim, um advogado com cinco semanas, dois coronéis com um mapa. Contos sobre linhas desenhadas às pressas.',
@@ -153,6 +153,11 @@ window.CURIO = [
    x: como o nome aparece no texto (expressão regular); f: img/rostos/<f>.jpg (python build/rostos.py); n: nome; r: quem é, sem contar o que vem depois;
    src: imagem de onde saiu o rosto (o crédito é o dela, no conto); o: aviso quando o retrato não foi feito em vida. */
 window.PESSOAS = {
+  cuba: [
+    { x: 'John Kennedy|Kennedy', f: 'kennedy', n: 'John Kennedy', r: 'Presidente dos Estados Unidos', src: 'img/lua/kennedy.jpg' },
+    { x: 'Nikita Khrushchev|Khrushchev', f: 'khrushchev', n: 'Nikita Khrushchev', r: 'Líder da União Soviética', src: 'img/cuba/abraco.jpg' },
+    { x: 'Fidel Castro|Fidel', f: 'fidel', n: 'Fidel Castro', r: 'Líder de Cuba', src: 'img/cuba/abraco.jpg' },
+    { x: 'Rudolf Anderson|Anderson', f: 'anderson', n: 'Rudolf Anderson', r: 'Piloto de avião espião', src: 'img/cuba/anderson.jpg' }],
   colera: [
     { x: 'John Snow|Snow', f: 'snow', n: 'John Snow', r: 'Médico em Londres', src: 'img/colera/snow.jpg' },
     { x: 'Joseph Bazalgette|Bazalgette', f: 'bazalgette', n: 'Joseph Bazalgette', r: 'Engenheiro dos esgotos de Londres', src: 'img/colera/bazalgette.jpg' }],

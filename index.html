@@ -586,9 +586,9 @@ body.cine.cpaused .track .ln i,body.cine.cpaused .track button.done i,body.cine.
  <div id="lb" role="dialog" aria-label="Foto ampliada"><img alt=""><p></p></div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
-<script src="extras.js?v=74"></script>
-<script src="plantas.js?v=74"></script>
-<script src="stories.js?v=74"></script><!-- mude o v junto com APP_VER, para o navegador baixar os contos novos -->
+<script src="extras.js?v=75"></script>
+<script src="plantas.js?v=75"></script>
+<script src="stories.js?v=75"></script><!-- mude o v junto com APP_VER, para o navegador baixar os contos novos -->
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -926,7 +926,7 @@ const HNOTE={
  1960:'O “Ano da África”: 17 colônias africanas se tornam independentes. A Guerra Fria divide o mundo entre os blocos liderados pelos Estados Unidos e pela União Soviética.',
  1994:'A União Soviética deixou de existir em 1991, a Iugoslávia se desfaz em guerras desde então, e a Alemanha está reunificada desde 1990. Na África do Sul, as primeiras eleições livres encerram o apartheid.'};
 const HIST={i:S.hy!=null&&S.hy<HY.length?S.hy:HY.indexOf('1914'),data:{},cur:null,prev:null,t0:0,e:1,sel:null,hover:null};
-const HPL=['#f0c978','#a8d08b','#f0a587','#bea7de','#85c8bd','#e9b2c9','#c9d68a','#9fc1e6','#f2d29b','#b7b0e0','#d7a98c','#8fd0b0'],HPN=['#2c4058','#3a3f66','#2f5450','#4c3b5e','#3d4f2f','#5a4433','#2e4a66','#4b3550'];
+const HPL=['#f0c978','#a8d08b','#f0a587','#bea7de','#85c8bd','#e9b2c9','#c9d68a','#e0938f','#f2d29b','#b7b0e0','#d7a98c','#8fd0b0'],HPN=['#2c4058','#3a3f66','#2f5450','#4c3b5e','#3d4f2f','#5a4433','#2e4a66','#4b3550'];
 const hcolC={};
 function histCol(k){const key=sty()+k;if(hcolC[key])return hcolC[key];let h=0;for(const c of k)h=(h*31+c.charCodeAt(0))|0;const P=sty()==='noite'?HPN:HPL;return hcolC[key]=P[Math.abs(h)%P.length]}
 // os anos vêm em pacotes de anos vizinhos (build/hist_pacotes.js escreve HPK); cada ano é preparado só quando pedido
@@ -1636,7 +1636,7 @@ function drawEl(el,e,a){
   if(z.cor&&z.ol!==0){ctx.strokeStyle='#4a5a6a';ctx.lineWidth=1.3;ctx.stroke()}
   else if(z.ol!==0&&z.k!=='w'){ctx.setLineDash([7,6]);ctx.strokeStyle=z.k?ZC[z.k][1]:'#ff5a36';ctx.lineWidth=2.2;ctx.stroke();ctx.setLineDash([])}
   if(z.town)drawTown(z,e);
-  const top=z.poly?(z.lab||d3.geoCentroid(polyOf(z))):[z.c[0],z.c[1]+z.r];if(z.n&&visible(top)){const xy=pr(top);text(z.n,xy[0],xy[1]-14,14,600)}return}
+  const top=z.lab||(z.poly?d3.geoCentroid(polyOf(z)):[z.c[0],z.c[1]+z.r]);if(z.n&&visible(top)){const xy=pr(top);text(z.n,xy[0],xy[1]-14,14,600)}return}
  // hh: um território de um mapa de época (hist/<y>.json), pelo nome; vários, com b em sequência, mostram um império crescendo
  if(el.t==='h'){const y=hkey(o.y),D=HIST.data[y];if(!D){histLoad(y);return}
   if(!o._f){const ns=[].concat(o.n);o._f=D.filter(f=>ns.includes(f.n)||ns.includes(f.o))}if(!o._f.length)return;
@@ -2682,7 +2682,7 @@ const IC_CHEV='<svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
  IC_FORK='<svg class="i" viewBox="0 0 24 24"><path d="M12 21v-7M12 14 5.5 7.5M12 14l6.5-6.5M5 12V7h5M19 12V7h-5"/></svg>',
  IC_TARGET='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>';
 // a janela inicial é um menu
-const APP_VER='74',APP_DATE='dezembro de 2026';
+const APP_VER='75',APP_DATE='dezembro de 2026';
 const IC_CMP='<svg class="i" viewBox="0 0 24 24"><path d="M4 7.5 9 4l5 2.5V13l-5 3-5-2.5z"/><path d="M11 12.5 16 9l4.5 2.5V18L16 21l-5-2.5z" fill="currentColor" fill-opacity=".35"/></svg>',IC_RULER='<svg class="i" viewBox="0 0 24 24"><path d="M3 16.5 16.5 3 21 7.5 7.5 21z"/><path d="m7 12.5 2 2M9.8 9.7l2.6 2.6M12.6 6.9l2 2"/></svg>',
  IC_BR='<svg class="i" viewBox="0 0 24 24"><path d="M4 9.5 9 4l6 1.5 5 4.5-2 6-6.5 4.5L6 17z"/><path d="M9 4.2 11 11l-5 6M11 11l7.8-1M11 11l1.5 9.4"/></svg>',
  IC_PAL='<svg class="i" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.1" fill="currentColor"/><circle cx="10" cy="7.5" r="1.1" fill="currentColor"/><circle cx="14.6" cy="7.5" r="1.1" fill="currentColor"/></svg>';

@@ -91,6 +91,11 @@ const CSOHO = { d: 'soho', w: 10 };
 // as outras bombas do bairro, no mapa de Snow
 const CBOMS = b => [[-.13959, 51.51388], [-.13967, 51.51491], [-.13163, 51.51235], [-.13359, 51.51214], [-.13592, 51.51154], [-.13396, 51.51002], [-.1382, 51.5113]].map((p, i) => ({ p, n: i === 4 ? 'Outra bomba' : '', k: 'town', at: 'b', b }));
 
+// Crise dos mísseis: linha do bloqueio (arco de 500 milhas náuticas em volta da ponta leste de Cuba) e bases
+const QLINHA = Array.from({ length: 27 }, (_, i) => { const a = (-12 + i * 5) * Math.PI / 180, la = 20.2 + 8.33 * Math.cos(a); return [-74.1 + 8.33 * Math.sin(a) / Math.cos(la * Math.PI / 180), la] });
+const CBASES = b => [{ p: [-83.1, 22.7], n: 'San Cristóbal', k: 'star', at: 'l', b }, { p: [-80, 22.75], n: 'Sagua la Grande', k: 'star', at: 't', b }];
+const CSUBS = { k: 's', n: 'Submarinos', at: .62, p: [[33.5, 69.4], [25, 71.8], [8, 70], [-8, 62.5], [-25, 50], [-50, 36], [-66, 29]] };
+
 const PLVE = [[14.083, 40.785], [14.16, 40.775], [14.25, 40.79], [14.31, 40.79], [14.33, 40.775], [14.37, 40.745], [14.42, 40.72], [14.455, 40.706], [14.472, 40.703]];
 // Muro de Berlim: contorno aproximado de Berlim Ocidental (o muro tinha 155 km), no sentido horário a partir de Frohnau
 const MURO = [[13.30, 52.675], [13.35, 52.66], [13.36, 52.63], [13.38, 52.60], [13.39, 52.575], [13.40, 52.556], [13.41, 52.545], [13.40, 52.537], [13.385, 52.532], [13.375, 52.527], [13.377, 52.516], [13.377, 52.509], [13.39, 52.507], [13.41, 52.506], [13.445, 52.502], [13.46, 52.49], [13.48, 52.475], [13.50, 52.455], [13.52, 52.43], [13.53, 52.40], [13.47, 52.39], [13.42, 52.37], [13.37, 52.385], [13.31, 52.40], [13.25, 52.405], [13.20, 52.39], [13.14, 52.39], [13.10, 52.42], [13.13, 52.46], [13.11, 52.50], [13.13, 52.54], [13.15, 52.575], [13.20, 52.59], [13.25, 52.62], [13.28, 52.65], [13.30, 52.675]];
@@ -7315,6 +7320,163 @@ window.STORIES = [
    { q: 'Por que as duas empresas de água formavam uma prova tão boa?', o: ['Porque uma delas só vendia para os ricos', 'Porque as casas eram vizinhas e parecidas em tudo, menos na água', 'Porque as duas tiravam água do mesmo lugar'], a: 1, e: 'Quando só uma coisa muda entre dois grupos, a diferença no resultado aponta para ela. Foi o que aconteceu com 300 mil pessoas.' }
   ] }
  ]
+},
+{
+ id: 'cuba', cover: 'img/capas/cuba.jpg', thumb: 'img/capas/cuba-p.jpg', group: 'Impérios, guerras e revoluções', y0: 1962,
+ som: ['misterio', 'tenso', 'viagem', 'misterio', 'tenso', 'tenso', 'mar', 'misterio', 'guerra', 'triste', 'calmo'],
+ title: 'Treze dias à beira do fim', period: '1962', place: 'Cuba, Washington e Moscou',
+ lead: 'Um avião espião fotografa mísseis nucleares em Cuba, a 150 km dos Estados Unidos. Durante 13 dias, dois homens que mal se conheciam decidem se o mundo entra em guerra. E coisas que nenhum dos dois controla começam a dar errado.',
+ ask: 'Como os Estados Unidos e a União Soviética chegaram tão perto de uma guerra nuclear, e o que impediu que ela começasse?',
+ legend: { r: 'Estados Unidos', s: 'União Soviética e Cuba' },
+ sources: 'Arquivo de Segurança Nacional da Universidade George Washington: documentos, cronologias e a palestra de Vasily Arkhipov (1997); Departamento de História do governo dos Estados Unidos; Biblioteca John F. Kennedy, gravações das reuniões; CIA, estudo sobre os disfarces soviéticos em Cuba; Michael Dobbs, _One Minute to Midnight_ (2008); Arquivo Digital do Wilson Center, telegramas da embaixada do Brasil em Havana (1962).',
+ steps: [
+ { kind: 'intro', y: '27 de outubro de 1962', t: 'No escuro, debaixo do mar',
+  cam: [-70, 27, 4.2],
+  marks: [{ p: [-66, 29], n: 'Submarino B-59', k: 'star', at: 'r' }],
+  beats: [
+   { t: 'Oceano Atlântico, 27 de outubro de 1962. Um submarino soviético está escondido no fundo, quase sem bateria. O ar é ruim, o calor faz homens desmaiarem, e falta água para beber.', at: [-66, 29], s: 'l' },
+   { t: 'Do lado de fora, explosões. Navios americanos cercam o submarino e jogam bombas pequenas para obrigá-lo a subir. Faz dias que a tripulação não recebe notícias de Moscou. Ninguém ali sabe se a guerra já começou.', at: [-66, 29], s: 'b' },
+   { np: 1, t: 'Os americanos também não sabem de uma coisa. A bordo há um torpedo nuclear, com força parecida à da bomba de Hiroshima.', at: [-66, 29], s: 'l' },
+   { ask: 1 }
+  ] },
+ { tt: [1959, 1962.3], y: '1959–1962', t: 'Mísseis no quintal do vizinho',
+  cam: [-20, 40, 1.15], hist: 1960,
+  marks: [{ p: [-77, 38.9], n: 'Washington', k: 'cap', at: 't', b: 0 }, { p: [37.6, 55.75], n: 'Moscou', k: 'cap', at: 't', b: 0 }, { p: [-82.4, 23.1], n: 'Havana', k: 'cap', at: 'l', b: 1 }, { p: [-81.2, 22.1], n: 'Baía dos Porcos', k: 'battle', at: 'b', b: 2, out: 3 }],
+  zones: [{ c: [27, 38.5], r: 21.6, k: 'r', n: 'Alcance dos mísseis da Turquia', lab: [24, 26], b: 3 }],
+  img: [{ f: 'img/cuba/abraco.jpg', fr: 'foto', tl: 'O abraço de Nova York', c: 'Fidel Castro, de Cuba, e Nikita Khrushchev, da União Soviética, se abraçam numa visita à ONU.', a: 'Marty Lederhandler, 20 set. 1960 · domínio público, via Wikimedia Commons' }, { f: 'img/cuba/jupiter.jpg', fr: 'foto', tl: 'O míssil Jupiter', c: 'Um míssil americano Jupiter em posição de lançamento, numa base de testes. Quinze iguais a este foram para a Turquia.', a: 'Governo dos Estados Unidos · domínio público, via Wikimedia Commons' }],
+  beats: [
+   { t: 'Depois da Segunda Guerra, dois países disputavam o mundo: os Estados Unidos e a União Soviética, que reunia a Rússia e outras 14 repúblicas. Era a [[Guerra Fria|disputa entre os dois países, de 1947 a 1991, travada com ameaças, espiões e guerras em outros lugares, sem um ataque direto entre eles]].', at: [37.6, 55.75], s: 'b' },
+   { t: 'Em 1959, uma revolução levou Fidel Castro ao poder em Cuba, uma ilha a 150 km da Flórida. Ele brigou com os Estados Unidos e se aproximou da União Soviética.', cam: [-78, 27, 4], at: [-82.4, 23.1], s: 'l', img: { i: 0, s: 'r' } },
+   { np: 1, t: 'Em abril de 1961, 1.400 cubanos exilados, treinados pelos americanos, tentaram invadir a ilha pela baía dos Porcos. Foram derrotados em três dias. Fidel tinha motivo para esperar outra invasão.', cam: [-79.5, 23, 7], at: [-81.2, 22.1], s: 'l' },
+   { np: 1, t: 'O líder soviético, Nikita Khrushchev, tinha outra preocupação. Os americanos haviam instalado mísseis nucleares na Turquia. De lá, eles chegavam a Moscou em poucos minutos.', cam: [35, 44, 2.6], at: [27, 38.5], s: 'l', img: { i: 1, s: 'r' } },
+   { t: 'Em 1962, Khrushchev juntou os dois problemas numa ideia só. E se houvesse mísseis soviéticos em Cuba? A ilha ficaria protegida, e os americanos sentiriam o mesmo medo.', cam: [-20, 40, 1.15], at: [-82.4, 23.1], s: 'b' }
+  ] },
+ { tt: 1962.6, y: 'julho–outubro de 1962', t: 'Esquis para o Caribe',
+  cam: [-25, 42, 1.7], hist: 1960,
+  lines: [{ k: 's', v: 'vapor', n: 'Do mar Negro', at: .55, b: 0, p: [[33.5, 44.6], [29.2, 41.3], [26, 39.8], [24, 36.3], [15, 36.2], [10.8, 37.6], [0, 36.3], [-5.6, 35.95], [-20, 33], [-45, 27.5], [-65, 23.5], [-75, 23], [-79, 23.6], [-82.2, 23.4]] }, { k: 's', v: 'vapor', n: 'Do norte', at: .5, b: 1, p: [[33.2, 69.3], [25, 71.6], [8, 70], [-3, 62.5], [-14, 57], [-30, 46], [-52, 34], [-70, 25.5], [-78, 24], [-82.2, 23.4]] }],
+  marks: [{ p: [33.5, 44.6], n: 'Sebastopol', at: 'r', b: 0 }, { p: [33.2, 69.1], n: 'Murmansk', at: 'r', b: 1 }, { p: [-82.4, 23.1], n: 'Havana', k: 'star', at: 'b', b: 0 }, { p: [177.5, 64.7], n: 'Anadyr', at: 'l', b: 1, out: 2 }],
+  cnt: [{ n: 'Soldados soviéticos em Cuba', max: 43000, v: [[0, 0], [2, 20000], [3, 43000]] }],
+  img: [{ f: 'img/cuba/poltava.jpg', fr: 'foto', tl: 'O navio Poltava', c: 'Avião americano fotografa um navio soviético a caminho de Cuba, em 15 de setembro de 1962. Nas fotos não dava para ver nenhum míssil: a carga perigosa ia nos porões.', a: 'Força Aérea dos Estados Unidos, 1962 · domínio público, via Wikimedia Commons' }],
+  beats: [
+   { t: 'No verão de 1962, navios de carga começaram a sair da União Soviética lotados. Os soldados receberam botas de esqui e casacos de pele. Para onde iam? Disseram a eles que para um lugar frio.', at: [33.5, 44.6], s: 'b' },
+   { np: 1, t: 'Até o nome da operação mentia. Ela se chamava Anadyr, um rio gelado no extremo leste da Sibéria. Era para confundir os espiões e os próprios soldados.', cam: [150, 62, 1.6], at: [177.5, 64.7], s: 'b' },
+   { t: 'Os capitães só abriam o envelope com o destino em alto-mar. Durante o dia, de perto da América, as tropas ficavam escondidas nos porões, no calor. O destino era Cuba.', cam: [-25, 42, 1.7], at: [-45, 27.5], s: 'b', img: { i: 0, s: 'r' } },
+   { np: 1, t: 'Chegaram cerca de 43 mil soldados, mísseis capazes de atingir Washington e as bombas nucleares para eles. Khrushchev queria contar tudo ao mundo só depois, com os mísseis prontos. Em público, seu governo dizia que as armas em Cuba eram apenas para defesa.', cam: [-78, 25, 4], at: [-82.4, 23.1], s: 'r' }
+  ] },
+ { tt: 1962.785, y: '14–16 out. 1962', t: 'Uma mancha na fotografia',
+  cam: [-92, 29, 3], hl: [{ id: 'USA', k: 'r' }, { id: 'CUB', k: 's' }],
+  lines: [{ k: 'r', v: 'aviao', n: 'Voo do U-2', at: .3, b: 0, p: [[-117.9, 34.9], [-100, 28.5], [-88, 21.5], [-83.6, 20.6], [-83.1, 22.7], [-82.6, 24.8], [-81.3, 28.4]] }],
+  marks: [{ p: [-83.1, 22.7], n: 'San Cristóbal', k: 'star', at: 'l', b: 0 }, { p: [-77, 38.9], n: 'Washington', k: 'cap', at: 'r', b: 2 }],
+  zones: [{ c: [-83.1, 22.7], r: 18.4, k: 's', n: 'Alcance: 2 mil km', lab: [-96, 31], b: 3 }],
+  img: [{ f: 'img/cuba/u2.jpg', fr: 'foto', tl: 'A foto de San Cristóbal', c: 'Uma das fotos de 14 de outubro. Os analistas escreveram em cima o que viram: barracas, um comboio e carretas de mísseis.', a: 'Força Aérea dos Estados Unidos, 1962 · domínio público, via Wikimedia Commons' }, { f: 'img/cuba/r12.jpg', fr: 'foto', tl: 'O míssil R-12', c: 'O mesmo tipo de míssil que foi para Cuba, num desfile em Moscou. Ele tinha mais de 20 metros, difícil de esconder entre palmeiras.', a: 'CIA, 1965 · domínio público, via Wikimedia Commons' }],
+  beats: [
+   { t: 'Na manhã de 14 de outubro, o major Richard Heyser cruzou Cuba num U-2, um avião espião que voa a mais de 20 km de altura. Em seis minutos, tirou 928 fotos.', at: [-88, 21.5], s: 'b' },
+   { t: 'No dia seguinte, especialistas examinaram os filmes com lupa. No meio das árvores perto de San Cristóbal havia carretas compridas demais. Eles compararam com fotos de desfiles em Moscou e mediram.', at: [-83.1, 22.7], s: 'l', img: { i: 0, s: 'r' } },
+   { np: 1, t: 'Eram mísseis nucleares. Na manhã de 16 de outubro, o presidente John Kennedy recebeu a notícia. Tinha 45 anos e, um mês antes, havia avisado em público que não aceitaria aquilo.', at: [-77, 38.9], s: 'r', img: { i: 1, s: 'l' } },
+   { t: 'Cada míssil alcançava 2 mil km. Dava para atingir Washington. E havia obras para outro tipo, que chegaria ao dobro da distância: quase todas as cidades do país.', at: [-83.1, 22.7], s: 'b' }
+  ] },
+ { tt: 1962.795, y: '16–21 out. 1962', t: 'Seis dias de segredo',
+  cam: [-79, 31, 4], hl: [{ id: 'USA', k: 'r' }, { id: 'CUB', k: 's' }],
+  marks: [{ p: [-77, 38.9], n: 'Washington', k: 'cap', at: 'r' }, ...CBASES(1)],
+  cnt: [{ n: 'Dia da crise', max: 13, v: [[0, 1], [2, 4], [3, 6]] }],
+  dec: { b: 3, t: 'O que fazer com os mísseis de Cuba?', quem: 'O presidente John Kennedy, entre 16 e 21 de outubro de 1962', c: 'As fotos mostram bases de mísseis nucleares quase prontas em Cuba. O público ainda não sabe de nada. Os chefes militares querem atacar logo, antes que os mísseis funcionem. Outros conselheiros lembram que há soviéticos nas bases, e que matá-los pode levar Khrushchev a responder em outro lugar, como Berlim.',
+   o: [{ t: 'Bombardear as bases e invadir a ilha', r: 'Todos os chefes militares defendiam essa saída. Os generais avisaram que não podiam garantir a destruição de todos os mísseis. O que sobrasse podia ser disparado.' },
+    { t: 'Cercar a ilha com navios', r: 'Impedia que chegassem mais armas e dava tempo para Khrushchev recuar. Mas não tirava os mísseis que já estavam lá.' },
+    { t: 'Só reclamar na ONU e negociar', r: 'Era o caminho com menos risco de tiro. Só que as obras continuariam, e os mísseis ficariam prontos durante a conversa.' }],
+   a: 1, w: 'Kennedy escolheu cercar a ilha. Chamou a medida de “quarentena”, porque bloquear um país é considerado um ato de guerra. E deixou o ataque preparado, para o caso de não dar certo.', f: 'Departamento de História do governo dos Estados Unidos; gravações da Biblioteca Kennedy' },
+  img: [{ f: 'img/cuba/lemay.jpg', fr: 'foto', tl: 'Kennedy e os aviadores', c: 'O presidente, na cadeira de balanço, recebe a equipe dos voos sobre Cuba. O mais perto dele é o general Curtis LeMay. Ao lado do general, Richard Heyser, o piloto que tirou as primeiras fotos.', a: 'Cecil Stoughton, Casa Branca, out. 1962 · domínio público, via Wikimedia Commons' }, { f: 'img/cuba/excomm.jpg', fr: 'foto', tl: 'A sala da crise', c: 'Kennedy, à esquerda, numa das reuniões. Ao lado dele, de óculos, o secretário de Estado, Dean Rusk. Sentado, o secretário de Defesa, Robert McNamara.', a: 'Cecil Stoughton, 29 out. 1962 · domínio público, via Wikimedia Commons' }],
+  beats: [
+   { t: 'Kennedy reuniu em segredo um grupo de conselheiros. Para ninguém desconfiar, ele manteve a agenda e até viajou para fazer campanha. Nas reuniões, um gravador escondido registrava tudo. É por isso que sabemos o que foi dito.', at: [-77, 38.9], s: 'l', img: { i: 1, s: 'r' } },
+   { t: 'No começo, quase todos queriam atacar, o presidente também. Aos poucos, surgiram as perguntas difíceis. E se um míssil escapasse? E se morressem soldados soviéticos? O que Khrushchev faria?', at: [-80, 22.75], s: 'b' },
+   { np: 1, t: 'Os generais insistiam. Curtis LeMay, chefe da Força Aérea, disse a Kennedy que um simples bloqueio era quase tão ruim quanto ceder a Hitler, como a Europa tinha feito em 1938.', at: [-77, 38.9], s: 'l', img: { i: 0, s: 'r' } },
+   { t: 'Kennedy decidiu esperar para atirar. Navios de guerra cercariam Cuba e fariam voltar qualquer navio com armas. O próximo passo seria de Khrushchev. Faltava contar ao mundo.', at: [-77, 38.9], s: 'l' }
+  ] },
+ { tt: 1962.81, y: '22–23 out. 1962', t: 'O discurso',
+  cam: [-79, 31, 3.4], hl: [{ id: 'USA', k: 'r' }, { id: 'CUB', k: 's' }],
+  marks: [{ p: [-77, 38.9], n: 'Washington', k: 'cap', at: 'r' }, { p: [-82.4, 23.1], n: 'Havana', k: 'cap', at: 'l' }],
+  lines: [{ k: 'r', n: 'Linha do bloqueio', at: .45, arrow: false, b: 1, p: QLINHA }],
+  cnt: [{ n: 'Dia da crise', max: 13, v: [[0, 7], [2, 8]] }],
+  img: [{ f: 'img/cuba/assina.jpg', fr: 'foto', tl: 'A ordem do bloqueio', c: 'Kennedy assina o documento que manda cercar Cuba, na noite de 23 de outubro.', a: 'Cecil Stoughton, Casa Branca, 1962 · domínio público, via Wikimedia Commons' }, { f: 'img/cuba/hyde.jpg', fr: 'foto', tl: 'Protesto em Londres', c: '“Tirem as mãos de Cuba”, dizem os cartazes no Hyde Park. Houve protestos em vários países, contra um lado e contra o outro.', a: 'Don O’Brien, out. 1962 · CC BY 2.0, via Wikimedia Commons' }],
+  beats: [
+   { t: 'Às 19 horas de 22 de outubro, Kennedy apareceu na televisão. Contou que havia mísseis nucleares em Cuba e avisou: um míssil lançado da ilha contra qualquer país das Américas seria tratado como um ataque da União Soviética.', at: [-77, 38.9], s: 'l', img: { i: 0, s: 'r' } },
+   { t: 'Ele anunciou também o bloqueio. A linha foi traçada no mar, a cerca de 900 km da ponta leste de Cuba, para dar mais tempo a Khrushchev antes do primeiro encontro entre navios.', at: [-66, 24], s: 'r' },
+   { np: 1, t: 'O medo chegou às casas. Famílias estocaram comida, escolas treinaram alunos para se abrigar. Khrushchev respondeu que o bloqueio era um ato de agressão, e que seus navios não iam obedecer.', at: [-77, 38.9], s: 'l', img: { i: 1, s: 'r' } },
+   { mw: 1, t: 'Na mesma semana, começou outra guerra, que quase ninguém viu. Em 20 de outubro, a China atacou a Índia no alto do Himalaia, por causa de uma fronteira disputada. A luta durou um mês, e a fronteira é disputada até hoje.', cam: [86, 31, 4], at: [79, 35], s: 't', mk: { p: [79, 35], n: 'Guerra entre China e Índia' } }
+  ] },
+ { tt: 1962.815, y: '24–25 out. 1962', t: 'A linha no mar',
+  cam: [-64, 29, 3.2], hl: [{ id: 'USA', k: 'r' }, { id: 'CUB', k: 's' }],
+  lines: [{ k: 'r', n: 'Linha do bloqueio', at: .3, arrow: false, p: QLINHA }, { k: 's', v: 'vapor', n: 'Navios dão meia-volta', at: .85, b: 1, p: [[-36, 35], [-45, 32], [-52, 30], [-54.5, 30.6], [-54, 32.4], [-46, 36], [-38, 39.5]] }, { ...CSUBS, at: .8, b: 3 }],
+  marks: [{ p: [-82.4, 23.1], n: 'Havana', k: 'cap', at: 'l' }, { p: [-73.97, 40.75], n: 'ONU, em Nova York', k: 'cap', at: 'l', b: 2 }],
+  cnt: [{ n: 'Dia da crise', max: 13, v: [[0, 9], [2, 10]] }],
+  img: [{ f: 'img/cuba/neptune.jpg', fr: 'foto', tl: 'Avião sobre navio', c: 'Um avião de patrulha americano voa baixo sobre um cargueiro soviético, durante a crise.', a: 'Marinha dos Estados Unidos, 1962 · domínio público, via Wikimedia Commons' }, { f: 'img/cuba/onu.jpg', fr: 'foto', tl: 'As fotos na ONU', c: 'Em 25 de outubro, o embaixador americano, Adlai Stevenson, mostra ao Conselho de Segurança as fotos das bases.', a: 'Governo dos Estados Unidos, 1962 · domínio público, via Wikimedia Commons' }],
+  beats: [
+   { t: 'Na manhã de 24 de outubro, o bloqueio começou a valer. Navios soviéticos seguiam na direção da linha. Pela primeira vez, a força nuclear americana entrou no último nível de alerta antes da guerra.', at: [-64.5, 23.5], s: 'b', img: { i: 0, s: 'r' } },
+   { t: 'Então chegou a notícia: os navios tinham parado ou dado meia-volta. Hoje sabemos que Khrushchev já tinha mandado voltar os que levavam mísseis. Eles estavam a centenas de quilômetros da linha.', at: [-54.5, 30.6], s: 'b' },
+   { np: 1, t: 'Na ONU, o embaixador soviético evitou responder se havia mísseis em Cuba. O americano mandou abrir um cavalete com as fotos, diante das câmeras.', at: [-73.97, 40.75], s: 'l', img: { i: 1, s: 'r' } },
+   { t: 'O perigo parecia menor, mas não era. Em Cuba, as obras continuavam. E, embaixo da água, quatro submarinos soviéticos chegavam perto da linha, cada um com um torpedo nuclear. Os americanos sabiam dos submarinos. Dos torpedos nucleares, não.', at: [-66, 29], s: 'b' }
+  ] },
+ { tt: 1962.82, y: '26–27 out. 1962', t: 'Duas cartas',
+  cam: [-20, 44, 1.3], hist: 1960,
+  marks: [{ p: [-77, 38.9], n: 'Washington', k: 'cap', at: 'b' }, { p: [37.6, 55.75], n: 'Moscou', k: 'cap', at: 'r' }, { p: [27, 38.5], n: 'Mísseis na Turquia', k: 'star', at: 'b', b: 2 }, { p: [-82.4, 23.1], n: 'Havana', k: 'cap', at: 'l', b: 3 }],
+  lines: [{ k: 's', n: 'Primeira carta', at: .5, b: 0, p: [[37.6, 55.75], [-20, 66], [-77, 38.9]] }, { k: 's', n: 'Segunda carta', at: .5, b: 2, p: [[37.6, 55.75], [-20, 50], [-77, 38.9]] }],
+  cnt: [{ n: 'Dia da crise', max: 13, v: [[0, 11], [2, 12]] }],
+  box: { t: 'Por que uma carta demorava tanto?', p: 'Não havia telefone direto entre os dois líderes. A mensagem precisava ser traduzida, passada em código, mandada por telégrafo e decifrada do outro lado. A carta de 26 de outubro levou horas para chegar inteira a Kennedy. Enquanto isso, as coisas mudavam.' },
+  beats: [
+   { t: 'Na sexta-feira, 26 de outubro, chegou a Washington uma longa carta de Khrushchev. Ele comparava a crise a uma corda com um nó no meio. Quanto mais os dois puxassem, mais apertado o nó ficaria.', at: [37.6, 55.75], s: 'b' },
+   { box: 1 },
+   { np: 1, t: 'A carta trazia uma saída: os mísseis iriam embora se os americanos prometessem não invadir Cuba. Mas, na manhã seguinte, a rádio de Moscou leu outra mensagem, com uma condição a mais. Os Estados Unidos teriam de tirar os seus mísseis da Turquia.', at: [27, 38.5], s: 'l' },
+   { np: 1, t: 'Em Havana, Fidel esperava uma invasão a qualquer hora. Naquela noite, escreveu a Khrushchev que, se ela viesse, seria o momento de acabar com aquele perigo para sempre. Khrushchev entendeu aquilo como um pedido de ataque nuclear.', at: [-82.4, 23.1], s: 'b' }
+  ] },
+ { tt: 1962.825, y: '27 de outubro de 1962', t: 'O sábado em que tudo deu errado',
+  cam: [-78, 24.5, 5.5], hl: [{ id: 'USA', k: 'r' }, { id: 'CUB', k: 's' }],
+  lines: [{ k: 'r', v: 'aviao', n: 'Voo de Anderson', at: .3, b: 0, out: 2, p: [[-81.3, 28.4], [-79, 22.8], [-77, 21], [-75.2, 20.05], [-75.7, 21]] }, { k: 'r', v: 'aviao', n: 'Voo perdido (caminho aproximado)', at: .35, b: 2, out: 3, p: [[-147, 64.7], [-150, 78], [-160, 88], [172, 80], [172, 70], [178, 67.5], [-170, 66.3], [-162.6, 66.9]] }, { ...CSUBS, b: 3 }],
+  marks: [{ p: [-75.7, 21], n: 'Banes', k: 'battle', at: 'r', b: 0, out: 2 }, { p: [-147, 64.7], n: 'Alasca', at: 'b', b: 2, out: 3 }, { p: [172, 69], n: 'Sibéria', k: 'star', at: 'b', b: 2, out: 3 }, { p: [-66, 29], n: 'Submarino B-59', k: 'star', at: 'r', b: 3 }],
+  cnt: [{ n: 'Dia da crise', max: 13, v: [[0, 12]] }],
+  img: [{ f: 'img/cuba/anderson.jpg', fr: 'foto', tl: 'Rudolf Anderson', c: 'O major tinha 35 anos, mulher e dois filhos. Foi o único morto em combate da crise.', a: 'Força Aérea dos Estados Unidos · domínio público, via Wikimedia Commons' }, { f: 'img/cuba/b59.jpg', fr: 'foto', tl: 'O B-59 na superfície', c: 'O submarino depois de subir, com um helicóptero americano por perto. A foto é de 28 ou 29 de outubro.', a: 'Marinha dos Estados Unidos, 1962 · domínio público, via Wikimedia Commons' }],
+  beats: [
+   { t: 'Perto do meio-dia, o major Rudolf Anderson fotografava Cuba num U-2. Um míssil soviético derrubou o avião, e ele morreu. A ordem partiu de dois generais em Cuba. Moscou não tinha autorizado.', at: [-75.7, 21], s: 'l', img: { i: 0, s: 'r' } },
+   { t: 'Dias antes, Kennedy tinha combinado com os generais: se derrubassem um avião, os Estados Unidos atacariam. Agora ele hesitou. E se fosse um engano?', at: [-75.7, 21], s: 'b' },
+   { np: 1, t: 'Quase na mesma hora, do outro lado do mundo, outro piloto se perdeu. Vindo do polo Norte, Charles Maultsby entrou por engano no céu da União Soviética. Caças soviéticos subiram atrás dele. Caças americanos com armas nucleares subiram para protegê-lo. Ele conseguiu voltar.', cam: [-175, 74, 2.4], at: [172, 69], s: 'l', img: { off: 1 } },
+   { np: 1, t: 'E, no Atlântico, o submarino B-59 continuava cercado. Segundo um oficial de rádio, Vadim Orlov, o capitão perdeu a calma e mandou preparar o torpedo nuclear. Nem todos os que estavam lá confirmam essa ordem.', cam: [-70, 27, 4.2], at: [-66, 29], s: 'l' },
+   { t: 'A bordo estava Vasily Arkhipov, chefe do grupo de submarinos. Orlov contou que ele acalmou o capitão. O próprio Arkhipov falou pouco sobre isso: disse que, na confusão da subida, um engano teria sido fácil. O B-59 subiu, e o torpedo ficou onde estava.', at: [-66, 29], s: 'l', img: { i: 1, s: 'r' } }
+  ] },
+ { tt: 1962.83, y: '27–28 out. 1962', t: 'A parte secreta do acordo',
+  cam: [-20, 44, 1.3],
+  marks: [{ p: [-77, 38.9], n: 'Washington', k: 'cap', at: 't' }, { p: [37.6, 55.75], n: 'Moscou', k: 'cap', at: 't' }, { p: [27, 38.5], n: 'Mísseis na Turquia', k: 'star', at: 'b', b: 1 }, { p: [-82.4, 23.1], n: 'Havana', k: 'cap', at: 'l', b: 3 }, { p: [-47.9, -15.8], n: 'Brasília', at: 'l', b: 4 }],
+  lines: [{ k: 's', v: 'vapor', n: 'Os mísseis voltam', at: .55, b: 3, p: [[-82.2, 23.4], [-79, 24], [-70, 26], [-50, 33], [-25, 45], [-10, 55], [2, 62], [15, 70], [28, 71.5], [33.2, 69.3]] }, { k: 'r', n: 'Enviado do Brasil', at: .5, b: 4, p: [[-47.9, -15.8], [-65, 5], [-82.4, 23]] }],
+  cnt: [{ n: 'Dia da crise', max: 13, v: [[0, 12], [2, 13]] }],
+  dec: { b: 1, t: 'Um avião foi derrubado. E agora?', quem: 'O presidente John Kennedy, tarde de 27 de outubro de 1962', c: 'Um piloto americano morreu, e as bases em Cuba estão quase todas prontas. Os generais querem bombardear em até dois dias. Na mesa há duas cartas de Khrushchev: a primeira pede só a promessa de não invadir Cuba. A segunda exige também a retirada dos mísseis da Turquia, que é aliada dos Estados Unidos e não quer isso.',
+   o: [{ t: 'Atacar as bases, como tinha sido combinado', r: 'Era o plano para o caso de um avião ser derrubado. Mas matar soldados soviéticos em Cuba podia puxar uma resposta na Europa, e depois outra.' },
+    { t: 'Aceitar a troca pela Turquia, em público', r: 'Kennedy achava a troca razoável. Os conselheiros temiam que os aliados pensassem que os Estados Unidos os abandonavam sob ameaça.' },
+    { t: 'Aceitar só a primeira carta, e prometer o resto em segredo', r: 'Khrushchev ganhava o que queria, mas não poderia contar a ninguém. Se ele falasse, Kennedy negaria.' }],
+   a: 2, w: 'Kennedy respondeu à primeira carta. Naquela noite, seu irmão Robert disse ao embaixador soviético que os mísseis da Turquia também sairiam em alguns meses, desde que isso ficasse em segredo.', f: 'Arquivo de Segurança Nacional, Universidade George Washington; Biblioteca John F. Kennedy' },
+  beats: [
+   { t: 'Na noite de sábado, ninguém sabia quem ia dar o próximo tiro. Kennedy tinha de responder a duas cartas diferentes e a um avião derrubado.', at: [-77, 38.9], s: 'b' },
+   { t: 'Ele respondeu só à primeira: aceitava prometer que não invadiria Cuba. Mas mandou o irmão, Robert Kennedy, procurar em segredo o embaixador soviético. Os mísseis da Turquia sairiam também, em alguns meses. Só que ninguém podia saber.', at: [27, 38.5], s: 'l' },
+   { np: 1, t: 'Em Moscou, Khrushchev estava com pressa. Um avião tinha sido derrubado sem a sua ordem, e ele temia um ataque a qualquer momento. No domingo, 28 de outubro, mandou ler a resposta direto na rádio: os mísseis voltariam para casa.', at: [37.6, 55.75], s: 'b' },
+   { np: 1, t: 'Fidel soube pelas notícias. Ninguém o tinha consultado, e ele ficou furioso. Não deixou que a ONU inspecionasse as bases. Os navios levaram os mísseis de volta mesmo assim, com os aviões americanos contando um por um do alto.', at: [-82.4, 23.1], s: 'b' },
+   { t: 'O Brasil também tentou ajudar. O presidente João Goulart mandou um general a Havana para conversar com Fidel. O encontro foi em 29 de outubro. O acordo já estava feito.', cam: [-60, 10, 1.7], at: [-47.9, -15.8], s: 'r' }
+  ] },
+ { kind: 'epi', y: '1963–1992', t: 'O que ninguém sabia',
+  cam: [-20, 44, 1.3],
+  marks: [{ p: [-77, 38.9], n: 'Washington', k: 'cap', at: 'b' }, { p: [37.6, 55.75], n: 'Moscou', k: 'cap', at: 'r' }, { p: [-82.4, 23.1], n: 'Havana', k: 'cap', at: 'l', b: 1 }],
+  lines: [{ k: 'r', n: 'Linha direta', at: .5, arrow: false, b: 0, p: [[-77, 38.9], [-3, 52], [12.5, 55.7], [24.9, 60.2], [37.6, 55.75]] }],
+  cnt: [{ n: 'Soldados soviéticos em Cuba: o cálculo da CIA', max: 43000, v: [[0, 0], [1, 10000]] }, { n: 'Soldados soviéticos em Cuba: o que havia', max: 43000, v: [[0, 0], [1, 43000]] }],
+  img: [{ f: 'img/cuba/hot.jpg', fr: 'foto', tl: 'A linha direta', c: 'A sala da linha direta em Washington. Nada de telefone vermelho: eram máquinas de escrever ligadas por cabo, para evitar mal-entendidos.', a: 'Casa Branca e NSA · domínio público, via Wikimedia Commons' }],
+  beats: [
+   { t: 'Em 1963, os mísseis americanos saíram da Turquia sem alarde. No mesmo ano, os dois países ligaram uma linha direta entre Washington e Moscou e assinaram, com o Reino Unido, um tratado que proibia testes nucleares no ar, no mar e no espaço.', at: [12.5, 55.7], s: 'b', img: { i: 0, s: 'r' } },
+   { np: 1, t: 'O resto demorou décadas para aparecer. Em 1992, veteranos dos três países se reuniram em Havana. Um general soviético revelou que havia 43 mil soldados na ilha. Os americanos calculavam 10 mil.', cam: [-79, 27, 3.4], at: [-82.4, 23.1], s: 'b', img: { off: 1 } },
+   { t: 'Havia mais. Além dos mísseis grandes, Cuba tinha cerca de cem armas nucleares menores, para usar contra tropas que desembarcassem. Se Kennedy tivesse mandado invadir, os soldados iriam ao encontro de armas que ninguém em Washington conhecia.', at: [-82.4, 23.1], s: 'r' },
+   { ask: 1 },
+   { np: 1, t: 'Chegaram perto porque cada um tentou assustar o outro em segredo e calculou mal a resposta. Recuaram porque os dois entenderam que não controlavam mais tudo: um avião perdido ou um capitão exausto podia começar a guerra no lugar deles.', cam: [-20, 44, 1.3], at: [-20, 50], s: 'b' },
+   { t: 'E cada um deixou ao outro uma porta para sair. Kennedy não atacou no primeiro impulso. Khrushchev aceitou parecer derrotado e guardou o segredo da Turquia. O resto foi sorte. Quem esteve lá, anos depois, dizia isso também.', at: [-20, 50], s: 'b' }
+  ],
+  quiz: [
+   { q: 'Por que Khrushchev quis pôr mísseis em Cuba?', o: ['Para atacar os Estados Unidos de surpresa', 'Para proteger Cuba de uma invasão e responder aos mísseis americanos perto da União Soviética', 'Porque Cuba tinha pedido para fabricar bombas'], a: 1, e: 'A invasão da baía dos Porcos e os mísseis na Turquia explicam a ideia. O erro foi achar que os americanos aceitariam quando descobrissem.' },
+   { q: 'Por que Kennedy preferiu cercar a ilha em vez de bombardear?', o: ['Porque o cerco dava tempo para Khrushchev recuar sem que ninguém atirasse primeiro', 'Porque os generais eram contra o ataque', 'Porque os mísseis já tinham ido embora'], a: 0, e: 'Os generais queriam atacar. O cerco não resolvia tudo, mas deixava a guerra para depois, e o depois não veio.' },
+   { q: 'O que o sábado, 27 de outubro, mostrou aos dois líderes?', o: ['Que o outro lado queria mesmo a guerra', 'Que a linha do bloqueio estava no lugar errado', 'Que a guerra podia começar por um engano ou por uma ordem que eles não deram'], a: 2, e: 'O avião derrubado em Cuba, o piloto perdido na Sibéria e o submarino cercado: nada disso foi decidido em Washington ou em Moscou.' }
+  ] }
+ ]
 }
 ];
 
@@ -7330,6 +7492,7 @@ window.STORIES_SOON = [
 /* Contos ligados: no fim de cada conto, "Continue por aqui" sugere outros, com o motivo da ligação.
    Cada motivo é um fato curto e verdadeiro que liga as duas histórias. Ids que não existem são ignorados. */
 window.STORY_LINKS = {
+ cuba: [['muro', 'Um ano antes, os mesmos dois líderes já se enfrentavam em Berlim.'], ['lua', 'A outra disputa entre Kennedy e Khrushchev, sem ninguém atirar.'], ['coreias', 'Onde a Guerra Fria virou guerra de verdade.']],
  colera: [['peste', 'Cinco séculos antes, uma doença que ninguém sabia explicar.'], ['alexandria', 'Outra descoberta feita só com perguntas e contas: o tamanho da Terra.'], ['gilgamesh', 'Outro enigma resolvido por alguém que olhou de novo.']],
  shackleton: [['ww1', 'A guerra que começou enquanto o navio partia.'], ['magalhaes', 'Outra viagem rumo a um mar sem mapa, quatro séculos antes.'], ['artico', 'O gelo do outro polo, hoje.']],
  tordesilhas: [['bandeirantes', 'Os bandeirantes levaram o Brasil muito além da linha.'], ['magalhaes', 'Uma frota de Castela foi buscar o outro lado da linha, na Ásia.'], ['forte', 'Um forte para guardar a nova fronteira do oeste.']],
@@ -7381,4 +7544,4 @@ window.STORY_LINKS = {
 };
 
 // miniaturas (gerado por build/miniaturas.py)
-window.THUMBS = {"f": "img/capas/miniaturas.jpg", "c": 8, "r": 6, "i": ["img/capas/africa-p.jpg", "img/capas/alexandre-p.jpg", "img/capas/alexandria-p.jpg", "img/capas/anibal-p.jpg", "img/capas/artico-p.jpg", "img/capas/babilonia-p.jpg", "img/capas/bandeirantes-p.jpg", "img/capas/borracha-p.jpg", "img/capas/br364-p.jpg", "img/capas/brasilia-p.jpg", "img/capas/cantino-p.jpg", "img/capas/canudos-p.jpg", "img/capas/chernobyl-p.jpg", "img/capas/colera-p.jpg", "img/capas/constantinopla-p.jpg", "img/capas/coreias-p.jpg", "img/capas/diad-p.jpg", "img/capas/estado-p.jpg", "img/capas/farroupilha-p.jpg", "img/capas/forte-p.jpg", "img/capas/gilgamesh-p.jpg", "img/capas/haiti-p.jpg", "img/capas/inconfidencia-p.jpg", "img/capas/india-p.jpg", "img/capas/israel-p.jpg", "img/capas/lua-p.jpg", "img/capas/magalhaes-p.jpg", "img/capas/mamore-p.jpg", "img/capas/marsul-p.jpg", "img/capas/marvermelho-p.jpg", "img/capas/mongois-p.jpg", "img/capas/muro-p.jpg", "img/capas/napoleao-p.jpg", "img/capas/ormuz-p.jpg", "img/capas/paraguai-p.jpg", "img/capas/peste-p.jpg", "img/capas/piramides-p.jpg", "img/capas/pompeia-p.jpg", "img/capas/revfrancesa-p.jpg", "img/capas/rondon-p.jpg", "img/capas/seda-p.jpg", "img/capas/shackleton-p.jpg", "img/capas/taiwan-p.jpg", "img/capas/tenochtitlan-p.jpg", "img/capas/titanic-p.jpg", "img/capas/ucrania-p.jpg", "img/capas/vikings-p.jpg", "img/capas/ww1-p.jpg"]};
+window.THUMBS = {"f": "img/capas/miniaturas.jpg", "c": 8, "r": 7, "i": ["img/capas/africa-p.jpg", "img/capas/alexandre-p.jpg", "img/capas/alexandria-p.jpg", "img/capas/anibal-p.jpg", "img/capas/artico-p.jpg", "img/capas/babilonia-p.jpg", "img/capas/bandeirantes-p.jpg", "img/capas/borracha-p.jpg", "img/capas/br364-p.jpg", "img/capas/brasilia-p.jpg", "img/capas/cantino-p.jpg", "img/capas/canudos-p.jpg", "img/capas/chernobyl-p.jpg", "img/capas/colera-p.jpg", "img/capas/constantinopla-p.jpg", "img/capas/coreias-p.jpg", "img/capas/cuba-p.jpg", "img/capas/diad-p.jpg", "img/capas/estado-p.jpg", "img/capas/farroupilha-p.jpg", "img/capas/forte-p.jpg", "img/capas/gilgamesh-p.jpg", "img/capas/haiti-p.jpg", "img/capas/inconfidencia-p.jpg", "img/capas/india-p.jpg", "img/capas/israel-p.jpg", "img/capas/lua-p.jpg", "img/capas/magalhaes-p.jpg", "img/capas/mamore-p.jpg", "img/capas/marsul-p.jpg", "img/capas/marvermelho-p.jpg", "img/capas/mongois-p.jpg", "img/capas/muro-p.jpg", "img/capas/napoleao-p.jpg", "img/capas/ormuz-p.jpg", "img/capas/paraguai-p.jpg", "img/capas/peste-p.jpg", "img/capas/piramides-p.jpg", "img/capas/pompeia-p.jpg", "img/capas/revfrancesa-p.jpg", "img/capas/rondon-p.jpg", "img/capas/seda-p.jpg", "img/capas/shackleton-p.jpg", "img/capas/taiwan-p.jpg", "img/capas/tenochtitlan-p.jpg", "img/capas/titanic-p.jpg", "img/capas/ucrania-p.jpg", "img/capas/vikings-p.jpg", "img/capas/ww1-p.jpg"]};
