@@ -111,6 +111,11 @@ const ACRIO = [[-60.02, -3.15], [-60.8, -3.3], [-61.48, -3.67], [-62.16, -4.72],
 const ACALTO = RIOACRE.slice(59, 119).reverse();
 const ACAREA = [[-66.81, -9.81], [-66.99, -10.2], [-67.61, -10.56], [-68.33, -11.01], [-69.74, -10.97], [-70.62, -11.0], [-70.6, -9.61], [-71.21, -9.97], [-72.18, -9.78], [-73.08, -9.24], [-73.29, -8.62], [-73.77, -7.87], [-73.72, -7.33], [-72.66, -7.62], [-70.37, -8.14], [-68.62, -9.05]];
 
+// Tambora: círculo em km em volta do vulcão, área da cinza (elipses do mapa de 1815, valores aproximados) e a Nova Inglaterra
+const TAMC = km => Array.from({ length: 73 }, (_, i) => { const a = -i * Math.PI / 36, d = km / 6371, y = -8.25 * Math.PI / 180, q = Math.asin(Math.sin(y) * Math.cos(d) + Math.cos(y) * Math.sin(d) * Math.cos(a)); return [+(118 + Math.atan2(Math.sin(a) * Math.sin(d) * Math.cos(y), Math.cos(d) - Math.sin(y) * Math.sin(q)) * 180 / Math.PI).toFixed(2), +(q * 180 / Math.PI).toFixed(2)]; });
+const TAMELI = (x, y, a, b) => Array.from({ length: 49 }, (_, i) => [+(x + a * Math.cos(-i * Math.PI / 24)).toFixed(2), +(y + b * Math.sin(-i * Math.PI / 24)).toFixed(2)]);
+const TAMNE = [[-73.35, 45], [-71.5, 45], [-70.3, 46.2], [-69.2, 47.4], [-67.8, 47], [-67.8, 45.7], [-67, 44.8], [-69, 43.9], [-70.6, 43.1], [-70.7, 42.6], [-70, 41.7], [-71.4, 41.4], [-73.6, 41], [-73.3, 42.7]];
+
 const PLVE = [[14.083, 40.785], [14.16, 40.775], [14.25, 40.79], [14.31, 40.79], [14.33, 40.775], [14.37, 40.745], [14.42, 40.72], [14.455, 40.706], [14.472, 40.703]];
 // Muro de Berlim: contorno aproximado de Berlim Ocidental (o muro tinha 155 km), no sentido horário a partir de Frohnau
 const MURO = [[13.30, 52.675], [13.35, 52.66], [13.36, 52.63], [13.38, 52.60], [13.39, 52.575], [13.40, 52.556], [13.41, 52.545], [13.40, 52.537], [13.385, 52.532], [13.375, 52.527], [13.377, 52.516], [13.377, 52.509], [13.39, 52.507], [13.41, 52.506], [13.445, 52.502], [13.46, 52.49], [13.48, 52.475], [13.50, 52.455], [13.52, 52.43], [13.53, 52.40], [13.47, 52.39], [13.42, 52.37], [13.37, 52.385], [13.31, 52.40], [13.25, 52.405], [13.20, 52.39], [13.14, 52.39], [13.10, 52.42], [13.13, 52.46], [13.11, 52.50], [13.13, 52.54], [13.15, 52.575], [13.20, 52.59], [13.25, 52.62], [13.28, 52.65], [13.30, 52.675]];
@@ -7821,6 +7826,153 @@ window.STORIES = [
    { q: 'O que a Bolívia recebeu em troca do Acre?', o: ['Nada: perdeu a terra na guerra', 'O porto de Manaus', '2 milhões de libras, um pedaço de terra na fronteira e a promessa de uma ferrovia'], a: 2, e: 'Foi o Tratado de Petrópolis, de 17 de novembro de 1903. A ferrovia prometida é a Madeira-Mamoré.' }
   ] }
  ]
+},
+{
+ id: 'tambora', cover: 'img/capas/tambora.jpg', thumb: 'img/capas/tambora-p.jpg', group: 'Desastres', y0: 1815,
+ som: ['misterio', 'guerra', 'tenso', 'triste', 'espaco', 'viagem', 'triste', 'misterio', 'oriente', 'calmo'],
+ title: 'O vulcão que roubou o verão', period: '1815–1817', place: 'Indonésia e o mundo',
+ lead: 'Uma montanha explode na Indonésia. Um ano depois, neva em junho nos Estados Unidos, falta pão na Suíça e uma moça de 18 anos, presa em casa pela chuva, inventa Frankenstein. Ninguém desconfia do culpado.',
+ ask: 'Como uma montanha na Indonésia tirou a comida da mesa de gente do outro lado do mundo?',
+ legend: { s: 'O vulcão e o que ele fez', r: 'Lugares atingidos pelo frio', o: 'Onde caiu cinza' },
+ sources: 'Bernice de Jong Boers, _Mount Tambora in 1815_ (_Indonesia_, 1995), com o relato do rajá de Sanggar; Clive Oppenheimer (2003) e Jean-Claude Tanguy e outros (1998), sobre as mortes; William e Nicholas Klingaman, _The Year Without Summer_ (2013); Mary Shelley, prefácio de _Frankenstein_ (1831); Universidade de Berna, estudos sobre 1816 na Suíça; Swissinfo, com dados do governo suíço; Museu Histórico Alemão; _Climatic aftermath of the 1815 Tambora eruption in China_ (2017); William J. Humphreys (1913). O número de mortos varia muito entre os estudos, e o texto avisa. A área da cinza no mapa é aproximada.',
+ steps: [
+ { kind: 'intro', y: '6 jun. 1816', t: 'Está nevando, e é quase verão',
+  cam: [-72, 43.5, 7],
+  marks: [{ p: [-73.75, 42.65], n: 'Albany', k: 'star', at: 'l', b: 0, out: 2 }, { p: [7.45, 46.95], n: 'Suíça', k: 'city', at: 'r', b: 1, out: 2 }, { p: [118, -8.25], n: 'Monte Tambora', k: 'volcano', at: 'b', b: 2 }],
+  lines: [{ k: 's', n: '16 mil quilômetros', at: .5, b: 2, p: [[118, -8.25], [122, 20], [135, 50], [170, 72], [-110, 72], [-80, 55], [-73.75, 42.65]] }],
+  beats: [
+   { t: '6 de junho de 1816. Faltam duas semanas para o verão no norte dos Estados Unidos. Em Albany, começa a nevar. Nos dias seguintes, a geada mata o milho que mal tinha brotado.', at: [-73.75, 42.65], s: 'b' },
+   { t: 'Na Suíça, a chuva não para. O trigo apodrece no pé. No ano seguinte, haverá gente comendo capim ao lado das vacas.', cam: [7.5, 47, 6], at: [7.45, 46.95], s: 'b' },
+   { np: 1, t: 'O culpado está a uns 16 mil quilômetros dali, numa ilha da Indonésia. É uma montanha que tinha explodido 14 meses antes. E, em 1816, ninguém ligou uma coisa à outra.', cam: [150, 28, .95], at: [118, -8.25], s: 'r' },
+   { ask: 1 }
+  ] },
+ { tt: 1815, y: '5 abr. 1815', t: 'A batalha que ninguém encontrou',
+  cam: [116, -4.5, 6.5],
+  marks: [{ p: [119.42, -5.14], n: 'Makassar', k: 'star', at: 'r', b: 0 }, { p: [110.37, -7.8], n: 'Jogjacarta', k: 'city', at: 'b', b: 1 }, { p: [127.38, .79], n: 'Ternate', k: 'city', at: 'b', b: 1, out: 3 }, { p: [118, -8.25], n: 'Monte Tambora', k: 'volcano', at: 'b', b: 3 }],
+  lines: [{ k: 'r', v: 'nau', n: 'A busca do Benares (rota aproximada)', at: .6, b: 2, out: 3, p: [[119.35, -5.2], [118.9, -5.8], [119.2, -6.5], [118.3, -6.7], [118.2, -5.9], [118.9, -5.3]] }],
+  dec: { b: 2, t: 'Você ouve canhões, mas não vê ninguém. E agora?', quem: 'O capitão do navio Benares, em Makassar, no fim da tarde de 5 de abril de 1815', c: 'Os estrondos vêm do sul e parecem cada vez mais perto. Há piratas na região. A Grã-Bretanha ocupou estas ilhas há menos de quatro anos, e um ataque é possível.',
+   o: [{ t: 'Ficar e proteger o porto', r: 'O forte e os navios ficavam seguros. Mas, se alguém estivesse sendo atacado no mar, ninguém iria ajudar.' },
+    { t: 'Embarcar soldados e procurar a batalha', r: 'Era o que se esperava de um navio de guerra. O risco era sair no escuro atrás de um inimigo desconhecido.' },
+    { t: 'Mandar um barco pequeno espiar', r: 'Arriscava pouca gente. Só que a resposta demoraria dias, e os estrondos continuavam.' }],
+   a: 1, w: 'O Benares embarcou soldados e vasculhou as ilhas por três dias. Não achou nada. O barulho vinha de um vulcão a uns 380 quilômetros, e ninguém ali imaginava que um vulcão pudesse ser ouvido de tão longe.', f: 'Relato do comandante do Benares, em Klingaman e Klingaman, 2013' },
+  img: [{ f: 'img/tambora/raffles.jpg', fr: 'quadro', tl: 'Stamford Raffles', c: 'O governador britânico de Java, pintado em 1817. Mais tarde, ele fundaria a Singapura moderna.', a: 'George Francis Joseph, 1817 · National Portrait Gallery, Londres · domínio público, via Wikimedia Commons' }],
+  beats: [
+   { t: 'Voltemos 14 meses. No fim da tarde de 5 de abril de 1815, o navio de guerra Benares está parado em Makassar, na atual Indonésia. De repente, a tripulação ouve tiros de canhão ao longe.', at: [119.42, -5.14], s: 't' },
+   { t: 'Não foi só ali. Em Jogjacarta, a mais de 800 quilômetros, o comandante mandou soldados para defender um posto vizinho. Em Ternate, a 1.400, saiu outro navio. No litoral de Java, barcos foram procurar náufragos.', at: [110.37, -7.8], s: 'r' },
+   { np: 1, t: 'O Benares procurou a batalha durante três dias. Não achou navio, pirata nem fumaça.', at: [118.6, -6.1], s: 'l' },
+   { t: 'As ilhas eram uma colônia holandesa, tomada havia pouco pelos britânicos. O governador, Stamford Raffles, também pensou em canhões. Na manhã seguinte, caiu do céu uma cinza fina. Era um vulcão. Mas qual? Quase ninguém pensou no Tambora: na memória de todos, ele nunca tinha entrado em erupção.', at: [118, -8.25], s: 't', img: { i: 0, s: 'r' } }
+  ] },
+ { tt: 1815, y: '10 abr. 1815, 19 h', t: 'Três colunas de fogo',
+  cam: [118.1, -8.4, 75],
+  q: { t: 'Em pouco tempo, toda a montanha ao lado de Sanggar parecia um corpo de fogo líquido, que se espalhava em todas as direções.', a: 'O rajá de Sanggar, em relato anotado pelo tenente Owen Phillips em 1815' },
+  zones: [{ poly: TAMC(24), k: 's', b: 2 }],
+  marks: [{ p: [118, -8.25], n: 'Monte Tambora', k: 'volcano', at: 't', b: 0 }, { p: [118.29, -8.4], n: 'Sanggar', k: 'town', at: 'r', b: 0, out: 4 }, { p: [117.82, -8.3], n: 'Pekat', k: 'town', at: 'l', b: 2, out: 4 }, { p: [118.04, -8.46], n: 'Tambora', k: 'town', at: 'b', b: 2, out: 4 }, { p: [97.6, 2.8], n: 'Até aqui se ouviu', k: 'star', at: 'r', b: 4 }],
+  cnt: [{ n: 'Altura da montanha (metros)', max: 4300, v: [[0, 4300], [3, 2850]] }],
+  img: [{ f: 'img/tambora/mapa1855.jpg', fr: 'mapa', tl: 'O mapa de 1855', c: 'Parte do mapa feito a partir da viagem do suíço Heinrich Zollinger. Os povoados destruídos, Tambora e Pekat (“Papekat”), aparecem entre parênteses.', a: 'R. Leuzinger e J. M. Ziegler, 1855 · Biblioteca da ETH de Zurique · domínio público, via Wikimedia Commons' }, { f: 'img/tambora/gravura.jpg', fr: 'doc', tl: 'Um desenho imaginado', c: 'Gravura de 1872, de um artista que não viu a erupção: as ruínas parecem europeias. Até a data da legenda está errada, 1821.', a: 'Léon Sonrel, 1872 · domínio público, via Wikimedia Commons' }],
+  beats: [
+   { t: '10 de abril, sete da noite. O [[rajá|o rei de um pequeno reino da região]] de Sanggar vê três colunas de fogo saírem da montanha, subirem separadas e se juntarem lá no alto. O reino dele fica a uns 30 quilômetros da cratera.', at: [118.29, -8.4], s: 'r' },
+   { q: 1, at: [118, -8.25], s: 'l' },
+   { np: 1, t: 'Às oito, choveram pedras, algumas do tamanho de dois punhos fechados. Depois veio um furacão, que arrancou árvores pela raiz e levou casas, animais e pessoas. O mar subiu quase quatro metros. Eram [[fluxos piroclásticos|avalanches de gás, cinza e pedra a centenas de graus, que descem a encosta mais depressa que um carro]] descendo até a água.', at: [118.04, -8.46], s: 'b', img: { i: 0, s: 'r' } },
+   { t: 'Dois reinos, Tambora e Pekat, sumiram com quase todos os moradores. Com eles acabou uma língua que ninguém mais falava. E a montanha encolheu. Tinha uns 4.300 metros, e o topo desabou para dentro dela mesma. Sobrou um buraco de seis quilômetros de largura.', at: [118, -8.25], s: 'b', img: { off: 1 } },
+   { t: 'Foi a maior erupção da história escrita. O estrondo chegou a Sumatra, a 2.600 quilômetros. É mais do que a distância entre São Paulo e Belém.', cam: [111, -4, 3.2], at: [97.6, 2.8], s: 'b', img: { i: 1, s: 'r' } }
+  ] },
+ { tt: 1815, y: 'abr.–ago. 1815', t: 'A fome debaixo da cinza',
+  cam: [115.5, -6.5, 9],
+  zones: [{ poly: TAMELI(114.85, -5.7, 5.45, 4), k: 'o', n: 'Mais de 1 cm de cinza', lab: [112.6, -3.4] }, { poly: TAMELI(116.4, -7.1, 2.8, 2.1), k: 'o', n: 'Mais de 20 cm', lab: [115.6, -6.1] }],
+  marks: [{ p: [118, -8.25], n: 'Monte Tambora', k: 'volcano', at: 'r', b: 0 }, { p: [118.72, -8.46], n: 'Bima', k: 'town', at: 'b', b: 2 }, { p: [116.3, -8.6], n: 'Lombok', k: 'town', at: 'b', b: 0 }, { p: [115.15, -8.4], n: 'Bali', k: 'town', at: 'b', b: 0 }],
+  cnt: [{ n: 'Mortos na erupção (estimativa)', max: 71000, v: [[0, 10000]] }, { n: 'Com a fome e as doenças (ao menos)', max: 71000, v: [[0, 0], [3, 71000]] }],
+  img: [{ f: 'img/tambora/cinza.jpg', fr: 'foto', tl: 'As camadas de 1815', c: 'Perto do topo do Tambora, a cinza e a pedra-pomes ainda formam camadas grossas, como as páginas de um livro.', a: 'Tisquesusa, 2017 · CC BY 4.0, via Wikimedia Commons' }],
+  beats: [
+   { t: 'A explosão matou cerca de 10 mil pessoas. O pior veio depois. O vento soprou a cinza para noroeste. Em partes de Java, foi preciso acender velas ao meio-dia. Em Bali e Lombok, telhados desabaram com o peso.', at: [116.3, -8.6], s: 'b' },
+   { t: 'Quase todo o arroz de Sumbawa, a ilha do vulcão, ainda estava no campo, e a cinza cobriu tudo. A água dos poços ficou suja, e quem bebia adoecia. Famílias comeram folhas secas. Houve quem trocasse um filho por três quilos de arroz.', at: [118, -8.25], s: 'b', img: { i: 0, s: 'r' } },
+   { np: 1, t: 'Raffles mandou o tenente Owen Phillips com um navio de arroz. Ele encontrou aldeias vazias e corpos na beira da estrada. O rajá de Sanggar, que tinha escapado do fogo, contou a ele o que viu. Uma de suas filhas já tinha morrido de fome.', at: [118.72, -8.46], s: 't', img: { off: 1 } },
+   { t: 'Ninguém sabe ao certo quantos morreram. As contas dos pesquisadores vão de 60 mil a mais de 100 mil pessoas. Sumbawa perdeu cerca de metade dos moradores, entre mortos e gente que fugiu.', at: [118, -8.25], s: 'b' }
+  ] },
+ { tt: 1815, y: 'abr. 1815–1816', t: 'Um véu em volta do mundo',
+  cam: [100, 10, .95],
+  marks: [{ p: [118, -8.25], n: 'Monte Tambora', k: 'volcano', at: 'b', b: 0 }, { p: [-.12, 51.5], n: 'Londres', k: 'city', at: 'l', b: 2, out: 3 }],
+  lines: [{ k: 's', n: 'O véu se espalha', at: .55, b: 1, out: 3, p: [[118, -8.25], [95, 8], [70, 22], [40, 36], [15, 46]] }, { k: 's', b: 1, out: 3, p: [[118, -8.25], [130, 8], [148, 25], [172, 42]] }, { k: 's', b: 1, out: 3, p: [[118, -8.25], [105, -25], [90, -45], [70, -62]] }, { k: 's', b: 1, out: 3, p: [[118, -8.25], [135, -25], [155, -45], [175, -62]] }],
+  box: { t: 'Meio grau é pouco?', p: 'Meio grau é a média do planeta inteiro. Em alguns lugares, quase nada mudou. Em outros, como França e Suíça, o verão de 1816 ficou uns 3 graus abaixo da média de 1971 a 2000. Para uma plantação, basta uma noite de geada no mês errado.' },
+  img: [{ f: 'img/tambora/turner.jpg', fr: 'quadro', tl: 'O céu de Turner', c: '_O canal de Chichester_, pintado por volta de 1828. Há quem veja nos amarelos de Turner a lembrança dos céus depois do Tambora. É só uma hipótese.', a: 'J. M. W. Turner, c. 1828 · Tate, Londres · domínio público, via Wikimedia Commons' }],
+  beats: [
+   { t: 'A cinza pesada caiu em poucos dias. O que mudou o clima foi outra coisa: um gás com [[enxofre|um elemento amarelo que, queimado, solta aquele cheiro de fósforo riscado]]. A coluna da erupção subiu a uns 43 quilômetros, quase quatro vezes a altura em que voam os aviões.', at: [118, -8.25], s: 'l' },
+   { t: 'Lá em cima não há nuvem nem chuva para lavar o ar. O gás virou uma névoa de gotinhas ácidas, e os ventos a espalharam pelo planeta. Ela ficou ali por uns dois anos, devolvendo ao espaço parte da luz do Sol.', at: [118, -8.25], s: 'l' },
+   { np: 1, t: 'Em Londres, já no fim de junho de 1815, o crepúsculo ficou laranja e roxo, e demorava a acabar. Acharam bonito. Era o vulcão passando por cima da cidade.', cam: [15, 40, 1.6], at: [-.12, 51.5], s: 'b', img: { i: 0, s: 'r' } },
+   { mw: 1, t: 'Naqueles mesmos dias, em 18 de junho de 1815, Napoleão perdeu a batalha de Waterloo. A Europa saía de mais de vinte anos de guerra, com os celeiros vazios e o dinheiro curto.', cam: [4.4, 49.5, 6], at: [4.41, 50.68], s: 'b', mk: { p: [4.41, 50.68], n: 'Waterloo' }, img: { off: 1 } },
+   { box: 1, cam: [100, 10, .95], at: [118, -8.25], s: 'l' }
+  ] },
+ { tt: 1816, y: 'mai.–set. 1816', t: 'O ano sem verão',
+  cam: [-72.5, 43.6, 9],
+  zones: [{ poly: TAMNE, k: 'r', n: 'Nova Inglaterra', lab: [-69.6, 45.6] }],
+  marks: [{ p: [-73.75, 42.65], n: 'Albany', k: 'city', at: 'l', b: 0 }, { p: [-72.7, 44], n: 'Vermont', k: 'star', at: 't', b: 2 }, { p: [-86.1, 39.8], n: 'Indiana', k: 'town', at: 'b', b: 3 }],
+  lines: [{ k: 's', v: 'carroca', n: 'Rumo ao oeste', at: .5, b: 3, p: [[-72.7, 43.9], [-75.2, 43.1], [-78.9, 42.8], [-81.7, 41.4], [-83.5, 40.6], [-86, 39.9]] }],
+  dec: { b: 3, t: 'A roça congelou três vezes. E agora?', quem: 'Uma família de agricultores de Vermont, no outono de 1816', c: 'Só uma parte do milho serve para comer. A aveia dos cavalos custa mais de sete vezes o preço do ano passado. Dizem que, no oeste, a terra é boa e barata. Ninguém sabe se o próximo verão será normal.',
+   o: [{ t: 'Ficar e plantar de novo', r: 'Era guardar a casa, os vizinhos e a terra já limpa. Mas outro verão assim seria a ruína.' },
+    { t: 'Vender tudo e ir para o oeste', r: 'Havia terra nova e mais quente. Só que eram semanas de carroça, com pouca comida, para começar do zero em terras que os povos indígenas vinham perdendo.' },
+    { t: 'Vender os animais e esperar', r: 'Dava algum dinheiro para comprar comida. Como todos tiveram a mesma ideia, os animais valiam quase nada.' }],
+   a: 1, w: 'A maioria ficou, mas muita gente partiu: Vermont perdeu entre 10 mil e 15 mil moradores. O verão de 1817 foi melhor. Muitos dos que saíram já pensavam nisso antes, e o frio foi a gota d’água.', f: 'Bernice de Jong Boers, 1995; L. D. Stilwell, sobre Vermont' },
+  beats: [
+   { t: 'Na Nova Inglaterra, no nordeste dos Estados Unidos, houve neve em junho e geada em julho e em agosto. Num mesmo dia, podia fazer calor de tarde e gelo de noite. Uma névoa seca deixava o Sol tão fraco que dava para ver as manchas dele sem telescópio.', at: [-73.75, 42.65], s: 'b' },
+   { t: 'Os agricultores plantavam, a geada matava, eles plantavam de novo. O milho era o pão daquela gente. No fim, só um quarto dele prestava para comer. O resto mofou.', at: [-70.8, 44.2], s: 'r' },
+   { np: 1, t: 'Não havia ferrovia para trazer comida de longe. A aveia, que alimentava os cavalos, saltou de 12 para 92 centavos. Muitas famílias mataram ou venderam os animais.', at: [-72.7, 44], s: 'b' },
+   { t: 'Então, milhares de famílias encheram as carroças e foram para o oeste. Uma delas, de Vermont, se chamava Smith. O filho Joseph, de uns dez anos, fundaria mais tarde a Igreja dos mórmons, no lugar para onde a família se mudou.', cam: [-79, 42, 6], at: [-78.9, 42.8], s: 'b' }
+  ] },
+ { tt: [1816, 1817], y: '1816–1817', t: 'Capim no prato',
+  cam: [8.6, 47.3, 16],
+  hl: [{ id: 'CHE', k: 'r' }],
+  marks: [{ p: [7.45, 46.95], n: 'Berna', k: 'cap', at: 'b', b: 0 }, { p: [9.61, 47.78], n: 'Ravensburg', k: 'town', at: 't', b: 2 }, { p: [30.3, 59.9], n: 'São Petersburgo', k: 'city', at: 'b', b: 3, out: 4 }],
+  lines: [{ k: 'm', v: 'nau', n: 'Trigo da Rússia', at: .45, b: 3, out: 4, p: [[29.5, 59.95], [23, 59.3], [19, 56.5], [14.5, 55], [11, 56.4], [9.5, 57.9], [6, 55], [4.4, 52.6]] }],
+  cnt: [{ n: 'Mortes na Suíça em 1817', max: 62600, v: [[0, 0], [1, 62600]] }],
+  img: [{ f: 'img/tambora/capim.jpg', fr: 'quadro', tl: 'Gente no pasto', c: 'Suíços comem capim no pasto, junto com o gado, em 1817. Pintura feita décadas depois.', a: 'Babeli Giezendanner, século XIX · domínio público, via Wikimedia Commons' }, { f: 'img/tambora/sopa.jpg', fr: 'quadro', tl: 'A sopa dos pobres', c: 'A cozinha pública de Ravensburg, em 1817.', a: 'J. A. Gradmann, 1817 · domínio público, via Wikimedia Commons' }, { f: 'img/tambora/mapa1816.jpg', fr: 'mapa', tl: 'O verão de 1816', c: 'Azul: mais frio que a média de 1971 a 2000. Laranja: mais quente. O frio ficou no oeste da Europa.', a: 'Giorgiogp2, com dados da NOAA, 2010 · CC BY-SA 3.0, via Wikimedia Commons' }, { f: 'img/tambora/carro.jpg', fr: 'quadro', tl: 'O fim da fome', c: 'Ravensburg recebe as primeiras carroças da colheita de 1817.', a: 'Gottlob Johann Edinger, 1817 · domínio público, via Wikimedia Commons' }],
+  beats: [
+   { t: 'No oeste da Europa, foi o verão mais frio em mais de dois séculos de medições. Choveu tanto que o trigo não secava. Em Berna, na Suíça, o preço do cereal mais que triplicou.', at: [7.45, 46.95], s: 'l' },
+   { t: 'Muitas famílias do leste da Suíça viviam de tecer pano e compravam o pão. As fábricas inglesas já tinham derrubado o preço do pano. Agora, o pão disparava. Comeram musgo, gatos e capim. O governo teve de ensinar quais plantas eram venenosas.', at: [9.3, 47.3], s: 'b', img: { i: 0, s: 'r' } },
+   { np: 1, t: 'A Alemanha ainda não existia: era um mosaico de reinos, cada um com a sua fronteira e o seu imposto. Alguns fecharam a saída de trigo. Vieram saques, cozinhas de sopa e uma leva de emigrantes para a Rússia e a América.', cam: [10, 48.6, 9], hist: 1815, at: [9.61, 47.78], s: 'b', img: { i: 1, s: 'r' } },
+   { t: 'Mas o frio não foi igual em toda parte. No leste da Europa, o verão foi normal, e em alguns lugares até quente. O imperador russo doou trigo para o oeste faminto.', cam: [18, 53, 3.6], hist: 0, at: [30.3, 59.9], s: 'b', img: { i: 2, s: 'l' } },
+   { t: 'Em 1817, morreu na Suíça cerca do dobro de gente de um ano comum. Naquele verão, enfim, o trigo cresceu. Em Ravensburg, a cidade inteira saiu à rua para receber as primeiras carroças da colheita.', cam: [8.6, 47.3, 16], at: [9.61, 47.78], s: 'b', img: { i: 3, s: 'r' } }
+  ] },
+ { tt: 1816, y: 'jun. 1816', t: 'A chuva que criou um monstro',
+  cam: [6.35, 46.33, 95], lay: ['rios'],
+  q: { t: 'Mas foi um verão úmido e desagradável, e a chuva sem fim nos prendeu muitas vezes dentro de casa por dias.', a: 'Mary Shelley, no prefácio de Frankenstein, 1831' },
+  marks: [{ p: [6.15, 46.2], n: 'Genebra', k: 'city', at: 'l', b: 0 }, { p: [6.18, 46.22], n: 'Villa Diodati', k: 'star', at: 'r', b: 0 }],
+  img: [{ f: 'img/tambora/diodati.jpg', fr: 'doc', tl: 'A Villa Diodati', c: 'A casa alugada por Lord Byron na beira do lago de Genebra, numa gravura de 1835.', a: 'Meyer’s Universum, 1835 · domínio público, via Wikimedia Commons' }, { f: 'img/tambora/mary.jpg', fr: 'quadro', tl: 'Mary Shelley', c: 'A escritora por volta dos 40 anos. No verão de 1816, ela tinha 18.', a: 'Richard Rothwell, exposto em 1840 · National Portrait Gallery, Londres · domínio público, via Wikimedia Commons' }, { f: 'img/tambora/frank.jpg', fr: 'doc', tl: 'O monstro acorda', c: 'O doutor Frankenstein foge da própria criatura, na edição de 1831.', a: 'Theodor von Holst, 1831 · domínio público, via Wikimedia Commons' }],
+  beats: [
+   { t: 'Lord Byron, o poeta mais famoso da Inglaterra, fugia de dívidas e de um escândalo. Alugou uma casa na beira do lago de Genebra. Perto dali se instalaram o poeta Percy Shelley e a companheira, Mary, de 18 anos. Vieram passear de barco.', at: [6.18, 46.22], s: 'b', img: { i: 0, s: 'r' } },
+   { q: 1, at: [6.18, 46.22], s: 'b', img: { i: 1, s: 'r' } },
+   { np: 1, t: 'Para passar o tempo, liam contos de fantasmas ao lado da lareira. Byron propôs um desafio: cada um escreveria o seu. Mary passou dias sem ideia nenhuma. Todas as manhãs, perguntavam se ela já tinha pensado numa história. A resposta era não.', at: [6.18, 46.22], s: 'b' },
+   { t: 'Uma noite, a conversa foi parar na eletricidade: seria possível dar vida a um corpo morto? Mary não conseguiu dormir. Imaginou um estudante ajoelhado ao lado da coisa que tinha montado, e a coisa se mexendo. Assim nasceu Frankenstein, publicado em 1818 sem o nome da autora.', at: [6.18, 46.22], s: 'b', img: { i: 2, s: 'r' } },
+   { t: 'O médico de Byron, John Polidori, aproveitou outra ideia do desafio e escreveu O Vampiro. Foi o avô do conde Drácula. Dois monstros famosos, por causa de um verão de chuva.', at: [6.18, 46.22], s: 'b', img: { off: 1 } }
+  ] },
+ { tt: [1815, 1817], y: '1815–1817', t: 'Culpado de quê, afinal?',
+  cam: [96, 24, 3.4],
+  marks: [{ p: [102.7, 25], n: 'Yunnan', k: 'star', at: 'r', b: 0, out: 2 }, { p: [89.2, 23.2], n: 'Bengala', k: 'city', at: 'b', b: 1, out: 2 }, { p: [8.47, 49.49], n: 'Mannheim', k: 'star', at: 'r', b: 2, out: 3 }, { p: [-34.9, -8.05], n: 'Pernambuco', k: 'star', at: 'r', b: 3, out: 4 }, { p: [118, -8.25], n: 'Monte Tambora', k: 'volcano', at: 'b', b: 4 }, { p: [123.7, 13.26], n: 'Monte Mayon', k: 'volcano', at: 'r', b: 4 }],
+  img: [{ f: 'img/tambora/drais.jpg', fr: 'figurinha', tl: 'A máquina de correr', c: 'Karl Drais na sua máquina de duas rodas, de madeira e sem pedais: era empurrada com os pés no chão.', a: 'Autor desconhecido, século XIX · domínio público, via Wikimedia Commons' }],
+  beats: [
+   { t: 'Achado um culpado, dá vontade de culpá-lo por tudo. Vamos caso a caso. Em Yunnan, no sul da China, o frio de agosto estragou o arroz na hora errada. A fome durou três anos. Aqui, a ligação com o vulcão é forte, embora os celeiros já estivessem vazios por causa de uma seca.', at: [102.7, 25], s: 'b' },
+   { t: 'Na Índia, as chuvas atrasaram e depois caíram demais. Em 1817, a cólera saiu de Bengala e começou a se espalhar pelo mundo. Há historiadores que ligam as duas coisas. Mas a doença já existia ali, e a prova não está fechada.', at: [89.2, 23.2], s: 'b' },
+   { np: 1, t: 'Em Mannheim, na atual Alemanha, Karl Drais andou em 1817 numa máquina de duas rodas, a avó da bicicleta. Dizem que a inventou porque faltava aveia para os cavalos. É possível. Só que a aveia já vinha encarecendo anos antes do vulcão.', cam: [9, 49, 6], at: [8.47, 49.49], s: 'b', img: { i: 0, s: 'r' } },
+   { t: 'E no Brasil? No começo de 1817, um navio levou à Inglaterra a notícia de uma seca terrível em Pernambuco. Em março, estourou ali uma revolução contra o rei. A seca pesou, mas o Nordeste tem secas assim sem vulcão nenhum. Não há como provar.', cam: [-38, -9, 3.6], at: [-34.9, -8.05], s: 'b', img: { off: 1 } },
+   { t: 'Nem o frio foi obra de um vulcão só. Outros tinham soltado gás poucos anos antes, como o Mayon, nas Filipinas, em 1814, e o mundo já vivia uma década gelada. O Tambora empurrou quem já estava na beira.', cam: [120, 3, 3.4], at: [118, -8.25], s: 'l' }
+  ] },
+ { kind: 'epi', y: '1847–2004', t: 'Um crime resolvido um século depois',
+  cam: [118.1, -8.4, 75],
+  marks: [{ p: [118, -8.25], n: 'Monte Tambora', k: 'volcano', at: 'b', b: 0 }, { p: [-38.5, 72.6], n: 'Gelo da Groenlândia', k: 'star', at: 'b', b: 1, out: 2 }, { p: [117.77, -8.22], n: 'A casa soterrada', k: 'star', at: 'l', b: 2, out: 3 }, { p: [8.2, 46.8], n: 'Suíça', k: 'city', at: 'l', b: 4, out: 5 }],
+  lines: [{ k: 's', n: 'Gás, e não cinza', at: .5, b: 4, out: 5, p: [[118, -8.25], [95, 8], [70, 24], [40, 38], [9, 46.8]] }],
+  img: [{ f: 'img/tambora/zoll.jpg', fr: 'doc', tl: 'Heinrich Zollinger', c: 'O botânico suíço que subiu o Tambora em 1847.', a: 'Autor desconhecido, antes de 1859 · domínio público, via Wikimedia Commons' }, { f: 'img/tambora/satelite.jpg', fr: 'foto', tl: 'A cratera vista do espaço', c: 'O buraco de seis quilômetros deixado pela erupção, em foto feita da Estação Espacial Internacional em 2009.', a: 'NASA, 2009 · domínio público, via Wikimedia Commons' }, { f: 'img/tambora/medalha.jpg', fr: 'figurinha', tl: 'A medalha da fome', c: 'Medalha alemã de 1816 e 1817, com a frase “Grande é a miséria, ó Senhor, tem piedade”.', a: 'Foto de Gerhard Dangel, 2011 · CC BY 3.0, via Wikimedia Commons' }],
+  beats: [
+   { t: 'Em 1816, muita gente viu no frio um castigo de Deus. Em 1847, o suíço Heinrich Zollinger subiu o Tambora, mediu o estrago e juntou os relatos de quem lembrava. Mas ainda faltava alguém ligar o vulcão ao frio.', at: [118, -8.25], s: 'b', img: { i: 0, s: 'r' } },
+   { t: 'Quase cem anos depois da erupção, em 1913, o americano William Humphreys comparou datas de vulcões com anos frios e apontou o Tambora. A prova estava guardada no gelo. A neve da Groenlândia e da Antártida, que se acumula em camadas, tem uma faixa de ácido bem na altura certa.', cam: [-40, 68, 2.4], at: [-38.5, 72.6], s: 'b', img: { off: 1 } },
+   { np: 1, t: 'Em 2004, arqueólogos cavaram três metros de cinza na encosta do vulcão. Acharam uma casa, com panelas, tigelas de bronze e duas pessoas, no lugar onde a noite de 10 de abril as alcançou. Era o reino perdido de Tambora.', cam: [118.1, -8.4, 75], at: [117.77, -8.22], s: 'l', img: { i: 1, s: 'r' } },
+   { ask: 1 },
+   { np: 1, t: 'A montanha não mandou cinza para a Suíça. Mandou gás para o alto, e o gás tampou um pouco do Sol no planeta inteiro. O clima desandou, e a colheita falhou onde o frio bateu mais forte. A fome, porém, precisou de mais: guerras recentes, celeiros vazios, pão caro e fronteiras fechadas.', cam: [64, 12, .95], at: [118, -8.25], s: 'b', img: { off: 1 } },
+   { t: 'Quem viveu 1816 nunca soube o nome do culpado. Os alemães cunharam medalhas para não esquecer a fome. Na Indonésia, a montanha continua lá, com um lago no fundo da cratera. E ainda está viva.', cam: [118.1, -8.4, 75], at: [118, -8.25], s: 'b', img: { i: 2, s: 'r' } }
+  ],
+  quiz: [
+   { q: 'O que o Tambora soltou que esfriou o mundo inteiro?', o: ['Lava, que esquentou o mar e mudou os ventos', 'Um gás com enxofre, que virou uma névoa lá no alto e barrou parte da luz do Sol', 'Cinza pesada, que cobriu as plantações da Europa'], a: 1, e: 'A cinza caiu perto, em poucos dias. As gotinhas de ácido ficaram muito acima das nuvens, onde não chove, e deram a volta ao planeta.' },
+   { q: 'Por que a fome foi pior em alguns lugares, como o leste da Suíça?', o: ['Porque a cinza do vulcão caiu só ali', 'Porque ali ninguém sabia plantar trigo', 'Porque muitas famílias já estavam mais pobres e dependiam de comprar o pão'], a: 2, e: 'O frio estragou a colheita, mas quem vivia de tecer pano já ganhava menos. Quando o preço do pão triplicou, não havia como pagar.' },
+   { q: 'Como se confirmou, muito tempo depois, que houve uma erupção enorme em 1815?', o: ['Pelas camadas de ácido guardadas no gelo da Groenlândia e da Antártida', 'Por uma carta de Mary Shelley', 'Pelas fotografias tiradas de Java'], a: 0, e: 'A neve se acumula ano após ano. A faixa de ácido está na altura que corresponde aos anos logo depois da erupção.' }
+  ] }
+ ]
 }
 ];
 
@@ -7836,6 +7988,7 @@ window.STORIES_SOON = [
 /* Contos ligados: no fim de cada conto, "Continue por aqui" sugere outros, com o motivo da ligação.
    Cada motivo é um fato curto e verdadeiro que liga as duas histórias. Ids que não existem são ignorados. */
 window.STORY_LINKS = {
+ tambora: [['pompeia', 'Outro vulcão, outra noite e uma cidade guardada pela cinza.'], ['colera', 'A doença que saiu de Bengala em 1817 chega a Londres.'], ['chernobyl', 'Outra nuvem invisível que atravessou fronteiras.']],
  acre: [['mamore', 'A ferrovia que o Brasil prometeu à Bolívia neste tratado.'], ['borracha', 'Quarenta anos depois, outra leva de nordestinos sobe para os seringais.'], ['tordesilhas', 'A primeira linha reta que tentou dividir a América do Sul.']],
  trafico: [['haiti', 'O país onde Baquaqua se refugiou, fundado por escravizados que venceram.'], ['africa', 'Depois do tráfico, a Europa repartiu a própria África.'], ['paraguai', 'Quinze anos depois, muitos escravizados foram mandados a essa guerra.']],
  cuba: [['muro', 'Um ano antes, os mesmos dois líderes já se enfrentavam em Berlim.'], ['lua', 'A outra disputa entre Kennedy e Khrushchev, sem ninguém atirar.'], ['coreias', 'Onde a Guerra Fria virou guerra de verdade.']],
@@ -7890,4 +8043,4 @@ window.STORY_LINKS = {
 };
 
 // miniaturas (gerado por build/miniaturas.py)
-window.THUMBS = {"f": "img/capas/miniaturas.jpg", "c": 8, "r": 7, "i": ["img/capas/acre-p.jpg", "img/capas/africa-p.jpg", "img/capas/alexandre-p.jpg", "img/capas/alexandria-p.jpg", "img/capas/anibal-p.jpg", "img/capas/artico-p.jpg", "img/capas/babilonia-p.jpg", "img/capas/bandeirantes-p.jpg", "img/capas/borracha-p.jpg", "img/capas/br364-p.jpg", "img/capas/brasilia-p.jpg", "img/capas/cantino-p.jpg", "img/capas/canudos-p.jpg", "img/capas/chernobyl-p.jpg", "img/capas/colera-p.jpg", "img/capas/constantinopla-p.jpg", "img/capas/coreias-p.jpg", "img/capas/cuba-p.jpg", "img/capas/diad-p.jpg", "img/capas/estado-p.jpg", "img/capas/farroupilha-p.jpg", "img/capas/forte-p.jpg", "img/capas/gilgamesh-p.jpg", "img/capas/haiti-p.jpg", "img/capas/inconfidencia-p.jpg", "img/capas/india-p.jpg", "img/capas/israel-p.jpg", "img/capas/lua-p.jpg", "img/capas/magalhaes-p.jpg", "img/capas/mamore-p.jpg", "img/capas/marsul-p.jpg", "img/capas/marvermelho-p.jpg", "img/capas/mongois-p.jpg", "img/capas/muro-p.jpg", "img/capas/napoleao-p.jpg", "img/capas/ormuz-p.jpg", "img/capas/paraguai-p.jpg", "img/capas/peste-p.jpg", "img/capas/piramides-p.jpg", "img/capas/pompeia-p.jpg", "img/capas/revfrancesa-p.jpg", "img/capas/rondon-p.jpg", "img/capas/seda-p.jpg", "img/capas/shackleton-p.jpg", "img/capas/taiwan-p.jpg", "img/capas/tenochtitlan-p.jpg", "img/capas/titanic-p.jpg", "img/capas/trafico-p.jpg", "img/capas/ucrania-p.jpg", "img/capas/vikings-p.jpg", "img/capas/ww1-p.jpg"]};
+window.THUMBS = {"f": "img/capas/miniaturas.jpg", "c": 8, "r": 7, "i": ["img/capas/acre-p.jpg", "img/capas/africa-p.jpg", "img/capas/alexandre-p.jpg", "img/capas/alexandria-p.jpg", "img/capas/anibal-p.jpg", "img/capas/artico-p.jpg", "img/capas/babilonia-p.jpg", "img/capas/bandeirantes-p.jpg", "img/capas/borracha-p.jpg", "img/capas/br364-p.jpg", "img/capas/brasilia-p.jpg", "img/capas/cantino-p.jpg", "img/capas/canudos-p.jpg", "img/capas/chernobyl-p.jpg", "img/capas/colera-p.jpg", "img/capas/constantinopla-p.jpg", "img/capas/coreias-p.jpg", "img/capas/cuba-p.jpg", "img/capas/diad-p.jpg", "img/capas/estado-p.jpg", "img/capas/farroupilha-p.jpg", "img/capas/forte-p.jpg", "img/capas/gilgamesh-p.jpg", "img/capas/haiti-p.jpg", "img/capas/inconfidencia-p.jpg", "img/capas/india-p.jpg", "img/capas/israel-p.jpg", "img/capas/lua-p.jpg", "img/capas/magalhaes-p.jpg", "img/capas/mamore-p.jpg", "img/capas/marsul-p.jpg", "img/capas/marvermelho-p.jpg", "img/capas/mongois-p.jpg", "img/capas/muro-p.jpg", "img/capas/napoleao-p.jpg", "img/capas/ormuz-p.jpg", "img/capas/paraguai-p.jpg", "img/capas/peste-p.jpg", "img/capas/piramides-p.jpg", "img/capas/pompeia-p.jpg", "img/capas/revfrancesa-p.jpg", "img/capas/rondon-p.jpg", "img/capas/seda-p.jpg", "img/capas/shackleton-p.jpg", "img/capas/taiwan-p.jpg", "img/capas/tambora-p.jpg", "img/capas/tenochtitlan-p.jpg", "img/capas/titanic-p.jpg", "img/capas/trafico-p.jpg", "img/capas/ucrania-p.jpg", "img/capas/vikings-p.jpg", "img/capas/ww1-p.jpg"]};

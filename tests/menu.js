@@ -9,7 +9,7 @@ const {chromium,open,OUT}=require('./_base');const arg=process.argv[2]||'D';
   await ev(()=>goMenu('ler'));await pg.click('[data-menu="trail"]');await w(400);await snap('2trilhas');ok('trilhas na lista',await ev(()=>document.querySelectorAll('.tri').length===TRILHAS.length));
   await pg.click('[data-tr="formato"]');await w(2600);await snap('3trilha');await pg.click('[data-tr=""]');await pg.click('[data-tr="ligado"]');await w(2600);await snap('3trilha2');
   await pg.click('.trs [data-story="seda"]');await w(900);await ev(()=>{cineExit(true);goStep(__atlas.ST.s.steps.length-1)});await w(600);
-  ok('próximo da trilha no fim do conto',await ev(()=>document.querySelector('.nxt').textContent.includes('Conto 2 de 5')));await ev(()=>document.querySelector('.nxt').scrollIntoView());await snap('4proximo');
+  ok('próximo da trilha no fim do conto',await ev(()=>document.querySelector('.nxt').textContent.includes('Conto 2 de '+TRILHAS.find(t=>t.id==='ligado').s.length)));await ev(()=>document.querySelector('.nxt').scrollIntoView());await snap('4proximo');
   await ev(()=>closeStory());ok('voltar leva à porta',await ev(()=>{document.querySelector('.back').click();return document.querySelector('#pc h2').textContent==='Histórias'}));errs.push(...pg.errs);await pg.close()};
  const curio=async(r,n)=>{const pg=await op();const ids=await pg.evaluate(()=>CURIO.map(c=>c.id));
   for(let i=r;i<ids.length;i+=n){await pg.evaluate(id=>curioGo(id),ids[i]);await pg.waitForTimeout(4300);await pg.screenshot({path:`${OUT}/curio_${arg}_${String(i).padStart(2,'0')}_${ids[i]}.png`})}

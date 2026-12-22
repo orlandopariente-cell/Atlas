@@ -10,6 +10,8 @@ tirados, porque esses países não existem nos outros arquivos do mapa.
 import json, sys
 
 PAISES = ['ITA', 'GRC', 'TUR', 'CYP', 'N. Cyprus', 'EGY', 'ISR', 'PSE', 'LBN', 'SYR', 'JOR', 'IRN', 'OMN', 'ARE']
+# Países grandes: só as ilhas dentro da caixa (lon, lat) vêm do 10m; o resto continua o de countries50.json.
+RECORTES = {'IDN': (114.3, -9.6, 119.6, -7.9)}   # Bali, Lombok e Sumbawa (conto do Tambora)
 
 
 def anel(r):
@@ -39,6 +41,13 @@ def main(src, dst):
         k = {'PSX': 'PSE', 'CYN': 'N. Cyprus'}.get(k, k)  # mesmo código de countries50.json
         if k in PAISES:
             out[k] = geom(f['geometry'])
+        if k in RECORTES:
+            x0, y0, x1, y1 = RECORTES[k]
+            def dentro(r):
+                xs, ys = [q[0] for q in r[0]], [q[1] for q in r[0]]
+                return x0 < (min(xs) + max(xs)) / 2 < x1 and y0 < (min(ys) + max(ys)) / 2 < y1
+            fora = json.load(open('countries50.json', encoding='utf-8'))[k]['coordinates']
+            out[k] = {'type': 'MultiPolygon', 'coordinates': [r for r in fora if not dentro(r)] + [r for r in geom(f['geometry'])['coordinates'] if dentro(r)]}
     falta = [k for k in PAISES if k not in out]
     if falta:
         print('não achei:', falta)
