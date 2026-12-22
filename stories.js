@@ -104,6 +104,13 @@ const TROTAS = b => [
  { k: 'm', v: 'nau', n: 'Da Costa da Mina', at: .45, b, p: [[2.1, 6.2], [0, 1], [-10, -4], [-25, -10], [-38.3, -13.1]] },
  { k: 'm', v: 'nau', n: 'De Moçambique', at: .3, b, p: [[40.7, -15.1], [38.5, -22], [32, -32], [19, -36.2], [5, -31], [-15, -26], [-42.9, -23.3]] }];
 
+// Acre: o traçado do rio Acre (OpenStreetMap, ODbL, simplificado), o caminho dos vapores desde Manaus, o alto rio Acre e a área em disputa (contorno do estado de hoje)
+const RIOACRE = [[-70.49, -10.96], [-70.45, -11], [-70.44, -11.04], [-70.31, -11.07], [-70.16, -11.04], [-70.09, -10.99], [-70.06, -10.99], [-69.95, -10.92], [-69.9, -10.92], [-69.77, -10.93], [-69.74, -10.98], [-69.66, -10.95], [-69.61, -10.96], [-69.6, -10.94], [-69.55, -10.95], [-69.54, -10.94], [-69.5, -10.94], [-69.48, -10.96], [-69.42, -10.93], [-69.37, -10.96], [-69.37, -10.94], [-69.34, -10.95], [-69.33, -10.94], [-69.27, -10.96], [-69.25, -10.94], [-69.22, -10.96], [-69.15, -10.95], [-69.12, -10.98], [-69.07, -10.97], [-68.99, -11.01], [-68.97, -10.99], [-68.95, -11.01], [-68.91, -11.02], [-68.9, -11.01], [-68.88, -11.02], [-68.88, -11.01], [-68.86, -11.02], [-68.85, -10.99], [-68.83, -11.01], [-68.8, -10.99], [-68.79, -11.01], [-68.78, -11], [-68.74, -11.02], [-68.74, -10.99], [-68.72, -10.99], [-68.73, -10.97], [-68.69, -10.97], [-68.69, -10.94], [-68.66, -10.94], [-68.64, -10.9], [-68.61, -10.9], [-68.58, -10.87], [-68.56, -10.82], [-68.58, -10.8], [-68.55, -10.79], [-68.56, -10.77], [-68.53, -10.75], [-68.54, -10.7], [-68.52, -10.7], [-68.51, -10.65], [-68.45, -10.63], [-68.44, -10.65], [-68.39, -10.61], [-68.39, -10.63], [-68.36, -10.61], [-68.36, -10.62], [-68.34, -10.61], [-68.32, -10.62], [-68.31, -10.6], [-68.3, -10.62], [-68.29, -10.62], [-68.27, -10.59], [-68.25, -10.61], [-68.27, -10.59], [-68.24, -10.59], [-68.24, -10.57], [-68.09, -10.5], [-68.06, -10.46], [-68.05, -10.48], [-67.97, -10.41], [-67.94, -10.41], [-67.94, -10.38], [-67.92, -10.38], [-67.92, -10.35], [-67.89, -10.36], [-67.88, -10.35], [-67.85, -10.27], [-67.82, -10.27], [-67.83, -10.25], [-67.81, -10.23], [-67.83, -10.21], [-67.8, -10.18], [-67.83, -10.12], [-67.82, -10.1], [-67.88, -10.04], [-67.78, -9.96], [-67.74, -9.97], [-67.72, -9.94], [-67.67, -9.95], [-67.67, -9.92], [-67.64, -9.93], [-67.64, -9.89], [-67.62, -9.9], [-67.61, -9.87], [-67.59, -9.88], [-67.61, -9.85], [-67.58, -9.82], [-67.6, -9.76], [-67.58, -9.76], [-67.57, -9.73], [-67.59, -9.73], [-67.56, -9.74], [-67.56, -9.7], [-67.54, -9.71], [-67.55, -9.71], [-67.53, -9.69], [-67.55, -9.65], [-67.53, -9.64], [-67.54, -9.59], [-67.5, -9.53], [-67.52, -9.53], [-67.51, -9.5], [-67.52, -9.45], [-67.49, -9.4], [-67.52, -9.37], [-67.47, -9.31], [-67.47, -9.26], [-67.44, -9.24], [-67.45, -9.23], [-67.43, -9.2], [-67.46, -9.19], [-67.44, -9.15], [-67.39, -9.14], [-67.4, -9.13], [-67.39, -9.09], [-67.41, -9.09], [-67.4, -9.07], [-67.32, -9.05], [-67.35, -9.04], [-67.35, -9], [-67.32, -8.98], [-67.33, -8.95], [-67.3, -8.92], [-67.32, -8.89], [-67.34, -8.89], [-67.33, -8.84], [-67.35, -8.81], [-67.38, -8.81], [-67.38, -8.77], [-67.4, -8.75]];
+const RACRE = { k: 'w', n: 'Rio Acre', at: .14, arrow: false, p: RIOACRE };
+const ACRIO = [[-60.02, -3.15], [-60.8, -3.3], [-61.48, -3.67], [-62.16, -4.72], [-62.9, -5.4], [-64.2, -5.6], [-64.55, -6.8], [-65.4, -7.6], [-66.65, -7.66], [-67.2, -7.95], ...RIOACRE.slice(118).reverse()];
+const ACALTO = RIOACRE.slice(59, 119).reverse();
+const ACAREA = [[-66.81, -9.81], [-66.99, -10.2], [-67.61, -10.56], [-68.33, -11.01], [-69.74, -10.97], [-70.62, -11.0], [-70.6, -9.61], [-71.21, -9.97], [-72.18, -9.78], [-73.08, -9.24], [-73.29, -8.62], [-73.77, -7.87], [-73.72, -7.33], [-72.66, -7.62], [-70.37, -8.14], [-68.62, -9.05]];
+
 const PLVE = [[14.083, 40.785], [14.16, 40.775], [14.25, 40.79], [14.31, 40.79], [14.33, 40.775], [14.37, 40.745], [14.42, 40.72], [14.455, 40.706], [14.472, 40.703]];
 // Muro de Berlim: contorno aproximado de Berlim Ocidental (o muro tinha 155 km), no sentido horário a partir de Frohnau
 const MURO = [[13.30, 52.675], [13.35, 52.66], [13.36, 52.63], [13.38, 52.60], [13.39, 52.575], [13.40, 52.556], [13.41, 52.545], [13.40, 52.537], [13.385, 52.532], [13.375, 52.527], [13.377, 52.516], [13.377, 52.509], [13.39, 52.507], [13.41, 52.506], [13.445, 52.502], [13.46, 52.49], [13.48, 52.475], [13.50, 52.455], [13.52, 52.43], [13.53, 52.40], [13.47, 52.39], [13.42, 52.37], [13.37, 52.385], [13.31, 52.40], [13.25, 52.405], [13.20, 52.39], [13.14, 52.39], [13.10, 52.42], [13.13, 52.46], [13.11, 52.50], [13.13, 52.54], [13.15, 52.575], [13.20, 52.59], [13.25, 52.62], [13.28, 52.65], [13.30, 52.675]];
@@ -7649,6 +7656,171 @@ window.STORIES = [
    { q: 'O que mudou em 1850?', o: ['O Brasil acabou com a escravidão', 'Os reinos africanos pararam de vender prisioneiros', 'A marinha britânica passou a atacar no litoral, e o governo decidiu cumprir a proibição'], a: 2, e: 'A Lei Eusébio de Queirós repetia uma proibição antiga. A novidade foi o governo aplicá-la. A escravidão continuou por mais 38 anos.' }
   ] }
  ]
+},
+{
+ id: 'acre', cover: 'img/capas/acre.jpg', thumb: 'img/capas/acre-p.jpg', group: 'Brasil', y0: 1899,
+ som: ['misterio', 'viagem', 'tenso', 'misterio', 'epico', 'tenso', 'tenso', 'guerra', 'guerra', 'tenso', 'calmo'],
+ title: 'O país que nasceu três vezes', period: '1867–1962', place: 'Acre, Amazônia',
+ lead: 'Um espanhol com fama de aventureiro desembarca na selva e funda um país. Um navio de poetas tenta de novo. Depois, vem um agrimensor com 33 homens em canoas. No fim, o Brasil compra a briga e a terra.',
+ ask: 'Como um pedaço da Bolívia virou brasileiro, se no começo nem o governo do Brasil o queria?',
+ legend: { s: 'Os brasileiros do Acre', o: 'A Bolívia', r: 'O governo do Brasil' },
+ sources: 'CPDOC/FGV, verbetes _Bolivian Syndicate_ (Felipe Tâmega Fernandes) e _Castro, Plácido de_; Luiz Alberto Moniz Bandeira, _O Barão de Rothschild e a questão do Acre_ (_Revista Brasileira de Política Internacional_, 2000); _O “El-Dourado verde”: a guerra do Acre_ (_South American Journal_, UFAC); René De La Pedraja, _Wars of Latin America_ (2006); Lewis Tambs, _Rubber, Rebels, and Rio Branco_ (1966); _Los Tiempos_ (Cochabamba), sobre a batalha de Bahía; Daniel Klein, sobre as correrias no Acre (2024). Traçado do rio Acre: OpenStreetMap (ODbL). As fontes divergem em algumas datas e números, e o texto avisa quando isso importa.',
+ steps: [
+ { kind: 'intro', y: '14 jul. 1899', t: 'Um espanhol funda um país',
+  cam: [-66, -9.2, 9], lay: ['rios'],
+  marks: [{ p: [-67.53, -9.59], n: 'Porto Acre', k: 'star', at: 'r' }],
+  lines: [RACRE],
+  beats: [
+   { t: '14 de julho de 1899. Na beira do rio Acre, no meio da Amazônia, um espanhol chamado Luis Gálvez anuncia que ali acaba de nascer um país. Escolheu a data de propósito: é o aniversário da [[Queda da Bastilha|o ataque a uma prisão de Paris, em 1789, que virou símbolo da Revolução Francesa]].', at: [-67.53, -9.59], s: 'b' },
+   { t: 'O novo país tem presidente, que é ele mesmo. Logo terá bandeira, ministros, selos de correio e até um corpo de bombeiros.', at: [-67.53, -9.59], s: 'l' },
+   { np: 1, t: 'Só há um problema. No mapa, aquela terra é da Bolívia. Quase todos os moradores são brasileiros. E o governo do Brasil não quer nem ouvir falar do assunto.', at: [-67.53, -9.59], s: 'b' },
+   { ask: 1 }
+  ] },
+ { tt: [1867, 1898], y: '1867–1898', t: 'Terra da Bolívia, gente do Brasil',
+  cam: [-64, -11, 3.4], lay: ['rios'],
+  hl: [{ id: 'BOL', k: 'o' }],
+  zones: [{ poly: ACAREA, k: 'o'}],
+  marks: [{ p: [-68.15, -16.5], n: 'La Paz', k: 'cap', at: 'r', b: 0 }, { p: [-60.02, -3.12], n: 'Manaus', k: 'city', at: 'r', b: 1 }, { p: [-38.5, -3.72], n: 'Ceará', k: 'city', at: 'b', b: 1, out: 2 }],
+  lines: [{ k: 's', v: 'vapor', n: 'De vapor, rio acima', at: .14, b: 1, p: ACRIO }],
+  cnt: [{ n: 'Brasileiros no Acre (estimativa)', max: 60000, v: [[0, 0], [1, 10000], [2, 60000]] }],
+  img: [{ f: 'img/acre/caminho.jpg', fr: 'doc', tl: 'A caminho dos seringais', c: 'Homens atravessam um rio com a carga nas costas, a caminho do Acre. Imagem de um jornal dos Estados Unidos, de 1904.', a: 'Edward S. Goodnow, 1904 · domínio público, via Wikimedia Commons' }, { f: 'img/acre/indios.jpg', fr: 'foto', tl: 'Povos do alto Juruá', c: 'Indígenas dos povos Arara e Poyanawa reunidos em Cruzeiro do Sul, no Acre, em 1913, ao lado de homens de terno e chapéu.', a: 'Autor desconhecido, 1913, reproduzida em 1931 · CC BY-SA 4.0, via Wikimedia Commons' }],
+  beats: [
+   { t: 'Em 1867, o Brasil estava em guerra com o Paraguai e não queria outro vizinho inimigo. Assinou então um tratado com a Bolívia. Uma linha reta, riscada no meio da selva, deixou o Acre do lado boliviano.', at: [-68.15, -16.5], s: 'l' },
+   { t: 'Mas o Acre tinha a melhor árvore de borracha do mundo, e a indústria pagava cada vez mais por ela. Em 1877, uma seca terrível atingiu o Ceará. Milhares de famintos subiram os rios em navios a vapor para trabalhar como [[seringueiros|quem corta a casca da seringueira para colher o líquido que vira borracha]].', cam: [-55, -8, 2.7], at: [-60.02, -3.12], s: 't', img: { i: 0, s: 'r' } },
+   { np: 1, t: 'Da capital boliviana, era preciso descer os Andes e cruzar a selva. De Manaus, bastava subir o rio. Por isso, os brasileiros chegaram primeiro. Em 1898, já podiam ser 60 mil. Os bolivianos eram raros.', cam: [-64, -11, 3.4], at: [-68.15, -16.5], s: 'l', img: { off: 1 } },
+   { t: 'A terra não estava vazia. Viviam ali dezenas de povos indígenas. Donos de seringal mandavam homens armados atacar as aldeias, nas chamadas [[correrias|expedições armadas para matar, expulsar ou capturar indígenas]]. Muitos foram mortos, e outros, obrigados a trabalhar.', cam: [-69.5, -9.8, 5.5], at: [-71.5, -8.9], s: 'b', img: { i: 1, s: 'r' } }
+  ] },
+ { tt: 1899, y: 'jan.–abr. 1899', t: 'A mesa que valia uma fortuna',
+  cam: [-66, -9.2, 9], lay: ['rios'],
+  zones: [{ poly: ACAREA, k: 'o'}],
+  marks: [{ p: [-67.53, -9.59], n: 'Puerto Alonso', k: 'star', at: 'r', b: 0 }, { p: [-60.02, -3.12], n: 'Manaus', k: 'city', at: 'r', b: 1 }],
+  lines: [{ k: 's', v: 'vapor', n: 'A borracha desce o rio', at: .86, b: 1, p: ACRIO.slice().reverse() }],
+  cnt: [{ n: 'Renda da alfândega em 4 meses (contos de réis)', max: 3573, v: [[0, 0], [1, 3573]] }, { n: 'Gasto para mantê-la', max: 3573, v: [[0, 0], [1, 749]] }],
+  img: [{ f: 'img/acre/gaiola.jpg', fr: 'foto', tl: 'Um “gaiola”', c: 'Os navios a vapor dos rios da Amazônia eram chamados de gaiolas. Este, o Anaconda, foi fotografado no rio Acre em 1912.', a: 'Instituto Oswaldo Cruz, 1912 · CC BY-SA 4.0, via Wikimedia Commons' }],
+  beats: [
+   { t: 'Em janeiro de 1899, um diplomata boliviano sobe o rio, levanta a bandeira do seu país e instala uma [[alfândega|o posto que cobra imposto do que entra e sai de um país]]. Batiza o povoado de Puerto Alonso, em homenagem ao presidente da Bolívia.', at: [-67.53, -9.59], s: 'b', img: { i: 0, s: 'r' } },
+   { t: 'Toda borracha que passasse pagava imposto de 30%. Em quatro meses, aquele posto na selva arrecadou quase cinco vezes o que gastou. Era dinheiro que antes ficava com o governo do Amazonas.', cam: [-64, -6.6, 6], at: [-60.02, -3.12], s: 'b', img: { off: 1 } },
+   { np: 1, t: 'Então, os donos de seringal e o governador, em Manaus, tinham agora o mesmo inimigo. Em 30 de abril, um grupo de brasileiros armados mandou os funcionários bolivianos embora. Eles eram poucos e saíram sem luta.', cam: [-66, -9.2, 9], at: [-67.53, -9.59], s: 'b' },
+   { t: 'O posto ficou vazio. Faltava decidir quem ia mandar ali.', at: [-67.53, -9.59], s: 'l' }
+  ] },
+ { tt: 1899, y: 'mar.–jun. 1899', t: 'O papel que não era para vazar',
+  cam: [-55, -5, 3.4], lay: ['rios'],
+  marks: [{ p: [-48.5, -1.45], n: 'Belém', k: 'star', at: 'r', b: 0 }, { p: [-60.02, -3.12], n: 'Manaus', k: 'city', at: 'b', b: 0 }, { p: [-73.25, -3.75], n: 'Iquitos', k: 'city', at: 'l', b: 1, out: 2 }],
+  lines: [{ k: 'm', v: 'vapor', n: 'O navio de guerra Wilmington', at: .45, b: 1, out: 2, p: [[-48.3, 0.3], [-50.2, -0.6], [-51.64, -1.4], [-54.7, -2.42], [-58.44, -3.14], [-60.1, -3.25], [-64.7, -3.4], [-69.9, -4.2], [-73.2, -3.8]] }],
+  img: [{ f: 'img/acre/galvez.jpg', fr: 'doc', tl: 'Luis Gálvez', c: '“Ex-presidente do Acre”, diz a legenda da revista argentina _Caras y Caretas_, de abril de 1902.', a: 'Revista Caras y Caretas, 1902; reprodução de Martimssilveira · CC BY-SA 4.0, via Wikimedia Commons' }, { f: 'img/acre/wilmington.jpg', fr: 'foto', tl: 'O Wilmington', c: 'O navio de guerra dos Estados Unidos que subiu o Amazonas em 1899.', a: 'Detroit Publishing Co., entre 1900 e 1906 · Biblioteca do Congresso dos EUA · domínio público, via Wikimedia Commons' }],
+  beats: [
+   { t: 'Luis Gálvez tinha estudado Direito e trabalhado no Banco da Espanha. Perdeu o emprego por passar cheques sem fundo, para pagar uma dívida de jogo. Com vergonha da família, atravessou o oceano. Em 1899, era jornalista na Amazônia.', at: [-48.5, -1.45], s: 'b', img: { i: 0, s: 'r' } },
+   { t: 'Naquele ano, um navio de guerra dos Estados Unidos subiu o rio Amazonas sem esperar a licença do Brasil, à noite e de luzes apagadas. Muita gente no Brasil perguntou o que ele queria ali.', at: [-60.02, -3.12], s: 't', img: { i: 1, s: 'r' } },
+   { np: 1, t: 'Gálvez tinha contatos no consulado boliviano em Belém e pôs as mãos num documento. Em 3 de junho, publicou a bomba no jornal: era o plano de um acordo. Se a Bolívia entrasse em guerra com o Brasil pelo Acre, os Estados Unidos dariam armas e dinheiro.', at: [-48.5, -1.45], s: 'b', img: { off: 1 } },
+   { t: 'Os dois governos negaram. O acordo nunca foi assinado. Mas o susto estava dado, e o governador do Amazonas viu em Gálvez o homem de que precisava.', at: [-60.02, -3.12], s: 'b' }
+  ] },
+ { tt: [1899, 1900], y: 'jul. 1899–mar. 1900', t: 'Presidente, ministro e juiz',
+  cam: [-65, -7.6, 6], lay: ['rios'],
+  zones: [{ poly: ACAREA, k: 's', n: 'Estado Independente do Acre', lab: [-70.4, -8.9], b: 1 }],
+  marks: [{ p: [-67.53, -9.59], n: 'Porto Acre', k: 'star', at: 'r', b: 0 }, { p: [-60.02, -3.12], n: 'Manaus', k: 'city', at: 'r', b: 0 }],
+  lines: [{ k: 's', v: 'vapor', n: 'Gálvez', at: .14, b: 0, out: 3, p: ACRIO }, { k: 'r', v: 'vapor', n: 'A marinha do Brasil', at: .14, b: 3, p: ACRIO }],
+  dec: { b: 3, t: 'Milhares de brasileiros querem entrar no Brasil com terra e tudo. E agora?', quem: 'O governo do Brasil, no começo de 1900', c: 'Gálvez oferece o Acre ao Brasil. Quase todos os moradores são brasileiros. Mas o Brasil assinou, em 1867, um tratado que dá a terra à Bolívia, e a Bolívia protesta.',
+   o: [{ t: 'Aceitar o Acre', r: 'Agradava aos moradores e ao governo do Amazonas. Mas era rasgar um tratado, e o Brasil tinha outras fronteiras a discutir com base em tratados.' },
+    { t: 'Mandar navios para acabar com o país de Gálvez', r: 'Cumpria o acordo com a Bolívia. Em troca, era atacar um movimento de brasileiros para devolver a terra a outro país.' },
+    { t: 'Não fazer nada', r: 'Não custava dinheiro. Só que a Bolívia já cobrava uma atitude, e a briga ia crescer.' }],
+   a: 1, w: 'O governo recusou o presente e mandou navios de guerra. Em março de 1900, Gálvez se entregou sem luta, e o Acre voltou para a Bolívia. Os moradores não esqueceram.', f: 'CPDOC/FGV; artigo da UFAC sobre a guerra do Acre' },
+  img: [{ f: 'img/acre/selo.jpg', fr: 'figurinha', tl: 'O selo do país', c: 'Selo de 300 réis do Estado Independente do Acre, de 1899, com uma seringueira no meio e o lema “Pátria e Liberdade”.', a: 'Autor desconhecido, 1899 · domínio público, via Wikimedia Commons' }],
+  beats: [
+   { t: 'O governador do Amazonas pagou tudo em segredo: navio, armas, comida e uns 20 homens. Gálvez subiu o rio e, em 14 de julho, proclamou a independência. Diz a tradição que ele declarou: “Se a pátria não nos quer, criamos outra!”', at: [-67.53, -9.59], s: 'b' },
+   { t: 'Ele levou o cargo a sério. Criou ministérios, escolas e hospital, ao menos no papel. Mandou fazer selos e escreveu aos governos da Europa para avisar que o país existia. Nenhum o reconheceu.', at: [-67.53, -9.59], s: 'b', img: { i: 0, s: 'r' } },
+   { np: 1, t: 'Mas ele também precisava de dinheiro e cobrou imposto da borracha. Quem tinha expulsado a Bolívia por causa de imposto não gostou nada. Em dezembro, os donos de seringal o derrubaram. Um mês depois, o substituto não dava conta e devolveu o cargo.', at: [-67.53, -9.59], s: 'b', img: { off: 1 } },
+   { t: 'Então, em março de 1900, chegaram navios de guerra. Eram do Brasil, e vinham para acabar com o país. Gálvez se entregou, doente. Foi mandado embora, e o Acre voltou para a Bolívia. A primeira república tinha durado oito meses.', at: [-67.53, -9.59], s: 'b' }
+  ] },
+ { tt: 1900, y: 'nov.–dez. 1900', t: 'Os poetas vão à guerra',
+  cam: [-65, -7.6, 6], lay: ['rios'],
+  marks: [{ p: [-67.53, -9.59], n: 'Puerto Alonso', k: 'battle', at: 'r', b: 0 }, { p: [-60.02, -3.12], n: 'Manaus', k: 'city', at: 'r', b: 0 }],
+  lines: [{ k: 's', v: 'vapor', n: 'O Solimões', at: .14, b: 0, p: ACRIO }],
+  cnt: [{ n: 'Homens da expedição', max: 200, v: [[0, 200]] }],
+  beats: [
+   { t: 'A Bolívia mandou soldados de volta. E o governo do Amazonas, que perdia dinheiro, pagou outra expedição. Desta vez embarcaram professores, advogados, engenheiros, jornalistas e poetas de Manaus. Eram uns 200 homens, com um canhão e uma metralhadora.', at: [-60.02, -3.12], s: 'b' },
+   { t: 'Ficou conhecida como a Expedição dos Poetas. Em novembro, eles proclamaram o Acre independente pela segunda vez. Faltava tomar Puerto Alonso, onde estavam os soldados bolivianos.', at: [-67.53, -9.59], s: 'b' },
+   { np: 1, t: 'Atacaram perto do Natal de 1900. Quase ninguém ali tinha experiência de guerra. Quando o tiroteio apertou, fugiram rio abaixo e largaram para trás o canhão e a metralhadora.', at: [-67.53, -9.59], s: 'b' },
+   { t: 'A segunda república durou um mês e pouco. A Bolívia tinha vencido. Mas sabia que não conseguiria segurar o Acre sozinha por muito tempo.', cam: [-64, -11, 3.4], at: [-67.53, -9.59], s: 'l' }
+  ] },
+ { tt: [1901, 1902], y: 'jun. 1901–1902', t: 'Aluga-se um pedaço da Amazônia',
+  cam: [-40, 18, 1.5],
+  hl: [{ id: 'BOL', k: 'o' }],
+  zones: [{ poly: ACAREA, k: 'o' }],
+  marks: [{ p: [-0.12, 51.5], n: 'Londres', k: 'cap', at: 'r', b: 0 }, { p: [-74, 40.7], n: 'Nova York', k: 'city', at: 'l', b: 1, out: 2 }, { p: [-68.15, -16.5], n: 'La Paz', k: 'cap', at: 'r', b: 0 }, { p: [18, -1], n: 'África', k: 'town', at: 'r', b: 2, out: 3 }],
+  lines: [{ k: 'o', n: 'O contrato', at: .5, b: 0, p: [[-68.15, -16.5], [-45, 15], [-20, 38], [-0.6, 51.2]] }],
+  box: { t: 'O que a empresa podia fazer no Acre', p: 'Durante 30 anos, cobrar impostos, governar, manter polícia, soldados e navios armados, construir portos e ferrovias. A Bolívia ficaria com 60% do lucro, e a empresa, com 40%.' },
+  img: [{ f: 'img/acre/pando.jpg', fr: 'doc', tl: 'José Manuel Pando', c: 'O general que presidia a Bolívia, em 1899.', a: 'Autor desconhecido, 1899 · domínio público, via Wikimedia Commons' }],
+  beats: [
+   { t: 'O presidente da Bolívia, o general José Manuel Pando, teve uma ideia: se o país não conseguia ocupar o Acre, uma empresa rica conseguiria. Em 11 de junho de 1901, em Londres, um representante boliviano assinou o contrato.', at: [-0.12, 51.5], s: 'b', img: { i: 0, s: 'r' } },
+   { t: 'A empresa se chamava Bolivian Syndicate. Reunia investidores britânicos e, principalmente, americanos. Entre os sócios havia um primo de Theodore Roosevelt, que três meses depois virou presidente dos Estados Unidos.', at: [-74, 40.7], s: 'b', img: { off: 1 } },
+   { box: 1, at: [-68.15, -16.5], s: 'r' },
+   { np: 1, t: 'No Brasil, a notícia caiu como um raio. Empresas assim tinham aberto a África para os impérios europeus. O governo, que antes não queria o Acre, protestou e fechou o Amazonas aos navios que iam para a Bolívia.', cam: [-20, -4, 1.6], at: [18, -1], s: 'b' },
+   { t: 'E, no Acre, os seringueiros ouviram outra coisa: que perderiam as terras que ocupavam. Desta vez, eles não chamaram um jornalista nem um poeta.', cam: [-66, -9.2, 6], at: [-67.53, -9.59], s: 'b' }
+  ] },
+ { tt: 1902, y: '6 ago. 1902', t: 'A madrugada depois da festa',
+  q: { t: 'Guardei apressadamente a bússola […], abandonei as balizas e demais utensílios e saí no mesmo dia para as margens do Acre.', a: 'Plácido de Castro, sobre o dia 23 de junho de 1902' },
+  cam: [-67.7, -10.35, 26], lay: ['rios'],
+  marks: [{ p: [-68.5, -10.65], n: 'Xapuri', k: 'star', at: 'l', b: 2 }, { p: [-67.53, -9.59], n: 'Puerto Alonso', k: 'town', at: 'r', b: 0 }],
+  lines: [RACRE, { k: 's', v: 'canoa', n: '33 homens', at: .45, b: 2, p: ACALTO.slice(ACALTO.findIndex(p => p[0] === -67.83)) }],
+  cnt: [{ n: 'Homens de Plácido', max: 33, v: [[0, 0], [2, 33]] }],
+  img: [{ f: 'img/acre/placido2.jpg', fr: 'doc', tl: 'Plácido de Castro', c: 'O chefe da revolta, por volta de 1904.', a: 'Autor desconhecido, c. 1904 · domínio público, via Wikimedia Commons' }, { f: 'img/acre/vapores.jpg', fr: 'foto', tl: 'O porto de Xapuri', c: 'Navios a vapor em Xapuri, por volta de 1913, uns dez anos depois da guerra.', a: 'Coleção Oswaldo Cruz, c. 1913 · CC BY-SA 4.0, via Wikimedia Commons' }],
+  beats: [
+   { t: 'José Plácido de Castro era gaúcho e tinha 28 anos. Aos 19, tinha lutado numa guerra civil no Sul. Agora trabalhava medindo terras na selva. Achava que o contrato era o primeiro passo para os Estados Unidos tomarem um pedaço do Brasil.', at: [-67.53, -9.59], s: 'b', img: { i: 0, s: 'r' } },
+   { q: 1, at: [-67.53, -9.59], s: 'b' },
+   { np: 1, t: '6 de agosto de 1902, antes de clarear. Plácido e 33 homens sobem de canoa até Xapuri. É o dia da independência da Bolívia, e os soldados dormem depois de uma noite de festa.', at: [-68.5, -10.65], s: 'b', img: { off: 1 } },
+   { t: 'Conta-se que o chefe boliviano acordou com o barulho e reclamou: “É cedo para a festa”. Plácido teria respondido: “Não é festa, é revolução”. O povoado foi tomado sem um tiro. No dia seguinte, o Acre se declarou independente pela terceira vez.', at: [-68.5, -10.65], s: 'b', img: { i: 1, s: 'r' } }
+  ] },
+ { tt: [1902, 1903], y: 'set. 1902–24 jan. 1903', t: 'O insulto que formou um exército',
+  cam: [-67.7, -10.35, 26], lay: ['rios'],
+  marks: [{ p: [-67.81, -9.97], n: 'Empresa (hoje Rio Branco)', k: 'battle', at: 'r', b: 0 }, { p: [-68.5, -10.65], n: 'Xapuri', k: 'town', at: 't', b: 0 }, { p: [-68.77, -11.02], n: 'Bahía (hoje Cobija)', k: 'battle', at: 'b', b: 2 }, { p: [-67.53, -9.59], n: 'Puerto Alonso', k: 'star', at: 'r', b: 3 }],
+  lines: [RACRE, { k: 'o', v: 'tropa', n: 'Os soldados de Rojas', at: .1, b: 0, out: 2, p: [[-66.9, -11.1], [-67.2, -10.7], [-67.6, -10.3], [-67.79, -10.03]] }, { k: 'o', v: 'pe', b: 2, out: 3, p: [[-68.3, -11.45], [-68.6, -11.3], [-68.75, -11.08]] }, { k: 's', v: 'tropa', b: 3, p: RIOACRE.slice(RIOACRE.findIndex(p => p[0] === -67.78), RIOACRE.findIndex(p => p[0] === -67.54 && p[1] === -9.59)) }],
+  cnt: [{ n: 'Homens de Plácido', max: 2000, v: [[0, 63], [1, 500], [3, 2000]] }],
+  img: [{ f: 'img/acre/rio.jpg', fr: 'foto', tl: 'Onde foi a batalha', c: 'A parte comercial de Rio Branco em 1908. O povoado cresceu no lugar do seringal Empresa.', a: 'M. Aranha, 1908 · Arquivo Nacional · domínio público, via Wikimedia Commons' }, { f: 'img/acre/seringal.jpg', fr: 'foto', tl: 'Gente do seringal', c: 'Homens e crianças num acampamento de borracha no Acre, em foto de jornal de 1904.', a: 'Edward S. Goodnow, 1904 · domínio público, via Wikimedia Commons' }],
+  beats: [
+   { t: 'A sorte virou em setembro. Soldados bolivianos, vindos do outro lado da selva, caíram de surpresa sobre os 63 homens que restavam a Plácido. Ele perdeu perto da metade.', at: [-67.81, -9.97], s: 'b', img: { i: 0, s: 'r' } },
+   { t: 'O coronel boliviano, Rosendo Rojas, espalhou um aviso chamando os rebeldes de covardes. Foi um erro. Furiosos, centenas de seringueiros se juntaram a Plácido. Em outubro, 500 homens cercaram Rojas, que se rendeu depois de dez dias.', at: [-67.81, -9.97], s: 'b', img: { i: 1, s: 'r' } },
+   { np: 1, t: 'Mais ao sul, os brasileiros perderam. Em 11 de outubro, seringueiros bolivianos, muitos deles indígenas do povo Tacana, atacaram Bahía. Uma flecha em chamas acertou o depósito dos brasileiros, onde havia pólvora. Por isso, a cidade de Cobija é boliviana até hoje.', at: [-68.77, -11.02], s: 'r', img: { off: 1 } },
+   { t: 'Em janeiro, Plácido já tinha uns 2 mil homens e cercou Puerto Alonso. Cavaram trincheiras em zigue-zague, cada dia mais perto. Em 24 de janeiro de 1903, os bolivianos, quase sem munição, se renderam.', at: [-67.53, -9.59], s: 'b' }
+  ] },
+ { tt: 1903, y: 'fev.–17 nov. 1903', t: 'O Barão compra a briga',
+  cam: [-60, -13, 2.4],
+  hl: [{ id: 'BOL', k: 'o' }, { id: 'BRA', k: 'r' }],
+  zones: [{ poly: ACAREA, k: 'o', b: 0, out: 2 }, { poly: ACAREA, k: 'r', b: 2 }],
+  marks: [{ p: [-68.15, -16.5], n: 'La Paz', k: 'cap', at: 'b', b: 0, out: 2 }, { p: [-43.18, -22.5], n: 'Petrópolis', k: 'star', at: 'l', b: 2 }],
+  lines: [{ k: 'o', v: 'pe', n: 'O presidente Pando', at: .95, b: 0, out: 2, p: [[-68.15, -16.3], [-67.4, -14.6], [-67, -12.8], [-67.8, -11.5]] }, { k: 'r', v: 'vapor', n: 'Tropas do Brasil', at: .1, b: 0, out: 2, p: ACRIO }, { k: 'r', n: 'Ferrovia prometida', b: 3, at: .45, arrow: false, p: [[-63.903, -8.762], [-64.06, -8.86], [-64.4, -9.26], [-64.93, -9.6], [-65.36, -9.7], [-65.45, -9.95], [-65.33, -10.35], [-65.34, -10.78]] }],
+  cmp: [{ id: 'URY', to: [-69.6, -9.4], n: 'Uruguai', b: 2, out: 3 }],
+  dec: { b: 1, t: 'A empresa quer dinheiro para ir embora. E agora?', quem: 'O Barão do Rio Branco, ministro das Relações Exteriores, em fevereiro de 1903', c: 'Plácido já domina o Acre. O presidente da Bolívia marcha para lá com soldados. A empresa ainda não fez nada na região, e o contrato dela perde o valor se ela não se instalar até 6 de março. Mas os sócios são ricos e bem ligados nos Estados Unidos.',
+   o: [{ t: 'Esperar o contrato vencer', r: 'Sairia de graça. O risco era a empresa, nesse meio-tempo, puxar os Estados Unidos ou países da Europa para a briga.' },
+    { t: 'Pagar a empresa para ela sair', r: 'Custava caro por um papel quase vencido. Em troca, a conversa passava a ser só com a Bolívia.' },
+    { t: 'Entrar logo em guerra', r: 'Havia tropas a caminho. Só que uma guerra na selva seria longa, e o Brasil perderia a razão que os tratados lhe davam em outras fronteiras.' }],
+   a: 1, w: 'O Brasil pagou 114 mil libras, e a empresa desistiu em 26 de fevereiro. Muita gente achou absurdo. Pior: o banco Rothschild, que negociava pelo Brasil, tinha um agente entre os sócios da empresa. Ganhou dos dois lados.', f: 'Luiz Alberto Moniz Bandeira, 2000' },
+  img: [{ f: 'img/acre/barao.jpg', fr: 'doc', tl: 'O Barão do Rio Branco', c: 'José Maria da Silva Paranhos Júnior, ministro das Relações Exteriores de 1902 até morrer, em 1912.', a: 'Autor desconhecido, antes de 1912 · domínio público, via Wikimedia Commons' }, { f: 'img/acre/tratado.jpg', fr: 'mapa', tl: 'O mapa do tratado', c: 'Mapa oficial de 1903. A parte cinza é a terra que passou ao Brasil. A borda de cima é a linha reta do tratado de 1867.', a: 'Governo do Brasil, 1903 · domínio público, via Wikimedia Commons' }],
+  beats: [
+   { t: 'O presidente Pando saiu de La Paz em pessoa, à frente dos soldados. O Brasil mandou tropas e navios. A guerra entre os dois países parecia questão de semanas. Quem cuidava do caso era o novo ministro das Relações Exteriores, o Barão do Rio Branco.', at: [-68.15, -16.5], s: 'l', img: { i: 0, s: 'r' } },
+   { t: 'Primeiro, ele tirou a empresa do caminho: pagou 114 mil libras, a moeda inglesa, para ela desistir. Depois, combinou com a Bolívia uma trégua. As tropas do Brasil ocupariam o Acre enquanto os dois lados conversavam.', at: [-67.53, -9.59], s: 'b', img: { off: 1 } },
+   { np: 1, t: 'Em 17 de novembro de 1903, em Petrópolis, saiu o acordo. O Brasil ficou com uma área mais ou menos do tamanho do Uruguai. Pagou 2 milhões de libras e entregou uns 3 mil quilômetros quadrados de terra na fronteira.', at: [-43.18, -22.5], s: 't', img: { i: 1, s: 'r' } },
+   { t: 'E fez uma promessa: construir uma ferrovia na selva, contornando as cachoeiras do rio Madeira, para a Bolívia levar seus produtos até o Atlântico. Era a Madeira-Mamoré. Em volta dela nasceria Porto Velho.', cam: [-66, -9.6, 6], at: [-64.4, -9.26], s: 'b', img: { off: 1 } },
+   { mw: 1, t: 'No dia seguinte, 18 de novembro, os Estados Unidos assinaram outro tratado sobre terra alheia. Tinham apoiado a separação do Panamá da Colômbia e ganharam o controle da faixa onde abririam o canal.', cam: [-79, 9, 7], at: [-79.7, 9.1], s: 'b', mk: { p: [-79.7, 9.1], n: 'O canal do Panamá' } }
+  ] },
+ { kind: 'epi', y: '1904–1962', t: 'O estado que teve de esperar',
+  cam: [-66, -9.6, 6], lay: ['rios'],
+  zones: [{ poly: ACAREA, k: 'r'}],
+  marks: [{ p: [-67.81, -9.97], n: 'Rio Branco', k: 'cap', at: 'r', b: 0 }, { p: [-63.9, -8.76], n: 'Porto Velho', k: 'city', at: 't', b: 2 }],
+  img: [{ f: 'img/acre/placido.jpg', fr: 'foto', tl: 'Plácido no seringal', c: 'Plácido de Castro com seus cães, em 1907, um ano antes de ser morto. A foto é atribuída ao explorador inglês Percy Fawcett.', a: 'Atribuída a Percy Fawcett, 1907 · domínio público, via Wikimedia Commons' }, { f: 'img/acre/bandeira.jpg', fr: 'figurinha', tl: 'A bandeira', c: 'A bandeira da terceira república. A do estado, hoje, tem as mesmas cores e a mesma estrela, com a diagonal virada para o outro lado.', a: 'Desenho de Giro720, 2008 · domínio público, via Wikimedia Commons' }],
+  beats: [
+   { t: 'Os acrianos tinham lutado para ser brasileiros. Ganharam menos do que esperavam. O Acre não virou estado: virou território, com chefes escolhidos no Rio de Janeiro, a uns 3 mil quilômetros. O imposto da borracha também ia para lá.', at: [-67.81, -9.97], s: 'b' },
+   { t: 'Plácido de Castro virou dono de seringal e fez inimigos. Em agosto de 1908, homens armados o esperaram num caminho da mata e atiraram. Morreu dois dias depois, aos 34 anos. O principal suspeito de preparar a emboscada tinha lutado sob as ordens dele.', at: [-67.81, -9.97], s: 'b', img: { i: 0, s: 'r' } },
+   { np: 1, t: 'Gálvez morreu na Espanha, pobre, em 1935. A ferrovia ficou pronta em 1912, justamente quando a borracha da Ásia, mais barata, arruinava a da Amazônia. E o Acre só virou estado em 1962, quase 60 anos depois do tratado.', at: [-63.9, -8.76], s: 'b', img: { off: 1 } },
+   { ask: 1 },
+   { np: 1, t: 'Virou brasileiro porque os brasileiros chegaram antes do Estado, qualquer um dos dois. Era mais fácil subir o rio desde Manaus do que descer os Andes. O governo do Brasil só mudou de ideia quando viu, no lugar da Bolívia, uma empresa estrangeira com soldados. Então usou a força dos seringueiros, pagou e fechou o negócio.', cam: [-64, -11, 3.4], at: [-67.81, -9.97], s: 'b' },
+   { t: 'Para a Bolívia, foi mais uma perda, vinte anos depois de ficar sem mar. Para os povos indígenas, ninguém perguntou nada, nem de um lado nem do outro. Hoje, 14 povos vivem no Acre, na terra que já era deles antes de todos os mapas.', cam: [-66, -9.6, 6], at: [-67.81, -9.97], s: 'b', img: { i: 1, s: 'r' } }
+  ],
+  quiz: [
+   { q: 'Por que quase todos os moradores do Acre eram brasileiros, se a terra era da Bolívia?', o: ['Porque a Bolívia tinha vendido a região em lotes', 'Porque era fácil chegar pelos rios vindo do Brasil e muito difícil vindo da Bolívia', 'Porque o Brasil tinha tomado o Acre na guerra do Paraguai'], a: 1, e: 'Os rios do Acre correm para o Amazonas. De Manaus ia-se de navio a vapor. Da capital boliviana, era preciso descer os Andes e atravessar a selva.' },
+   { q: 'O que fez o governo do Brasil mudar de ideia sobre o Acre?', o: ['O arrendamento a uma empresa estrangeira, que poderia ter até soldados', 'As cartas que Gálvez mandou para a Europa', 'A descoberta de ouro em Xapuri'], a: 0, e: 'Até então, o Brasil dizia que o Acre era boliviano. O contrato de 1901 criou o medo de uma colônia estrangeira na Amazônia.' },
+   { q: 'O que a Bolívia recebeu em troca do Acre?', o: ['Nada: perdeu a terra na guerra', 'O porto de Manaus', '2 milhões de libras, um pedaço de terra na fronteira e a promessa de uma ferrovia'], a: 2, e: 'Foi o Tratado de Petrópolis, de 17 de novembro de 1903. A ferrovia prometida é a Madeira-Mamoré.' }
+  ] }
+ ]
 }
 ];
 
@@ -7664,6 +7836,7 @@ window.STORIES_SOON = [
 /* Contos ligados: no fim de cada conto, "Continue por aqui" sugere outros, com o motivo da ligação.
    Cada motivo é um fato curto e verdadeiro que liga as duas histórias. Ids que não existem são ignorados. */
 window.STORY_LINKS = {
+ acre: [['mamore', 'A ferrovia que o Brasil prometeu à Bolívia neste tratado.'], ['borracha', 'Quarenta anos depois, outra leva de nordestinos sobe para os seringais.'], ['tordesilhas', 'A primeira linha reta que tentou dividir a América do Sul.']],
  trafico: [['haiti', 'O país onde Baquaqua se refugiou, fundado por escravizados que venceram.'], ['africa', 'Depois do tráfico, a Europa repartiu a própria África.'], ['paraguai', 'Quinze anos depois, muitos escravizados foram mandados a essa guerra.']],
  cuba: [['muro', 'Um ano antes, os mesmos dois líderes já se enfrentavam em Berlim.'], ['lua', 'A outra disputa entre Kennedy e Khrushchev, sem ninguém atirar.'], ['coreias', 'Onde a Guerra Fria virou guerra de verdade.']],
  colera: [['peste', 'Cinco séculos antes, uma doença que ninguém sabia explicar.'], ['alexandria', 'Outra descoberta feita só com perguntas e contas: o tamanho da Terra.'], ['gilgamesh', 'Outro enigma resolvido por alguém que olhou de novo.']],
@@ -7717,4 +7890,4 @@ window.STORY_LINKS = {
 };
 
 // miniaturas (gerado por build/miniaturas.py)
-window.THUMBS = {"f": "img/capas/miniaturas.jpg", "c": 8, "r": 7, "i": ["img/capas/africa-p.jpg", "img/capas/alexandre-p.jpg", "img/capas/alexandria-p.jpg", "img/capas/anibal-p.jpg", "img/capas/artico-p.jpg", "img/capas/babilonia-p.jpg", "img/capas/bandeirantes-p.jpg", "img/capas/borracha-p.jpg", "img/capas/br364-p.jpg", "img/capas/brasilia-p.jpg", "img/capas/cantino-p.jpg", "img/capas/canudos-p.jpg", "img/capas/chernobyl-p.jpg", "img/capas/colera-p.jpg", "img/capas/constantinopla-p.jpg", "img/capas/coreias-p.jpg", "img/capas/cuba-p.jpg", "img/capas/diad-p.jpg", "img/capas/estado-p.jpg", "img/capas/farroupilha-p.jpg", "img/capas/forte-p.jpg", "img/capas/gilgamesh-p.jpg", "img/capas/haiti-p.jpg", "img/capas/inconfidencia-p.jpg", "img/capas/india-p.jpg", "img/capas/israel-p.jpg", "img/capas/lua-p.jpg", "img/capas/magalhaes-p.jpg", "img/capas/mamore-p.jpg", "img/capas/marsul-p.jpg", "img/capas/marvermelho-p.jpg", "img/capas/mongois-p.jpg", "img/capas/muro-p.jpg", "img/capas/napoleao-p.jpg", "img/capas/ormuz-p.jpg", "img/capas/paraguai-p.jpg", "img/capas/peste-p.jpg", "img/capas/piramides-p.jpg", "img/capas/pompeia-p.jpg", "img/capas/revfrancesa-p.jpg", "img/capas/rondon-p.jpg", "img/capas/seda-p.jpg", "img/capas/shackleton-p.jpg", "img/capas/taiwan-p.jpg", "img/capas/tenochtitlan-p.jpg", "img/capas/titanic-p.jpg", "img/capas/trafico-p.jpg", "img/capas/ucrania-p.jpg", "img/capas/vikings-p.jpg", "img/capas/ww1-p.jpg"]};
+window.THUMBS = {"f": "img/capas/miniaturas.jpg", "c": 8, "r": 7, "i": ["img/capas/acre-p.jpg", "img/capas/africa-p.jpg", "img/capas/alexandre-p.jpg", "img/capas/alexandria-p.jpg", "img/capas/anibal-p.jpg", "img/capas/artico-p.jpg", "img/capas/babilonia-p.jpg", "img/capas/bandeirantes-p.jpg", "img/capas/borracha-p.jpg", "img/capas/br364-p.jpg", "img/capas/brasilia-p.jpg", "img/capas/cantino-p.jpg", "img/capas/canudos-p.jpg", "img/capas/chernobyl-p.jpg", "img/capas/colera-p.jpg", "img/capas/constantinopla-p.jpg", "img/capas/coreias-p.jpg", "img/capas/cuba-p.jpg", "img/capas/diad-p.jpg", "img/capas/estado-p.jpg", "img/capas/farroupilha-p.jpg", "img/capas/forte-p.jpg", "img/capas/gilgamesh-p.jpg", "img/capas/haiti-p.jpg", "img/capas/inconfidencia-p.jpg", "img/capas/india-p.jpg", "img/capas/israel-p.jpg", "img/capas/lua-p.jpg", "img/capas/magalhaes-p.jpg", "img/capas/mamore-p.jpg", "img/capas/marsul-p.jpg", "img/capas/marvermelho-p.jpg", "img/capas/mongois-p.jpg", "img/capas/muro-p.jpg", "img/capas/napoleao-p.jpg", "img/capas/ormuz-p.jpg", "img/capas/paraguai-p.jpg", "img/capas/peste-p.jpg", "img/capas/piramides-p.jpg", "img/capas/pompeia-p.jpg", "img/capas/revfrancesa-p.jpg", "img/capas/rondon-p.jpg", "img/capas/seda-p.jpg", "img/capas/shackleton-p.jpg", "img/capas/taiwan-p.jpg", "img/capas/tenochtitlan-p.jpg", "img/capas/titanic-p.jpg", "img/capas/trafico-p.jpg", "img/capas/ucrania-p.jpg", "img/capas/vikings-p.jpg", "img/capas/ww1-p.jpg"]};

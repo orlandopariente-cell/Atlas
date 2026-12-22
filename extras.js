@@ -17,11 +17,11 @@ window.TRILHAS = [
   fim: 'Os motivos mudam: terra e madeira, especiarias, fama, a disputa entre duas potências. O que se repete é o que faz voltar: navegar bem, mudar de plano na hora certa e contar com muita gente que ficou de fora da foto.' },
  { id: 'formato', t: 'Como o Brasil ganhou este formato', ask: 'Por que o Brasil é tão grande, se Portugal só tinha direito a uma faixa do litoral?',
   p: 'Pelo primeiro acordo, quase metade do Brasil de hoje seria espanhola. Siga a linha do mapa sendo empurrada para oeste, passo a passo.',
-  s: [['tordesilhas', 'Tudo começa com uma linha: só o leste seria português.'], ['bandeirantes', 'Depois, gente de São Paulo atravessa a linha atrás de escravizados e de ouro.'], ['forte', 'Para ficar com a terra ocupada, Portugal ergue uma fortaleza no Guaporé.'], ['mamore', 'O último grande pedaço, o Acre, vem em troca de dinheiro e de uma ferrovia na selva.']],
+  s: [['tordesilhas', 'Tudo começa com uma linha: só o leste seria português.'], ['bandeirantes', 'Depois, gente de São Paulo atravessa a linha atrás de escravizados e de ouro.'], ['forte', 'Para ficar com a terra ocupada, Portugal ergue uma fortaleza no Guaporé.'], ['acre', 'O último grande pedaço, o Acre, é ocupado por seringueiros e comprado da Bolívia.'], ['mamore', 'Parte do preço era uma ferrovia na selva.']],
   fim: 'O Brasil cresceu porque foi ocupado antes de ser combinado. Primeiro vieram as pessoas, muitas vezes capturando e expulsando quem já vivia ali; depois, os fortes; por fim, os tratados, que reconheceram quem já estava na terra.' },
  { id: 'rondonia', t: 'Como nasceu Rondônia', ask: 'Como um pedaço de floresta quase sem estradas virou um estado em menos de um século?',
   p: 'De um forte no Guaporé à rodovia que trouxe multidões. Cada conto abre um caminho novo no mesmo lugar.',
-  s: [['forte', 'A primeira grande marca portuguesa na região, no século XVIII.'], ['mamore', 'A ferrovia cria Porto Velho no meio da selva.'], ['rondon', 'Ao mesmo tempo, uma linha de telégrafo corta o estado de ponta a ponta.'], ['borracha', 'A guerra na Europa e na Ásia traz milhares de nordestinos para os seringais.'], ['estado', 'O governo separa a região num território, que depois ganha o nome de Rondon.'], ['br364', 'A estrada segue o caminho do telégrafo e a população explode.']],
+  s: [['forte', 'A primeira grande marca portuguesa na região, no século XVIII.'], ['acre', 'Uma briga pela borracha, rio acima, termina com a promessa de uma ferrovia.'], ['mamore', 'A ferrovia cria Porto Velho no meio da selva.'], ['rondon', 'Ao mesmo tempo, uma linha de telégrafo corta o estado de ponta a ponta.'], ['borracha', 'A guerra na Europa e na Ásia traz milhares de nordestinos para os seringais.'], ['estado', 'O governo separa a região num território, que depois ganha o nome de Rondon.'], ['br364', 'A estrada segue o caminho do telégrafo e a população explode.']],
   fim: 'Rondônia foi feita por caminhos: o rio, o trilho, o fio do telégrafo e a estrada. Cada um trouxe gente de fora por um motivo diferente, e cada um custou caro aos povos indígenas que já moravam ali.' },
  { id: 'ligado', t: 'Como o mundo ficou ligado', ask: 'Desde quando o que acontece na China muda a vida de quem mora na Europa?',
   p: 'Mercadorias, doenças e navios: a história das ligações entre os continentes, da caravana ao contêiner.',
@@ -153,6 +153,11 @@ window.CURIO = [
    x: como o nome aparece no texto (expressão regular); f: img/rostos/<f>.jpg (python build/rostos.py); n: nome; r: quem é, sem contar o que vem depois;
    src: imagem de onde saiu o rosto (o crédito é o dela, no conto); o: aviso quando o retrato não foi feito em vida. */
 window.PESSOAS = {
+  acre: [
+    { x: 'Luis Gálvez|Gálvez', f: 'galvez', n: 'Luis Gálvez', r: 'Presidente do primeiro Acre', src: 'img/acre/galvez.jpg' },
+    { x: 'José Manuel Pando|Pando', f: 'pando', n: 'José Manuel Pando', r: 'Presidente da Bolívia', src: 'img/acre/pando.jpg' },
+    { x: 'José Plácido de Castro|Plácido de Castro|Plácido', f: 'placido', n: 'Plácido de Castro', r: 'Chefe dos seringueiros', src: 'img/acre/placido2.jpg' },
+    { x: 'Barão do Rio Branco|Barão', f: 'riobranco', n: 'Barão do Rio Branco', r: 'Ministro das Relações Exteriores', src: 'img/acre/barao.jpg' }],
   trafico: [
     { x: 'Mahommah Baquaqua|Baquaqua', f: 'baquaqua', n: 'Mahommah Baquaqua', r: 'Africano escravizado no Brasil, autor de um livro', src: 'img/trafico/livro.jpg' },
     { x: 'Eusébio de Queirós', f: 'eusebio', n: 'Eusébio de Queirós', r: 'Ministro da Justiça do Brasil', src: 'img/trafico/eusebio.jpg' }],
