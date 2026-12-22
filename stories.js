@@ -21,7 +21,7 @@
    pl (no capítulo): {d: 'soho', w: largura da rua em metros, b, out} desenha a planta de uma cidade (dados em plantas.js) e libera o zoom de rua (cam de 25000 a 60000).
    pts (no capítulo): [{d: 'soho', k: cor, b, out}] um ponto para cada caso da planta (no Soho, cada morte do mapa de John Snow); surgem do centro para fora, e a ordem não é a das datas.
    bat (no capítulo): batalha em movimento, tropas em pontos sobre o terreno, em escala real; os campos estão em drawBat, no index.html. Use cam com zoom de 1000 a 1900.
-   cnt (no capítulo): contadores no alto do filme, [{n: nome, max: o total do conto, v: [[trecho, valor], ...]}]; só números que o texto ou a fonte dão.
+   cnt (no capítulo): contadores no alto do filme, [{n: nome, max: o total do conto, v: [[trecho, valor], ...], b: só aparece a partir deste trecho}]; só números que o texto ou a fonte dão.
    lado: 1 (num trecho com mapa de época): em telas largas, mostra a época e hoje lado a lado.
    Os cartões de personagem (rosto e papel) ficam em window.PESSOAS, no extras.js.
    Confira os contos com node tests/validar.js antes de testar no navegador.
@@ -128,6 +128,9 @@ const STBOLSA2 = [[44.64, 48.85], [44.45, 48.87], [44.3, 48.84], [44.2, 48.78], 
 const STNORTE = [[44.625, 48.825], [44.595, 48.83], [44.57, 48.81], [44.575, 48.785], [44.59, 48.78], [44.612, 48.8]];
 const STSUL = [[44.528, 48.722], [44.505, 48.732], [44.485, 48.72], [44.488, 48.703], [44.505, 48.697], [44.52, 48.705]];
 const STALEMA = [[44.4, 48.83], [44.5, 48.85], [44.61, 48.835], [44.622, 48.82], [44.6, 48.8], [44.585, 48.783], [44.57, 48.772], [44.55, 48.755], [44.532, 48.74], [44.527, 48.722], [44.52, 48.705], [44.5, 48.692], [44.48, 48.68], [44.46, 48.655], [44.4, 48.64], [43.6, 48.6], [43.6, 48.86]];
+
+// Hiroshima: área queimada, traçada de forma aproximada a partir do mapa "Extent of Fire" do US Strategic Bombing Survey (1946)
+const HIFOGO = [[132.4782, 34.3955], [132.4755, 34.3984], [132.4738, 34.4009], [132.4717, 34.4031], [132.4688, 34.4047], [132.4713, 34.4102], [132.4683, 34.4123], [132.4634, 34.4115], [132.4596, 34.4107], [132.4576, 34.4162], [132.4536, 34.4162], [132.4498, 34.4154], [132.4479, 34.4101], [132.4459, 34.408], [132.4444, 34.406], [132.442, 34.4051], [132.4411, 34.403], [132.4411, 34.4008], [132.4382, 34.3996], [132.4352, 34.3979], [132.4379, 34.3955], [132.4374, 34.3934], [132.4346, 34.3904], [132.4368, 34.3884], [132.4368, 34.3854], [132.4415, 34.3854], [132.4435, 34.384], [132.4435, 34.3791], [132.4476, 34.3803], [132.4505, 34.3795], [132.4536, 34.3793], [132.4569, 34.3783], [132.4599, 34.3794], [132.465, 34.377], [132.4666, 34.3806], [132.4684, 34.3832], [132.4702, 34.3855], [132.4708, 34.3882], [132.4736, 34.3901], [132.476, 34.3926]];
 
 const PLVE = [[14.083, 40.785], [14.16, 40.775], [14.25, 40.79], [14.31, 40.79], [14.33, 40.775], [14.37, 40.745], [14.42, 40.72], [14.455, 40.706], [14.472, 40.703]];
 // Muro de Berlim: contorno aproximado de Berlim Ocidental (o muro tinha 155 km), no sentido horário a partir de Frohnau
@@ -8317,6 +8320,156 @@ window.STORIES = [
    { q: 'O que condenou o exército cercado?', o: ['A falta de soldados desde o primeiro dia', 'Um acordo entre Hitler e Stalin', 'A ordem de não sair, apoiada numa ponte aérea que entregava muito menos que o prometido'], a: 2, e: 'Göring prometeu 600 toneladas por dia. Em dezembro, chegaram em média 90. O exército precisava de pelo menos 300.' }
   ] }
  ]
+},
+{
+ id: 'hiroshima', cover: 'img/capas/hiroshima.jpg', thumb: 'img/capas/hiroshima-p.jpg', group: 'Impérios, guerras e revoluções', y0: 1945,
+ som: ['misterio', 'tenso', 'guerra', 'misterio', 'tenso', 'viagem', 'triste', 'triste', 'tenso', 'oriente', 'calmo'],
+ title: 'Hiroshima: a cidade guardada para a bomba', period: '1939–1945', place: 'Hiroshima, no Japão',
+ lead: 'As grandes cidades do Japão estavam queimando, uma a uma. Em Hiroshima, não caía quase nada, e os moradores não entendiam por quê. A resposta estava numa lista secreta.',
+ ask: 'Por que uma cidade que ninguém bombardeava foi a escolhida para a primeira bomba atômica?',
+ legend: { s: 'Alvos e destruição', r: 'Estados Unidos e aliados', o: 'União Soviética' },
+ sources: 'William Burr (org.), _The Atomic Bomb and the End of World War II_, documentos do National Security Archive (2020), com as atas do comitê de alvos e o debate dos historiadores (Bernstein, Alperovitz, Frank, Hasegawa, Asada); United States Strategic Bombing Survey (1946), sobre os efeitos da bomba e a área queimada; diário de Truman, 25 de julho de 1945; Alex Wellerstein, _Counting the Dead at Hiroshima and Nagasaki_ (Bulletin of the Atomic Scientists, 2020); Prefeitura de Hiroshima e Museu Memorial da Paz; Hiroshima Peace Media Center (estudantes, Yoshie Oka, Satoko Sasaguchi); Radiation Effects Research Foundation; Masahiro Sasaki e Sue DiCicco, _The Complete Story of Sadako Sasaki_; Ministério da Saúde do Japão e SIPRI (2026). O número de mortos é discutido, e o texto avisa. A área queimada, as rotas e as setas são aproximadas. Os rios vêm do OpenStreetMap (ODbL); o braço oeste e a linha do porto, muito mudados depois da guerra, são aproximados.',
+ steps: [
+ { kind: 'intro', y: '6 ago. 1945', t: 'O fim do alarme',
+  cam: [132.4546, 34.392, 900], pl: { d: 'hiroshima' },
+  marks: [{ p: [132.4546, 34.3947], n: 'Centro de Hiroshima', k: 'star', at: 'r', b: 0 }],
+  img: [{ f: 'img/hiroshima/ponte.jpg', fr: 'foto', tl: 'Antes', c: 'A ponte Aioi, no centro de Hiroshima, em 1938. O prédio de cúpula, à direita, vai aparecer de novo nesta história.', a: 'Autor desconhecido, 1938 · Arquivo Público de Hiroshima · domínio público, via Wikimedia Commons' }],
+  beats: [
+   { t: '6 de agosto de 1945, 7h31 da manhã. Em Hiroshima, no Japão, a sirene avisa que o perigo passou. Só um avião americano tinha cruzado o céu. As pessoas seguem para o trabalho.', at: [132.4546, 34.3947], s: 'l', img: { i: 0, s: 'r' } },
+   { t: 'Os moradores estranhavam a própria sorte. Quase todas as grandes cidades do Japão já tinham queimado sob as bombas. A deles, uma das maiores, estava inteira.', cam: [134.5, 35.3, 14], at: [132.4546, 34.3947], s: 'b', img: { off: 1 } },
+   { np: 1, t: 'Corriam boatos. Uns achavam que os americanos queriam a cidade para morar depois da guerra. Outros, que parentes no Havaí tinham pedido por ela. Ninguém acertou.', at: [132.4546, 34.3947], s: 'b' },
+   { ask: 1 }
+  ] },
+ { tt: 1939, y: '1939–jul. 1945', t: 'Uma carta ao presidente',
+  cam: [-97, 39.5, 5],
+  marks: [{ p: [-72.5, 41], n: 'Einstein', k: 'star', at: 'b', b: 0 }, { p: [-77.04, 38.9], n: 'Washington', k: 'cap', at: 'b', b: 0 }, { p: [-119.5, 46.55], n: 'Hanford', k: 'town', at: 'r', b: 1 }, { p: [-84.27, 36.01], n: 'Oak Ridge', k: 'town', at: 'b', b: 1 }, { p: [-106.3, 35.88], n: 'Los Alamos', k: 'town', at: 'r', b: 1 }, { p: [-106.48, 33.68], n: 'O teste', k: 'battle', at: 'b', b: 3 }],
+  img: [{ f: 'img/hiroshima/carta.jpg', fr: 'doc', tl: 'A carta', c: 'A primeira página da carta a Franklin Roosevelt, de 2 de agosto de 1939. O físico Leo Szilard escreveu, e Einstein assinou.', a: 'Leo Szilard e Albert Einstein, 1939 · domínio público, via Wikimedia Commons' }, { f: 'img/hiroshima/trinity.jpg', fr: 'foto', tl: 'O primeiro teste', c: 'A primeira explosão atômica da história, no deserto do Novo México, em 16 de julho de 1945.', a: 'Governo dos Estados Unidos, 1945 · domínio público, via Wikimedia Commons' }],
+  beats: [
+   { t: 'Seis anos antes, em agosto de 1939, o físico Albert Einstein assinou uma carta ao presidente dos Estados Unidos. Cientistas fugidos da Europa sabiam que o [[urânio|um metal pesado, tirado de minas, cujos átomos podem ser partidos]] podia virar uma bomba. Temiam que Hitler a fizesse primeiro.', at: [-72.5, 41], s: 'l', img: { i: 0, s: 'r' } },
+   { t: 'A carta sozinha não criou a bomba. Mas, anos depois, o governo pôs dinheiro de verdade: 2 bilhões de dólares e, no auge, quase 130 mil trabalhadores. Fábricas e laboratórios surgiram em lugares isolados, sob segredo absoluto.', at: [-106.3, 35.88], s: 'l', img: { off: 1 } },
+   { np: 1, t: 'Em maio de 1945, a Alemanha se rendeu, sem ter bomba nenhuma. O medo do começo tinha acabado. O projeto não parou: o alvo já era outro, o Japão.', at: [-77.04, 38.9], s: 't' },
+   { t: 'Em 16 de julho, antes do amanhecer, a primeira bomba explodiu num deserto, num teste. Funcionou. Faltava decidir onde usar a próxima.', at: [-106.48, 33.68], s: 'l', img: { i: 1, s: 'r' } }
+  ] },
+ { tt: 1945, y: 'mar.–ago. 1945', t: 'Um país em chamas',
+  cam: [136, 22.8, 4.4], hist: 1938,
+  marks: [{ p: [139.69, 35.69], n: 'Tóquio', k: 'cap', at: 'r', b: 0 }, { p: [145.7, 15.1], n: 'Ilhas Marianas', k: 'town', at: 'r', b: 1 }, { p: [132.4546, 34.3947], n: 'Hiroshima', k: 'star', at: 'l', b: 3 }],
+  lines: [{ k: 'r', v: 'aviao', n: 'Aviões B-29', at: .4, b: 1, p: [[145.7, 15.3], [143.5, 24], [140.2, 35.2]] }],
+  img: [{ f: 'img/hiroshima/toquio.jpg', fr: 'foto', tl: 'Tóquio', c: 'Um bairro de Tóquio depois do ataque de 10 de março de 1945. As casas de madeira viraram cinza.', a: 'Ishikawa Kōyō, 1945 · domínio público, via Wikimedia Commons' }],
+  beats: [
+   { t: 'O Japão tinha levado a guerra aos vizinhos. Em 1937, invadiu a China, onde seu exército matou civis aos milhares. Em 1941, atacou os americanos em Pearl Harbor, no Havaí.', cam: [128, 31, 7], at: [139.69, 35.69], s: 'r' },
+   { t: 'Em 1945, estava perdendo. Os americanos tinham tomado as ilhas Marianas. De lá, os novos aviões B-29 conseguiam ir ao Japão e voltar.', hist: 0, cam: [138, 22.8, 4.4], at: [145.7, 15.1], s: 'l' },
+   { t: 'Na noite de 9 para 10 de março, 279 desses aviões jogaram bombas incendiárias em Tóquio. As casas eram de madeira. Morreram por volta de 100 mil pessoas, e um milhão ficou sem casa. Tudo isso com bombas comuns.', cam: [138, 32, 8], at: [139.69, 35.69], s: 'l', img: { i: 0, s: 'r' } },
+   { np: 1, t: 'Depois, foi cidade por cidade, mais de 60. Queimar bairros inteiros, com gente dentro, já era rotina da guerra. Hiroshima continuava de fora. Por quê?', at: [132.4546, 34.3947], s: 'l', img: { off: 1 } }
+  ] },
+ { tt: 1945, y: 'abr.–jul. 1945', t: 'A lista',
+  cam: [134.6, 35.4, 17],
+  marks: [{ p: [132.4546, 34.3947], n: 'Hiroshima', k: 'star', at: 'b', b: 0 }, { p: [130.87, 33.88], n: 'Kokura', k: 'town', at: 'l', b: 0 }, { p: [139.04, 37.92], n: 'Niigata', k: 'town', at: 'r', b: 0 }, { p: [139.64, 35.44], n: 'Yokohama', k: 'town', at: 'b', b: 0, out: 1 }, { p: [135.77, 35.01], n: 'Quioto', k: 'church', at: 'r', b: 0 }, { p: [129.87, 32.77], n: 'Nagasaki', k: 'town', at: 'b', b: 2 }],
+  beats: [
+   { t: 'Em abril de 1945, nos Estados Unidos, um comitê secreto começa a escolher cidades. Quer alvos com uns 5 quilômetros ou mais, com importância militar. E faz um pedido estranho: que ainda estejam inteiros.', at: [135.77, 35.01], s: 't' },
+   { t: 'Era para medir o estrago. Numa cidade já queimada, não daria para saber o que a bomba nova tinha feito. A força aérea aceitou não tocar nas escolhidas.', at: [135.77, 35.01], s: 't' },
+   { t: 'No alto da lista estava Quioto, a antiga capital. O secretário da Guerra, Henry Stimson, conhecia a cidade e a riscou. Destruí-la, dizia ele, deixaria um rancor capaz de jogar o Japão para o lado dos soviéticos. No lugar, entrou Nagasaki.', at: [135.77, 35.01], s: 't' },
+   { np: 1, t: 'Hiroshima ficou. De lá embarcavam tropas, e lá estava o quartel que comandava a defesa do sul do país. O tamanho servia. E havia morros em volta: segundo o comitê, eles podiam concentrar a explosão.', at: [132.4546, 34.3947], s: 'l' },
+   { t: 'Não era sorte. A cidade estava reservada.', at: [132.4546, 34.3947], s: 'l' }
+  ] },
+ { tt: 1945, y: 'jun.–jul. 1945', t: 'Mostrar ou usar?',
+  cam: [70, 48, 2.3],
+  q: { t: 'Eu disse ao secretário da Guerra que a usasse de modo que o alvo sejam objetivos militares, soldados e marinheiros, e não mulheres e crianças.', a: 'Harry Truman, presidente dos Estados Unidos, em seu diário, 25 de julho de 1945' },
+  marks: [{ p: [-87.62, 41.88], n: 'Chicago', k: 'star', at: 'b', b: 0, out: 1 }, { p: [13.06, 52.39], n: 'Potsdam', k: 'star', at: 't', b: 1 }, { p: [139.69, 35.69], n: 'Tóquio', k: 'cap', at: 'r', b: 1 }, { p: [37.62, 55.75], n: 'Moscou', k: 'cap', at: 't', b: 2 }],
+  lines: [{ k: 'r', n: 'Rendam-se', at: .6, b: 1, out: 2, p: [[13.06, 52.39], [60, 61], [105, 54], [139, 36.3]] }, { k: 's', n: 'Pedido de ajuda', at: .45, b: 2, p: [[139, 36.3], [115, 50], [75, 58], [38.6, 56]] }],
+  img: [{ f: 'img/hiroshima/potsdam.jpg', fr: 'foto', tl: 'A mesa de Potsdam', c: 'Os líderes dos Estados Unidos, do Reino Unido e da União Soviética reunidos em Potsdam, em 28 de julho de 1945. De branco, Stalin.', a: 'Frank Gatteri, Exército dos EUA, 1945 · domínio público, via Wikimedia Commons' }],
+  dec: { b: 1, t: 'Como usar a bomba?', quem: 'O comitê do secretário da Guerra, Henry Stimson, em Washington, em junho de 1945', c: 'A bomba ainda nem foi testada. A guerra mata milhares de pessoas por semana, e uma invasão do Japão está marcada para novembro. Alguns cientistas querem dar uma chance ao inimigo. Duas bombas, no máximo, ficarão prontas até o começo de agosto.',
+   o: [{ t: 'Explodi-la num lugar vazio, como aviso', r: 'Era a proposta de um grupo de cientistas de Chicago. O comitê temia que a bomba falhasse na frente de todos, ou que os chefes japoneses não acreditassem.' },
+    { t: 'Usá-la numa cidade, sem aviso especial', r: 'Causava o maior choque possível. E matava, de uma vez, milhares de civis que ninguém tinha avisado.' },
+    { t: 'Avisar antes e prometer que o imperador ficaria no trono', r: 'Um membro do comitê, Ralph Bard, defendeu mais tarde que se avisasse o Japão. E Stimson quis dar garantias sobre o imperador. Ninguém sabe se bastaria: em Tóquio, os generais queriam mais do que isso.' }],
+   a: 1, w: 'O comitê recomendou usar a bomba o mais cedo possível, sem aviso especial, num alvo militar cercado de outras construções. Truman não mudou o plano. Se outra escolha teria acabado com a guerra, os historiadores discutem até hoje.', f: 'Atas do Interim Committee, 1º de junho de 1945, e Relatório Franck (National Security Archive)' },
+  beats: [
+   { t: 'E se bastasse mostrar? Em junho, em Chicago, cientistas do próprio projeto pediram isso: explodir a bomba num lugar vazio, diante de gente de vários países, antes de usá-la numa cidade.', cam: [-90, 42, 5], at: [-87.62, 41.88], s: 'l' },
+   { t: 'O pedido foi negado. Em 26 de julho, de Potsdam, na Alemanha ocupada, os Aliados deram um ultimato ao Japão: rendição sem condições, ou destruição “imediata e total”. A nota não falava de uma bomba nova. Nem do destino do imperador.', cam: [80, 46, 2], at: [13.06, 52.39], s: 'b', img: { i: 0, s: 't' } },
+   { t: 'Em Tóquio, o governo estava rachado. Uns queriam a paz, desde que o imperador ficasse, e pediam ajuda aos soviéticos. Outros queriam uma última grande batalha. O primeiro-ministro disse aos jornais que ia ignorar a nota.', at: [139.69, 35.69], s: 'b', img: { off: 1 } },
+   { np: 1, t: 'A ajuda não viria: os soviéticos já tinham prometido aos Aliados atacar o Japão. E a ordem de jogar a bomba tinha sido dada na véspera do ultimato. Naquele dia, o presidente escreveu no diário:', at: [37.62, 55.75], s: 'b' },
+   { q: 1, at: [37.62, 55.75], s: 'b' }
+  ] },
+ { tt: 1945, y: '6 ago. 1945, madrugada', t: 'Seis horas de voo',
+  cam: [138.8, 22.8, 4.8],
+  marks: [{ p: [145.63, 15.07], n: 'Tinian', k: 'star', at: 'r', b: 0 }, { p: [141.32, 24.78], n: 'Iwo Jima', k: 'town', at: 'r', b: 1 }, { p: [132.4546, 34.3947], n: 'Hiroshima', k: 'star', at: 't', b: 0 }, { p: [130.87, 33.88], n: 'Kokura', k: 'town', at: 'l', b: 2 }, { p: [129.87, 32.77], n: 'Nagasaki', k: 'town', at: 'b', b: 2 }],
+  lines: [{ k: 'r', v: 'aviao', n: 'Enola Gay', at: .3, b: 0, p: [[145.63, 15.2], [143.6, 20], [141.4, 24.7], [137.5, 29.5], [134, 33.2], [132.6, 34.3]] }],
+  img: [{ f: 'img/hiroshima/tibbets.jpg', fr: 'foto', tl: 'O piloto', c: 'Paul Tibbets acena da cabine, na ilha de Tinian. Embaixo, o nome da mãe dele: Enola Gay.', a: 'Armen Shamlian, Força Aérea do Exército dos EUA, 1945 · domínio público, via Wikimedia Commons' }, { f: 'img/hiroshima/bomba.jpg', fr: 'foto', tl: 'A bomba', c: 'A bomba de urânio em Tinian, no fosso de onde foi erguida para dentro do avião. Tinha 3 metros e pesava mais de 4 toneladas.', a: 'Governo dos Estados Unidos, agosto de 1945 · domínio público, via CTBTO e Wikimedia Commons (CC BY 2.0)' }],
+  beats: [
+   { t: 'Ilha de Tinian, no Pacífico, 2h45 da madrugada. Um avião pesado demais usa a pista quase inteira para subir. O piloto, Paul Tibbets, mandou pintar nele o nome da mãe: Enola Gay.', at: [145.63, 15.07], s: 'l', img: { i: 0, s: 'r' } },
+   { t: 'Por medo de um acidente na decolagem, a bomba só foi armada no ar. No começo, só três dos homens a bordo sabiam o que ela era. Os outros tinham recebido óculos escuros e o aviso de um grande clarão.', at: [141.32, 24.78], s: 'l', img: { i: 1, s: 'r' } },
+   { t: 'Um avião tinha ido na frente, ver o tempo. Se Hiroshima estivesse nublada, o alvo seria Kokura ou Nagasaki. O céu estava aberto. O recado pelo rádio foi: bombardear o primeiro alvo.', cam: [133.5, 33.4, 16], at: [132.4546, 34.3947], s: 'l', img: { off: 1 } },
+   { np: 1, t: 'Era esse o avião que a sirene tinha anunciado. Quando ele foi embora, a cidade respirou aliviada.', at: [132.4546, 34.3947], s: 'l' }
+  ] },
+ { tt: 1945, y: '6 ago. 1945, 8h15', t: 'Oito e quinze',
+  cam: [132.4546, 34.3935, 1500], pl: { d: 'hiroshima' },
+  marks: [{ p: [132.4533, 34.3965], n: 'Ponte Aioi, o alvo', k: 'town', at: 'l', b: 1, out: 3 }, { p: [132.4546, 34.3947], n: 'Aqui', k: 'battle', at: 'b', b: 1 }, { p: [132.46, 34.4018], n: 'Castelo', k: 'town', at: 't', b: 4 }],
+  zones: [{ k: 's', c: [132.4546, 34.3947], r: .0145, b: 2, out: 4, n: '1,6 km', lab: [132.4546, 34.4115] }, { k: 's', poly: HIFOGO, b: 3 }],
+  img: [{ f: 'img/hiroshima/relogio.jpg', fr: 'foto', tl: 'Parado às 8h15', c: 'Um relógio de bolso achado depois da explosão. Os ponteiros marcam a hora em que ela aconteceu.', a: 'Yoshito Matsushige · domínio público, via Wikimedia Commons' }, { f: 'img/hiroshima/mapa.jpg', fr: 'mapa', tl: 'O que queimou', c: 'Em vermelho, a área destruída pelo fogo, no mapa da comissão americana que estudou o ataque.', a: 'US Strategic Bombing Survey, 1946 · domínio público, via Wikimedia Commons' }, { f: 'img/hiroshima/ruina.jpg', fr: 'foto', tl: 'O que sobrou', c: 'Hiroshima vista do telhado do hospital da Cruz Vermelha, meses depois.', a: 'Governo dos Estados Unidos, 1945 · domínio público, via Wikimedia Commons' }],
+  beats: [
+   { t: 'De novo, eram só três aviões, e quase ninguém correu para o abrigo. Nas ruas, uns 8 mil estudantes derrubavam casas para abrir faixas vazias, que segurassem o fogo se um dia viessem as bombas.', at: [132.4546, 34.3947], s: 'l' },
+   { t: 'Às 8h15, a bomba cai. O alvo é uma ponte em forma de T, fácil de ver do alto. O vento a desvia uns 240 metros. Ela explode no ar, a quase 600 metros de altura, em cima de um hospital.', at: [132.4546, 34.3947], s: 'l', img: { i: 0, s: 'r' } },
+   { t: 'Primeiro, um clarão. Depois, um estrondo. Num raio de 1,6 quilômetro, quase nada ficou de pé.', at: [132.4546, 34.3947], s: 'l', img: { off: 1 } },
+   { t: 'O calor acendeu fogo por toda parte, e as chamas viraram um incêndio só. Queimaram mais de 10 quilômetros quadrados. Muita gente se jogou nos rios para escapar. Muitos se afogaram.', at: [132.4375, 34.387], s: 'l', img: { i: 1, s: 'r' } },
+   { np: 1, t: 'No castelo, num abrigo meio enterrado, Yoshie Oka, de 14 anos, achou um telefone que ainda funcionava. Do outro lado da linha, numa cidade a mais de 80 quilômetros, ouviram dela que Hiroshima tinha acabado. Acredita-se que foi a primeira notícia a sair dali.', at: [132.46, 34.4018], s: 'l', img: { i: 2, s: 'r' } }
+  ] },
+ { tt: 1945, y: 'ago.–dez. 1945', t: 'A doença sem nome',
+  cam: [132.4546, 34.3895, 1400], pl: { d: 'hiroshima' },
+  marks: [{ p: [132.4546, 34.3947], n: 'Centro da explosão', k: 'battle', at: 't', b: 0 }, { p: [132.4632, 34.378], n: 'Ponte Miyuki', k: 'star', at: 'r', b: 0 }, { p: [132.4553, 34.3805], n: 'Hospital da Cruz Vermelha', k: 'church', at: 'l', b: 1 }],
+  zones: [{ k: 's', poly: HIFOGO, b: 0 }],
+  cnt: [{ n: 'Mortos até o fim de 1945 (estimativa)', b: 4, max: 140000, v: [[0, 0], [4, 140000]] }],
+  img: [{ f: 'img/hiroshima/miyuki.jpg', fr: 'foto', tl: 'Onze da manhã', c: 'Feridos na ponte Miyuki, menos de três horas depois da explosão. Muitos são estudantes. É uma das cinco fotos conhecidas daquele dia dentro da cidade. O negativo se estragou com o tempo.', a: 'Yoshito Matsushige, 6 de agosto de 1945 · domínio público, via Wikimedia Commons' }],
+  beats: [
+   { t: 'Às 11 da manhã, numa ponte a uns 2 quilômetros do centro, o fotógrafo Yoshito Matsushige pega a câmera e não consegue fotografar. Leva vinte minutos para apertar o botão. Naquele dia, faz cinco fotos. Não se conhecem outras tiradas dentro da cidade.', at: [132.4632, 34.378], s: 'l', img: { i: 0, s: 'r' } },
+   { t: 'Mais de 90% dos médicos e enfermeiros estavam mortos ou feridos. No hospital da Cruz Vermelha, um único médico, Terufumi Sasaki, seguiu atendendo. Do céu, caiu uma chuva preta: água, cinza e material radioativo.', at: [132.4553, 34.3805], s: 'l', img: { off: 1 } },
+   { t: 'Dos estudantes que trabalhavam na rua, morreram uns 6.300. A maioria tinha entre 12 e 14 anos.', at: [132.4546, 34.3947], s: 'l' },
+   { np: 1, t: 'E então veio o que ninguém entendia. Gente sem nenhum ferimento adoecia dias ou semanas depois, e morria. Era a [[radiação|energia invisível que sai da explosão atômica e estraga as células do corpo por dentro]]. Os médicos não sabiam o que era nem como tratar.', at: [132.4553, 34.3805], s: 'l' },
+   { t: 'Quantos morreram? A prefeitura estima 140 mil até o fim de 1945. As contas americanas da época davam menos da metade. Entre os mortos havia talvez 20 mil coreanos, muitos trazidos à força para trabalhar, e soldados americanos presos.', at: [132.4546, 34.3947], s: 'l' }
+  ] },
+ { tt: 1945, y: '6–9 ago. 1945', t: 'Dois choques em três dias',
+  cam: [130, 39, 6.5],
+  marks: [{ p: [139.69, 35.69], n: 'Tóquio', k: 'cap', at: 'r', b: 0 }, { p: [132.4546, 34.3947], n: 'Hiroshima', k: 'battle', at: 'r', b: 0 }, { p: [130.87, 33.88], n: 'Kokura', k: 'town', at: 'l', b: 3 }, { p: [129.87, 32.77], n: 'Nagasaki', k: 'battle', at: 'l', b: 3 }],
+  zones: [{ k: 'o', c: [125.5, 45], r: 5, b: 2, n: 'Manchúria', lab: [125.5, 46.6] }],
+  lines: [{ k: 'o', v: 'tanque', n: '', b: 2, p: [[115.5, 47.5], [119, 46.8], [122.5, 45.8]] }, { k: 'o', v: 'tropa', n: 'Invasão soviética', at: .3, b: 2, p: [[133.5, 45], [131, 44.8], [128.3, 45]] }, { k: 'o', v: 'tropa', n: '', b: 2, p: [[127.5, 50.5], [127, 49], [126.6, 47.2]] }, { k: 'r', v: 'aviao', n: '', b: 3, p: [[133, 29], [131.2, 32], [130.9, 33.7], [130, 32.9]] }],
+  box: { t: 'O homem que esteve nas duas', p: 'O engenheiro Tsutomu Yamaguchi estava em Hiroshima a trabalho, no último dia da viagem. Queimado, voltou para casa: Nagasaki. No dia 9, contava ao chefe que uma única bomba tinha destruído uma cidade, e o chefe disse que ele estava louco. Foi quando veio o segundo clarão. Yamaguchi viveu até os 93 anos.' },
+  img: [{ f: 'img/hiroshima/sovieticos.jpg', fr: 'foto', tl: 'A invasão', c: 'Soldados soviéticos cruzam a fronteira da Manchúria, em 9 de agosto de 1945.', a: 'Autor desconhecido, 1945 · Mil.ru · CC BY 4.0, via Wikimedia Commons' }, { f: 'img/hiroshima/nagasaki.jpg', fr: 'foto', tl: 'Nagasaki', c: 'A nuvem sobre Nagasaki, vista da ilha de Koyagi, minutos depois da explosão.', a: 'Hiromichi Matsuda, 9 de agosto de 1945 · domínio público, via Wikimedia Commons' }],
+  beats: [
+   { t: 'Em Tóquio, os telefones de Hiroshima ficaram mudos. O exército mandou um oficial de avião ver o que era. A explicação veio dos próprios americanos, pelo rádio, dezesseis horas depois.', at: [139.69, 35.69], s: 't' },
+   { t: 'Cientistas japoneses foram ao lugar e confirmaram: era uma bomba atômica. Mesmo assim, o chefe da Marinha calculou que os americanos teriam, no máximo, mais uma ou duas. A guerra continuava.', at: [139.69, 35.69], s: 't' },
+   { np: 1, t: 'Na madrugada de 9 de agosto, o segundo choque. A União Soviética, a quem o Japão pedia ajuda para negociar, declarou guerra e invadiu a [[Manchúria|região do nordeste da China, dominada pelo Japão desde 1931]].', at: [125.5, 45], s: 'r', img: { i: 0, s: 'r' } },
+   { t: 'No mesmo dia, perto das 11 da manhã, caiu outra bomba atômica. O alvo era Kokura, escondida por fumaça e neblina. O avião seguiu para Nagasaki. Morreram ali entre 60 mil e 80 mil pessoas até o fim do ano.', at: [129.87, 32.77], s: 'l', img: { i: 1, s: 'r' } },
+   { box: 1, at: [129.87, 32.77], s: 'l' }
+  ] },
+ { tt: 1945, y: '9–15 ago. 1945', t: 'A voz que ninguém conhecia',
+  cam: [137.5, 36, 14],
+  marks: [{ p: [139.69, 35.69], n: 'Tóquio', k: 'cap', at: 'r', b: 0 }, { p: [-77.04, 38.9], n: 'Washington', k: 'cap', at: 'r', b: 2 }],
+  img: [{ f: 'img/hiroshima/radio.jpg', fr: 'foto', tl: 'Ao meio-dia', c: 'Japoneses ouvem pelo rádio o discurso do imperador, em 15 de agosto de 1945. Em volta, ruínas.', a: 'Autor desconhecido, 1945 · domínio público, via Wikimedia Commons' }],
+  beats: [
+   { t: 'Na manhã do dia 9, os seis homens que comandavam a guerra se reuniram em Tóquio. No meio da reunião, chegou a notícia de Nagasaki. Deu empate: três aceitavam se render se o imperador ficasse; três exigiam mais condições.', at: [139.69, 35.69], s: 'l' },
+   { t: 'De madrugada, o primeiro-ministro pediu que o imperador Hirohito desempatasse. Ele escolheu parar a guerra.', at: [139.69, 35.69], s: 'l' },
+   { t: 'Em Washington, Truman suspendeu os ataques atômicos. Uma terceira bomba ficaria pronta em cerca de uma semana. Segundo um ministro, ele disse que não gostava da ideia de matar “todas aquelas crianças”.', cam: [-79, 38.9, 12], at: [-77.04, 38.9], s: 'l' },
+   { np: 1, t: 'Na noite de 14 de agosto, Hirohito gravou o anúncio num disco. Horas depois, oficiais que não aceitavam a derrota invadiram o palácio para destruir a gravação. Procuraram e não acharam.', cam: [137.5, 36, 14], at: [139.69, 35.69], s: 'l' },
+   { t: 'Ao meio-dia de 15 de agosto, o povo ouviu pela primeira vez a voz do imperador. O japonês era antigo, difícil de entender, e a palavra rendição não apareceu. Apareceu uma “bomba nova e das mais cruéis”.', at: [139.69, 35.69], s: 'l', img: { i: 0, s: 'r' } },
+   { mw: 1, t: 'Naquela semana, em Washington, dois oficiais buscavam onde dividir a ocupação da Coreia, colônia do Japão. Com um mapa de revista, escolheram uma linha reta: o paralelo 38. Ela separa as duas Coreias até hoje, quase no mesmo lugar.', cam: [128, 38, 24], at: [127, 38], s: 'l', mk: { p: [127, 38], n: 'Paralelo 38' }, img: { off: 1 } }
+  ] },
+ { kind: 'epi', y: '1945 e depois', t: 'Mil pássaros de papel',
+  cam: [132.4546, 34.392, 1100], pl: { d: 'hiroshima' },
+  marks: [{ p: [132.4536, 34.3955], n: 'O prédio da cúpula', k: 'star', at: 'l', b: 0 }, { p: [132.449, 34.4088], n: 'Casa de Sadako', k: 'town', at: 'l', b: 4 }],
+  img: [{ f: 'img/hiroshima/bonde.jpg', fr: 'foto', tl: 'Um ano depois', c: 'Um dos bondes que sobreviveram à bomba, lotado, em agosto de 1946.', a: 'Allan George Cuthbert, 1946 · Australian War Memorial · domínio público, via Wikimedia Commons' }, { f: 'img/hiroshima/sadako.jpg', fr: 'foto', tl: 'Sadako Sasaki', c: 'Sadako em março de 1955, já em tratamento, com roupa de festa.', a: 'Autor desconhecido, 1955 · domínio público, via Wikimedia Commons' }, { f: 'img/hiroshima/tsuru.jpg', fr: 'foto', tl: 'Do mundo todo', c: 'Pássaros de papel deixados no monumento às crianças, em Hiroshima. O cartaz pede: “Hoje, deixe os seus nesta cabine”.', a: 'Sarah Stierch, 2013 · CC BY 4.0, via Wikimedia Commons' }, { f: 'img/hiroshima/cupula.jpg', fr: 'foto', tl: 'A cúpula', c: 'O prédio da cúpula em 1952, com casas novas na beira do rio. Hoje ele é Patrimônio Mundial.', a: 'Ray Olson, 1952 · State Library of New South Wales · domínio público, via Wikimedia Commons' }],
+  beats: [
+   { ask: 1 },
+   { t: 'Hiroshima não foi esquecida. Foi guardada, inteira, para que se pudesse medir a força da bomba e causar o maior espanto. Tinha tropas e porto. Mas a mira foi posta no centro, onde morava gente comum.', at: [132.4536, 34.3955], s: 'l' },
+   { np: 1, t: 'E a bomba acabou com a guerra? Ainda se discute. Para uns, ela evitou uma invasão com centenas de milhares de mortos. Para outros, o golpe decisivo foi a entrada dos soviéticos, ou bastava garantir o imperador. Ele mesmo citou a bomba ao povo e os soviéticos às tropas.', at: [132.4536, 34.3955], s: 'l' },
+   { t: 'Três dias depois da explosão, um bonde voltou a andar no meio das ruínas. A cobradora, Satoko Sasaguchi, tinha 14 anos. Naquele dia, ninguém pagou passagem: a ordem era não cobrar.', at: [132.4536, 34.3955], s: 'l', img: { i: 0, s: 'r' } },
+   { t: 'Sadako Sasaki tinha 2 anos naquele dia e parecia ilesa. Aos 12, veio a leucemia, um câncer do sangue. No hospital, com papel de remédio e de presente, ela dobrou mais de mil pássaros, para ter direito a um desejo. Morreu em outubro de 1955.', at: [132.449, 34.4088], s: 'l', img: { i: 1, s: 'r' } },
+   { np: 1, t: 'Os colegas dela juntaram dinheiro para um monumento. Até hoje, chegam a ele pássaros de papel do mundo inteiro.', at: [132.4536, 34.3955], s: 'l', img: { i: 2, s: 'r' } },
+   { t: 'O prédio da cúpula ficou como estava, para lembrar. Em março de 2026, restavam 91 mil sobreviventes das duas cidades, com 86 anos em média. O mundo tem cerca de 12 mil bombas nucleares. Desde Nagasaki, nenhuma foi usada numa guerra.', at: [132.4536, 34.3955], s: 'l', img: { i: 3, s: 'r' } }
+  ],
+  quiz: [
+   { q: 'Por que Hiroshima ainda estava inteira em agosto de 1945?', o: ['Porque a força aérea americana tinha combinado não bombardear as cidades da lista', 'Porque tinha a melhor defesa contra aviões do Japão', 'Porque os americanos não sabiam que havia tropas lá'], a: 0, e: 'Só numa cidade inteira daria para medir o efeito da bomba nova.' },
+   { q: 'Por que Quioto saiu da lista?', o: ['Porque já tinha sido destruída', 'Porque Stimson achava que destruir a antiga capital deixaria um rancor perigoso depois da guerra', 'Porque ficava longe demais dos aviões'], a: 1, e: 'O secretário da Guerra insistiu, e o presidente Truman concordou. Nagasaki entrou no lugar.' },
+   { q: 'Por que é difícil dizer se foi a bomba que fez o Japão se render?', o: ['Porque o Japão nunca explicou nada', 'Porque a rendição veio um ano depois', 'Porque, na mesma semana, a União Soviética também atacou, e o Japão perdeu a esperança de negociar'], a: 2, e: 'Foram dois choques em três dias. O imperador falou da bomba ao povo e dos soviéticos às tropas.' }
+  ] }
+ ]
 }
 ];
 
@@ -8332,6 +8485,7 @@ window.STORIES_SOON = [
 /* Contos ligados: no fim de cada conto, "Continue por aqui" sugere outros, com o motivo da ligação.
    Cada motivo é um fato curto e verdadeiro que liga as duas histórias. Ids que não existem são ignorados. */
 window.STORY_LINKS = {
+ hiroshima: [['coreias', 'A linha traçada na mesma semana em que o Japão se rendeu.'], ['cuba', 'Dezessete anos depois, o mundo quase repete Hiroshima, muitas vezes.'], ['chernobyl', 'A mesma radiação, agora vinda de uma usina.']],
  stalingrado: [['diad', 'Um ano e meio depois, o outro lado da Europa: o desembarque na França.'], ['napoleao', 'Outro conquistador que perdeu um exército na imensidão da Rússia.'], ['muro', 'O que os vencedores fizeram com Berlim.']],
  corte: [['napoleao', 'O que aconteceu com o homem de quem Dom João fugiu.'], ['inconfidencia', 'Vinte anos antes, a rainha Maria I mandou punir quem queria separar Minas.'], ['trafico', 'O Valongo e o comércio de gente que cresceu com a corte.']],
  tambora: [['pompeia', 'Outro vulcão, outra noite e uma cidade guardada pela cinza.'], ['colera', 'A doença que saiu de Bengala em 1817 chega a Londres.'], ['chernobyl', 'Outra nuvem invisível que atravessou fronteiras.']],
@@ -8389,4 +8543,4 @@ window.STORY_LINKS = {
 };
 
 // miniaturas (gerado por build/miniaturas.py)
-window.THUMBS = {"f": "img/capas/miniaturas.jpg", "c": 8, "r": 7, "i": ["img/capas/acre-p.jpg", "img/capas/africa-p.jpg", "img/capas/alexandre-p.jpg", "img/capas/alexandria-p.jpg", "img/capas/anibal-p.jpg", "img/capas/artico-p.jpg", "img/capas/babilonia-p.jpg", "img/capas/bandeirantes-p.jpg", "img/capas/borracha-p.jpg", "img/capas/br364-p.jpg", "img/capas/brasilia-p.jpg", "img/capas/cantino-p.jpg", "img/capas/canudos-p.jpg", "img/capas/chernobyl-p.jpg", "img/capas/colera-p.jpg", "img/capas/constantinopla-p.jpg", "img/capas/coreias-p.jpg", "img/capas/corte-p.jpg", "img/capas/cuba-p.jpg", "img/capas/diad-p.jpg", "img/capas/estado-p.jpg", "img/capas/farroupilha-p.jpg", "img/capas/forte-p.jpg", "img/capas/gilgamesh-p.jpg", "img/capas/haiti-p.jpg", "img/capas/inconfidencia-p.jpg", "img/capas/india-p.jpg", "img/capas/israel-p.jpg", "img/capas/lua-p.jpg", "img/capas/magalhaes-p.jpg", "img/capas/mamore-p.jpg", "img/capas/marsul-p.jpg", "img/capas/marvermelho-p.jpg", "img/capas/mongois-p.jpg", "img/capas/muro-p.jpg", "img/capas/napoleao-p.jpg", "img/capas/ormuz-p.jpg", "img/capas/paraguai-p.jpg", "img/capas/peste-p.jpg", "img/capas/piramides-p.jpg", "img/capas/pompeia-p.jpg", "img/capas/revfrancesa-p.jpg", "img/capas/rondon-p.jpg", "img/capas/seda-p.jpg", "img/capas/shackleton-p.jpg", "img/capas/stalingrado-p.jpg", "img/capas/taiwan-p.jpg", "img/capas/tambora-p.jpg", "img/capas/tenochtitlan-p.jpg", "img/capas/titanic-p.jpg", "img/capas/trafico-p.jpg", "img/capas/ucrania-p.jpg", "img/capas/vikings-p.jpg", "img/capas/ww1-p.jpg"]};
+window.THUMBS = {"f": "img/capas/miniaturas.jpg", "c": 8, "r": 7, "i": ["img/capas/acre-p.jpg", "img/capas/africa-p.jpg", "img/capas/alexandre-p.jpg", "img/capas/alexandria-p.jpg", "img/capas/anibal-p.jpg", "img/capas/artico-p.jpg", "img/capas/babilonia-p.jpg", "img/capas/bandeirantes-p.jpg", "img/capas/borracha-p.jpg", "img/capas/br364-p.jpg", "img/capas/brasilia-p.jpg", "img/capas/cantino-p.jpg", "img/capas/canudos-p.jpg", "img/capas/chernobyl-p.jpg", "img/capas/colera-p.jpg", "img/capas/constantinopla-p.jpg", "img/capas/coreias-p.jpg", "img/capas/corte-p.jpg", "img/capas/cuba-p.jpg", "img/capas/diad-p.jpg", "img/capas/estado-p.jpg", "img/capas/farroupilha-p.jpg", "img/capas/forte-p.jpg", "img/capas/gilgamesh-p.jpg", "img/capas/haiti-p.jpg", "img/capas/hiroshima-p.jpg", "img/capas/inconfidencia-p.jpg", "img/capas/india-p.jpg", "img/capas/israel-p.jpg", "img/capas/lua-p.jpg", "img/capas/magalhaes-p.jpg", "img/capas/mamore-p.jpg", "img/capas/marsul-p.jpg", "img/capas/marvermelho-p.jpg", "img/capas/mongois-p.jpg", "img/capas/muro-p.jpg", "img/capas/napoleao-p.jpg", "img/capas/ormuz-p.jpg", "img/capas/paraguai-p.jpg", "img/capas/peste-p.jpg", "img/capas/piramides-p.jpg", "img/capas/pompeia-p.jpg", "img/capas/revfrancesa-p.jpg", "img/capas/rondon-p.jpg", "img/capas/seda-p.jpg", "img/capas/shackleton-p.jpg", "img/capas/stalingrado-p.jpg", "img/capas/taiwan-p.jpg", "img/capas/tambora-p.jpg", "img/capas/tenochtitlan-p.jpg", "img/capas/titanic-p.jpg", "img/capas/trafico-p.jpg", "img/capas/ucrania-p.jpg", "img/capas/vikings-p.jpg", "img/capas/ww1-p.jpg"]};

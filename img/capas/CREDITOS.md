@@ -58,3 +58,4 @@ Recortes feitos com `build/capas.py` a partir de imagens do Wikimedia Commons.
 | O vulcão que roubou o verão | A cratera do Tambora vista da Estação Espacial, 2009 | NASA | Domínio público |
 | A capital que fugiu de navio | Embarque da família real para o Brasil, início do século XIX | Atribuído a Nicolas-Louis-Albert Delerive | Domínio público |
 | Stalingrado: o cerco dentro do cerco | Fonte “Roda de crianças” na praça da estação, 23 de agosto de 1942 | Emmanuil Evzerikhin | Domínio público |
+| Hiroshima: a cidade guardada para a bomba | O prédio da cúpula na beira do rio, outubro de 1952 | Ray Olson, State Library of New South Wales | Domínio público |

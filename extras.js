@@ -33,7 +33,7 @@ window.TRILHAS = [
   fim: 'Quase todos falavam em liberdade, mas poucos falavam da liberdade de todos. Em Minas e no Sul, muitos dos rebeldes eram donos de escravizados. Foi no Haiti que os próprios escravizados venceram e acabaram com a escravidão. No Brasil, ela durou até 1888.' },
  { id: 'seculo', t: 'O século das duas guerras', ask: 'Como um tiro em Sarajevo levou, no fim das contas, à corrida para a Lua?',
   p: 'De 1914 a 1969: cada guerra deixou aberta a porta da seguinte, e a última foi travada também no espaço.',
-  s: [['ww1', 'Alianças transformam um atentado numa guerra mundial.'], ['stalingrado', 'Duas décadas depois da paz, a guerra volta, e o maior exército de Hitler se perde no leste.'], ['diad', 'Com os alemães recuando no leste, os Aliados abrem outra frente no oeste.'], ['coreias', 'Os vencedores se dividem, e a disputa explode na Ásia.'], ['muro', 'Em Berlim, a divisão do mundo vira concreto.'], ['cuba', 'Mísseis em Cuba levam as duas potências à beira da guerra nuclear.'], ['lua', 'A rivalidade vai para o espaço, com os foguetes nascidos na guerra.']],
+  s: [['ww1', 'Alianças transformam um atentado numa guerra mundial.'], ['stalingrado', 'Duas décadas depois da paz, a guerra volta, e o maior exército de Hitler se perde no leste.'], ['diad', 'Com os alemães recuando no leste, os Aliados abrem outra frente no oeste.'], ['hiroshima', 'A guerra acaba na Ásia, com uma arma que muda o mundo.'], ['coreias', 'Os vencedores se dividem, e a disputa explode na Ásia.'], ['muro', 'Em Berlim, a divisão do mundo vira concreto.'], ['cuba', 'Mísseis em Cuba levam as duas potências à beira da guerra nuclear.'], ['lua', 'A rivalidade vai para o espaço, com os foguetes nascidos na guerra.']],
   fim: 'A Primeira Guerra deixou impérios desfeitos e ressentimento; a Segunda deixou duas potências frente a frente. Como uma guerra direta entre elas podia destruir as duas, a disputa foi para outros países, para um muro e para a Lua.' },
  { id: 'fronteiras', t: 'Fronteiras feitas de longe', ask: 'Por que tantas guerras de hoje começam numa linha traçada por quem não morava ali?',
   p: 'Uma conferência em Berlim, um advogado com cinco semanas, dois coronéis com um mapa. Contos sobre linhas desenhadas às pressas.',
@@ -153,6 +153,9 @@ window.CURIO = [
    x: como o nome aparece no texto (expressão regular); f: img/rostos/<f>.jpg (python build/rostos.py); n: nome; r: quem é, sem contar o que vem depois;
    src: imagem de onde saiu o rosto (o crédito é o dela, no conto); o: aviso quando o retrato não foi feito em vida. */
 window.PESSOAS = {
+  hiroshima: [
+    { x: 'Paul Tibbets', f: 'tibbets', n: 'Paul Tibbets', r: 'Piloto do Enola Gay', src: 'img/hiroshima/tibbets.jpg' },
+    { x: 'Sadako', f: 'sadako', n: 'Sadako Sasaki', r: 'Sobrevivente, tinha 2 anos em 1945', src: 'img/hiroshima/sadako.jpg' }],
   stalingrado: [
     { x: 'Paulus', f: 'paulus', n: 'Friedrich Paulus', r: 'Comandante do 6º Exército alemão', src: 'img/stalingrado/paulus.jpg' },
     { x: 'Chuikov', f: 'chuikov', n: 'Vassili Chuikov', r: 'Comandante soviético dentro da cidade', src: 'img/stalingrado/chuikov.jpg' }],

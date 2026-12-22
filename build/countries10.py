@@ -11,7 +11,8 @@ import json, sys
 
 PAISES = ['ITA', 'GRC', 'TUR', 'CYP', 'N. Cyprus', 'EGY', 'ISR', 'PSE', 'LBN', 'SYR', 'JOR', 'IRN', 'OMN', 'ARE']
 # Países grandes: só as ilhas dentro da caixa (lon, lat) vêm do 10m; o resto continua o de countries50.json.
-RECORTES = {'IDN': (114.3, -9.6, 119.6, -7.9)}   # Bali, Lombok e Sumbawa (conto do Tambora)
+RECORTES = {'IDN': (114.3, -9.6, 119.6, -7.9),   # Bali, Lombok e Sumbawa (conto do Tambora)
+            'JPN': (130.9, 33.9, 136.9, 38)}     # Honshu e as ilhas do mar Interior (conto de Hiroshima); vale o centro da ilha
 
 
 def anel(r):
@@ -33,12 +34,15 @@ def geom(g):
     return {'type': 'MultiPolygon', 'coordinates': res}
 
 
-def main(src, dst):
+def main(src, dst, so=None):
+    # com um terceiro argumento (ex.: JPN), refaz só esse país e mantém o resto do arquivo (e as correções de agua10.js e costa10.js)
     d = json.load(open(src, encoding='utf-8'))
-    out = {}
+    out = json.load(open(dst, encoding='utf-8')) if so else {}
     for f in d['features']:
         k = f['properties'].get('ADM0_A3')
         k = {'PSX': 'PSE', 'CYN': 'N. Cyprus'}.get(k, k)  # mesmo código de countries50.json
+        if so and k != so:
+            continue
         if k in PAISES:
             out[k] = geom(f['geometry'])
         if k in RECORTES:
@@ -56,4 +60,4 @@ def main(src, dst):
 
 
 if __name__ == '__main__':
-    main(sys.argv[1], sys.argv[2])
+    main(*sys.argv[1:4])

@@ -586,9 +586,9 @@ body.cine.cpaused .track .ln i,body.cine.cpaused .track button.done i,body.cine.
  <div id="lb" role="dialog" aria-label="Foto ampliada"><img alt=""><p></p></div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
-<script src="extras.js?v=80"></script>
-<script src="plantas.js?v=80"></script>
-<script src="stories.js?v=80"></script><!-- mude o v junto com APP_VER, para o navegador baixar os contos novos -->
+<script src="extras.js?v=81"></script>
+<script src="plantas.js?v=81"></script>
+<script src="stories.js?v=81"></script><!-- mude o v junto com APP_VER, para o navegador baixar os contos novos -->
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -797,7 +797,7 @@ function drawOne(){
  // sea
  ctx.beginPath();path({type:'Sphere'});
  const sg=ctx.createRadialGradient(CX-R*.25,CY-R*.3,R*.1,CX,CY,Math.max(R,10)*1.05);sg.addColorStop(0,st.sea[0]);sg.addColorStop(1,G>.5?st.sea[1]:st.sea[0]);
- ctx.fillStyle=G>.01?sg:st.sea[0];ctx.fill();
+ ctx.fillStyle=SEAF=G>.01?sg:st.sea[0];ctx.fill();
  if(layOn('relevo'))drawSeaBands();
  ctx.beginPath();path(grat);ctx.strokeStyle=st.grid;ctx.lineWidth=.7;ctx.stroke();
  const bl=S.bloc&&!Q.on?BLOCS[S.bloc].set:null;
@@ -1618,15 +1618,18 @@ const cCnt=$('#cCnt');let CNT={};
 function cntVal(c,k){let v=c.v[0][1];for(const [b,x] of c.v)if(k>=b+1)v=x;return v}
 function cntUI(){const st=storyStep(),L=CIN.on&&st&&st.cnt;if(!L){if(!cCnt.hidden){cCnt.hidden=true;CNT={}}return}
  const now=performance.now(),key=ST.s.id+':'+ST.i;if(CNT.key!==key){const old=CNT.now||{};CNT={key,now:{},from:{},to:{},t:{}};cCnt.innerHTML=L.map((c,i)=>`<div><small>${esc(c.n)}</small><b data-n="${i}"></b>${c.max?`<i><u data-u="${i}"></u></i>`:''}</div>`).join('');L.forEach((c,i)=>{const v=old[c.n]??c.v[0][1];CNT.now[c.n]=CNT.from[c.n]=CNT.to[c.n]=v;CNT.t[c.n]=-1e9});CNT.sh=null}
- cCnt.hidden=CIN.k<1||(W<=760&&cHead.classList.contains('show'))||!!CIN.gate;let mv=false;L.forEach((c,i)=>{const v=cntVal(c,CIN.k);if(CNT.to[c.n]!==v){CNT.from[c.n]=CNT.now[c.n];CNT.to[c.n]=v;CNT.t[c.n]=now}
+ cCnt.hidden=CIN.k<1||(W<=760&&cHead.classList.contains('show'))||!!CIN.gate||L.every(c=>CIN.k<=(c.b||0));let mv=false;L.forEach((c,i)=>{const v=cntVal(c,CIN.k);if(CNT.to[c.n]!==v){CNT.from[c.n]=CNT.now[c.n];CNT.to[c.n]=v;CNT.t[c.n]=now}
   const e=reduce?1:clamp((now-CNT.t[c.n])/2400,0,1),k=e*e*(3-2*e),x=CNT.from[c.n]+(v-CNT.from[c.n])*k;if(e<1)mv=true;CNT.now[c.n]=e<1?x:v;const sh=x>=1000&&e<1?Math.round(x/500)*500:Math.round(x);
   const el=cCnt.querySelector(`[data-n="${i}"]`),tx=nf0.format(sh)+(c.u||'');if(el&&el.textContent!==tx)el.textContent=tx;const u=cCnt.querySelector(`[data-u="${i}"]`);if(u)u.style.width=clamp(x/c.max*100,1.5,100)+'%'});if(mv)req()}
 // Planta de uma cidade (campo pl do capítulo: {d: chave de window.PLANTAS, w: largura das ruas em metros}) e pontos marcados nela (pts: [{d, k, r}]).
 // Os pontos aparecem do centro para fora; a ordem não é a dos acontecimentos.
 const plU=()=>sB*S.k/6371000,plLL=(D,x,y)=>[D.o[0]+x*1e-5,D.o[1]+y*1e-5];
 // D.w: água (anéis de polígono), desenhada já de longe, para um rio largo passar pela cidade (o Volga em Stalingrado).
-function drawPlanta(o,a){const D=(window.PLANTAS||{})[o.d],u=plU();if(!D)return;if(D.w&&u>.002){const c=STYLES[sty()].sea;ctx.save();ctx.globalAlpha=a*clamp((u-.002)/.002,0,1);ctx.beginPath();for(const p of D.w)for(const r of p)for(let i=0;i<r.length;i+=2){const q=pr(plLL(D,r[i],r[i+1]));if(q)ctx[i?'lineTo':'moveTo'](q[0],q[1])}
-  ctx.fillStyle=c[0];ctx.fill('evenodd');ctx.strokeStyle=c[1];ctx.lineWidth=.8;ctx.stroke();ctx.restore()}
+let SEAF=null; // a cor (ou o degradê) do mar neste quadro: a água das plantas usa a mesma
+function drawPlanta(o,a){const D=(window.PLANTAS||{})[o.d],u=plU();if(!D)return;if(D.w&&u>.002){const c=STYLES[sty()].sea;ctx.save();ctx.globalAlpha=a*clamp((u-.002)/.002,0,1);const A=new Path2D,B=new Path2D;for(const p of D.w)for(const r of p){let ax,ay,on=0;for(let i=0;i<r.length;i+=2){const x=r[i],y=r[i+1],q=pr(plLL(D,x,y));if(!q){on=0;continue}A[i?'lineTo':'moveTo'](q[0],q[1]);
+   // lado reto e comprido = borda do recorte dos dados, não é margem: preenche, mas não contorna
+   const cut=i&&(Math.abs(x-ax)<3&&Math.abs(y-ay)>300||Math.abs(y-ay)<3&&Math.abs(x-ax)>300);B[on&&!cut?'lineTo':'moveTo'](q[0],q[1]);on=1;ax=x;ay=y}}
+  ctx.fillStyle=SEAF||c[0];ctx.fill(A,'evenodd');ctx.strokeStyle=c[1];ctx.lineWidth=.8;ctx.stroke(B);ctx.restore()}
  if(!D.r||u<.12)return;const al=a*clamp((u-.12)/.2,0,1),w=Math.max(1.6,(o.w||9)*u);ctx.save();ctx.globalAlpha=al;
  ctx.beginPath();for(const r of D.r)for(let i=0;i<r.length;i+=2){const q=pr(plLL(D,r[i],r[i+1]));if(q)ctx[i?'lineTo':'moveTo'](q[0],q[1])}
  ctx.strokeStyle='rgba(94,82,64,.42)';ctx.lineWidth=w+2.4;ctx.stroke();ctx.strokeStyle='#fffdf8';ctx.lineWidth=w;ctx.stroke();
@@ -2693,7 +2696,7 @@ const IC_CHEV='<svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
  IC_FORK='<svg class="i" viewBox="0 0 24 24"><path d="M12 21v-7M12 14 5.5 7.5M12 14l6.5-6.5M5 12V7h5M19 12V7h-5"/></svg>',
  IC_TARGET='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>';
 // a janela inicial é um menu
-const APP_VER='80',APP_DATE='dezembro de 2026';
+const APP_VER='81',APP_DATE='dezembro de 2026';
 const IC_CMP='<svg class="i" viewBox="0 0 24 24"><path d="M4 7.5 9 4l5 2.5V13l-5 3-5-2.5z"/><path d="M11 12.5 16 9l4.5 2.5V18L16 21l-5-2.5z" fill="currentColor" fill-opacity=".35"/></svg>',IC_RULER='<svg class="i" viewBox="0 0 24 24"><path d="M3 16.5 16.5 3 21 7.5 7.5 21z"/><path d="m7 12.5 2 2M9.8 9.7l2.6 2.6M12.6 6.9l2 2"/></svg>',
  IC_BR='<svg class="i" viewBox="0 0 24 24"><path d="M4 9.5 9 4l6 1.5 5 4.5-2 6-6.5 4.5L6 17z"/><path d="M9 4.2 11 11l-5 6M11 11l7.8-1M11 11l1.5 9.4"/></svg>',
  IC_PAL='<svg class="i" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.1" fill="currentColor"/><circle cx="10" cy="7.5" r="1.1" fill="currentColor"/><circle cx="14.6" cy="7.5" r="1.1" fill="currentColor"/></svg>';
