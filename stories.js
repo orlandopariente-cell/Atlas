@@ -96,6 +96,14 @@ const QLINHA = Array.from({ length: 27 }, (_, i) => { const a = (-12 + i * 5) * 
 const CBASES = b => [{ p: [-83.1, 22.7], n: 'San Cristóbal', k: 'star', at: 'l', b }, { p: [-80, 22.75], n: 'Sagua la Grande', k: 'star', at: 't', b }];
 const CSUBS = { k: 's', n: 'Submarinos', at: .62, p: [[33.5, 69.4], [25, 71.8], [8, 70], [-8, 62.5], [-25, 50], [-50, 36], [-66, 29]] };
 
+// Tráfico: o caminho de Baquaqua por terra (aproximado), a travessia (rota provável dos navios à vela) e as três grandes rotas para o Brasil
+const TRTERRA = [[1.67, 9.7], [1.42, 9.03], [1.7, 8.2], [1.99, 7.19]];
+const TRMAR = [[2.1, 6.25], [1.5, 3], [-3, -0.5], [-12, -3.5], [-24, -6.5], [-34.7, -7.9]];
+const TROTAS = b => [
+ { k: 'm', v: 'nau', n: 'De Angola', at: .5, b, p: [[13.1, -8.9], [2, -13], [-12, -18], [-28, -22], [-42.9, -23.1]] },
+ { k: 'm', v: 'nau', n: 'Da Costa da Mina', at: .45, b, p: [[2.1, 6.2], [0, 1], [-10, -4], [-25, -10], [-38.3, -13.1]] },
+ { k: 'm', v: 'nau', n: 'De Moçambique', at: .3, b, p: [[40.7, -15.1], [38.5, -22], [32, -32], [19, -36.2], [5, -31], [-15, -26], [-42.9, -23.3]] }];
+
 const PLVE = [[14.083, 40.785], [14.16, 40.775], [14.25, 40.79], [14.31, 40.79], [14.33, 40.775], [14.37, 40.745], [14.42, 40.72], [14.455, 40.706], [14.472, 40.703]];
 // Muro de Berlim: contorno aproximado de Berlim Ocidental (o muro tinha 155 km), no sentido horário a partir de Frohnau
 const MURO = [[13.30, 52.675], [13.35, 52.66], [13.36, 52.63], [13.38, 52.60], [13.39, 52.575], [13.40, 52.556], [13.41, 52.545], [13.40, 52.537], [13.385, 52.532], [13.375, 52.527], [13.377, 52.516], [13.377, 52.509], [13.39, 52.507], [13.41, 52.506], [13.445, 52.502], [13.46, 52.49], [13.48, 52.475], [13.50, 52.455], [13.52, 52.43], [13.53, 52.40], [13.47, 52.39], [13.42, 52.37], [13.37, 52.385], [13.31, 52.40], [13.25, 52.405], [13.20, 52.39], [13.14, 52.39], [13.10, 52.42], [13.13, 52.46], [13.11, 52.50], [13.13, 52.54], [13.15, 52.575], [13.20, 52.59], [13.25, 52.62], [13.28, 52.65], [13.30, 52.675]];
@@ -7477,6 +7485,170 @@ window.STORIES = [
    { q: 'O que o sábado, 27 de outubro, mostrou aos dois líderes?', o: ['Que o outro lado queria mesmo a guerra', 'Que a linha do bloqueio estava no lugar errado', 'Que a guerra podia começar por um engano ou por uma ordem que eles não deram'], a: 2, e: 'O avião derrubado em Cuba, o piloto perdido na Sibéria e o submarino cercado: nada disso foi decidido em Washington ou em Moscou.' }
   ] }
  ]
+},
+{
+ id: 'trafico', cover: 'img/capas/trafico.jpg', thumb: 'img/capas/trafico-p.jpg', group: 'Brasil', y0: 1845,
+ som: ['misterio', 'antigo', 'tenso', 'triste', 'triste', 'misterio', 'triste', 'tenso', 'triste', 'viagem', 'guerra', 'calmo'],
+ title: 'O navio que ninguém podia ouvir', period: 'séc. XVI–1888', place: 'África, Atlântico e Brasil',
+ lead: 'Um rapaz é vendido na África e trazido escondido para o Brasil, num tempo em que isso já era crime. Ele aprende uma palavra em inglês, foge e conta tudo num livro. A história dele é a de quase 5 milhões de pessoas que não puderam contar a sua.',
+ ask: 'Como quase 5 milhões de africanos foram trazidos à força para o Brasil, e por que isso continuou mesmo depois de proibido?',
+ legend: { s: 'Caminho de Baquaqua', m: 'Rotas do tráfico', r: 'Marinha britânica' },
+ sources: '_Biography of Mahommah G. Baquaqua_, contada por ele a Samuel Moore (Detroit, 1854), com as pesquisas de Robin Law e Paul Lovejoy; projeto Enslaved.org; banco de dados Slave Voyages; Unesco, sítio do Cais do Valongo; Arquivo do Senado, sobre a Lei Aberdeen; Beatriz Mamigonian, _Africanos livres_ (2017); estudo sobre as mortes nos navios de Moçambique (_Ciência & Saúde Coletiva_); lei de 7 de novembro de 1831. A maior parte dos números é estimativa.',
+ steps: [
+ { kind: 'intro', y: 'por volta de 1845', t: 'Um dia inteiro sem fazer barulho',
+  cam: [-31, -8, 5],
+  marks: [{ p: [-34.88, -8.05], n: 'Pernambuco', k: 'star', at: 'l' }],
+  lines: [{ k: 's', v: 'nau', n: 'O navio', at: .4, p: [[-24, -6.5], [-29, -7.3], [-34.2, -7.9]] }],
+  beats: [
+   { t: 'Litoral de Pernambuco, por volta de 1845. Um navio vindo da África passa o dia andando de um lado para o outro, sem ancorar. No porão há homens e mulheres. Naquele dia, ninguém lhes dá comida nem água.', at: [-34.4, -8], s: 'r' },
+   { t: 'Um deles se chama Mahommah Baquaqua e tem uns 20 anos. A ordem é ficar em silêncio total, sob ameaça de morte. Só quando anoitece a âncora desce. Então, os compradores sobem a bordo.', at: [-34.4, -8], s: 'b' },
+   { np: 1, t: 'Por que tanto segredo? Porque trazer africanos para escravizar no Brasil era crime havia 14 anos. Mesmo assim, navios como aquele não paravam de chegar.', at: [-34.4, -8], s: 'r' },
+   { ask: 1 }
+  ] },
+ { tt: [1824, 1844], y: 'c. 1824–1844', t: 'O menino que fugia da escola',
+  cam: [1.2, 9.2, 13],
+  marks: [{ p: [1.67, 9.7], n: 'Djougou', k: 'town', at: 'r', b: 0 }, { p: [-0.95, 9.2], n: 'Daboya, a guerra', k: 'battle', at: 'b', b: 2 }],
+  lines: [{ k: 's', v: 'pe', n: '17 dias a pé', at: .5, b: 2, p: [[1.67, 9.7], [0.8, 9.55], [-0.1, 9.45], [-0.95, 9.2]] }],
+  img: [{ f: 'img/trafico/livro.jpg', fr: 'doc', tl: 'A capa do livro', c: 'A história de Baquaqua, publicada em Detroit, nos Estados Unidos, em 1854. O retrato foi gravado a partir de uma fotografia dele.', a: 'Geo. E. Pomeroy & Co., 1854 · domínio público, via Wikimedia Commons' }],
+  beats: [
+   { t: 'Sabemos dele porque, anos depois, ele contou a vida num livro. Nasceu por volta de 1824 em Djougou, no norte do atual Benim, uma cidade com muralha e seis portões. O pai era um comerciante muçulmano que viajava. A mãe vinha de família importante.', at: [1.67, 9.7], s: 'b', img: { i: 0, s: 'r' } },
+   { t: 'O pai queria que ele fosse religioso. Pôs o menino na escola do [[Corão|o livro sagrado dos muçulmanos, escrito em árabe]], onde o professor era o próprio irmão, bem severo. Ele fugia. Preferia ficar com o tio, ferreiro do rei, fazendo agulhas e facas.', at: [1.67, 9.7], s: 'l' },
+   { np: 1, t: 'Já rapaz, andou 17 dias com um saco de grãos na cabeça para vender numa cidade em guerra. O lado que o recebeu perdeu, e ele foi amarrado para ser vendido. O irmão, sem se entregar, mandou alguém comprá-lo barato. Baquaqua voltou livre.', at: [-0.95, 9.2], s: 't' },
+   { t: 'Em casa, virou guarda de um chefe da região. Ele mesmo conta que os guardas tomavam o que queriam do povo, sem castigo. Ganhou poder e ganhou inimigos.', at: [1.67, 9.7], s: 'b' }
+  ] },
+ { tt: 1845, y: 'por volta de 1845', t: 'Vendido de mão em mão',
+  cam: [1.7, 8, 13],
+  marks: [{ p: [1.67, 9.7], n: 'Djougou', k: 'town', at: 'r' }, { p: [1.99, 7.19], n: 'Abomé, capital do Daomé', k: 'cap', at: 'r', b: 2 }, { p: [2.09, 6.36], n: 'Uidá', k: 'star', at: 'r', b: 3 }],
+  lines: [{ k: 's', v: 'pe', n: 'Caminho aproximado', at: .45, b: 1, p: TRTERRA }, { k: 's', at: .5, b: 3, p: [[1.99, 7.19], [2.05, 6.8], [2.09, 6.4]] }],
+  img: [{ f: 'img/trafico/embarque.jpg', fr: 'doc', tl: 'No convés', c: 'Marinheiros descem prisioneiros para o porão, na costa ocidental da África. Gravura inglesa feita décadas depois.', a: 'Joseph Swain, c. 1880 · domínio público, via Wikimedia Commons' }],
+  beats: [
+   { t: 'Um dia, uns conhecidos o receberam com tambor e uma canção com o nome dele. Levaram Baquaqua a uma festa na vila vizinha e serviram muita bebida. De manhã, os amigos tinham sumido. Ele estava preso: tinha sido vendido.', at: [1.67, 9.7], s: 'l' },
+   { t: 'O comprador prendeu o pescoço dele num galho em forquilha de quase 2 metros, fechado com ferro. Assim ele andou dias, rumo ao sul. Passou de dono em dono, vendido de novo em cada parada.', at: [1.6, 8.5], s: 'l' },
+   { np: 1, t: 'Quem fazia esse comércio em terra eram, quase sempre, africanos. Reinos como o Daomé atacavam vizinhos e vendiam os prisioneiros no litoral, a compradores europeus e brasileiros. Baquaqua pensou na mãe e perdeu a esperança de voltar.', at: [1.99, 7.19], s: 'l' },
+   { t: 'No litoral, viu pela primeira vez um homem branco. Um homem passou com um ferro quente e marcou cada um deles, como se marca um barril. Baquaqua nunca tinha visto um navio. Achou que era alguma coisa que os brancos adoravam.', at: [2.09, 6.36], s: 'l', img: { i: 0, s: 'r' } },
+   { np: 1, t: 'O mar estava bravo. O bote que saiu antes do dele virou, com as pessoas acorrentadas. Morreram cerca de 30. Depois, foi a vez de Baquaqua.', at: [2.09, 6.2], s: 'b' }
+  ] },
+ { tt: 1845.2, y: 'por volta de 1845', t: 'O porão',
+  cam: [-16, -1, 2.3],
+  marks: [{ p: [2.09, 6.36], n: 'Uidá', at: 'r' }, { p: [-34.88, -8.05], n: 'Pernambuco', k: 'star', at: 'l', b: 3 }],
+  lines: [{ k: 's', v: 'nau', n: 'Travessia (rota provável)', at: .5, b: 0, p: TRMAR }],
+  img: [{ f: 'img/trafico/porao.jpg', fr: 'quadro', tl: 'Negros no fundo do porão', c: 'O artista desenhou um porão alto, com espaço para andar. Baquaqua contou que não dava nem para ficar de pé.', a: 'Johann Moritz Rugendas, c. 1830 · domínio público, via Wikimedia Commons' }, { f: 'img/trafico/albanez.jpg', fr: 'doc', tl: 'Desenhado a bordo', c: 'O convés do navio negreiro Albanez, em 1845. Quem desenhou estava lá: era um oficial do navio britânico que o capturou e libertou essas pessoas.', a: 'Francis Meynell, 1845 · domínio público, via Wikimedia Commons' }],
+  q: { t: 'Os seus horrores, ah, quem pode descrever? Ninguém pode retratá-los tão bem como o pobre infeliz que ficou preso lá dentro.', a: 'Mahommah Baquaqua, sobre o navio, 1854 (tradução nossa)' },
+  beats: [
+   { t: 'Jogaram todos nus no porão, homens de um lado, mulheres do outro. O teto era tão baixo que só dava para ficar agachado ou sentado. No escuro, dia e noite eram iguais.', at: [-6, -1.8], s: 'b', img: { i: 0, s: 'r' } },
+   { q: 1, at: [-12, -3.5], s: 't' },
+   { np: 1, t: 'A comida era milho cozido. De água, cerca de meio litro por dia. Um homem, louco de sede, tentou pegar a faca do marinheiro que trazia a água. Foi levado para cima, e Baquaqua nunca mais o viu.', at: [-12, -3.5], s: 'b', img: { i: 1, s: 'r' } },
+   { t: 'Muitos morreram. Alguns foram jogados ao mar ainda respirando, quando se achava que não iam resistir. Em toda a viagem, deixaram os presos subir para se lavar só duas vezes. A segunda foi pouco antes de chegar a Pernambuco.', at: [-24, -6.5], s: 'b' },
+   { np: 1, t: 'Ao pisar na praia, ele se sentiu grato por uma coisa só: respirar ar puro. Naquela hora, escreveu, quase não se importou em ser escravizado. Tinha saído do navio.', at: [-34.7, -8], s: 'r' }
+  ] },
+ { tt: [1550, 1850], y: 'séc. XVI–XIX', t: 'Doze milhões e meio',
+  cam: [-8, -12, 1.35],
+  marks: [{ p: [-43.2, -22.9], n: 'Sudeste: 2,3 milhões', k: 'star', at: 'l', b: 1 }, { p: [-38.5, -12.97], n: 'Bahia: +1,2 milhão', k: 'star', at: 'l', b: 1 }, { p: [-34.88, -8.05], n: 'Pernambuco: 854 mil', k: 'star', at: 'l', b: 1 }, { p: [13.23, -8.81], n: 'Luanda', at: 'r', b: 0 }, { p: [2.09, 6.36], n: 'Uidá', at: 't', b: 0 }, { p: [40.73, -15.03], n: 'Ilha de Moçambique', at: 't', b: 0 }],
+  lines: TROTAS(0),
+  hl: [{ id: 'BRA', k: 'o', b: 1 }],
+  cnt: [{ n: 'Embarcados na África', max: 12500000, v: [[0, 12500000]] }, { n: 'Chegaram vivos às Américas', max: 12500000, v: [[0, 10700000]] }, { n: 'Chegaram ao Brasil', max: 12500000, v: [[0, 0], [1, 4800000]] }],
+  img: [{ f: 'img/trafico/retratos.jpg', fr: 'doc', tl: 'Benguela, Angola, Congo, Monjolo', c: 'O artista desenhou quatro pessoas no Brasil e anotou só o nome dado à região de origem. Os nomes delas, ele não registrou.', a: 'Johann Moritz Rugendas, c. 1830 · domínio público, via Wikimedia Commons' }],
+  beats: [
+   { t: 'A viagem dele foi uma entre dezenas de milhares. Em mais de três séculos, uns 12,5 milhões de africanos foram postos em navios para as Américas. Quase 2 milhões morreram no mar.', at: [-15, -20], s: 'b' },
+   { t: 'Nenhum país recebeu mais gente que o Brasil: perto de 4,8 milhões. Para os Estados Unidos, foram uns 400 mil. O Brasil recebeu mais que dez vezes isso.', cam: [-41, -15, 3.2], at: [-43.2, -22.9], s: 'r' },
+   { np: 1, t: 'Por que tantos? Primeiro foi o açúcar, depois o ouro, depois o café. Era trabalho pesado, e muita gente morria cedo. Em vez de cuidar de quem já tinham, muitos senhores compravam outros. O navio seguinte trazia mais.', cam: [-41, -15, 3.2], at: [-38.5, -12.97], s: 'r', img: { i: 0, s: 'r' } },
+   { t: 'E a África ficava perto. De Luanda ao Rio, com vento bom, eram 33 a 40 dias. De Moçambique, até 76. Num navio de lá, em 1830, embarcaram 370 pessoas e desembarcaram 260.', cam: [-8, -12, 1.35], at: [13.23, -8.81], s: 'b', img: { off: 1 } }
+  ] },
+ { tt: [1826, 1845], y: '1826–1845', t: 'Livre no papel',
+  cam: [-30, 12, 1.25],
+  marks: [{ p: [-43.2, -22.9], n: 'Rio de Janeiro', k: 'cap', at: 'l' }, { p: [-0.12, 51.5], n: 'Londres', k: 'cap', at: 'r' }],
+  lines: [{ k: 'r', n: 'Pressão britânica', at: .5, b: 0, p: [[-0.12, 51.5], [-18, 38], [-32, 10], [-43, -22.5]] }],
+  cnt: [{ n: 'Africanos trazidos ao Brasil no ano', max: 57000, v: [[0, 51000], [1, 6000], [2, 57000]] }],
+  img: [{ f: 'img/trafico/ambrozio.jpg', fr: 'doc', tl: 'Procura-se Ambrozio', c: 'Anúncio num jornal do Rio, em 1835. Ele tinha 20 anos, uma marca no peito e era “livre”, diz o texto. Mesmo assim, o serviço dele tinha sido leiloado.', a: 'Jornal do Commercio, 3 nov. 1835, Biblioteca Nacional · CC BY-SA 4.0, via Wikimedia Commons' }],
+  box: { t: 'Quem eram os “africanos livres”?', p: 'Às vezes, a polícia ou a marinha apreendia um navio. Pela lei, as pessoas a bordo estavam livres. Na prática, o governo as obrigava a trabalhar para particulares ou em obras públicas. Devia ser por 14 anos. Para muitos, durou de 20 a 30.' },
+  beats: [
+   { t: 'Em 1807, os britânicos proibiram o comércio de africanos nas suas colônias e passaram a pressionar os outros países. Em 1826, o Brasil, recém-independente, prometeu acabar com o seu. Em 1830, ainda chegaram 51 mil pessoas.', at: [-32, 10], s: 'l' },
+   { t: 'No fim de 1831, veio a lei. Ela dizia com todas as letras: todo escravizado que entrasse no Brasil, vindo de fora, ficava livre. Quem vendesse e quem comprasse cometia crime. No primeiro ano, o número despencou.', at: [-43.2, -22.9], s: 'r' },
+   { np: 1, t: 'Durou pouco. As fazendas de café cresciam, e os fazendeiros queriam mais gente. O governo parou de fiscalizar. Em 1837, foram 57 mil, mais do que antes da lei. Diz-se até hoje que era uma lei “para inglês ver”.', at: [-43.2, -22.9], s: 'r' },
+   { box: 1 },
+   { np: 1, t: 'De 1831 até o fim, foram mais de 700 mil pessoas trazidas assim. Todas eram livres pela lei. Baquaqua também. Ninguém contou isso a ele.', at: [-43.2, -22.9], s: 'r', img: { i: 0, s: 'r' } }
+  ] },
+ { tt: 1845.6, y: '1845–1846', t: 'Pedras e pão',
+  cam: [-36.5, -8.4, 22],
+  marks: [{ p: [-34.88, -8.05], n: 'Recife', k: 'cap', at: 'l' }],
+  img: [{ f: 'img/trafico/mercado.jpg', fr: 'doc', tl: 'O mercado de Pernambuco', c: 'Pessoas à venda junto a uma das portas do Recife, em desenho dos anos 1820, quando o comércio ainda era permitido.', a: 'Augustus Earle e Edward Finden, 1824 · domínio público, via Wikimedia Commons' }, { f: 'img/trafico/recife.jpg', fr: 'foto', tl: 'Uma rua do Recife', c: 'A Rua dos Judeus por volta de 1855, uns dez anos depois de Baquaqua vender pão na região.', a: 'Augusto Stahl, c. 1855 · domínio público, via Wikimedia Commons' }],
+  beats: [
+   { t: 'Um padeiro que morava perto do Recife comprou Baquaqua. Estava construindo uma casa e o pôs para carregar pedras. Algumas eram tão pesadas que três homens as erguiam até a cabeça dele. Assim ele andava uns 400 metros até o barco.', at: [-34.88, -8.05], s: 'b', img: { i: 0, s: 'r' } },
+   { t: 'Depois, aprendeu a contar até cem em português e foi vender pão na rua, até as nove da noite. Quando sobrava pão, apanhava. Duas vezes por dia, a família rezava com todos de joelhos, e o dono ficava com um chicote na mão.', at: [-34.88, -8.05], s: 'l', img: { i: 1, s: 'r' } },
+   { np: 1, t: 'Baquaqua tentou obedecer em tudo, e não adiantou. Tentou fugir, e foi pego. Começou a beber. Um dia, depois de apanhar, se jogou no rio para morrer. Pessoas num barco o salvaram. Em casa, foi espancado de novo, e ficou com cicatrizes no rosto.', at: [-34.88, -8.05], s: 'b' },
+   { mw: 1, t: 'Naqueles mesmos anos, uma praga destruiu as batatas da Irlanda, que eram a comida dos pobres. A fome matou cerca de 1 milhão de pessoas. Mais de 1 milhão foi embora em navios lotados, muitos para Nova York.', cam: [-10, 52, 5], at: [-8, 53.2], s: 'l', mk: { p: [-8, 53.2], n: 'A grande fome da Irlanda' } },
+   { t: 'O padeiro desistiu e o vendeu. O novo dono o embarcou para o Rio de Janeiro.', at: [-34.88, -8.05], s: 'b' }
+  ] },
+ { tt: 1835.07, y: '1835 e antes', t: 'Os que se levantaram',
+  cam: [-38.6, -11.2, 9],
+  marks: [{ p: [-36.08, -9.17], n: 'Palmares', k: 'star', at: 'l', b: 0 }, { p: [-38.5, -12.97], n: 'Salvador', k: 'battle', at: 'l', b: 1 }],
+  cnt: [{ n: 'Rebeldes na noite dos malês', max: 600, v: [[0, 0], [2, 600]] }],
+  img: [{ f: 'img/trafico/recibo.jpg', fr: 'doc', tl: 'O recibo de Francisca', c: 'Recibo da venda de Francisca, “de nação nagô”, no Rio, em 1848, por ordem de um senhor da Bahia. Preço: 430 mil-réis. O papel já vinha impresso, só faltava o nome.', a: '9 set. 1848 · domínio público, via Wikimedia Commons' }],
+  beats: [
+   { t: 'Baquaqua não foi o único a resistir. Desde o século XVI, gente fugia e formava [[quilombos|povoados de pessoas que escapavam da escravidão]]. O maior, Palmares, durou quase cem anos. Zumbi, seu último grande líder, foi morto em 1695.', at: [-36.08, -9.17], s: 'r' },
+   { t: 'E, dez anos antes da viagem de Baquaqua, Salvador teve uma revolta de gente parecida com ele. Eram africanos muçulmanos, chamados malês. Muitos sabiam ler e escrever em árabe, e se reuniam para estudar o Corão.', at: [-38.5, -12.97], s: 'r' },
+   { np: 1, t: 'O plano era começar no amanhecer de 25 de janeiro de 1835, um domingo de festa. Uma denúncia chegou à polícia na véspera. Pegos de surpresa, eles saíram às ruas de madrugada. Eram uns 600.', at: [-38.5, -12.97], s: 'b' },
+   { t: 'Perderam em menos de um dia, com 73 mortos. Quatro homens foram fuzilados. Outros levaram centenas de chicotadas, foram vendidos para outras províncias ou expulsos para a África. Mas o medo ficou, e os senhores do Brasil inteiro passaram a vigiar mais.', at: [-38.5, -12.97], s: 'r', img: { i: 0, s: 'r' } }
+  ] },
+ { tt: 1846.8, y: '1846–1847', t: 'O cais que esconderam',
+  cam: [-43.5, -22, 6],
+  marks: [{ p: [-43.19, -22.9], n: 'Rio de Janeiro', k: 'cap', at: 'l' }, { p: [-52.1, -32.03], n: 'Rio Grande', at: 'l', b: 3 }, { p: [-48.55, -27.6], n: 'Santa Catarina', at: 'l', b: 3 }],
+  lines: [{ k: 's', v: 'nau', n: 'De Pernambuco', at: .5, b: 0, out: 3, p: [[-34.6, -8.1], [-36, -13], [-37.8, -18], [-40.3, -22.8], [-43, -23.1]] }, { k: 's', v: 'nau', n: 'Viagens do Lembrança', at: .55, b: 3, p: [[-43.1, -23.1], [-46, -25.5], [-48.2, -27.6], [-49.5, -30], [-51.9, -32.2]] }],
+  cnt: [{ n: 'Desembarques pelo Valongo', max: 900000, v: [[0, 0], [1, 900000]] }],
+  img: [{ f: 'img/trafico/valongo.jpg', fr: 'quadro', tl: 'Um depósito do Valongo', c: 'Compradores escolhem pessoas num armazém da rua do Valongo, no Rio.', a: 'Jean-Baptiste Debret, séc. XIX · domínio público, via Wikimedia Commons' }, { f: 'img/trafico/pretos.jpg', fr: 'foto', tl: 'O cemitério dos Pretos Novos', c: 'Hoje há um memorial no lugar. Na parede, alguns dos nomes que ficaram nos livros da igreja.', a: 'Halley Pacheco de Oliveira, 2013 · CC BY-SA 3.0, via Wikimedia Commons' }],
+  beats: [
+   { t: 'No Rio, Baquaqua ficou duas semanas à espera de comprador. A cidade tinha sido o maior porto de chegada de africanos escravizados das Américas.', at: [-43.19, -22.9], s: 'r' },
+   { t: 'Até 1831, eles eram vendidos no bairro do Valongo, longe do centro. Calcula-se que até 900 mil pessoas tenham passado pelo cais dali. Em 1843, cobriram as pedras e fizeram por cima outro cais, bonito, para receber uma princesa.', at: [-43.19, -22.9], s: 'b', img: { i: 0, s: 'r' } },
+   { np: 1, t: 'Perto dali ficava um terreno para quem morria ao chegar. Chamava-se cemitério dos Pretos Novos. Em cinco anos, de 1825 a 1829, enterraram ali 5.826 pessoas em covas rasas. Depois, a cidade cresceu em cima.', at: [-43.19, -22.9], s: 'l', img: { i: 1, s: 'r' } },
+   { np: 1, t: 'Quem comprou Baquaqua foi o capitão de um navio, o Lembrança. Ele polia metais, servia a mesa e apanhava. O navio buscava carne-seca e farinha no Sul, a comida barata de quem era escravizado. Até que apareceu uma carga de café para Nova York.', at: [-48.55, -27.6], s: 'r', img: { off: 1 } }
+  ] },
+ { tt: 1847.5, y: '1847', t: 'Uma palavra em inglês',
+  cam: [-58, 12, 1.55],
+  marks: [{ p: [-43.19, -22.9], n: 'Rio de Janeiro', k: 'cap', at: 'l' }, { p: [-73.97, 40.75], n: 'Nova York', k: 'star', at: 'r', b: 1 }, { p: [-71.06, 42.36], n: 'Boston', at: 'r', b: 4 }, { p: [-72.34, 18.54], n: 'Haiti', k: 'star', at: 'l', b: 4 }],
+  lines: [{ k: 's', v: 'nau', n: 'O Lembrança', at: .5, b: 0, p: [[-43, -23.2], [-38.5, -20], [-33.8, -8], [-40, 5], [-58, 22], [-70, 35], [-73.8, 40.4]] }, { k: 's', v: 'nau', n: 'Fuga para o Haiti', at: .5, b: 4, p: [[-71, 42.3], [-69.3, 40], [-69, 30], [-73.6, 20.5], [-73.6, 19.6], [-72.4, 18.6]] }],
+  img: [{ f: 'img/trafico/ny.jpg', fr: 'doc', tl: 'A prefeitura de Nova York', c: 'Foi para este prédio que levaram Baquaqua. Ele lembrou dos degraus de mármore, da grade e das árvores.', a: 'Gravura do livro de John Howard Hinton, 1834 · domínio público, via Wikimedia Commons' }],
+  beats: [
+   { t: 'Os escravizados do navio sabiam: em Nova York não havia escravidão. Um inglês a bordo, que falava português, ensinou a três deles uma palavra. _Free_, livre. Baquaqua a repetia sem parar. Disse que aquela foi a viagem mais feliz da vida dele.', at: [-33.8, -8], s: 'r' },
+   { t: 'No porto, moradores negros subiram a bordo e perguntaram se eles eram livres. O capitão se assustou. Disse aos três que a cidade era perigosa e trancou Baquaqua num quarto do navio.', at: [-73.97, 40.75], s: 'r' },
+   { np: 1, t: 'Depois de alguns dias, ele arrombou a porta com uma barra de ferro, fez uma reverência para a mulher do capitão e correu pela prancha. Perguntaram o que estava acontecendo. Ele só sabia responder uma palavra.', at: [-73.97, 40.75], s: 'l' },
+   { t: 'O caso foi parar na justiça. Perguntaram se ele queria voltar para o Brasil. Baquaqua disse que preferia morrer. Dois juízes cuidaram do caso, e nenhum quis libertá-lo. Ele ficou preso.', at: [-73.97, 40.75], s: 'l', img: { i: 0, s: 'r' } },
+   { np: 1, t: 'Uma noite, enquanto o carcereiro dormia, amigos deram um jeito de abrir a cadeia. Eram [[abolicionistas|pessoas que lutavam pelo fim da escravidão]]. Eles o levaram a Boston e de lá o puseram num navio para o Haiti, o país onde escravizados tinham vencido.', at: [-72.34, 18.54], s: 'b', img: { off: 1 } }
+  ] },
+ { tt: 1850.5, y: '1845–1850', t: 'Canhões em Paranaguá',
+  cam: [-45.5, -24, 8],
+  marks: [{ p: [-43.19, -22.9], n: 'Rio de Janeiro', k: 'cap', at: 't' }, { p: [-48.33, -25.52], n: 'Paranaguá', k: 'battle', at: 'l', b: 1 }, { p: [-42.02, -22.97], n: 'Cabo Frio', at: 'r', b: 0 }],
+  lines: [{ k: 'r', v: 'vapor', n: 'O Cormorant', at: .5, b: 1, p: [[-42.5, -23.8], [-44.5, -24.5], [-46.5, -25.3], [-48.1, -25.6]] }],
+  dec: { b: 2, t: 'Navios britânicos estão atirando no litoral. E agora?', quem: 'O governo do Brasil, em julho de 1850', c: 'Há cinco anos, a marinha britânica prende navios negreiros, até dentro de portos brasileiros. Em Paranaguá, houve troca de tiros. O comércio de africanos é crime desde 1831, mas o governo finge que não vê. Os fazendeiros de café, que apoiam o governo, querem mais escravizados. Uma guerra contra a maior marinha do mundo seria um desastre.',
+   o: [{ t: 'Responder com força', r: 'Senadores já tinham defendido castigar o comércio inglês com impostos. O Brasil não tinha navios para enfrentar os britânicos, e eles podiam fechar os portos.' },
+    { t: 'Acabar de vez com o tráfico, com lei brasileira', r: 'Tirava dos britânicos o motivo para atacar. Mas era preciso prender traficantes ricos e contrariar fazendeiros.' },
+    { t: 'Protestar e deixar tudo como está', r: 'Era o que se fazia desde 1845. Agradava aos fazendeiros, e os ataques iam continuar.' }],
+   a: 1, w: 'O ministro da Justiça, Eusébio de Queirós, levou ao parlamento uma lei contra o tráfico, assinada em 4 de setembro de 1850. Desta vez, o governo vigiou o litoral e expulsou traficantes. Em poucos anos, os desembarques praticamente acabaram.', f: 'Arquivo do Senado; Lei nº 581, de 4 de setembro de 1850' },
+  img: [{ f: 'img/trafico/naufragio.jpg', fr: 'quadro', tl: 'Encalhado perto de Cabo Frio', c: 'Perseguido pelo navio britânico Rifleman, por volta de 1850, um negreiro com 500 pessoas bateu na costa. De manhã, só 40 foram achadas vivas a bordo, diz a anotação do museu.', a: 'Autor desconhecido, Museu Marítimo de Greenwich · domínio público, via Wikimedia Commons' }, { f: 'img/trafico/eusebio.jpg', fr: 'doc', tl: 'Eusébio de Queirós', c: 'O ministro que deu nome à lei. Anos antes, como chefe de polícia do Rio, ele tinha visto o contrabando de perto.', a: 'Sébastien Auguste Sisson, 1861 · domínio público, via Wikimedia Commons' }],
+  beats: [
+   { t: 'Enquanto Baquaqua recomeçava a vida, o tráfico para o Brasil batia recordes. Cansado de esperar, o parlamento britânico tinha decidido, em 1845, que a sua marinha podia prender qualquer navio negreiro brasileiro. Em cinco anos, foram quase 400.', at: [-42.02, -22.97], s: 'b', img: { i: 0, s: 'r' } },
+   { t: 'No meio de 1850, o navio britânico Cormorant entrou na baía de Paranaguá e tomou navios suspeitos. Em 1º de julho, na saída, a fortaleza brasileira atirou, e ele respondeu. Dois britânicos morreram.', at: [-48.33, -25.52], s: 'b' },
+   { np: 1, t: 'O governo brasileiro estava encurralado. Dois meses depois, em 4 de setembro, saiu a Lei Eusébio de Queirós. No papel, ela proibia o que já era proibido desde 1831. A diferença é que, agora, o governo tinha pressa em cumprir.', at: [-43.19, -22.9], s: 'b', img: { i: 1, s: 'r' } },
+   { t: 'Os navios pararam de chegar. Mas quem já estava aqui continuou escravizado, inclusive as centenas de milhares de pessoas que, pela lei de 1831, eram livres.', at: [-43.19, -22.9], s: 'b', img: { off: 1 } }
+  ] },
+ { kind: 'epi', y: '1854–hoje', t: 'O que estava embaixo da rua',
+  cam: [-32, 14, 1.25],
+  marks: [{ p: [-83.05, 42.33], n: 'Detroit', at: 'l', b: 0 }, { p: [-2.98, 53.4], n: 'Liverpool', k: 'star', at: 'r', b: 0 }, { p: [1.67, 9.7], n: 'Djougou', k: 'town', at: 'r', b: 0 }, { p: [-43.19, -22.9], n: 'Rio de Janeiro', k: 'cap', at: 'l', b: 1 }],
+  lines: [{ k: 's', v: 'nau', n: 'Para a Inglaterra', at: .5, b: 0, p: [[-73.8, 40.4], [-50, 45], [-25, 50], [-9, 51.2], [-5.2, 52.3], [-3.3, 53.4]] }],
+  img: [{ f: 'img/trafico/missa.jpg', fr: 'foto', tl: 'A festa da abolição', c: 'Uma multidão no Rio, em 17 de maio de 1888, na missa pelo fim da escravidão.', a: 'Antônio Luiz Ferreira, 1888 · domínio público, via Wikimedia Commons' }, { f: 'img/trafico/cais.jpg', fr: 'foto', tl: 'O cais do Valongo hoje', c: 'As pedras do cais, no centro do Rio, no ano seguinte à descoberta.', a: 'Halley Pacheco de Oliveira, 2012 · CC BY-SA 3.0, via Wikimedia Commons' }, { f: 'img/trafico/livro.jpg', fr: 'doc', tl: 'Mahommah G. Baquaqua', c: 'O livro foi impresso “para o autor”, como diz a última linha da capa. Os direitos eram dele.', a: 'Geo. E. Pomeroy & Co., 1854 · domínio público, via Wikimedia Commons' }],
+  beats: [
+   { t: 'Baquaqua estudou nos Estados Unidos, virou cristão e, em 1854, publicou o livro. Não se conhece outro livro assim, de um africano que foi escravizado no Brasil. Ele queria voltar para casa. A última notícia dele é de 1857, na Inglaterra, ainda tentando juntar dinheiro para a viagem.', at: [-2.98, 53.4], s: 'l' },
+   { np: 1, t: 'No Brasil, a escravidão só acabou em 13 de maio de 1888. Foi o último país das Américas a proibi-la. Os libertados não receberam terra nem pagamento.', cam: [-42, -19, 5], at: [-43.19, -22.9], s: 'r', img: { i: 0, s: 'r' } },
+   { t: 'Em 2011, uma obra no Rio abriu a rua, e o cais do Valongo reapareceu. Junto das pedras havia amuletos, contas e objetos de fé trazidos da África ou feitos à moda de lá. Hoje o lugar é Patrimônio Mundial.', cam: [-42, -19, 5], at: [-43.19, -22.9], s: 'l', img: { i: 1, s: 'r' } },
+   { ask: 1 },
+   { np: 1, t: 'Foram tantos porque muita gente lucrava em cada etapa: reinos que vendiam prisioneiros, donos de navio, senhores de engenho e fazendeiros. Continuou depois de proibido porque quem devia cumprir a lei dependia de quem a quebrava. Só parou quando ficou caro demais para o governo fingir que não via.', cam: [-20, -6, 1.6], at: [-15, -15], s: 'b', img: { off: 1 } },
+   { t: 'No censo de 2022, mais da metade dos brasileiros se declarou preta ou parda. Muitos descendem daquelas viagens, e quase nenhum sabe o nome de quem veio. De um, pelo menos, sabemos: Mahommah Gardo Baquaqua, de Djougou.', cam: [-20, -6, 1.6], at: [1.67, 9.7], s: 'b', img: { i: 2, s: 'r' } }
+  ],
+  quiz: [
+   { q: 'Por que o navio de Baquaqua esperou a noite para desembarcar?', o: ['Porque o mar só era calmo à noite', 'Porque trazer africanos escravizados já era crime no Brasil', 'Porque os britânicos vigiavam o porto do Recife em terra'], a: 1, e: 'Desde 1831, a lei proibia o tráfico e declarava livre quem fosse trazido. Por isso o silêncio, a noite e o desembarque longe da cidade.' },
+   { q: 'Por que a lei de 1831 não acabou com o tráfico?', o: ['Porque os fazendeiros queriam mais gente, e o governo deixou de fiscalizar', 'Porque a lei só valia para navios estrangeiros', 'Porque os africanos preferiam vir'], a: 0, e: 'No começo, o número caiu muito. Com o café crescendo, o governo parou de aplicar a lei, e em 1837 já chegavam 57 mil pessoas.' },
+   { q: 'O que mudou em 1850?', o: ['O Brasil acabou com a escravidão', 'Os reinos africanos pararam de vender prisioneiros', 'A marinha britânica passou a atacar no litoral, e o governo decidiu cumprir a proibição'], a: 2, e: 'A Lei Eusébio de Queirós repetia uma proibição antiga. A novidade foi o governo aplicá-la. A escravidão continuou por mais 38 anos.' }
+  ] }
+ ]
 }
 ];
 
@@ -7492,6 +7664,7 @@ window.STORIES_SOON = [
 /* Contos ligados: no fim de cada conto, "Continue por aqui" sugere outros, com o motivo da ligação.
    Cada motivo é um fato curto e verdadeiro que liga as duas histórias. Ids que não existem são ignorados. */
 window.STORY_LINKS = {
+ trafico: [['haiti', 'O país onde Baquaqua se refugiou, fundado por escravizados que venceram.'], ['africa', 'Depois do tráfico, a Europa repartiu a própria África.'], ['paraguai', 'Quinze anos depois, muitos escravizados foram mandados a essa guerra.']],
  cuba: [['muro', 'Um ano antes, os mesmos dois líderes já se enfrentavam em Berlim.'], ['lua', 'A outra disputa entre Kennedy e Khrushchev, sem ninguém atirar.'], ['coreias', 'Onde a Guerra Fria virou guerra de verdade.']],
  colera: [['peste', 'Cinco séculos antes, uma doença que ninguém sabia explicar.'], ['alexandria', 'Outra descoberta feita só com perguntas e contas: o tamanho da Terra.'], ['gilgamesh', 'Outro enigma resolvido por alguém que olhou de novo.']],
  shackleton: [['ww1', 'A guerra que começou enquanto o navio partia.'], ['magalhaes', 'Outra viagem rumo a um mar sem mapa, quatro séculos antes.'], ['artico', 'O gelo do outro polo, hoje.']],
@@ -7518,7 +7691,7 @@ window.STORY_LINKS = {
  tenochtitlan: [['magalhaes', 'No mesmo 1519, a frota de Magalhães partia.'], ['tordesilhas', 'O tratado que deu essas terras a Castela.'], ['peste', 'Outra epidemia que mudou a história.']],
  piramides: [['gilgamesh', 'As primeiras cidades, na Mesopotâmia.'], ['alexandria', 'O Egito, dois mil anos depois.'], ['alexandre', 'O rei que conquistou o Egito.']],
  diad: [['ww1', 'A guerra anterior.'], ['muro', 'Como a Europa ficou dividida depois.'], ['borracha', 'A mesma guerra levou brasileiros à Amazônia.']],
- haiti: [['revfrancesa', 'A revolução em Paris que estourou dois anos antes.'], ['napoleao', 'O general que mandou o exército ao Haiti.'], ['africa', 'De onde vinham os escravizados.']],
+ haiti: [['revfrancesa', 'A revolução em Paris que estourou dois anos antes.'], ['napoleao', 'O general que mandou o exército ao Haiti.'], ['trafico', 'Como milhões de africanos foram levados para as Américas.']],
  seda: [['mongois', 'O império que deixou a rota segura.'], ['peste', 'A doença que viajou pela rota.'], ['marvermelho', 'O caminho de hoje entre Ásia e Europa, pelo mar.']],
  israel: [['babilonia', 'Jerusalém, há 2.600 anos.'], ['marvermelho', 'O mar onde a guerra de Gaza chegou aos navios.'], ['india', 'No mesmo ano de 1947, outra partilha.']],
  taiwan: [['coreias', 'Outra divisão que veio da Guerra Fria na Ásia.'], ['marsul', 'O mar vizinho, também disputado pela China.'], ['muro', 'Outra cidade e outro país divididos.']],
@@ -7544,4 +7717,4 @@ window.STORY_LINKS = {
 };
 
 // miniaturas (gerado por build/miniaturas.py)
-window.THUMBS = {"f": "img/capas/miniaturas.jpg", "c": 8, "r": 7, "i": ["img/capas/africa-p.jpg", "img/capas/alexandre-p.jpg", "img/capas/alexandria-p.jpg", "img/capas/anibal-p.jpg", "img/capas/artico-p.jpg", "img/capas/babilonia-p.jpg", "img/capas/bandeirantes-p.jpg", "img/capas/borracha-p.jpg", "img/capas/br364-p.jpg", "img/capas/brasilia-p.jpg", "img/capas/cantino-p.jpg", "img/capas/canudos-p.jpg", "img/capas/chernobyl-p.jpg", "img/capas/colera-p.jpg", "img/capas/constantinopla-p.jpg", "img/capas/coreias-p.jpg", "img/capas/cuba-p.jpg", "img/capas/diad-p.jpg", "img/capas/estado-p.jpg", "img/capas/farroupilha-p.jpg", "img/capas/forte-p.jpg", "img/capas/gilgamesh-p.jpg", "img/capas/haiti-p.jpg", "img/capas/inconfidencia-p.jpg", "img/capas/india-p.jpg", "img/capas/israel-p.jpg", "img/capas/lua-p.jpg", "img/capas/magalhaes-p.jpg", "img/capas/mamore-p.jpg", "img/capas/marsul-p.jpg", "img/capas/marvermelho-p.jpg", "img/capas/mongois-p.jpg", "img/capas/muro-p.jpg", "img/capas/napoleao-p.jpg", "img/capas/ormuz-p.jpg", "img/capas/paraguai-p.jpg", "img/capas/peste-p.jpg", "img/capas/piramides-p.jpg", "img/capas/pompeia-p.jpg", "img/capas/revfrancesa-p.jpg", "img/capas/rondon-p.jpg", "img/capas/seda-p.jpg", "img/capas/shackleton-p.jpg", "img/capas/taiwan-p.jpg", "img/capas/tenochtitlan-p.jpg", "img/capas/titanic-p.jpg", "img/capas/ucrania-p.jpg", "img/capas/vikings-p.jpg", "img/capas/ww1-p.jpg"]};
+window.THUMBS = {"f": "img/capas/miniaturas.jpg", "c": 8, "r": 7, "i": ["img/capas/africa-p.jpg", "img/capas/alexandre-p.jpg", "img/capas/alexandria-p.jpg", "img/capas/anibal-p.jpg", "img/capas/artico-p.jpg", "img/capas/babilonia-p.jpg", "img/capas/bandeirantes-p.jpg", "img/capas/borracha-p.jpg", "img/capas/br364-p.jpg", "img/capas/brasilia-p.jpg", "img/capas/cantino-p.jpg", "img/capas/canudos-p.jpg", "img/capas/chernobyl-p.jpg", "img/capas/colera-p.jpg", "img/capas/constantinopla-p.jpg", "img/capas/coreias-p.jpg", "img/capas/cuba-p.jpg", "img/capas/diad-p.jpg", "img/capas/estado-p.jpg", "img/capas/farroupilha-p.jpg", "img/capas/forte-p.jpg", "img/capas/gilgamesh-p.jpg", "img/capas/haiti-p.jpg", "img/capas/inconfidencia-p.jpg", "img/capas/india-p.jpg", "img/capas/israel-p.jpg", "img/capas/lua-p.jpg", "img/capas/magalhaes-p.jpg", "img/capas/mamore-p.jpg", "img/capas/marsul-p.jpg", "img/capas/marvermelho-p.jpg", "img/capas/mongois-p.jpg", "img/capas/muro-p.jpg", "img/capas/napoleao-p.jpg", "img/capas/ormuz-p.jpg", "img/capas/paraguai-p.jpg", "img/capas/peste-p.jpg", "img/capas/piramides-p.jpg", "img/capas/pompeia-p.jpg", "img/capas/revfrancesa-p.jpg", "img/capas/rondon-p.jpg", "img/capas/seda-p.jpg", "img/capas/shackleton-p.jpg", "img/capas/taiwan-p.jpg", "img/capas/tenochtitlan-p.jpg", "img/capas/titanic-p.jpg", "img/capas/trafico-p.jpg", "img/capas/ucrania-p.jpg", "img/capas/vikings-p.jpg", "img/capas/ww1-p.jpg"]};

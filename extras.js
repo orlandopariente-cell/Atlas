@@ -28,9 +28,9 @@ window.TRILHAS = [
   s: [['seda', 'Caravanas ligam a China ao Mediterrâneo.'], ['peste', 'Pelos mesmos caminhos viaja uma doença.'], ['constantinopla', 'A cidade que ficava no meio das rotas muda de dono.'], ['magalhaes', 'Navios dão a volta no planeta e provam que os mares se comunicam.'], ['marvermelho', 'Hoje, boa parte desse comércio passa por um canal estreito.']],
   fim: 'O mundo está ligado há mais de dois mil anos. O que mudou foi a velocidade e a quantidade: a seda levava muitos meses no lombo de camelos; hoje um navio leva milhares de contêineres em semanas. E as ligações carregam tudo, inclusive doenças e guerras.' },
  { id: 'liberdade', t: 'Quando a liberdade virou perigo', ask: 'Por que, em poucas décadas, tanta gente se levantou contra reis e senhores?',
-  p: 'Minas, Paris, Haiti e Rio Grande do Sul. As mesmas palavras, liberdade e república, atravessam o oceano e significam coisas diferentes para cada um.',
-  s: [['inconfidencia', 'Em Minas, a elite endividada sonha com uma república.'], ['revfrancesa', 'No mesmo ano, o rei da França perde o poder.'], ['haiti', 'Na colônia mais rica da França, os escravizados levam a palavra liberdade a sério.'], ['farroupilha', 'Uma geração depois, o sul do Brasil proclama a sua república.']],
-  fim: 'Quase todos falavam em liberdade, mas poucos falavam da liberdade de todos. Em Minas e no Sul, muitos dos rebeldes eram donos de escravizados. Foi no Haiti que os próprios escravizados venceram e acabaram com a escravidão.' },
+  p: 'Minas, Paris, Haiti, Rio Grande do Sul e um navio no porto de Nova York. As mesmas palavras, liberdade e república, atravessam o oceano e significam coisas diferentes para cada um.',
+  s: [['inconfidencia', 'Em Minas, a elite endividada sonha com uma república.'], ['revfrancesa', 'No mesmo ano, o rei da França perde o poder.'], ['haiti', 'Na colônia mais rica da França, os escravizados levam a palavra liberdade a sério.'], ['farroupilha', 'Uma geração depois, o sul do Brasil proclama a sua república.'], ['trafico', 'E, no Brasil independente, um africano foge com uma só palavra em inglês: livre.']],
+  fim: 'Quase todos falavam em liberdade, mas poucos falavam da liberdade de todos. Em Minas e no Sul, muitos dos rebeldes eram donos de escravizados. Foi no Haiti que os próprios escravizados venceram e acabaram com a escravidão. No Brasil, ela durou até 1888.' },
  { id: 'seculo', t: 'O século das duas guerras', ask: 'Como um tiro em Sarajevo levou, no fim das contas, à corrida para a Lua?',
   p: 'De 1914 a 1969: cada guerra deixou aberta a porta da seguinte, e a última foi travada também no espaço.',
   s: [['ww1', 'Alianças transformam um atentado numa guerra mundial.'], ['diad', 'Vinte e cinco anos depois da paz, a Europa está em guerra outra vez.'], ['coreias', 'Os vencedores se dividem, e a disputa explode na Ásia.'], ['muro', 'Em Berlim, a divisão do mundo vira concreto.'], ['cuba', 'Mísseis em Cuba levam as duas potências à beira da guerra nuclear.'], ['lua', 'A rivalidade vai para o espaço, com os foguetes nascidos na guerra.']],
@@ -153,6 +153,9 @@ window.CURIO = [
    x: como o nome aparece no texto (expressão regular); f: img/rostos/<f>.jpg (python build/rostos.py); n: nome; r: quem é, sem contar o que vem depois;
    src: imagem de onde saiu o rosto (o crédito é o dela, no conto); o: aviso quando o retrato não foi feito em vida. */
 window.PESSOAS = {
+  trafico: [
+    { x: 'Mahommah Baquaqua|Baquaqua', f: 'baquaqua', n: 'Mahommah Baquaqua', r: 'Africano escravizado no Brasil, autor de um livro', src: 'img/trafico/livro.jpg' },
+    { x: 'Eusébio de Queirós', f: 'eusebio', n: 'Eusébio de Queirós', r: 'Ministro da Justiça do Brasil', src: 'img/trafico/eusebio.jpg' }],
   cuba: [
     { x: 'John Kennedy|Kennedy', f: 'kennedy', n: 'John Kennedy', r: 'Presidente dos Estados Unidos', src: 'img/lua/kennedy.jpg' },
     { x: 'Nikita Khrushchev|Khrushchev', f: 'khrushchev', n: 'Nikita Khrushchev', r: 'Líder da União Soviética', src: 'img/cuba/abraco.jpg' },

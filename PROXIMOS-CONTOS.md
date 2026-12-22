@@ -101,7 +101,7 @@ A mesma régua, e mais uma: o que falta no atlas. Não havia Antártida, nem o t
 | 40 ✅ | Shackleton: presos no gelo | Viagens e descobertas | O navio afunda, e os 28 homens a bordo sobrevivem. O primeiro conto na Antártida. |
 | 41 ✅ | O mapa que achou a cólera | Ciência | Londres, 1854: um médico marca mortes num mapa e descobre de onde vem a doença. |
 | 42 ✅ | A crise dos mísseis de Cuba | Impérios, guerras e revoluções | Treze dias à beira da guerra nuclear, com decisões registradas em gravações. |
-| 43 | O tráfico de africanos escravizados | Brasil | Quase 5 milhões de pessoas trazidas à força ao Brasil. A maior lacuna do atlas. |
+| 43 ✅ | O tráfico de africanos escravizados | Brasil | Quase 5 milhões de pessoas trazidas à força ao Brasil. A maior lacuna do atlas. |
 | 44 | A Questão do Acre | Rondônia | Seringueiros, Bolívia e o tratado que obrigou a construir a Madeira-Mamoré. |
 | 45 | Tambora: o ano sem verão | Desastres | Um vulcão na Indonésia derruba colheitas na Europa. |
 | 46 | A corte portuguesa foge para o Brasil | Brasil | Uma cidade inteira de navios cruza o Atlântico. |
